@@ -47,7 +47,7 @@ Yetkilendirme yalnızca arayüzde değil, **Firestore Security Rules** ile backe
 
 `users` · `roles` · `offices` · `agents` · `owners` · `customers` · `properties` · `property_images` · `property_features` · `locations` · `appointments` · `offers` · `customer_requests` · `favorites` · `notifications` · `activity_logs`
 
-Ayrıntılar: `docs/database-design.md`
+Ayrıntılar: `docs/04-database-design.md`
 
 ## 📱 Ekranlar (Planlanan)
 
@@ -58,16 +58,48 @@ Her ekranda **loading**, **error** ve **empty state** durumları bulunur.
 ## 🧭 PDD Yapısı
 
 ```
-docs/
-├── requirements.md        # Gereksinimler
-├── database-design.md     # Veritabanı tasarımı
-├── roles-permissions.md   # Rol ve yetki matrisi
-└── modules/               # Modül dokümanları
-prompts/                   # Kodun üretildiği AI promptları (.md)
-lib/                       # Flutter kaynak kodu
+portfoycep-mobile/
+├── docs/
+│   ├── 01-project-overview.md             # Amaç, kapsam, roller
+│   ├── 02-functional-requirements.md      # Fonksiyonel gereksinimler
+│   ├── 03-technical-architecture.md       # Mimari, klasör yapısı, kodlama standartları
+│   ├── 04-database-design.md              # Koleksiyonlar, alanlar, ilişkiler
+│   ├── 05-ui-ux-guidelines.md             # Ekranlar, navigasyon, tasarım kuralları
+│   ├── 06-authentication-authorization.md # Kimlik doğrulama, rol-yetki matrisi
+│   │
+│   ├── modules/                           # Modül bazında gereksinim dokümanları
+│   │   ├── user-management.md
+│   │   ├── role-management.md
+│   │   ├── property-management.md
+│   │   ├── appointment.md
+│   │   ├── offer.md
+│   │   ├── customer-request.md
+│   │   ├── dashboard.md
+│   │   ├── notification.md
+│   │   └── reporting.md
+│   │
+│   └── prompts/                           # Yapay zekâya verilen promptlar (sıralı)
+│       ├── project-setup.md
+│       ├── database-implementation.md
+│       ├── authentication.md
+│       ├── user-management.md
+│       ├── ...
+│       └── testing.md
+│
+├── lib/
+│   ├── core/          # Tema, sabitler, yardımcılar, router
+│   ├── models/        # Veri modelleri
+│   ├── services/      # Firebase servisleri
+│   ├── repositories/  # Veri erişim katmanı
+│   ├── providers/     # Durum yönetimi
+│   ├── screens/       # Ekranlar
+│   └── widgets/       # Ortak bileşenler
+│
+├── test/              # Birim ve widget testleri
+└── firestore.rules    # Backend yetkilendirme kuralları
 ```
 
-Kod, `docs/` altındaki dokümanlara ve `prompts/` klasöründeki promptlara göre yapay zekâ ile üretilir.
+Geliştirme akışı: **Gereksinim (`docs/`) → Prompt (`docs/prompts/`) → Kod (`lib/`) → Test (`test/`)**. Her modül, kendi prompt dokümanı referans alınarak yapay zekâ ile üretilir; üretilen kod incelenir, test edilir ve mimariyi etkileyen her değişiklikte ilgili dokümanlar güncellenir.
 
 ## 🚀 Kurulum
 
