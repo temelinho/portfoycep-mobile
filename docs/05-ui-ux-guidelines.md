@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Prompt** | [P-008](prompts/008-ui-ux-guidelines.md) |
 | **Dayandığı dokümanlar** | [02 – Fonksiyonel Gereksinimler](02-functional-requirements.md), [03 – Teknik Mimari](03-technical-architecture.md), [04 – Veritabanı Tasarımı](04-database-design.md) |
 
@@ -366,7 +366,7 @@ Simge düğmelerinin ekran okuyucu etiketi, fotoğrafların "İlan fotoğrafı 1
 
 ## 11. Bu dokümanda alınan yeni kararlar
 
-Durumları öneridir.
+Hepsi 2026-12-22 tarihinde kabul edildi.
 
 | No | Karar | Gerekçe |
 |---|---|---|

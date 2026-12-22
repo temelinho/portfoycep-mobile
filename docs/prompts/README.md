@@ -38,4 +38,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-005](005-technical-architecture.md) | 2026-12-22 | Teknik mimari dokümanı | `docs/03-technical-architecture.md` | Onaylandı |
 | [P-006](006-database-design.md) | 2026-12-22 | Veritabanı tasarımı dokümanı | `docs/04-database-design.md` | Onaylandı |
 | [P-007](007-roadmap.md) | 2026-12-22 | Yol haritası | `docs/00-roadmap.md` | Onaylandı |
-| [P-008](008-ui-ux-guidelines.md) | 2026-12-22 | UI/UX dokümanı | `docs/05-ui-ux-guidelines.md` | Taslak |
+| [P-008](008-ui-ux-guidelines.md) | 2026-12-22 | UI/UX dokümanı | `docs/05-ui-ux-guidelines.md` | Onaylandı |
