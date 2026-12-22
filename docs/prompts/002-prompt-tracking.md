@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-22 |
 | **Aşama** | Doküman |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Çıktı** | `docs/prompts/README.md`, `docs/prompts/_template.md`, `docs/prompts/001-readme-structure.md`, `CONTRIBUTING.md`, `README.md` |
 
 ## Öğrenci isteği
@@ -28,5 +28,5 @@ Ayrı bir detaylı prompt yazılmadı. Yapay zekâ, isteği ve duyurudaki şu be
 ## Sonuç ve inceleme
 
 - **Üretilen:** Numaralı prompt kaydı, kayıt şablonu ve commit kuralları. Commitler prompt numarasıyla eşleşir.
-- **İncelemede bulunan:** Öğrenci incelemesi bekleniyor.
+- **İncelemede bulunan:** Öğrenci düzenin sürdürülmesini istedi: "prompt saklama ve commit push adımlarını unutma".
 - **Test:** Yok (doküman).

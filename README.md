@@ -39,7 +39,7 @@ Yetkilendirme yalnızca arayüzde değil, **Firestore Security Rules** ile backe
 | Katman | Teknoloji |
 |---|---|
 | Mobil | Flutter, Dart |
-| Backend | Firebase (Authentication, Cloud Firestore, Storage, Cloud Messaging) |
+| Backend | Firebase ücretsiz planı (Authentication, Cloud Firestore) |
 | Güvenlik | Firestore Security Rules |
 | Platform | Android |
 

@@ -32,4 +32,5 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | No | Tarih | Konu | Çıktı | Durum |
 |---|---|---|---|---|
 | [P-001](001-readme-structure.md) | 2026-12-17 | README'nin PDD yapısına uyarlanması | `README.md` | Onaylandı |
-| [P-002](002-prompt-tracking.md) | 2026-12-22 | Prompt kaydı ve commit düzeni | `docs/prompts/`, `CONTRIBUTING.md` | Taslak |
+| [P-002](002-prompt-tracking.md) | 2026-12-22 | Prompt kaydı ve commit düzeni | `docs/prompts/`, `CONTRIBUTING.md` | Onaylandı |
+| [P-003](003-project-overview.md) | 2026-12-22 | Proje genel bakış dokümanı | `docs/01-project-overview.md` | Onaylandı |
