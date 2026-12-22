@@ -40,4 +40,5 @@ Güvenlik kuralları ve testler sona bırakılmaz, 4. aşamadan itibaren her mod
 | Security Rules'un 20 belge okuma sınırı emülatörde denenemiyor; çok teklifli ilanın kapatılması gerçek projede denenmeli (`04`, 7. bölüm) | 8. aşama |
 | En küçük alan filtresinin dizini gerçek projede kesinleşecek (`04`, 9. bölüm) | 6. aşama |
 | `flutter_image_compress` ileriki Flutter sürümlerinde derlenmeyebilir (`03`, 2. bölüm) | Flutter yükseltilirse |
+| Çıkışta Firestore önbelleğinin silinmesi cihazda denenmeli (`06`, 1. bölüm) | 4. aşama |
 | Sanal cihaz yok, Firebase CLI oturumunun süresi dolmuş | 3. aşama |

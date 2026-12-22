@@ -109,7 +109,7 @@ Başkasının `users` belgesi okunamaz. Başkalarına gösterilecek bilgi `agent
 | Alan | Tip | Açıklama |
 |---|---|---|
 | `name` | string | Türkçe ad |
-| `permissions` | string[] | `property.create`, `offer.accept` gibi izinler |
+| `permissions` | string[] | `property.create`, `offer.decide` gibi izinler |
 
 Uygulama menüleri ve Security Rules izinleri aynı belgeden okur. İstemciden yazılamaz. İzin listesi `06` dokümanında tanımlanır.
 

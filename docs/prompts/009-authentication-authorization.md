@@ -6,7 +6,7 @@
 | **Aşama** | Doküman |
 | **Araç** | Claude Code (Claude Opus 5.6) |
 | **Durum** | Taslak |
-| **Çıktı** | `docs/06-authentication-authorization.md` |
+| **Çıktı** | `docs/06-authentication-authorization.md`; uyum için `docs/00-roadmap.md`, `docs/04-database-design.md`, `docs/05-ui-ux-guidelines.md` |
 
 ## Öğrenci isteği
 
@@ -61,6 +61,20 @@ PortföyCep için `docs/06-authentication-authorization.md` dosyasını yaz. Dok
 
 ## Sonuç ve inceleme
 
-- **Üretilen:** Henüz üretilmedi.
-- **İncelemede bulunan:** -
-- **Test:** -
+- **Üretilen:** `docs/06-authentication-authorization.md`: rol geçişleri, 21 izin, 23 koleksiyonun yetki matrisi, kötüye kullanım senaryoları ve test planı.
+- **Diğer dokümanlarda değişen:** `05`'te davetler e-posta doğrulanmadan önce görünüyordu, K19 ile uyumlu hâle getirildi. `04`'teki örnek izin adı düzeltildi. Yol haritasına bir risk eklendi.
+- **Tasarımda bulunan:** Sahiplik yalnızca `agentId` ile kontrol edilseydi, ofisten çıkarılan danışman eski ilanlarının gizli bilgisini okuyabilirdi. Ofis koşulu eklendi ve denendi.
+- **Öğrenci incelemesi:** Bekleniyor. K19–K21 kararları öneri durumunda.
+- **Test:** Taslak kurallarla Firestore emülatöründe 27 deneme yapıldı, hepsi geçti (aşağıda). Deneme kuralları geçiciydi, repoya eklenmedi. Mal sahibi daveti kabulünde `owners` belgesinin güncellenmesi ve profil güncellemesinin alan sınırı bu denemelerde yoktu; 4. aşamada test edilecek.
+
+| Denenen | Deneme |
+|---|---|
+| Kayıtta yalnızca müşteri rolü, başkasının belgesinin okunamaması | 2 |
+| Ofis kurma; var olan veya olmayan ofisin sahibi olunamaması | 3 |
+| Danışman daveti: kabul, davetsiz ve başkasının davetiyle katılma, doğrulanmamış e-posta, rolü veya ofisi değiştirme, ikinci kullanım, davet sorgusu | 8 |
+| Mal sahibi daveti: kabul, fazladan kayıt ekleyememe, ikinci ofis | 2 |
+| Davet oluşturma yetkisi | 1 |
+| Danışman çıkarma; öncesinde ve sonrasında gizli bilgi erişimi | 5 |
+| Randevuda iletişim bilgisi ve danışman notu gizliliği | 2 |
+| Bildirim yazma ve okuma | 2 |
+| İzin listesinin değiştirilememesi, oturumsuz erişim | 2 |

@@ -117,7 +117,7 @@ flowchart LR
 
 | Rol | İçerik, yukarıdan aşağıya |
 |---|---|
-| MÜ | Bekleyen davet varsa bandı · sırası müşteride olan teklifler · yaklaşan randevu · etkin talepler ve uyan ilanlara kısayol · yeni ilanlar |
+| MÜ | E-posta doğrulanmamışsa doğrulama bandı, bekleyen davet varsa davet bandı · sırası müşteride olan teklifler · yaklaşan randevu · etkin talepler ve uyan ilanlara kısayol · yeni ilanlar |
 | ED | Onay bekleyen randevular · yanıt bekleyen teklifler · bugünün randevuları · ilan sayıları · "İlan ekle" düğmesi |
 | OS | İlan sayıları (duruma göre) · bugünkü randevu ve açık teklif sayısı · Randevular ve Teklifler kısayolu · danışman özeti · bekleyen davetler |
 | MS | Mülkleri ve durumları · açık teklifler · yaklaşan randevular |
@@ -354,7 +354,7 @@ Simge düğmelerinin ekran okuyucu etiketi, fotoğrafların "İlan fotoğrafı 1
 
 ## 10. Uçtan uca akışlar
 
-**Danışmanın ofise katılması:** Ofis sahibi SCR-24'te davet gönderir → kişi müşteri olarak kaydolur → ana sayfadaki davet bandından SCR-27'ye gider → e-postası doğrulanmamışsa önce doğrular → kabul eder → menü yeniden giriş yapmadan danışman menüsüne döner.
+**Danışmanın ofise katılması:** Ofis sahibi SCR-24'te davet gönderir → kişi müşteri olarak kaydolur → ana sayfadaki banttan e-postasını doğrular → davet bandı görünür (davetler doğrulamadan önce gösterilmez) → SCR-27'de kabul eder → menü yeniden giriş yapmadan danışman menüsüne döner.
 
 **İlanın yayına alınması:** SCR-09 → SCR-08'de üç adım → "Yayına al" → uyan taleplerin sahiplerine bildirim gider → SCR-07 açılır.
 
