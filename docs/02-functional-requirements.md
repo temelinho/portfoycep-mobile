@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Prompt** | [P-004](prompts/004-functional-requirements.md) |
 | **Dayandığı doküman** | [01 – Proje Genel Bakış](01-project-overview.md) |
 
@@ -260,7 +260,7 @@ Doğrulama hem formda hem Firestore Security Rules içinde yapılır. Parola kur
 
 ## 14. Bu dokümanda alınan yeni kararlar
 
-Aşağıdakiler `01` dokümanında yoktu, gereksinimler yazılırken ortaya çıktı. Durumları öneridir.
+Aşağıdakiler `01` dokümanında yoktu, gereksinimler yazılırken ortaya çıktı. Hepsi 2026-12-22 tarihinde kabul edildi.
 
 | No | Karar | Gerekçe |
 |---|---|---|

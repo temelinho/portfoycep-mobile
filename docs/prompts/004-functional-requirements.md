@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-22 |
 | **Aşama** | Doküman |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Çıktı** | `docs/02-functional-requirements.md` |
 
 ## Öğrenci isteği
@@ -68,5 +68,5 @@ PortföyCep için `docs/02-functional-requirements.md` dosyasını yaz. Doküman
 - **Üretilen:** `docs/02-functional-requirements.md`: fonksiyonel gereksinimler, durum geçişleri, iş kuralları, alan doğrulama ve kabul senaryoları.
 - **İncelemede bulunan (yapay zekânın kendi kontrolü):** İlk taslakta ofis sahibinin ilanı kapatması ile teklif ve randevu geçişleri çelişiyordu; pasif ilandaki teklifin kabulü tanımsızdı. İkisi de düzeltildi, BR-18 ve BR-19 eklendi.
 - **Bilinen sınır:** Promptta her iş kuralının Security Rules ile uygulanabilir olması istenmişti. Kurallar sorgu çalıştıramadığı için BR-04, BR-16 ve BR-18 ek tasarım gerektiriyor; bu, dokümanın 15. bölümüne yazıldı.
-- **Öğrenci incelemesi:** Bekleniyor. K5–K8 kararları öneri durumunda.
+- **Öğrenci incelemesi:** "Onaylıyorum, 03'e geç". K5–K8 kararları kabul edildi.
 - **Test:** Numara tekrarı ve tanımsız atıf betikle kontrol edildi, sorun çıkmadı.
