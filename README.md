@@ -62,6 +62,7 @@ Her ekranda **loading**, **error** ve **empty state** durumları bulunur.
 ```
 portfoycep-mobile/
 ├── docs/
+│   ├── 00-roadmap.md                      # Aşamalar ve güncel durum
 │   ├── 01-project-overview.md             # Amaç, kapsam, roller
 │   ├── 02-functional-requirements.md      # Fonksiyonel gereksinimler
 │   ├── 03-technical-architecture.md       # Mimari, klasör yapısı, kodlama standartları
@@ -115,7 +116,7 @@ flutter run
 
 ## 📌 Durum
 
-🚧 Geliştirme aşamasında
+🚧 Tasarım aşamasında. Güncel durum: [docs/00-roadmap.md](docs/00-roadmap.md)
 
 ## 👤 Geliştirici
 

@@ -10,6 +10,11 @@
 
 Mimariyi, veri modelini veya yetkileri etkileyen bir değişiklikte ilgili doküman aynı committe güncellenir.
 
+## Dallar
+
+- Dokümanlar doğrudan `main` dalına eklenir.
+- Kod modülleri kendi dalında geliştirilir: `feature/auth`, `feature/property`. Modül bitip testleri geçince `main` dalına birleştirilir.
+
 ## Commit mesajları
 
 [Conventional Commits](https://www.conventionalcommits.org/) biçimi kullanılır:

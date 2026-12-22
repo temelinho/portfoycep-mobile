@@ -1,0 +1,43 @@
+# 00 – Yol Haritası
+
+| | |
+|---|---|
+| **Son güncelleme** | 2026-12-22 |
+| **Prompt** | [P-007](prompts/007-roadmap.md) |
+
+Modüller tek tek, uçtan uca bitirilir: her modül veri modeli, güvenlik kuralı, ekran ve testiyle birlikte tamamlanır. Bu dosya her aşama bitince güncellenir.
+
+## Aşamalar
+
+| Aşama | Kapsam | Bitti sayılması için | Durum |
+|---|---|---|---|
+| 1. Analiz | `01` genel bakış, `02` gereksinimler | Her rolün ne yapabildiği yazılı | Bitti |
+| 2. Tasarım | `03` mimari, `04` veritabanı, `05` ekranlar, `06` yetkiler | Koleksiyonlar, ekranlar ve yetki matrisi onaylı | Sürüyor |
+| 3. Kurulum | Flutter projesi, Firebase bağlantısı, tema, yönlendirme, CI | Boş uygulama telefonda açılıyor ve Firebase'e bağlanıyor | Bekliyor |
+| 4. Giriş ve roller | Kayıt, giriş, çıkış, ofis kurma, davetler | Her rol kendi ana sayfasını görüyor | Bekliyor |
+| 5. Portföy | İlan ekleme, düzenleme, fotoğraf, ayrıntı | Danışman ilan giriyor, müşteri görüyor | Bekliyor |
+| 6. Arama ve favoriler | Filtreleme, sayfalama, favoriler | Müşteri aradığı ilanı buluyor | Bekliyor |
+| 7. Randevular | Talep, onay, iptal, çakışma kontrolü | Randevu iki tarafta da görünüyor | Bekliyor |
+| 8. Teklifler | Teklif, karşı teklif, kabul, ret | Kabul edilince ilanın durumu değişiyor | Bekliyor |
+| 9. Talepler ve bildirimler | Müşteri talebi, eşleştirme, bildirim ekranı | Uygun ilan çıkınca müşteri haber alıyor | Bekliyor |
+| 10. Raporlar | Ofis ve danışman istatistikleri | Ofis sahibi gerçek verileri görüyor | Bekliyor |
+| 11. Teslim | Genel test, demo verisi, APK, README | Temiz kurulumda sorunsuz çalışıyor | Bekliyor |
+
+Güvenlik kuralları ve testler sona bırakılmaz, 4. aşamadan itibaren her modülle birlikte yazılır.
+
+## Her modülde izlenen döngü
+
+1. **Gereksinim:** `docs/modules/` altında modül dokümanı
+2. **Prompt:** `docs/prompts/` altında numaralı prompt ve onayı
+3. **Kod:** model → güvenlik kuralı → repository → provider → ekran
+4. **Kontrol:** `flutter analyze`, testler ve cihazda deneme
+5. **Kayıt:** sonucun prompt dosyasına yazılması, commit ve push
+
+## Açık riskler
+
+| Risk | Ne zaman ele alınacak |
+|---|---|
+| Security Rules'un 20 belge okuma sınırı emülatörde denenemiyor; çok teklifli ilanın kapatılması gerçek projede denenmeli (`04`, 7. bölüm) | 8. aşama |
+| En küçük alan filtresinin dizini gerçek projede kesinleşecek (`04`, 9. bölüm) | 6. aşama |
+| `flutter_image_compress` ileriki Flutter sürümlerinde derlenmeyebilir (`03`, 2. bölüm) | Flutter yükseltilirse |
+| Sanal cihaz yok, Firebase CLI oturumunun süresi dolmuş | 3. aşama |
