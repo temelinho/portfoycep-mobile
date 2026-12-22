@@ -79,12 +79,9 @@ portfoycep-mobile/
 │   │   └── reporting.md
 │   │
 │   └── prompts/                           # Yapay zekâya verilen promptlar (sıralı)
-│       ├── project-setup.md
-│       ├── database-implementation.md
-│       ├── authentication.md
-│       ├── user-management.md
-│       ├── ...
-│       └── testing.md
+│       ├── README.md                      # Prompt kaydı ve kurallar
+│       ├── _template.md                   # Yeni prompt şablonu
+│       └── 001-konu.md ...                # Numaralı prompt dosyaları
 │
 ├── lib/
 │   ├── core/          # Tema, sabitler, yardımcılar, router
@@ -100,6 +97,9 @@ portfoycep-mobile/
 ```
 
 Geliştirme akışı: **Gereksinim (`docs/`) → Prompt (`docs/prompts/`) → Kod (`lib/`) → Test (`test/`)**. Her modül, kendi prompt dokümanı referans alınarak yapay zekâ ile üretilir; üretilen kod incelenir, test edilir ve mimariyi etkileyen her değişiklikte ilgili dokümanlar güncellenir.
+
+- Prompt kaydı: [docs/prompts/README.md](docs/prompts/README.md)
+- Çalışma ve commit kuralları: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 🚀 Kurulum
 

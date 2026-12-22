@@ -1,0 +1,35 @@
+# Prompt Kaydı
+
+Bu klasör, projede yapay zekâya verilen promptların sıralı kaydıdır. Amaç, her doküman ve kod parçasının hangi gereksinimden ve hangi prompttan çıktığını geriye doğru izleyebilmektir.
+
+## Kurallar
+
+1. **Önce prompt, sonra çıktı.** Bir modülün prompt dosyası yazılıp onaylanmadan o modülün kodu üretilmez.
+2. **Her iş bir numara alır.** Numara `P-001` biçimindedir ve tekrar kullanılmaz. Dosya adı `001-konu.md` olur.
+3. **Promptlar dokümana dayanır.** Her prompt, dayandığı `docs/` dosyalarını "Referans dokümanlar" bölümünde belirtir.
+4. **Düzeltmeler de kaydedilir.** Çıktı beğenilmez veya hata çıkarsa düzeltme promptu aynı dosyanın "Düzeltme promptları" tablosuna eklenir; eski prompt silinmez.
+5. **Sonuç dürüst yazılır.** Çalışmayan, elle düzeltilen veya eksik kalan kısımlar "Sonuç ve inceleme" bölümünde belirtilir.
+6. **Commit, prompt numarasını taşır.** Commit mesajının sonuna `Prompt: P-001` satırı eklenir. Ayrıntılar: [CONTRIBUTING.md](../../CONTRIBUTING.md)
+
+Bir promptun ürettiği commitleri bulmak için:
+
+```bash
+git log --oneline --grep="Prompt: P-002"
+```
+
+Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
+
+## Durumlar
+
+| Durum | Anlamı |
+|---|---|
+| Taslak | Prompt veya çıktısı yazıldı, henüz onaylanmadı |
+| Onaylandı | Çıktı incelendi ve kabul edildi |
+| Revize | Onaydan sonra gereksinim değişti, güncelleme yapılıyor |
+
+## Kayıtlar
+
+| No | Tarih | Konu | Çıktı | Durum |
+|---|---|---|---|---|
+| [P-001](001-readme-structure.md) | 2026-12-17 | README'nin PDD yapısına uyarlanması | `README.md` | Onaylandı |
+| [P-002](002-prompt-tracking.md) | 2026-12-22 | Prompt kaydı ve commit düzeni | `docs/prompts/`, `CONTRIBUTING.md` | Taslak |
