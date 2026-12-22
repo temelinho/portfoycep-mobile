@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-22 |
 | **Aşama** | Doküman |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Çıktı** | `docs/03-technical-architecture.md` |
 
 ## Öğrenci isteği
@@ -72,5 +72,5 @@ PortföyCep için `docs/03-technical-architecture.md` dosyasını yaz. Doküman,
 - **Üretilen:** `docs/03-technical-architecture.md`: paketler, katmanlar, 40 numaralı mimari kural (AR-01 – AR-40), ortamlar ve test stratejisi.
 - **Denemede bulunan:** `fake_cloud_firestore`, `limit` `startAfterDocument`'tan önce yazılınca sayfalama testinde başarısız oldu; sıra AR-16 kuralına yazıldı.
 - **Açık nokta:** BR-12'de sorgu ile transaction arasında gelen yeni teklif açık kalabilir. Çözüm 04 numaralı dokümana bırakıldı.
-- **Öğrenci incelemesi:** Bekleniyor. K9–K11 kararları öneri durumunda.
+- **Öğrenci incelemesi:** "Onaylıyorum, 04'e geç". K9–K11 kararları kabul edildi.
 - **Test:** Paketler geçici bir projede Flutter 3.47.5 ile çözümlendi. Sayfalama, `count()` ve transaction denemesi sahte Firestore ile geçti. Android derleme denemesi bu kayıt yazılırken sürüyordu.

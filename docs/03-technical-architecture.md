@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Prompt** | [P-005](prompts/005-technical-architecture.md) |
 | **Dayandığı dokümanlar** | [01 – Proje Genel Bakış](01-project-overview.md), [02 – Fonksiyonel Gereksinimler](02-functional-requirements.md) |
 
@@ -238,7 +238,7 @@ Android tarafında `minSdk` 24 (Android 7.0) ve uygulama kimliği `com.portfoyce
 
 ## 14. Bu dokümanda alınan yeni kararlar
 
-Durumları öneridir.
+Hepsi 2026-12-22 tarihinde kabul edildi.
 
 | No | Karar | Gerekçe |
 |---|---|---|
