@@ -191,13 +191,13 @@ Kesin kabulü her zaman danışman verir. Müşteri karşı teklifi onayladığ�
 | BR-01 | Bir kullanıcının aynı anda tek rolü vardır. Danışman ve ofis sahibi tek ofise bağlıdır. |
 | BR-02 | Mal sahibinin birden fazla ofiste kaydı olabilir. |
 | BR-03 | Davet yalnızca davetteki e-posta ile kaydolmuş ve e-postasını doğrulamış kullanıcı tarafından kabul edilir. Müşteri her iki daveti, mal sahibi yalnızca mal sahibi davetini kabul edebilir. |
-| BR-04 | Üzerinde ilan bulunan danışman ofisten çıkarılamaz; ilanları önce başka bir danışmana devredilir. |
+| BR-04 | Üzerinde taslak, yayında veya pasif ilan bulunan danışman ofisten çıkarılamaz; ilanları önce başka bir danışmana devredilir. |
 | BR-05 | İlan; zorunlu alanları dolu, en az bir fotoğrafı ve bağlı bir mal sahibi kaydı varsa yayına alınır. |
 | BR-06 | Randevu ve teklif yalnızca yayındaki ilana oluşturulur. |
 | BR-07 | Randevular 60 dakikadır ve 09.00–18.00 arasında tam saatte başlar. |
 | BR-08 | Randevu en erken 2 saat, en geç 30 gün sonrası için istenir. |
 | BR-09 | Bir danışmanın aynı saatte birden fazla onaylı randevusu olamaz. Aynı saate birden fazla talep gelebilir; çakışma onay anında engellenir. |
-| BR-10 | Müşterinin bir ilanda aynı anda en fazla bir açık teklifi olur. Reddedilen veya geri çekilen tekliften sonra yeniden teklif verebilir. |
+| BR-10 | Müşterinin bir ilanda aynı anda en fazla bir açık teklifi olur. Reddedilen veya geri çekilen tekliften sonra yeniden teklif verebilir; pazarlık aynı teklif kaydında devam eder. |
 | BR-11 | Sırası gelmeyen taraf teklif tutarını değiştiremez. |
 | BR-12 | Teklif kabul edilince ilan satılıksa satıldı, kiralıksa kiralandı olur; ilandaki diğer açık teklifler reddedilir ve bekleyen veya onaylı, saati gelmemiş randevular iptal edilir. Bu değişikliklerin tamamı birlikte uygulanır. |
 | BR-13 | Danışman ilanı doğrudan satıldı veya kiralandı yaptığında da BR-12'deki kapatma işlemleri uygulanır. |

@@ -65,7 +65,7 @@ Rollerin işlem bazındaki yetkileri `06-authentication-authorization.md` doküm
 
 | Gereksinim | Projedeki karşılığı | Ayrıntı |
 |---|---|---|
-| En az 15 koleksiyon | 16 koleksiyon planlandı | `04-database-design.md` |
+| En az 15 koleksiyon | 17 ana, 6 alt koleksiyon | `04-database-design.md` |
 | En az 15 ekran | 18 ekran planlandı | `05-ui-ux-guidelines.md` |
 | Online backend | Firebase Authentication ve Cloud Firestore | `03-technical-architecture.md` |
 | Kimlik doğrulama | Firebase Authentication | `06-authentication-authorization.md` |

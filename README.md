@@ -43,11 +43,13 @@ Yetkilendirme yalnızca arayüzde değil, **Firestore Security Rules** ile backe
 | Güvenlik | Firestore Security Rules |
 | Platform | Android |
 
-## 🗂️ Veri Modeli (Planlanan Koleksiyonlar)
+## 🗂️ Veri Modeli
 
-`users` · `roles` · `offices` · `agents` · `owners` · `customers` · `properties` · `property_images` · `property_features` · `locations` · `appointments` · `offers` · `customer_requests` · `favorites` · `notifications` · `activity_logs`
+**Ana koleksiyonlar (17):** `users` · `roles` · `offices` · `invitations` · `agents` · `owners` · `customers` · `properties` · `property_features` · `locations` · `appointments` · `appointment_slots` · `offers` · `customer_requests` · `favorites` · `notifications` · `activity_logs`
 
-Ayrıntılar: `docs/04-database-design.md`
+**Alt koleksiyonlar (6):** `property_images` · `property_private` · `appointment_private` · `offer_private` · `offer_events` · `customer_notes`
+
+Ayrıntılar: [docs/04-database-design.md](docs/04-database-design.md)
 
 ## 📱 Ekranlar (Planlanan)
 
