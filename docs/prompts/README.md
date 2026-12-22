@@ -36,4 +36,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-003](003-project-overview.md) | 2026-12-22 | Proje genel bakış dokümanı | `docs/01-project-overview.md` | Onaylandı |
 | [P-004](004-functional-requirements.md) | 2026-12-22 | Fonksiyonel gereksinimler dokümanı | `docs/02-functional-requirements.md` | Onaylandı |
 | [P-005](005-technical-architecture.md) | 2026-12-22 | Teknik mimari dokümanı | `docs/03-technical-architecture.md` | Onaylandı |
-| [P-006](006-database-design.md) | 2026-12-22 | Veritabanı tasarımı dokümanı | `docs/04-database-design.md` | Taslak |
+| [P-006](006-database-design.md) | 2026-12-22 | Veritabanı tasarımı dokümanı | `docs/04-database-design.md` | Onaylandı |

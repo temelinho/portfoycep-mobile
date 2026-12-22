@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-22 |
 | **Aşama** | Doküman |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Çıktı** | `docs/04-database-design.md`; uyum için `README.md`, `docs/01-project-overview.md`, `docs/02-functional-requirements.md` |
 
 ## Öğrenci isteği
@@ -68,7 +68,7 @@ PortföyCep için `docs/04-database-design.md` dosyasını yaz. Doküman, Cloud 
 
 - **Üretilen:** `docs/04-database-design.md`: 17 ana ve 6 alt koleksiyon, ilişki diyagramı, toplu işlemler, dizinler, kota hesabı.
 - **Diğer dokümanlarda değişen:** BR-04 kapanmış ilanları dışarıda bırakacak şekilde netleştirildi (K15), BR-10'a tek teklif kaydı eklendi (K13). README ve 01'deki koleksiyon sayısı güncellendi.
-- **Öğrenci incelemesi:** Bekleniyor. K12–K15 kararları öneri durumunda.
+- **Öğrenci incelemesi:** "onayladım 05'e geç". K12–K15 kararları kabul edildi.
 - **Test:** Taslak kurallarla Firestore emülatöründe 16 deneme yapıldı, son çalıştırmada hepsi geçti (aşağıda). Deneme kuralları geçiciydi, repoya eklenmedi; asıl kurallar modüllerle birlikte yazılacak.
 - **Test sırasında bulunan:** İlk çalıştırmada 16 denemeden 3'ü kaldı. Biri 20 okuma sınırının uygulanmasını bekliyordu, emülatör ise bu sınırı uygulamıyor. Bu deneme teklifleri kapattığı için sonraki ikisi de düştü. Sınır denemesi çıkarıldı, yerine ikinci teklifin kabul edilememesi eklendi. Sınır Firebase dokümanından doğrulandı ve gerçek projede denenmek üzere 04'ün 7. bölümüne yazıldı.
 

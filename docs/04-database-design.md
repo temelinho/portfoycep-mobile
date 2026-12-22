@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Prompt** | [P-006](prompts/006-database-design.md) |
 | **Dayandığı dokümanlar** | [02 – Fonksiyonel Gereksinimler](02-functional-requirements.md), [03 – Teknik Mimari](03-technical-architecture.md) |
 
@@ -419,7 +419,7 @@ Betikler emülatörde ve gerçek projede aynı verileri oluşturur. Gerçek proj
 
 ## 13. Bu dokümanda alınan yeni kararlar
 
-Durumları öneridir.
+Hepsi 2026-12-22 tarihinde kabul edildi.
 
 | No | Karar | Gerekçe |
 |---|---|---|
