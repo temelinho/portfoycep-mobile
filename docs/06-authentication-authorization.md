@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Prompt** | [P-009](prompts/009-authentication-authorization.md) |
 | **Dayandığı dokümanlar** | [02 – Fonksiyonel Gereksinimler](02-functional-requirements.md), [03 – Teknik Mimari](03-technical-architecture.md), [04 – Veritabanı Tasarımı](04-database-design.md), [05 – UI/UX](05-ui-ux-guidelines.md) |
 
@@ -206,7 +206,7 @@ Kural testleri `rules_test/` klasöründe, Firestore emülatöründe çalışır
 
 ## 10. Bu dokümanda alınan yeni kararlar
 
-Durumları öneridir.
+Hepsi 2026-12-22 tarihinde kabul edildi.
 
 | No | Karar | Gerekçe |
 |---|---|---|

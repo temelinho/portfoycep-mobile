@@ -129,7 +129,7 @@ flutter run
 
 ## 📌 Durum
 
-🚧 Tasarım aşamasında. Güncel durum: [docs/00-roadmap.md](docs/00-roadmap.md)
+🚧 Tasarım tamamlandı, proje kurulumu sürüyor. Güncel durum: [docs/00-roadmap.md](docs/00-roadmap.md)
 
 ## 👤 Geliştirici
 

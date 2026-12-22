@@ -12,8 +12,8 @@ Modüller tek tek, uçtan uca bitirilir: her modül veri modeli, güvenlik kural
 | Aşama | Kapsam | Bitti sayılması için | Durum |
 |---|---|---|---|
 | 1. Analiz | `01` genel bakış, `02` gereksinimler | Her rolün ne yapabildiği yazılı | Bitti |
-| 2. Tasarım | `03` mimari, `04` veritabanı, `05` ekranlar, `06` yetkiler | Koleksiyonlar, ekranlar ve yetki matrisi onaylı | Sürüyor |
-| 3. Kurulum | Flutter projesi, Firebase bağlantısı, tema, yönlendirme, CI | Boş uygulama telefonda açılıyor ve Firebase'e bağlanıyor | Bekliyor |
+| 2. Tasarım | `03` mimari, `04` veritabanı, `05` ekranlar, `06` yetkiler | Koleksiyonlar, ekranlar ve yetki matrisi onaylı | Bitti |
+| 3. Kurulum | Flutter projesi, Firebase bağlantısı, tema, yönlendirme, CI | Boş uygulama telefonda açılıyor ve Firebase'e bağlanıyor | Sürüyor |
 | 4. Giriş ve roller | Kayıt, giriş, çıkış, ofis kurma, davetler | Her rol kendi ana sayfasını görüyor | Bekliyor |
 | 5. Portföy | İlan ekleme, düzenleme, fotoğraf, ayrıntı | Danışman ilan giriyor, müşteri görüyor | Bekliyor |
 | 6. Arama ve favoriler | Filtreleme, sayfalama, favoriler | Müşteri aradığı ilanı buluyor | Bekliyor |

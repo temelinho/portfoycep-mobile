@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-22 |
 | **Aşama** | Doküman |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Çıktı** | `docs/06-authentication-authorization.md`; uyum için `docs/00-roadmap.md`, `docs/04-database-design.md`, `docs/05-ui-ux-guidelines.md` |
 
 ## Öğrenci isteği
@@ -64,7 +64,7 @@ PortföyCep için `docs/06-authentication-authorization.md` dosyasını yaz. Dok
 - **Üretilen:** `docs/06-authentication-authorization.md`: rol geçişleri, 21 izin, 23 koleksiyonun yetki matrisi, kötüye kullanım senaryoları ve test planı.
 - **Diğer dokümanlarda değişen:** `05`'te davetler e-posta doğrulanmadan önce görünüyordu, K19 ile uyumlu hâle getirildi. `04`'teki örnek izin adı düzeltildi. Yol haritasına bir risk eklendi.
 - **Tasarımda bulunan:** Sahiplik yalnızca `agentId` ile kontrol edilseydi, ofisten çıkarılan danışman eski ilanlarının gizli bilgisini okuyabilirdi. Ofis koşulu eklendi ve denendi.
-- **Öğrenci incelemesi:** Bekleniyor. K19–K21 kararları öneri durumunda.
+- **Öğrenci incelemesi:** "Onaylıyorum". K19–K21 kararları kabul edildi.
 - **Test:** Taslak kurallarla Firestore emülatöründe 27 deneme yapıldı, hepsi geçti (aşağıda). Deneme kuralları geçiciydi, repoya eklenmedi. Mal sahibi daveti kabulünde `owners` belgesinin güncellenmesi ve profil güncellemesinin alan sınırı bu denemelerde yoktu; 4. aşamada test edilecek.
 
 | Denenen | Deneme |
