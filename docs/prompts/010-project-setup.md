@@ -1,0 +1,97 @@
+# P-010: Proje kurulumu
+
+| | |
+|---|---|
+| **Tarih** | 2026-12-22 |
+| **Aşama** | Kurulum |
+| **Araç** | Claude Code (Claude Opus 5.6) |
+| **Durum** | Taslak |
+| **Çıktı** | Flutter projesi, `lib/core/`, `lib/app.dart`, `lib/main.dart`, `test/`, `rules_test/`, `firestore.rules`, `.github/workflows/ci.yml` |
+
+## Öğrenci isteği
+
+> Onaylıyorum
+
+Bu istek, yapay zekânın "06'yı K19–K21 ile birlikte onaylıyor musun, kuruluma geçeyim mi?" sorusuna cevaptır. Aşağıdaki detaylı promptu yapay zekâ yazdı.
+
+## Referans dokümanlar
+
+- `docs/03-technical-architecture.md`: paketler, katmanlar, klasör yapısı, AR-01 – AR-40
+- `docs/05-ui-ux-guidelines.md`: rotalar, menüler, renkler, ölçüler, ekran boyutları
+- `docs/06-authentication-authorization.md`: AU-06 (varsayılan kapalı kurallar)
+- `CONTRIBUTING.md`: dallar ve commit kuralları
+
+## Prompt
+
+### Amaç ve kapsam
+
+PortföyCep'in çalışan boş iskeletini kur. Bu aşamanın sonunda uygulama Android'de açılmalı, Firebase'e bağlanmalı, temaları ve yönlendirmesi çalışmalıdır. İş kuralı, model, repository ve gerçek ekran içeriği **yazılmaz**; bunlar 4. aşamadan itibaren modül promptlarıyla gelir.
+
+Çalışma `feature/setup` dalında yapılır.
+
+### Bölüm A: Yerel iskelet (Firebase projesi gerektirmez)
+
+1. Var olan repo içinde, yalnızca Android platformuyla Flutter projesi oluştur. Paket adı `portfoycep`, uygulama kimliği `com.portfoycep.app`, görünen ad `PortföyCep`. README ve `docs/` değişmesin.
+2. `03`'ün 2. bölümündeki paketleri aynı sürümlerle ekle. Tabloda olmayan paket ekleme.
+3. `analysis_options.yaml` dosyasını AR-36'ya göre ayarla.
+4. `.gitattributes` ile metin dosyalarında LF satır sonu kullan. `.gitignore` servis hesabı anahtarını, imza dosyalarını ve hata günlüklerini dışarıda bırak.
+5. Şunları yaz:
+   - `core/theme/`: `05`'in 7. bölümündeki açık ve koyu renkler, durum etiketi renkleri (`ThemeExtension`), ölçüler
+   - `core/errors/`: `AppException` ve Firebase hata kodlarını `03`'ün 7. bölümündeki Türkçe mesajlara çeviren işlev
+   - `core/utils/`: para, tarih, alan ve telefon biçimleri (`05`, 9. bölüm); alan doğrulama işlevleri (`02`, 11. bölüm)
+   - `core/router/`: rota adları ve geçici açılış ekranı. Rol koruması 4. aşamada eklenir.
+   - `providers/view_state.dart` ve `widgets/state_view.dart` (AR-07, AR-08)
+   - `widgets/status_chip.dart`, `widgets/confirm_dialog.dart`, `widgets/offline_banner.dart`
+   - `app.dart`: `MaterialApp.router`, Türkçe dil, açık ve koyu tema
+6. `test/architecture_test.dart` ile AR-01'i denetle.
+
+### Bölüm B: Firebase bağlantısı
+
+1. Firebase CLI'yi güncelle, FlutterFire CLI'yi kur.
+2. Öğrencinin açtığı Firebase projesine Android uygulamasını kaydet ve `firebase_options.dart` dosyasını üret (AR-29).
+3. Authentication'da yalnızca e-posta ve parola yöntemini aç. Firestore'u `europe-west3` bölgesinde oluştur (AR-31).
+4. `firestore.rules`: bütün erişim kapalı (AU-06). `firestore.indexes.json`: boş liste ve `04`'ün 9. bölümündeki dizin kapatmaları.
+5. `USE_EMULATOR` seçeneğini ekle (AR-30).
+6. `rules_test/` altında, oturumsuz ve oturumlu erişimin reddedildiğini gösteren ilk kural testlerini yaz.
+
+Bölge seçimi geri alınamaz; Firestore oluşturulmadan önce öğrencinin onayı alınır. Gerçek projeye kural gönderilmeden önce de sorulur.
+
+### Bölüm C: Sürekli entegrasyon
+
+GitHub Actions, her push ve pull request'te `flutter analyze`, `flutter test` ve kural testlerini çalıştırsın (AR-34). Flutter sürümü 3.47.5 olarak sabitlensin.
+
+### Hata yönetimi
+
+- Firebase başlatılamazsa uygulama kapanmaz; Türkçe hata ve "Tekrar dene" düğmesi gösterir.
+- Bilinmeyen hata kodu genel mesaja çevrilir, teknik ayrıntı yalnızca hata ayıklama günlüğüne yazılır.
+
+### Beklenen test senaryoları
+
+- Para, tarih, alan ve telefon biçimleri `05`'teki örneklerle aynı sonucu verir.
+- Her doğrulama kuralı sınır değerlerinde denenir: 9, 10, 80 ve 81 karakterlik başlık gibi.
+- `03`'teki her hata kodu doğru mesaja, bilinmeyen kod genel mesaja çevrilir.
+- `StateView` yükleniyor, boş, hata ve veri durumlarını gösterir; "Tekrar dene" düğmesi çalışır.
+- `StatusChip` her durumda simge ve metin gösterir.
+- Tema renk çiftleri en az 4,5:1 kontrast sağlar.
+- Bileşenler 360 dp genişlikte ve 1,3 kat yazı boyutunda taşmaz.
+- Mimari test, kurala aykırı bir import eklendiğinde kalır.
+
+### Kabul kriterleri
+
+- `flutter analyze` uyarısız, bütün testler geçiyor.
+- Uygulama Android cihazda veya sanal cihazda açılıyor.
+- Uygulama gerçek Firebase projesine ulaşıyor: kapalı kurallar nedeniyle `permission-denied` cevabı alınması bağlantının kanıtıdır.
+- GitHub Actions yeşil.
+- Repoda gizli anahtar yok.
+
+## Düzeltme promptları
+
+| Sıra | İstek | Neden | Değişen |
+|---|---|---|---|
+
+## Sonuç ve inceleme
+
+- **Üretilen:** Henüz üretilmedi.
+- **İncelemede bulunan:** -
+- **Elle yapılan değişiklik:** -
+- **Test:** -
