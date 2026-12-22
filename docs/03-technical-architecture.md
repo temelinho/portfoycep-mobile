@@ -45,6 +45,8 @@ Geliştirme paketleri: `flutter_lints` ^6.0.0, `mocktail` ^1.0.5, `fake_cloud_fi
 
 Yeni paket eklemek bu tablonun güncellenmesini gerektirir.
 
+`flutter_image_compress` derlemede Kotlin Gradle Plugin uyarısı verir: paket güncellenmezse ileriki Flutter sürümlerinde derlenmeyecektir. Proje Flutter 3.47.5 sürümünde kalacağı için bugün engel değildir; Flutter yükseltilmeden önce kontrol edilir.
+
 ### Seçim gerekçeleri
 
 | Karar | Seçilen | Vazgeçilen | Neden |

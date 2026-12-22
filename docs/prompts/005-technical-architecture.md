@@ -73,4 +73,4 @@ PortföyCep için `docs/03-technical-architecture.md` dosyasını yaz. Doküman,
 - **Denemede bulunan:** `fake_cloud_firestore`, `limit` `startAfterDocument`'tan önce yazılınca sayfalama testinde başarısız oldu; sıra AR-16 kuralına yazıldı.
 - **Açık nokta:** BR-12'de sorgu ile transaction arasında gelen yeni teklif açık kalabilir. Çözüm 04 numaralı dokümana bırakıldı.
 - **Öğrenci incelemesi:** "Onaylıyorum, 04'e geç". K9–K11 kararları kabul edildi.
-- **Test:** Paketler geçici bir projede Flutter 3.47.5 ile çözümlendi. Sayfalama, `count()` ve transaction denemesi sahte Firestore ile geçti. Android derleme denemesi bu kayıt yazılırken sürüyordu.
+- **Test:** Paketler geçici bir projede Flutter 3.47.5 ile çözümlendi. Sayfalama, `count()` ve transaction denemesi sahte Firestore ile geçti. Uygulama paketleriyle Android debug APK derlemesi başarılı oldu (`flutter_localizations` bu derlemede yoktu, yalnızca paket çözümlemesi denendi). Derleme, `flutter_image_compress` için bir uyumluluk uyarısı verdi; uyarı 03'ün 2. bölümüne yazıldı.
