@@ -51,9 +51,22 @@ Yetkilendirme yalnızca arayüzde değil, **Firestore Security Rules** ile backe
 
 Ayrıntılar: [docs/04-database-design.md](docs/04-database-design.md)
 
-## 📱 Ekranlar (Planlanan)
+## 📱 Ekranlar
 
-Giriş · Kayıt · Ana sayfa · İlan listesi · İlan detayı · İlan ekle/düzenle · Arama ve filtre · Favoriler · Randevularım · Randevu oluştur · Tekliflerim · Teklif detayı · Müşteriler · Müşteri detayı · Bildirimler · Profil · Danışman yönetimi · Raporlar
+31 ekran tasarlandı:
+
+| Grup | Ekranlar |
+|---|---|
+| Hesap | Açılış · Giriş · Kayıt · Parola sıfırlama · Profil · Ayarlar |
+| Genel | Ana sayfa (role göre) · Bildirimler |
+| İlan | İlan arama · İlan ayrıntısı · İlan formu · Portföy / Mülklerim · Favoriler |
+| Randevu | Randevular · Randevu ayrıntısı · Randevu oluşturma |
+| Teklif | Teklifler · Teklif ayrıntısı |
+| Müşteri | Müşteriler · Müşteri ayrıntısı · Mal sahipleri |
+| Talep | Taleplerim · Talep formu · Talebe uyan ilanlar · İlana uyan talepler |
+| Ofis | Ofis bilgileri · Danışmanlar · Danışman ayrıntısı · Gönderilen davetler · Gelen davetler · Raporlar |
+
+Ayrıntılar: [docs/05-ui-ux-guidelines.md](docs/05-ui-ux-guidelines.md)
 
 Her ekranda **loading**, **error** ve **empty state** durumları bulunur.
 

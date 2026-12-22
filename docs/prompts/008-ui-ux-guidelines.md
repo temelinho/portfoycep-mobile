@@ -6,7 +6,7 @@
 | **Aşama** | Doküman |
 | **Araç** | Claude Code (Claude Opus 5.6) |
 | **Durum** | Taslak |
-| **Çıktı** | `docs/05-ui-ux-guidelines.md` |
+| **Çıktı** | `docs/05-ui-ux-guidelines.md`; uyum için `README.md`, `docs/01-project-overview.md` |
 
 ## Öğrenci isteği
 
@@ -61,6 +61,7 @@ PortföyCep için `docs/05-ui-ux-guidelines.md` dosyasını yaz. Doküman, ekran
 
 ## Sonuç ve inceleme
 
-- **Üretilen:** Henüz üretilmedi.
-- **İncelemede bulunan:** -
-- **Test:** -
+- **Üretilen:** `docs/05-ui-ux-guidelines.md`: 31 ekran, dört rolün menüsü ve ana sayfası, durum bazında işlemler, boş durum metinleri, renkler ve kullanıcı akışları.
+- **Yapay zekânın kendi kontrolünde bulunan:** Taslaktaki arama düğmesi `03`'te olmayan bir paket gerektiriyordu, telefon numarasını kopyalama ile değiştirildi. İlan kapanınca müşterinin teklif ekranındaki ilan bağlantısının çalışmayacağı fark edildi, davranışı yazıldı.
+- **Öğrenci incelemesi:** Bekleniyor. K16–K18 kararları öneri durumunda.
+- **Test:** 66 gereksinimin hepsinin bir ekrana bağlı olduğu ve atıfların geçerliliği betikle kontrol edildi. 24 renk çiftinin kontrastı hesaplandı, en düşüğü 5,85:1. Ekranlar henüz kodlanmadığı için cihazda denenmedi.
