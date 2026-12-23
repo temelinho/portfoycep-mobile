@@ -86,6 +86,7 @@ lib/
 │   ├── constants/          # Koleksiyon adları, sınır değerleri
 │   ├── errors/             # AppException ve hata çevirisi
 │   ├── router/             # Rotalar, rol koruması
+│   ├── state/              # ViewState
 │   ├── theme/
 │   └── utils/              # Doğrulama, tarih ve para biçimi
 ├── models/                 # property.dart, appointment.dart ...
