@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-22 |
 | **Aşama** | Kurulum |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Prompt onaylandı, uygulanıyor |
+| **Durum** | Prompt onaylandı; A ve C bitti, B bekliyor |
 | **Çıktı** | Flutter projesi, `lib/core/`, `lib/app.dart`, `lib/main.dart`, `test/`, `rules_test/`, `firestore.rules`, `.github/workflows/ci.yml` |
 
 ## Öğrenci isteği
@@ -42,7 +42,7 @@ PortföyCep'in çalışan boş iskeletini kur. Bu aşamanın sonunda uygulama An
    - `core/errors/`: `AppException` ve Firebase hata kodlarını `03`'ün 7. bölümündeki Türkçe mesajlara çeviren işlev
    - `core/utils/`: para, tarih, alan ve telefon biçimleri (`05`, 9. bölüm); alan doğrulama işlevleri (`02`, 11. bölüm)
    - `core/router/`: rota adları ve geçici açılış ekranı. Rol koruması 4. aşamada eklenir.
-   - `providers/view_state.dart` ve `widgets/state_view.dart` (AR-07, AR-08)
+   - `core/state/view_state.dart` ve `widgets/state_view.dart` (AR-07, AR-08)
    - `widgets/status_chip.dart`, `widgets/confirm_dialog.dart`, `widgets/offline_banner.dart`
    - `app.dart`: `MaterialApp.router`, Türkçe dil, açık ve koyu tema
 6. `test/architecture_test.dart` ile AR-01'i denetle.
@@ -93,7 +93,16 @@ GitHub Actions, her push ve pull request'te `flutter analyze`, `flutter test` ve
 
 ## Sonuç ve inceleme
 
-- **Üretilen:** Henüz üretilmedi.
-- **İncelemede bulunan:** -
-- **Elle yapılan değişiklik:** -
-- **Test:** -
+### Bölüm A ve C (2026-12-23)
+
+- **Üretilen:** Android projesi, `lib/core/`, `lib/widgets/`, açılış ekranı, `test/`, `.github/workflows/ci.yml`.
+- **Prompttan sapma:** `ViewState`, `providers/` yerine `core/state/` altına kondu. `StateView` bu tipi kullanıyor, `widgets/` ise `providers/` katmanını kullanamaz. `03`'teki klasör yapısı ve bu prompt güncellendi.
+- **CI kapsamı:** Biçim denetimi (`dart format`) eklendi. Kural testleri `rules_test/` ile birlikte Bölüm B'de eklenecek.
+- **İncelemede bulunan:** İlk çalıştırmada onay penceresinin iki testi kaldı. Hata testteydi: düğmeyi bulan arama hiçbir düğmeyle eşleşmiyordu. Test düzeltildi, uygulama kodu değişmedi.
+- **Elle yapılan değişiklik:** Yok.
+- **Test:** `flutter analyze` uyarısız, 43 testin hepsi geçti; GitHub Actions'ta da geçti. Bir bileşene bilerek `cloud_firestore` importu eklendi, mimari test kaldı; import geri alındı.
+- **Cihazda deneme:** Debug APK derlendi, Android 15 sanal cihaza yüklendi. Açılış ekranı açık ve koyu temada doğru göründü, günlükte uygulama hatası yok. Kapatıp açınca ilk ekranın gelmesi 26 saniye sürdü. Cihaz yeni açılmıştı ve derleme hata ayıklama modundaydı; süre release derlemesinde ayrıca ölçülecek.
+
+### Bölüm B
+
+Bekliyor.

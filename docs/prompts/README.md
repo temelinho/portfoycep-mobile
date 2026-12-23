@@ -40,4 +40,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-007](007-roadmap.md) | 2026-12-22 | Yol haritası | `docs/00-roadmap.md` | Onaylandı |
 | [P-008](008-ui-ux-guidelines.md) | 2026-12-22 | UI/UX dokümanı | `docs/05-ui-ux-guidelines.md` | Onaylandı |
 | [P-009](009-authentication-authorization.md) | 2026-12-22 | Kimlik doğrulama ve yetkilendirme dokümanı | `docs/06-authentication-authorization.md` | Onaylandı |
-| [P-010](010-project-setup.md) | 2026-12-22 | Proje kurulumu | Flutter projesi, `lib/core/`, `firestore.rules`, CI | Taslak |
+| [P-010](010-project-setup.md) | 2026-12-22 | Proje kurulumu | Flutter projesi, `lib/core/`, `firestore.rules`, CI | A ve C bitti, B bekliyor |
