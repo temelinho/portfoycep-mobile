@@ -5,14 +5,16 @@
 | **Tarih** | 2026-12-22 |
 | **Aşama** | Kurulum |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Taslak |
+| **Durum** | Prompt onaylandı, uygulanıyor |
 | **Çıktı** | Flutter projesi, `lib/core/`, `lib/app.dart`, `lib/main.dart`, `test/`, `rules_test/`, `firestore.rules`, `.github/workflows/ci.yml` |
 
 ## Öğrenci isteği
 
 > Onaylıyorum
 
-Bu istek, yapay zekânın "06'yı K19–K21 ile birlikte onaylıyor musun, kuruluma geçeyim mi?" sorusuna cevaptır. Aşağıdaki detaylı promptu yapay zekâ yazdı.
+Bu istek, yapay zekânın "06'yı K19–K21 ile birlikte onaylıyor musun, kuruluma geçeyim mi?" sorusuna cevaptır. Aşağıdaki detaylı promptu yapay zekâ yazdı, öğrenci 2026-12-23 tarihinde onayladı:
+
+> Onaylıyorum, başla
 
 ## Referans dokümanlar
 
