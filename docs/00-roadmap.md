@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Son güncelleme** | 2026-12-22 |
+| **Son güncelleme** | 2026-12-26 |
 | **Prompt** | [P-007](prompts/007-roadmap.md) |
 
 Modüller tek tek, uçtan uca bitirilir: her modül veri modeli, güvenlik kuralı, ekran ve testiyle birlikte tamamlanır. Bu dosya her aşama bitince güncellenir.
@@ -41,5 +41,4 @@ Güvenlik kuralları ve testler sona bırakılmaz, 4. aşamadan itibaren her mod
 | En küçük alan filtresinin dizini gerçek projede kesinleşecek (`04`, 9. bölüm) | 6. aşama |
 | `flutter_image_compress` ileriki Flutter sürümlerinde derlenmeyebilir (`03`, 2. bölüm) | Flutter yükseltilirse |
 | Çıkışta Firestore önbelleğinin silinmesi cihazda denenmeli (`06`, 1. bölüm) | 4. aşama |
-| Firebase CLI oturumunun süresi dolmuş | 3. aşama |
 | Sanal cihazda debug açılışı 26 saniye sürdü; release derlemesinde ölçülmeli | 4. aşama |

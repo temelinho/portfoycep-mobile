@@ -190,14 +190,14 @@ Mobil transaction sorgu çalıştıramaz, yalnızca kimliği bilinen belgeleri o
 
 ### Geliştirme makinesi
 
-| Araç | Durum (2026-12-22) |
+| Araç | Durum (2026-12-26) |
 |---|---|
 | Flutter 3.47.5, Android SDK 37, JDK 21 (Flutter ayarında) | Hazır |
 | Node.js 22 | Hazır |
 | Firebase CLI 13.32.0 | Kurulu, güncellenecek (güncel sürüm 16.0.1) |
-| Firebase CLI oturumu | Süresi dolmuş, `firebase login --reauth` gerekli |
+| Firebase CLI oturumu | Açık |
 | FlutterFire CLI | Kurulacak |
-| Android sanal cihaz | Yok; oluşturulacak veya telefon USB ile bağlanacak |
+| Android sanal cihaz | Hazır: `portfoycep_api35` (Android 15) |
 
 Android tarafında `minSdk` 24 (Android 7.0) ve uygulama kimliği `com.portfoycep.app` kullanılır. Uygulama kimliği Firebase'e kaydedildikten sonra değiştirilmez.
 

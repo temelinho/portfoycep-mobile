@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-22 |
 | **Aşama** | Kurulum |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Prompt onaylandı; A ve C bitti, B bekliyor |
+| **Durum** | Prompt onaylandı; A ve C bitti, B sürüyor |
 | **Çıktı** | Flutter projesi, `lib/core/`, `lib/app.dart`, `lib/main.dart`, `test/`, `rules_test/`, `firestore.rules`, `.github/workflows/ci.yml` |
 
 ## Öğrenci isteği
@@ -15,6 +15,12 @@
 Bu istek, yapay zekânın "06'yı K19–K21 ile birlikte onaylıyor musun, kuruluma geçeyim mi?" sorusuna cevaptır. Aşağıdaki detaylı promptu yapay zekâ yazdı, öğrenci 2026-12-23 tarihinde onayladı:
 
 > Onaylıyorum, başla
+
+Bölüm B'nin Firebase Console adımları için 2026-12-26 tarihinde verilen istekler:
+
+> bu adımları yanda devral ve haller
+
+> Frankfurt'ta oluştur
 
 ## Referans dokümanlar
 
@@ -103,6 +109,12 @@ GitHub Actions, her push ve pull request'te `flutter analyze`, `flutter test` ve
 - **Test:** `flutter analyze` uyarısız, 43 testin hepsi geçti; GitHub Actions'ta da geçti. Bir bileşene bilerek `cloud_firestore` importu eklendi, mimari test kaldı; import geri alındı.
 - **Cihazda deneme:** Debug APK derlendi, Android 15 sanal cihaza yüklendi. Açılış ekranı açık ve koyu temada doğru göründü, günlükte uygulama hatası yok. Kapatıp açınca ilk ekranın gelmesi 26 saniye sürdü. Cihaz yeni açılmıştı ve derleme hata ayıklama modundaydı; süre release derlemesinde ayrıca ölçülecek.
 
-### Bölüm B
+### Bölüm B (sürüyor)
 
-Bekliyor.
+**Firebase Console adımları (2026-12-26):** Yapay zekâ, öğrencinin açtığı oturumda, onun isteğiyle yaptı.
+
+- **Yapılan:** `portfoycep` projesi ücretsiz planda oluşturuldu. Yalnızca e-posta ve parola girişi açıldı. Firestore, konum için öğrencinin onayı alındıktan sonra `europe-west3` bölgesinde oluşturuldu.
+- **Kapalı bırakılan:** Google Analytics, Gemini, e-posta bağlantısıyla giriş ve ücretli plan isteyen yedekleme.
+- **Prompttan sapma:** Projeyi öğrenci açacaktı; sihirbazı başlattı, kalanını yapay zekâya devretti.
+- **Test:** Firebase CLI konumu `europe-west3` olarak gösterdi. Oturumsuz okuma isteği `PERMISSION_DENIED` (403) cevabı aldı. Uygulamanın kendisi henüz bağlanmadı.
+- **Kalan:** B1, B2, B4, B5 ve B6.
