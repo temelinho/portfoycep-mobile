@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "674306981263",
+    "project_id": "portfoycep",
+    "storage_bucket": "portfoycep.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:674306981263:android:ac8097f8cd56ca774b5ffa",
+        "android_client_info": {
+          "package_name": "com.portfoycep.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDS4nI87whK3U_Mme4DHse3ClnT9wtwId0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

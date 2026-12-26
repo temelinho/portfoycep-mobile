@@ -22,6 +22,10 @@ Bölüm B'nin Firebase Console adımları için 2026-12-26 tarihinde verilen ist
 
 > Frankfurt'ta oluştur
 
+B1 ve B2 adımları için:
+
+> Pushla ve başla
+
 ## Referans dokümanlar
 
 - `docs/03-technical-architecture.md`: paketler, katmanlar, klasör yapısı, AR-01 – AR-40
@@ -117,4 +121,12 @@ GitHub Actions, her push ve pull request'te `flutter analyze`, `flutter test` ve
 - **Kapalı bırakılan:** Google Analytics, Gemini, e-posta bağlantısıyla giriş ve ücretli plan isteyen yedekleme.
 - **Prompttan sapma:** Projeyi öğrenci açacaktı; sihirbazı başlattı, kalanını yapay zekâya devretti.
 - **Test:** Firebase CLI konumu `europe-west3` olarak gösterdi. Oturumsuz okuma isteği `PERMISSION_DENIED` (403) cevabı aldı. Uygulamanın kendisi henüz bağlanmadı.
-- **Kalan:** B1, B2, B4, B5 ve B6.
+
+**B1 ve B2 (2026-12-26):**
+
+- **Araçlar:** Firebase CLI 13.32.0'dan 16.0.1'e güncellendi, FlutterFire CLI 1.5.0 kuruldu.
+- **Üretilen:** `com.portfoycep.app` Firebase'e kaydedildi. FlutterFire CLI `lib/firebase_options.dart`, `android/app/google-services.json` ve `firebase.json` dosyalarını üretti, iki Gradle dosyasına `google-services` eklentisini ekledi. Dosyalar elle değiştirilmedi.
+- **İncelemede bulunan:** Üretilen dosyalarda özel anahtar yok. Uygulama Firebase'i henüz başlatmıyor; bu B5'te yapılacak.
+- **Test:** `flutter analyze` uyarısız, 43 testin hepsi geçti. Debug APK yeni ayarlarla derlendi. Bu adımda cihazda deneme yapılmadı; bağlantı B5'ten sonra cihazda denenecek.
+
+**Kalan:** B4, B5 ve B6.
