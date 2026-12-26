@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // AU-06: Closed by default. Each module adds a match block for its own
+    // collections; this block never grants access.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

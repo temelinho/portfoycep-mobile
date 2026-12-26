@@ -26,6 +26,12 @@ B1 ve B2 adımları için:
 
 > Pushla ve başla
 
+B4 adımı için:
+
+> Pushla ve B4'e geç
+
+> amulatorde ben deneyeceğim sne değil
+
 ## Referans dokümanlar
 
 - `docs/03-technical-architecture.md`: paketler, katmanlar, klasör yapısı, AR-01 – AR-40
@@ -129,4 +135,11 @@ GitHub Actions, her push ve pull request'te `flutter analyze`, `flutter test` ve
 - **İncelemede bulunan:** Üretilen dosyalarda özel anahtar yok. Uygulama Firebase'i henüz başlatmıyor; bu B5'te yapılacak.
 - **Test:** `flutter analyze` uyarısız, 43 testin hepsi geçti. Debug APK yeni ayarlarla derlendi. Bu adımda cihazda deneme yapılmadı; bağlantı B5'ten sonra cihazda denenecek.
 
-**Kalan:** B4, B5 ve B6.
+**B4 (2026-12-26):**
+
+- **Üretilen:** `firestore.rules` bütün erişimi kapatır (AU-06). `firestore.indexes.json` içinde dizin listesi boştur, `04`'ün 9. bölümündeki alanların otomatik dizini kapatılır (7 alan).
+- **Eklenen:** `firebase.json` dosyasına kural ve dizin dosyalarının yolu ile emülatör portları yazıldı (Firestore 8080, Authentication 9099).
+- **Test:** Öğrenci emülatörde kendisi deneyecek, sonuç bekleniyor. Yapay zekânın başlattığı deneme, öğrencinin isteğiyle sonuç alınmadan durduruldu.
+- **Gerçek proje:** Kural ve dizin dosyaları gönderilmedi.
+
+**Kalan:** B5 ve B6.

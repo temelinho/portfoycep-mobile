@@ -1,0 +1,40 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "users",
+      "fieldPath": "avatar",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "agents",
+      "fieldPath": "avatar",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "properties",
+      "fieldPath": "description",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "properties",
+      "fieldPath": "coverThumb",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "property_images",
+      "fieldPath": "data",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "appointment_private",
+      "fieldPath": "note",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "offer_events",
+      "fieldPath": "note",
+      "indexes": []
+    }
+  ]
+}
