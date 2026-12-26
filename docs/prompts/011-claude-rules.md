@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-26 |
 | **Aşama** | Doküman |
 | **Araç** | Claude (Claude Opus 5.6), sesli görüşme |
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Çıktı** | `CLAUDE.md` |
 
 ## Öğrenci isteği
@@ -34,11 +34,13 @@ Ayrı bir detaylı prompt yazılmadı. Yapay zekâ, isteği ve aynı görüşmed
 
 | Sıra | İstek | Neden | Değişen |
 |---|---|---|---|
+| 1 | "Projede dosya veya karar değiştiren her isteğim prompt kaydına girer." | Karar alınmıştı ama `CLAUDE.md` içinde yoktu | `CLAUDE.md`, "Süreç" bölümü |
 
 ## Sonuç ve inceleme
 
 - **Üretilen:** `CLAUDE.md`: okunacak dokümanlar, süreç, mimari sınırlar, ders şartları, commit ve hata kuralları. `main` dalı `feature/setup` ile eşitlendi.
-- **İncelemede bulunan:** Öğrenci içeriği henüz incelemedi.
+- **İncelemede bulunan:** Bir kural eksikti, eklendi (düzeltme 1). Öğrenci özeti okuyup 2026-12-26 tarihinde onayladı: "firebsse girdim ve onaylıyorum".
+- **İstisna:** `CLAUDE.md` yarım kodun `main` dalına girmemesini ister. `main`, P-010'un B bölümü bitmeden `feature/setup` ile eşitlendi. Testler ve GitHub Actions geçtiği için geri alınmadı.
 - **Prompttan sapma:** `CLAUDE.md` commit'i (`6883283`) bu kayıttan önce atıldığı için `Prompt: P-011` satırını taşımıyor.
-- **Eksik kalan:** Yapay zekânın GitHub yetkisi olmadığı için push yapılamadı, öğrenciye bırakıldı.
+- **Eksik kalan:** Yapay zekânın GitHub yetkisi olmadığı için push o görüşmede yapılamadı. Aynı gün Claude Code ile force kullanılmadan yapıldı.
 - **Test:** Yok (doküman).

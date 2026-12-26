@@ -31,6 +31,7 @@ Hoca adım adım ilerleyen bir süreç istiyor. Her seferinde **tek adım** yap,
 - Kullanıcı "hepsini yap" derse bile işi adımlara böl ve ilk adımı yap.
 - Bir modül bitmeden sonrakine geçme. Onaylı promptun kapsamı dışında kod yazma.
 - Çıktı beğenilmezse eski promptu silme; düzeltmeyi aynı dosyanın "Düzeltme promptları" tablosuna ekle.
+- Projede dosya veya karar değiştiren her kullanıcı isteği prompt kaydına girer.
 - "Öğrenci isteği" bölümüne kullanıcının cümlesini olduğu gibi yaz.
 - Sonuçları dürüst yaz: çalışmayan, denenmeyen veya elle düzeltilen kısım açıkça belirtilir.
 - Mimariyi, veri modelini veya yetkileri etkileyen değişiklikte ilgili doküman aynı committe güncellenir.
