@@ -4,9 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'screens/splash/startup_gate.dart';
 
 class PortfoyCepApp extends StatefulWidget {
-  const PortfoyCepApp({super.key});
+  const PortfoyCepApp({super.key, required this.initialize});
+
+  /// Prepares the backend before the first screen opens.
+  final Future<void> Function() initialize;
 
   @override
   State<PortfoyCepApp> createState() => _PortfoyCepAppState();
@@ -31,6 +35,8 @@ class _PortfoyCepAppState extends State<PortfoyCepApp> {
       supportedLocales: const [Locale('tr', 'TR')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       routerConfig: _router,
+      builder: (context, child) =>
+          StartupGate(initialize: widget.initialize, child: child!),
     );
   }
 }

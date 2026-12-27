@@ -5,7 +5,7 @@ import 'package:portfoycep/core/router/app_router.dart';
 
 void main() {
   testWidgets('uygulama Türkçe olarak açılış ekranıyla başlar', (tester) async {
-    await tester.pumpWidget(const PortfoyCepApp());
+    await tester.pumpWidget(PortfoyCepApp(initialize: () async {}));
     await tester.pumpAndSettle();
 
     final title = find.text('PortföyCep');

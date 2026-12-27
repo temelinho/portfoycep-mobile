@@ -32,6 +32,10 @@ B4 adımı için:
 
 > amulatorde ben deneyeceğim sne değil
 
+B5 adımı için:
+
+> B5'e başla
+
 ## Referans dokümanlar
 
 - `docs/03-technical-architecture.md`: paketler, katmanlar, klasör yapısı, AR-01 – AR-40
@@ -142,4 +146,11 @@ GitHub Actions, her push ve pull request'te `flutter analyze`, `flutter test` ve
 - **Test:** Öğrenci emülatörde kendisi deneyecek, sonuç bekleniyor. Yapay zekânın başlattığı deneme, öğrencinin isteğiyle sonuç alınmadan durduruldu.
 - **Gerçek proje:** Kural ve dizin dosyaları gönderilmedi.
 
-**Kalan:** B5 ve B6.
+**B5 (2026-12-27):**
+
+- **Üretilen:** `main.dart` Firebase'i başlatır ve `USE_EMULATOR` seçilirse yerel emülatörlere bağlanır (AR-30). `lib/screens/splash/startup_gate.dart` başlatma sürerken açılış ekranını, hata olursa Türkçe mesajı ve "Tekrar dene" düğmesini gösterir.
+- **Eklenen:** Emülatörler şifresiz HTTP kullandığı için `android/app/src/debug/AndroidManifest.xml` buna izin verir. İzin yalnızca hata ayıklama derlemesindedir.
+- **Test:** `dart analyze` uyarısız. 3 yeni testle birlikte 46 testin hepsi geçti: başlatma sürerken açılış ekranı, hatadan sonra yeniden deneme, Firebase dışı hata. Debug APK derlendi; internet izni ve HTTP ayarı APK içinde doğrulandı.
+- **Denenmeyen:** Uygulama cihazda çalıştırılmadı; denemeyi öğrenci yapacak. Başlatma tek başına sunucuya istek göndermez, bu yüzden gerçek projeye ulaşıldığı henüz kanıtlanmadı.
+
+**Kalan:** B6, cihazda deneme ve `permission-denied` ile bağlantı kanıtı.
