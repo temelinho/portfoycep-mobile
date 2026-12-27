@@ -41,7 +41,7 @@ Yetkilendirme yalnızca arayüzde değil, **Firestore Security Rules** ile backe
 | Mobil | Flutter, Dart |
 | Backend | Firebase ücretsiz planı (Authentication, Cloud Firestore) |
 | Güvenlik | Firestore Security Rules |
-| Platform | Android |
+| Platform | Android (geliştirme sırasında Chrome) |
 
 ## 🗂️ Veri Modeli
 

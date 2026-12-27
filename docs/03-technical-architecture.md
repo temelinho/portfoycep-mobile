@@ -183,7 +183,9 @@ Mobil transaction sorgu çalıştıramaz, yalnızca kimliği bilinen belgeleri o
 | Ortam | Kullanım | Veri |
 |---|---|---|
 | Firebase Emulator Suite | Geliştirme ve kural testleri | Bilgisayarda, silinebilir; kota harcamaz |
-| Firebase projesi | Telefonda deneme, demo ve teslim | Gerçek bulut verisi |
+| Firebase projesi | Deneme, demo ve teslim | Gerçek bulut verisi |
+
+Geliştirme sırasında uygulama Chrome'da `flutter run -d chrome --web-port=5500` ile denenir (K22). Teslim edilen platform Android'dir; her modül bitmeden Android'de de denenir, çünkü fotoğraf seçme, geri tuşu ve yerel önbellek web'de farklı davranabilir.
 
 - **AR-30** Emülatör `--dart-define=USE_EMULATOR=true` ile seçilir. Varsayılan, gerçek Firebase projesidir.
 - **AR-31** Firestore bölgesi proje kurulurken seçilir ve sonradan değiştirilemez. Türkiye'ye yakınlığı nedeniyle `europe-west3` (Frankfurt) kullanılır.
@@ -241,10 +243,11 @@ Android tarafında `minSdk` 24 (Android 7.0) ve uygulama kimliği `com.portfoyce
 
 ## 14. Bu dokümanda alınan yeni kararlar
 
-Hepsi 2026-12-22 tarihinde kabul edildi.
+K22 dışındakiler 2026-12-22 tarihinde kabul edildi.
 
 | No | Karar | Gerekçe |
 |---|---|---|
 | K9 | Firebase yapılandırma dosyaları repoda tutulur (AR-29) | Hoca repoyu klonlayıp doğrudan çalıştırabilir |
 | K10 | Geliştirme yerel emülatörde, demo tek bir gerçek Firebase projesinde yapılır | Kota harcanmaz, demo verisi bozulmaz |
 | K11 | Her push'ta GitHub Actions analiz ve testleri çalıştırır (AR-34) | Bozuk kod hemen görülür |
+| K22 | Geliştirme denemeleri Chrome'da yapılır, teslim platformu Android kalır (2026-12-27) | Sanal cihaz bilgisayarda sorun çıkarıyor; Chrome daha hızlı açılır |

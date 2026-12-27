@@ -28,7 +28,8 @@
         "lib/firebase_options.dart": {
           "projectId": "portfoycep",
           "configurations": {
-            "android": "1:674306981263:android:ac8097f8cd56ca774b5ffa"
+            "android": "1:674306981263:android:ac8097f8cd56ca774b5ffa",
+            "web": "1:674306981263:web:bebf2b2f257f5d334b5ffa"
           }
         }
       }

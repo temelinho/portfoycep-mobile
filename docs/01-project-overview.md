@@ -58,7 +58,7 @@ Rollerin işlem bazındaki yetkileri `06-authentication-authorization.md` doküm
 - Tapu işlemleri ve elektronik imzalı sözleşme
 - Sahibinden gibi ilan sitelerine otomatik ilan aktarma
 - Uygulama içi anlık mesajlaşma
-- Web yönetim paneli
+- Web yönetim paneli ve web sürümü (Chrome yalnızca geliştirme sırasında kullanılır, K22)
 - iOS sürümü (hedef platform Android)
 
 ## 7. Ders gereksinimlerinin karşılığı

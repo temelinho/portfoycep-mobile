@@ -110,6 +110,7 @@ GitHub Actions, her push ve pull request'te `flutter analyze`, `flutter test` ve
 
 | Sıra | İstek | Neden | Değişen |
 |---|---|---|---|
+| 1 | "emulator sıkıntı veriyor emulator değil chrımeden acarız" | `flutter run` sanal cihazı bulamadı, denemeler Chrome'da yapılacak (K22) | `web/`, `lib/firebase_options.dart`, `firebase.json`, `01`, `03`, `README.md` |
 
 ## Sonuç ve inceleme
 
@@ -153,4 +154,12 @@ GitHub Actions, her push ve pull request'te `flutter analyze`, `flutter test` ve
 - **Test:** `dart analyze` uyarısız. 3 yeni testle birlikte 46 testin hepsi geçti: başlatma sürerken açılış ekranı, hatadan sonra yeniden deneme, Firebase dışı hata. Debug APK derlendi; internet izni ve HTTP ayarı APK içinde doğrulandı.
 - **Denenmeyen:** Uygulama cihazda çalıştırılmadı; denemeyi öğrenci yapacak. Başlatma tek başına sunucuya istek göndermez, bu yüzden gerçek projeye ulaşıldığı henüz kanıtlanmadı.
 
-**Kalan:** B6, cihazda deneme ve `permission-denied` ile bağlantı kanıtı.
+**Chrome desteği (2026-12-27, düzeltme 1):**
+
+- **Üretilen:** `web/` klasörü oluşturuldu, web uygulaması Firebase'e kaydedildi. Uygulama adı, açıklaması ve renkleri `web/` içinde elle düzenlendi.
+- **İncelemede bulunan:** `flutter create`, `pubspec.lock` içinde bir paketi kendiliğinden yükseltti; geri alındı. `.metadata` içinden Android satırını sildi; geri eklendi.
+- **Bağlantı kanıtı:** Uygulamanın web derlemesi tarayıcıda açıldı. Firestore'a gönderilen okuma isteği gerçek projeden `permission-denied` cevabı aldı. İstek tarayıcı konsolundan gönderildi, uygulama kodunda böyle bir istek yok.
+- **Test:** `dart analyze` uyarısız, 46 testin hepsi geçti.
+- **Denenmeyen:** Firebase'li sürüm Android'de henüz çalıştırılmadı, yalnızca APK'sı derlendi.
+
+**Kalan:** B6 ve Android'de deneme.
