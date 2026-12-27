@@ -42,3 +42,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-009](009-authentication-authorization.md) | 2026-12-22 | Kimlik doğrulama ve yetkilendirme dokümanı | `docs/06-authentication-authorization.md` | Onaylandı |
 | [P-010](010-project-setup.md) | 2026-12-22 | Proje kurulumu | Flutter projesi, `lib/core/`, `firestore.rules`, CI | A ve C bitti, B sürüyor |
 | [P-011](011-claude-rules.md) | 2026-12-26 | Yapay zekâ çalışma kuralları | `CLAUDE.md` | Onaylandı |
+| [P-012](012-account-session-doc.md) | 2026-12-27 | Hesap ve oturum modülü dokümanı | `docs/modules/01-account-session.md` | Onaylandı |

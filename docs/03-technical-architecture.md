@@ -121,7 +121,7 @@ class ViewError<T> extends ViewState<T> { const ViewError(this.error); final App
 
 ## 6. Yönlendirme ve ekran koruması
 
-Oturumun durumları: bilinmiyor (açılış ekranı), çıkış yapılmış, giriş yapılmış ve rolü belli.
+Oturumun durumları: bilinmiyor (açılış ekranı), okunamadı, çıkış yapılmış, kayıt eksik (hesap var, kullanıcı belgesi yok), giriş yapılmış ve rolü belli. Geçişleri [hesap ve oturum modülünde](modules/01-account-session.md) tanımlıdır.
 
 - **AR-11** Bütün rotalar `core/router/` içinde tanımlanır ve her rotanın izinli rolleri aynı yerde yazılır.
 - **AR-12** go_router `redirect` işlevi oturum yoksa girişe, rol uygun değilse kullanıcının kendi ana sayfasına yönlendirir. `SessionProvider` değişince yönlendirme yeniden değerlendirilir.

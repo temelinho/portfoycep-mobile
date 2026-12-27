@@ -23,7 +23,7 @@ Uygulamada 31 ekran vardır. Alt panel ve pencereler bu sayıya dahil değildir.
 |---|---|---|---|---|
 | SCR-01 | Açılış | `/splash` | Herkes | FR-AUTH-04 |
 | SCR-02 | Giriş | `/login` | Oturumsuz | FR-AUTH-02 |
-| SCR-03 | Kayıt | `/register` | Oturumsuz | FR-AUTH-01, FR-AUTH-09 |
+| SCR-03 | Kayıt | `/register` | Oturumsuz; kaydı yarım kalan kullanıcı | FR-AUTH-01, FR-AUTH-09 |
 | SCR-04 | Parola sıfırlama | `/forgot-password` | Oturumsuz | FR-AUTH-05 |
 | SCR-05 | Ana sayfa | `/home` | Herkes | FR-AUTH-07, FR-NTF-03 |
 | SCR-06 | İlan arama | `/search` | Herkes | FR-SRC-01 – FR-SRC-06 |
