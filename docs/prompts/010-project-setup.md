@@ -36,6 +36,10 @@ B5 adımı için:
 
 > B5'e başla
 
+B6 adımı için:
+
+> B6'ya başla
+
 ## Referans dokümanlar
 
 - `docs/03-technical-architecture.md`: paketler, katmanlar, klasör yapısı, AR-01 – AR-40
@@ -162,4 +166,10 @@ GitHub Actions, her push ve pull request'te `flutter analyze`, `flutter test` ve
 - **Test:** `dart analyze` uyarısız, 46 testin hepsi geçti.
 - **Denenmeyen:** Firebase'li sürüm Android'de henüz çalıştırılmadı, yalnızca APK'sı derlendi.
 
-**Kalan:** B6 ve Android'de deneme.
+**B6 (2026-12-27):**
+
+- **Üretilen:** `rules_test/default_closed.test.js`: 23 koleksiyon ve tasarımda olmayan bir koleksiyon için beş işlem (tek okuma, liste, oluşturma, güncelleme, silme) oturumsuz ve e-postası doğrulanmış kullanıcıyla denenir, hepsinin reddedilmesi beklenir (AU-06). Aynı istekler kurallar kapalıyken geçmelidir (AU-13). Toplam 15 test.
+- **CI:** GitHub Actions'a `rules` işi eklendi.
+- **Test:** Bilgisayarda çalıştırılmadı; öğrenci emülatörü bilgisayarında kullanmak istemiyor. Sonuç GitHub Actions'tan alınacak: bekleniyor.
+
+**Kalan:** Android'de deneme.

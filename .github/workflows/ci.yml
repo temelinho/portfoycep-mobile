@@ -22,3 +22,24 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test
+
+  # Runs against the local emulator; it never contacts the real project.
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: rules_test/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci --prefix rules_test
+      - run: >-
+          npx --yes firebase-tools@16.0.1 emulators:exec
+          --only firestore --project demo-portfoycep
+          "npm test --prefix rules_test"

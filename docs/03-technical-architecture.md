@@ -195,7 +195,7 @@ Geliştirme sırasında uygulama Chrome'da `flutter run -d chrome --web-port=550
 | Araç | Durum (2026-12-26) |
 |---|---|
 | Flutter 3.47.5, Android SDK 37, JDK 21 (Flutter ayarında) | Hazır |
-| Node.js 22 | Hazır |
+| Node.js 22 | Hazır. Kural testleri Node.js 24.12 ister, GitHub Actions'ta 24 kullanılır |
 | Firebase CLI 16.0.1 | Hazır |
 | Firebase CLI oturumu | Açık |
 | FlutterFire CLI 1.5.0 | Hazır |
@@ -212,11 +212,11 @@ Android tarafında `minSdk` 24 (Android 7.0) ve uygulama kimliği `com.portfoyce
 | Widget | Yükleniyor, veri, boş ve hata durumları; form doğrulama | `flutter_test` |
 | Security Rules | Her rol için izinli ve yasak işlemler | Firestore Emulator, `@firebase/rules-unit-testing` |
 | Mimari | AR-01 | `test/architecture_test.dart` |
-| Elle | `02` dokümanındaki kabul senaryoları | Telefon veya sanal cihaz |
+| Elle | `02` dokümanındaki kabul senaryoları | Chrome; modül bitmeden Android (K22) |
 
 - **AR-32** Yetki testleri `fake_cloud_firestore` ile yapılmaz; gerçek kural motorunu çalıştıran emülatör kullanılır.
 - **AR-33** Test adı, doğruladığı gereksinimin numarasını içerir: `BR-09: aynı saate ikinci onay engellenir`.
-- **AR-34** `flutter analyze` ve `flutter test` her push'ta GitHub Actions ile de çalıştırılır.
+- **AR-34** `flutter analyze`, `flutter test` ve Security Rules testleri her push'ta GitHub Actions ile de çalıştırılır. Kural testleri orada yerel emülatörü kullanır, gerçek projeye bağlanmaz.
 
 ## 12. Kodlama standartları
 
