@@ -196,7 +196,7 @@ Geliştirme sırasında uygulama Chrome'da `flutter run -d chrome --web-port=550
 |---|---|
 | Flutter 3.47.5, Android SDK 37, JDK 21 (Flutter ayarında) | Hazır |
 | Node.js 22 | Hazır. Kural testleri Node.js 24.12 ister, GitHub Actions'ta 24 kullanılır |
-| Firebase CLI 16.0.1 | Hazır |
+| Firebase CLI 16.0.1 | Hazır. Emülatör için JDK 25 ister; bilgisayarda yok, GitHub Actions'ta 25 kullanılır |
 | Firebase CLI oturumu | Açık |
 | FlutterFire CLI 1.5.0 | Hazır |
 | Android sanal cihaz | Hazır: `portfoycep_api35` (Android 15) |

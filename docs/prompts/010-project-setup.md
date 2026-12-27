@@ -40,6 +40,10 @@ B6 adımı için:
 
 > B6'ya başla
 
+> evet ardından uygulamaya bak dogru calısıyor mu
+
+> Arka planda çalıştır
+
 ## Referans dokümanlar
 
 - `docs/03-technical-architecture.md`: paketler, katmanlar, klasör yapısı, AR-01 – AR-40
@@ -170,6 +174,10 @@ GitHub Actions, her push ve pull request'te `flutter analyze`, `flutter test` ve
 
 - **Üretilen:** `rules_test/default_closed.test.js`: 23 koleksiyon ve tasarımda olmayan bir koleksiyon için beş işlem (tek okuma, liste, oluşturma, güncelleme, silme) oturumsuz ve e-postası doğrulanmış kullanıcıyla denenir, hepsinin reddedilmesi beklenir (AU-06). Aynı istekler kurallar kapalıyken geçmelidir (AU-13). Toplam 15 test.
 - **CI:** GitHub Actions'a `rules` işi eklendi.
-- **Test:** Bilgisayarda çalıştırılmadı; öğrenci emülatörü bilgisayarında kullanmak istemiyor. Sonuç GitHub Actions'tan alınacak: bekleniyor.
+- **Test:** GitHub Actions'taki ilk çalıştırmada (`8601758`) `rules` işi kaldı. Öğrencinin onayıyla bilgisayarda çalıştırılınca neden görüldü: Firebase CLI 16 Java 25 istiyor, CI'da Java 21 yazılıydı; testler hiç başlamamıştı.
+- **Düzeltme:** CI'da Java 25 ve `setup-java@v5` kullanıldı. Düzeltmeden sonraki CI sonucu bekleniyor.
+- **Bilgisayardaki sonuç:** Firestore emülatörü 1.19.8 ve Java 21 ile, CLI kullanılmadan 15 testin 15'i geçti. Kural geçici bir kopyada giriş yapmış herkese açılınca beklenen 5 test kaldı; testler yanlış açılan kuralı yakalıyor.
+- **Uygulama denemesi:** Profil derlemesi tarayıcıda açıldı. Açılış ekranı açık ve koyu temada, 360 × 640 boyutunda doğru göründü. Hatalı adres "Bu sayfa bulunamadı." mesajını gösterdi, "Ana sayfaya dön" düğmesi çalıştı.
+- **İncelemede bulunan:** `flutter run` terminalinde metni boş, tekrarlayan `@firebase/auth` satırları çıktı. Tarayıcı kopyasında tekrarlanmadı. Kütüphane koduna göre en olası kaynak sekmeler arası oturum eşitleme uyarısıdır; giriş modülünde yeniden bakılacak.
 
-**Kalan:** Android'de deneme.
+**Kalan:** `rules` işinin düzeltilmesi ve Android'de deneme.
