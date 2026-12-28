@@ -43,3 +43,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-010](010-project-setup.md) | 2026-12-22 | Proje kurulumu | Flutter projesi, `lib/core/`, `firestore.rules`, CI | A ve C bitti, B sürüyor |
 | [P-011](011-claude-rules.md) | 2026-12-26 | Yapay zekâ çalışma kuralları | `CLAUDE.md` | Onaylandı |
 | [P-012](012-account-session-doc.md) | 2026-12-27 | Hesap ve oturum modülü dokümanı | `docs/modules/01-account-session.md` | Onaylandı |
+| [P-013](013-account-session-code.md) | 2026-12-27 | Hesap ve oturum modülü kodu | `lib/`, `firestore.rules`, `rules_test/`, `test/` | Prompt onaylandı, kod sürüyor |

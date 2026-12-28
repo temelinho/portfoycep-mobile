@@ -101,7 +101,7 @@ Adres kayıtlı olsun olmasın aynı mesaj çıkar: "Bu adrese kayıtlı bir hes
 3. Oturum sonlandırılır.
 4. Cihazdaki Firestore önbelleği silinir (K20).
 
-Dördüncü adım başarısız olursa çıkış geri alınmaz. Uygulama oturumsuz her açıldığında, Firestore kullanılmadan önce önbellek yeniden silinir. Çıkış internet olmadan da çalışır.
+Dördüncü adım başarısız olursa çıkış geri alınmaz. Uygulama oturumsuz her açıldığında, Firestore kullanılmadan önce önbellek yeniden silinir. Çıkış internet olmadan da çalışır. Web'de Firestore veriyi diske yazmadığı için bu adım yalnızca Android'de yapılır.
 
 ## 5. Ekranlar
 

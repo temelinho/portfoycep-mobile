@@ -14,7 +14,7 @@ Modüller tek tek, uçtan uca bitirilir: her modül veri modeli, güvenlik kural
 | 1. Analiz | `01` genel bakış, `02` gereksinimler | Her rolün ne yapabildiği yazılı | Bitti |
 | 2. Tasarım | `03` mimari, `04` veritabanı, `05` ekranlar, `06` yetkiler | Koleksiyonlar, ekranlar ve yetki matrisi onaylı | Bitti |
 | 3. Kurulum | Flutter projesi, Firebase bağlantısı, tema, yönlendirme, CI | Boş uygulama telefonda açılıyor ve Firebase'e bağlanıyor | Sürüyor |
-| 4A. [Hesap ve oturum](modules/01-account-session.md) | Kayıt, giriş, çıkış, e-posta doğrulama, profil | Kullanıcı kaydolup giriyor, oturumu korunuyor | Doküman onaylandı, kod bekliyor |
+| 4A. [Hesap ve oturum](modules/01-account-session.md) | Kayıt, giriş, çıkış, e-posta doğrulama, profil | Kullanıcı kaydolup giriyor, oturumu korunuyor | Sürüyor |
 | 4B. Ofis ve davetler | Roller ve izinler, ofis kurma, davetler | Her rol kendi ana sayfasını görüyor | Bekliyor |
 | 5. Portföy | İlan ekleme, düzenleme, fotoğraf, ayrıntı | Danışman ilan giriyor, müşteri görüyor | Bekliyor |
 | 6. Arama ve favoriler | Filtreleme, sayfalama, favoriler | Müşteri aradığı ilanı buluyor | Bekliyor |
