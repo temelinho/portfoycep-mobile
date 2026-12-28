@@ -14,6 +14,10 @@
 
 Yapay zekânın "Bu commit'i `feature/setup` dalına pushlayıp P-013 promptunu yazmaya başlayayım mı?" sorusuna cevaptır. Aşağıdaki detaylı promptu yapay zekâ, onaylı modül dokümanından yazdı.
 
+Promptun onayı ve 1. adım için:
+
+> Onaylıyorum, başla
+
 ## Referans dokümanlar
 
 - `docs/modules/01-account-session.md`: bu promptun ana kaynağı; akışlar, ekranlar, TS-01 – TS-17
@@ -222,4 +226,12 @@ Kod adımları bittikçe doldurulur.
 
 - **Promptu yazarken bulunan:** Kurulu paketlerin kaynak kodu okundu. `cloud_firestore_web` 5.10.0 kapatılan Firestore nesnesini yeniden açmıyor; çıkışta önbellek silme bu yüzden yalnızca Android'de yapılacak.
 - **Öğrenci incelemesi:** Prompt 2026-12-28 tarihinde onaylandı: "Onaylıyorum, başla".
-- **Test:** Henüz kod yok.
+
+**Adım 1: Kullanıcı modeli ve `users` kuralları (2026-12-28)**
+
+- **Üretilen:** `lib/models/user_role.dart`, `lib/models/app_user.dart`, `test/models/app_user_test.dart`, `firestore.rules` içinde `users` bölümü, `rules_test/users.test.js`.
+- **Değişen:** `users/u1`, `default_closed.test.js` içindeki kapalı listeden çıkarıldı. `rules_test/package.json` testleri sırayla çalıştırıyor.
+- **İncelemede bulunan:** Modelin ilk hâlinde `officeId` veya `avatar` yanlış tipteyse `AppException` yerine ham Dart hatası çıkıyordu. Testler yakaladı, model düzeltildi.
+- **Test:** `dart analyze` uyarısız, 59 uygulama testinin hepsi geçti. 107 kural testinin hepsi bilgisayardaki Firestore emülatöründe (1.19.8, Java 21) geçti; emülatör öğrencinin onayıyla çalıştırıldı. GitHub Actions sonucu push'tan sonra yazılacak.
+- **Testlerin denetimi:** Geçici bir kopyada 25 kural koşulu tek tek bozuldu, 24'ünü testler yakaladı. Yakalanmayan `hasAll` koşulu tek başına fark yaratmıyor: eksik alanı diğer koşullar da reddediyor. Koşul ek önlem olarak bırakıldı.
+- **Yapılmayan:** Kurallar gerçek Firebase projesine gönderilmedi; 3. adımda sorulacak.

@@ -21,7 +21,6 @@ const rulesFile = new URL('../firestore.rules', import.meta.url);
 // A module removes its collections from this list when it writes their rules
 // and tests. The last path belongs to no collection in the design.
 const closedPaths = [
-  'users/u1',
   'roles/customer',
   'offices/o1',
   'invitations/i1',

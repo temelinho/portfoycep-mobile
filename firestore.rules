@@ -2,6 +2,63 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // AU-09: Limits from docs/02-functional-requirements.md, section 11.
+    function validFullName(name) {
+      return name is string && name == name.trim()
+        && name.size() >= 3 && name.size() <= 60;
+    }
+
+    function validPersonPhone(phone) {
+      return phone is string && phone.matches('^05[0-9]{9}$');
+    }
+
+    // Small pictures such as avatars, at most 20 KB.
+    function validThumbnail(image) {
+      return image == null || (image is bytes && image.size() <= 20 * 1024);
+    }
+
+    match /users/{uid} {
+      function validProfile(user) {
+        return validFullName(user.fullName)
+          && validPersonPhone(user.phone)
+          && validThumbnail(user.avatar)
+          && user.updatedAt == request.time;
+      }
+
+      // A new account is always a customer without an office. The office and
+      // invitation rules add the role changes later.
+      function validNewUser(user) {
+        let fields = ['fullName', 'email', 'phone', 'role', 'officeId',
+          'ownerIds', 'invitationId', 'avatar', 'consentAt', 'createdAt',
+          'updatedAt'];
+        return user.keys().hasOnly(fields) && user.keys().hasAll(fields)
+          && validProfile(user)
+          && user.email == request.auth.token.email.lower()
+          && user.role == 'customer'
+          && user.officeId == null
+          && user.invitationId == null
+          && user.ownerIds == []
+          && user.avatar == null
+          && user.consentAt == request.time
+          && user.createdAt == request.time;
+      }
+
+      // AU-01: Role, office and owner links never change here.
+      function changesOnlyProfile() {
+        return request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['fullName', 'phone', 'avatar', 'updatedAt']);
+      }
+
+      allow get: if signedInAs(uid);
+      allow create: if signedInAs(uid) && validNewUser(request.resource.data);
+      allow update: if signedInAs(uid) && changesOnlyProfile()
+        && validProfile(request.resource.data);
+    }
+
     // AU-06: Closed by default. Each module adds a match block for its own
     // collections; this block never grants access.
     match /{document=**} {
