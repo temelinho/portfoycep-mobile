@@ -6,6 +6,11 @@ enum AppErrorKind {
   invalidCredential('E-posta veya parola hatalı.'),
   emailInUse('Bu e-posta ile kayıtlı bir hesap var.'),
   tooManyRequests('Çok fazla deneme yapıldı, biraz bekleyin.'),
+  invalidEmail('Geçerli bir e-posta adresi yazın.'),
+  weakPassword(
+    'Parola en az 8 karakter olmalı, bir harf ve bir rakam içermeli.',
+  ),
+  accountDisabled('Bu hesap kapatılmış.'),
   businessRule('Bu işlem şu anda yapılamıyor.'),
   unknown('Beklenmeyen bir hata oluştu.');
 

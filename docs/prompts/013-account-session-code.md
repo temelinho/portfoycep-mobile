@@ -18,6 +18,14 @@ Promptun onayı ve 1. adım için:
 
 > Onaylıyorum, başla
 
+1. adımın commit'i ve sonraki adımlar için:
+
+> pushla sadece
+
+> kalan adımları sırayla yap her adımdan sonra commit ve push
+
+Son istekle öğrenci, 2. adımdan itibaren adım adım onay yerine her adımın ayrı test edilip ayrı commit ve push edilmesini istedi. Gerçek Firebase projesini değiştiren işler yine ayrıca sorulur.
+
 ## Referans dokümanlar
 
 - `docs/modules/01-account-session.md`: bu promptun ana kaynağı; akışlar, ekranlar, TS-01 – TS-17
@@ -232,6 +240,14 @@ Kod adımları bittikçe doldurulur.
 - **Üretilen:** `lib/models/user_role.dart`, `lib/models/app_user.dart`, `test/models/app_user_test.dart`, `firestore.rules` içinde `users` bölümü, `rules_test/users.test.js`.
 - **Değişen:** `users/u1`, `default_closed.test.js` içindeki kapalı listeden çıkarıldı. `rules_test/package.json` testleri sırayla çalıştırıyor.
 - **İncelemede bulunan:** Modelin ilk hâlinde `officeId` veya `avatar` yanlış tipteyse `AppException` yerine ham Dart hatası çıkıyordu. Testler yakaladı, model düzeltildi.
-- **Test:** `dart analyze` uyarısız, 59 uygulama testinin hepsi geçti. 107 kural testinin hepsi bilgisayardaki Firestore emülatöründe (1.19.8, Java 21) geçti; emülatör öğrencinin onayıyla çalıştırıldı. GitHub Actions sonucu push'tan sonra yazılacak.
+- **Test:** `dart analyze` uyarısız, 59 uygulama testinin hepsi geçti. 107 kural testinin hepsi bilgisayardaki Firestore emülatöründe (1.19.8, Java 21) geçti; emülatör öğrencinin onayıyla çalıştırıldı. GitHub Actions'ta da (`ecdfa3c`) iki iş geçti.
 - **Testlerin denetimi:** Geçici bir kopyada 25 kural koşulu tek tek bozuldu, 24'ünü testler yakaladı. Yakalanmayan `hasAll` koşulu tek başına fark yaratmıyor: eksik alanı diğer koşullar da reddediyor. Koşul ek önlem olarak bırakıldı.
 - **Yapılmayan:** Kurallar gerçek Firebase projesine gönderilmedi; 3. adımda sorulacak.
+
+**Adım 2: Servisler ve repository (2026-12-29)**
+
+- **Üretilen:** `AuthAccount`, `AuthService`, `ConnectivityService`, `UserRepository`, `LocalCacheRepository`, `core/constants/collections.dart` ve testleri.
+- **Değişen:** Yeni hata kodları `error_mapper.dart` ve `03`'teki tabloya eklendi. `main.dart` e-posta dilini Türkçe yapıyor.
+- **Prompttan ayrılan:** `deadline-exceeded` kodu promptta yoktu; Android'de süresi dolan transaction bu kodu verdiği için bağlantı hatası sayıldı.
+- **İncelemede bulunan:** Belge izleme testi ilk çalıştırmada kaldı. Neden kod değil, sahte Firestore'un transaction yazmasını beklemeden dönmesiydi; test yazmanın bitmesini bekliyor.
+- **Test:** `dart analyze` uyarısız, 87 uygulama testinin hepsi geçti. Kurallar değişmediği için kural testleri bilgisayarda çalıştırılmadı.

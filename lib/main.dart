@@ -19,6 +19,9 @@ Future<void> main() async {
 Future<void> _initializeFirebase() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
+  // Verification and password reset e-mails are sent in Turkish.
+  await FirebaseAuth.instance.setLanguageCode('tr');
+
   if (_useEmulator) {
     // Ports match firebase.json. On an Android virtual device the plugins
     // turn localhost into 10.0.2.2, the address of the computer.

@@ -137,12 +137,15 @@ Rolün Firebase custom claim olarak tutulması Admin SDK ve dolayısıyla sunucu
 | Kaynak hata | Kullanıcıya gösterilen |
 |---|---|
 | `permission-denied` | Bu işlem için yetkiniz yok. |
-| `unavailable`, `network-request-failed` | İnternet bağlantısı kurulamadı. |
+| `unavailable`, `network-request-failed`, `deadline-exceeded`, süre aşımı | İnternet bağlantısı kurulamadı. |
 | `not-found` | Kayıt bulunamadı veya silinmiş. |
 | `resource-exhausted` | Sistem şu anda yoğun, daha sonra tekrar deneyin. |
 | `invalid-credential` | E-posta veya parola hatalı. |
 | `email-already-in-use` | Bu e-posta ile kayıtlı bir hesap var. |
 | `too-many-requests` | Çok fazla deneme yapıldı, biraz bekleyin. |
+| `invalid-email` | Geçerli bir e-posta adresi yazın. |
+| `weak-password`, `password-does-not-meet-requirements` | Parola en az 8 karakter olmalı, bir harf ve bir rakam içermeli. |
+| `user-disabled` | Bu hesap kapatılmış. |
 | İş kuralı ihlali (ör. BR-09) | Kurala özel açıklama |
 | Diğer | Beklenmeyen bir hata oluştu. |
 
