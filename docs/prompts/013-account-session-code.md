@@ -285,3 +285,10 @@ Kod adımları bittikçe doldurulur.
 - **İncelemede bulunan:** Bir test, kayıt mesajı "Kaydet" düğmesinin üstünü kapatmışken düğmeye bastığı için kaldı. Uygulama değişmedi, test mesajın kapanmasını bekliyor.
 - **Test:** `dart analyze` uyarısız, 163 uygulama testinin hepsi geçti. Küçültme ayrıca geçici bir sayfayla gerçek Chrome'da denendi: 917 KB'lık resim 19 KB'lık JPEG oldu (341 × 256), resim olmayan dosya hata verdi.
 - **Denenmeyen:** Android'de kamera, galeri ve kaybolan seçim.
+
+**Kuralların gerçek projeye gönderilmesi (2026-12-29)**
+
+- **Öğrenci isteği:** "kalan adımları sırayla yap her adımdan sonra commit ve push" (3–6. adımlar) ve "Kuralları gönder".
+- **Yapılan:** `firestore.rules`, `firebase deploy --only firestore:rules` ile `portfoycep` projesine gönderildi. Dosya, 1. adımda 107 kural testinden geçen hâliyle aynıdır.
+- **Denetim:** Oturum açmadan `users` okuma, listeleme ve yazma ile `offices` okuma isteklerinin dördü de gerçek projede reddedildi (403).
+- **Denenmeyen:** Gerçek hesapla kayıt ve giriş; öğrenci Chrome'da deneyecek.
