@@ -40,6 +40,7 @@ Future<GoRouter> pumpRoutedApp(
         Provider<UserRepository>.value(value: harness.users),
         Provider<ConnectivityService>.value(value: harness.connectivity),
         ChangeNotifierProvider.value(value: harness.session),
+        ChangeNotifierProvider.value(value: harness.themes),
         ChangeNotifierProvider(
           create: (_) => ConnectivityProvider(harness.connectivity),
         ),

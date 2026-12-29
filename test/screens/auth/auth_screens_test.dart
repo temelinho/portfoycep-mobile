@@ -254,21 +254,14 @@ void main() {
   });
 
   group('oturum', () {
-    Future<void> openHome(
-      WidgetTester tester, {
-      String initialLocation = AppRoutes.splash,
-    }) async {
-      await pumpRoutedApp(tester, harness, initialLocation: initialLocation);
-      harness.accounts.add(ayse);
-      await tester.pumpAndSettle();
-      harness.emit(UserFound(userOf(ayse)));
-      await tester.pumpAndSettle();
-    }
-
     testWidgets('TS-14: çıkıştan sonra geri tuşu korumalı ekranı açmaz', (
       tester,
     ) async {
-      await openHome(tester);
+      final router = await pumpSignedIn(tester, harness);
+      router
+        ..push<void>(AppRoutes.profile).ignore()
+        ..push<void>(AppRoutes.settings).ignore();
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Çıkış yap'));
       await tester.pumpAndSettle();
       await tester.tap(button('Çıkış yap'));
@@ -281,23 +274,23 @@ void main() {
     });
 
     testWidgets('çıkıştan vazgeçilebilir', (tester) async {
-      await openHome(tester);
+      final router = await pumpSignedIn(tester, harness);
+      router
+        ..push<void>(AppRoutes.profile).ignore()
+        ..push<void>(AppRoutes.settings).ignore();
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Çıkış yap'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Vazgeç'));
       await tester.pumpAndSettle();
-      expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+      expect(find.text('Ayarlar'), findsOneWidget);
       verifyNever(harness.auth.signOut);
     });
 
     testWidgets('TS-13: yetkisiz sayfa uyarısı bir kez gösterilir', (
       tester,
     ) async {
-      final router = await pumpRoutedApp(tester, harness);
-      harness.accounts.add(ayse);
-      await tester.pumpAndSettle();
-      harness.emit(UserFound(userOf(ayse)));
-      await tester.pumpAndSettle();
+      final router = await pumpSignedIn(tester, harness);
 
       router.go('${AppRoutes.home}?${AppRoutes.accessDenied}');
       await tester.pumpAndSettle();
@@ -331,11 +324,7 @@ void main() {
     testWidgets('bilinmeyen adres uyarı gösterir ve geri döndürür', (
       tester,
     ) async {
-      final router = await pumpRoutedApp(tester, harness);
-      harness.accounts.add(ayse);
-      await tester.pumpAndSettle();
-      harness.emit(UserFound(userOf(ayse)));
-      await tester.pumpAndSettle();
+      final router = await pumpSignedIn(tester, harness);
       router.go('/yok');
       await tester.pumpAndSettle();
       expect(find.text('Bu sayfa bulunamadı.'), findsOneWidget);

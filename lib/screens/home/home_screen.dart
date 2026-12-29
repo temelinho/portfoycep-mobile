@@ -8,7 +8,7 @@ import '../../models/user_role.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
 import '../../widgets/user_avatar.dart';
-import '../auth/sign_out.dart';
+
 import '../shared/email_verification_section.dart';
 import '../shared/signed_in_page.dart';
 
@@ -48,6 +48,8 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  void _openProfile() => context.push(AppRoutes.profile);
+
   @override
   Widget build(BuildContext context) {
     final state = context.watch<SessionProvider>().state;
@@ -57,6 +59,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return SignedInPage(
       title: 'Merhaba, ${user.fullName.split(' ').first}',
+      actions: [
+        IconButton(
+          tooltip: 'Profil',
+          onPressed: _openProfile,
+          icon: UserAvatar(
+            fullName: user.fullName,
+            image: user.avatar,
+            radius: 16,
+          ),
+        ),
+      ],
       children: [
         // Only customers can accept invitations, which need a verified address.
         if (user.role == UserRole.customer && !account.emailVerified) ...[
@@ -68,12 +81,9 @@ class _HomeScreenState extends State<HomeScreen> {
             leading: UserAvatar(fullName: user.fullName, image: user.avatar),
             title: Text(user.fullName),
             subtitle: Text(user.role.label),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _openProfile,
           ),
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        OutlinedButton(
-          onPressed: () => confirmSignOut(context),
-          child: const Text('Çıkış yap'),
         ),
       ],
     );

@@ -12,7 +12,9 @@ void main() {
   ) async {
     final harness = SessionHarness();
     final started = Completer<AppDependencies>();
-    await tester.pumpWidget(PortfoyCepApp(initialize: () => started.future));
+    await tester.pumpWidget(
+      PortfoyCepApp(themes: harness.themes, initialize: () => started.future),
+    );
     await tester.pump();
 
     final title = find.text('PortföyCep');
@@ -35,6 +37,11 @@ void main() {
 
     harness.accounts.add(null);
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(FilledButton, 'Giriş yap'), findsOneWidget);
+    final login = find.widgetWithText(FilledButton, 'Giriş yap');
+    expect(login, findsOneWidget);
+
+    await harness.themes.select(ThemeMode.dark);
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(login)).brightness, Brightness.dark);
   });
 }

@@ -1,20 +1,25 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/models/app_user.dart';
 import 'package:portfoycep/models/auth_account.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/session_provider.dart';
+import 'package:portfoycep/providers/theme_provider.dart';
 import 'package:portfoycep/repositories/local_cache_repository.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
 import 'package:portfoycep/services/auth_service.dart';
 import 'package:portfoycep/services/connectivity_service.dart';
+import 'package:portfoycep/services/settings_service.dart';
 
 class MockAuthService extends Mock implements AuthService {}
 
 class MockConnectivityService extends Mock implements ConnectivityService {}
 
 class MockUserRepository extends Mock implements UserRepository {}
+
+class MockSettingsService extends Mock implements SettingsService {}
 
 class MockLocalCacheRepository extends Mock implements LocalCacheRepository {}
 
@@ -37,6 +42,14 @@ AppUser userOf(AuthAccount account, {UserRole role = UserRole.customer}) =>
 class SessionHarness {
   SessionHarness() {
     registerFallbackValue(ayse);
+    registerFallbackValue(userOf(ayse));
+    registerFallbackValue(ThemeMode.system);
+    when(settings.readThemeMode).thenAnswer((_) async => null);
+    when(() => settings.saveThemeMode(any())).thenAnswer((_) async {});
+    when(() => users.updateProfile(any())).thenAnswer(
+      (call) async =>
+          emit(UserFound(call.positionalArguments.single as AppUser)),
+    );
     when(() => auth.accountChanges).thenAnswer((_) => accounts.stream);
     when(
       () => auth.signIn(
@@ -71,6 +84,9 @@ class SessionHarness {
   final connectivity = MockConnectivityService();
   final users = MockUserRepository();
   final cache = MockLocalCacheRepository();
+  final settings = MockSettingsService();
+
+  late final themes = ThemeProvider(settings);
 
   final accounts = StreamController<AuthAccount?>();
   final online = StreamController<bool>();

@@ -8,6 +8,7 @@ import 'core/theme/app_theme.dart';
 import 'providers/connectivity_provider.dart';
 import 'providers/email_verification_provider.dart';
 import 'providers/session_provider.dart';
+import 'providers/theme_provider.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/user_repository.dart';
 import 'screens/splash/startup_gate.dart';
@@ -30,7 +31,13 @@ class AppDependencies {
 }
 
 class PortfoyCepApp extends StatelessWidget {
-  const PortfoyCepApp({super.key, required this.initialize});
+  const PortfoyCepApp({
+    super.key,
+    required this.themes,
+    required this.initialize,
+  });
+
+  final ThemeProvider themes;
 
   /// Prepares the backend before the first screen opens.
   final Future<AppDependencies> Function() initialize;
@@ -40,46 +47,50 @@ class PortfoyCepApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return StartupGate(
-      initialize: initialize,
-      // Without a navigator, so that the address in the browser stays as is.
-      frame: (screen) => MaterialApp(
-        title: _title,
-        theme: AppTheme.light,
-        darkTheme: AppTheme.dark,
-        locale: _locale,
-        supportedLocales: const [_locale],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        builder: (context, child) => screen,
-      ),
-      builder: (dependencies) => MultiProvider(
-        providers: [
-          Provider.value(value: dependencies.connectivity),
-          Provider.value(value: dependencies.users),
-          ChangeNotifierProvider(
-            create: (_) => ConnectivityProvider(dependencies.connectivity),
-          ),
-          ChangeNotifierProvider(
-            create: (_) => SessionProvider(
-              auth: dependencies.auth,
-              connectivity: dependencies.connectivity,
-              users: dependencies.users,
-              cache: dependencies.cache,
+    return ChangeNotifierProvider.value(
+      value: themes,
+      child: StartupGate(
+        initialize: initialize,
+        // Without a navigator, so that the address in the browser stays as is.
+        frame: (screen) => MaterialApp(
+          title: _title,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: themes.mode,
+          locale: _locale,
+          supportedLocales: const [_locale],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          builder: (context, child) => screen,
+        ),
+        builder: (dependencies) => MultiProvider(
+          providers: [
+            Provider.value(value: dependencies.connectivity),
+            Provider.value(value: dependencies.users),
+            ChangeNotifierProvider(
+              create: (_) => ConnectivityProvider(dependencies.connectivity),
             ),
-          ),
-          ChangeNotifierProxyProvider<
-            SessionProvider,
-            EmailVerificationProvider
-          >(
-            create: (_) => EmailVerificationProvider(
-              auth: dependencies.auth,
-              connectivity: dependencies.connectivity,
+            ChangeNotifierProvider(
+              create: (_) => SessionProvider(
+                auth: dependencies.auth,
+                connectivity: dependencies.connectivity,
+                users: dependencies.users,
+                cache: dependencies.cache,
+              ),
             ),
-            // Registration and sign-out change the waiting time.
-            update: (_, _, verification) => verification!..syncWait(),
-          ),
-        ],
-        child: const _RoutedApp(),
+            ChangeNotifierProxyProvider<
+              SessionProvider,
+              EmailVerificationProvider
+            >(
+              create: (_) => EmailVerificationProvider(
+                auth: dependencies.auth,
+                connectivity: dependencies.connectivity,
+              ),
+              // Registration and sign-out change the waiting time.
+              update: (_, _, verification) => verification!..syncWait(),
+            ),
+          ],
+          child: const _RoutedApp(),
+        ),
       ),
     );
   }
@@ -107,6 +118,7 @@ class _RoutedAppState extends State<_RoutedApp> {
       title: PortfoyCepApp._title,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
+      themeMode: context.watch<ThemeProvider>().mode,
       locale: PortfoyCepApp._locale,
       supportedLocales: const [PortfoyCepApp._locale],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,

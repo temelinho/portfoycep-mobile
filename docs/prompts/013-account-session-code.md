@@ -268,3 +268,11 @@ Kod adımları bittikçe doldurulur.
 - **İncelemede bulunan:** Test, projede doğrudan ekli olmayan `fake_async` paketini kullanıyordu; paket eklenmedi, test Flutter'ın kendi saatiyle yeniden yazıldı.
 - **Test:** `dart analyze` uyarısız, 142 uygulama testinin hepsi geçti.
 - **Denenmeyen:** Gerçek e-postanın gelmesi ve bağlantısının çalışması; kurallar gönderilince denenecek.
+
+**Adım 5: Profil, ayarlar ve tema (2026-12-29)**
+
+- **Üretilen:** Profil ekranı (SCR-30) ve `ProfileProvider`; ayarlar ekranı (SCR-31), `ThemeProvider` ve `SettingsService`; ortak `FullNameField` ve `ReadOnlyField` alanları.
+- **Değişen:** Çıkış düğmesi ana sayfadan ayarlara taşındı. Tema ilk ekrandan önce okunuyor. `FormPage` üst çubuk düğmesi ve bağlantı uyarısı gösterebiliyor. Kayıt ekranı yeni ortak alanları kullanıyor.
+- **İncelemede bulunan:** İlk denemede yönlendirme dosyasında bir virgül eksikti, uygulama derlenmedi; düzeltildi.
+- **Test:** `dart analyze` uyarısız, 152 uygulama testinin hepsi geçti.
+- **Denenmeyen:** Profil ve ayarlar ekranları tarayıcıda gözle görülmedi, çünkü açılmaları için gerçek hesapla giriş gerekiyor.

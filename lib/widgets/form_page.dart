@@ -14,6 +14,8 @@ class FormPage extends StatefulWidget {
     required this.action,
     this.error,
     this.onBack,
+    this.actions,
+    this.banner,
   });
 
   final String title;
@@ -28,6 +30,12 @@ class FormPage extends StatefulWidget {
 
   /// Shows a back button and handles the back key of the device.
   final VoidCallback? onBack;
+
+  /// Buttons of the app bar.
+  final List<Widget>? actions;
+
+  /// Stays above the fields, such as the connection warning.
+  final Widget? banner;
 
   @override
   State<FormPage> createState() => _FormPageState();
@@ -81,40 +89,48 @@ class _FormPageState extends State<FormPage> {
         appBar: AppBar(
           title: Text(widget.title),
           leading: onBack == null ? null : BackButton(onPressed: onBack),
+          actions: widget.actions,
         ),
         body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppSizes.contentMaxWidth,
+          child: Column(
+            children: [
+              ?widget.banner,
+              Expanded(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppSizes.contentMaxWidth,
+                    ),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        const padding = EdgeInsets.all(AppSpacing.lg);
+                        if (constraints.maxHeight < _minHeightForFixedAction) {
+                          return SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                Padding(padding: padding, child: fields),
+                                action,
+                              ],
+                            ),
+                          );
+                        }
+                        return Column(
+                          children: [
+                            Expanded(
+                              child: SingleChildScrollView(
+                                padding: padding,
+                                child: fields,
+                              ),
+                            ),
+                            action,
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ),
               ),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  const padding = EdgeInsets.all(AppSpacing.lg);
-                  if (constraints.maxHeight < _minHeightForFixedAction) {
-                    return SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          Padding(padding: padding, child: fields),
-                          action,
-                        ],
-                      ),
-                    );
-                  }
-                  return Column(
-                    children: [
-                      Expanded(
-                        child: SingleChildScrollView(
-                          padding: padding,
-                          child: fields,
-                        ),
-                      ),
-                      action,
-                    ],
-                  );
-                },
-              ),
-            ),
+            ],
           ),
         ),
       ),

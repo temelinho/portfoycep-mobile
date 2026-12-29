@@ -11,8 +11,10 @@ import '../../providers/session_state.dart';
 import '../../widgets/busy_button.dart';
 import '../../widgets/email_field.dart';
 import '../../widgets/form_page.dart';
+import '../../widgets/full_name_field.dart';
 import '../../widgets/password_field.dart';
 import '../../widgets/phone_field.dart';
+import '../../widgets/read_only_field.dart';
 import 'consent_dialog.dart';
 import 'sign_out.dart';
 
@@ -83,29 +85,10 @@ class _RegisterScreenState extends State<RegisterScreen> with FormSubmitter {
           const Text('Hesabınız açıldı ancak bilgileriniz henüz kaydedilmedi.'),
           gap,
         ],
-        TextFormField(
-          key: const ValueKey('fullName'),
-          controller: _fullName,
-          validator: Validators.fullName,
-          textCapitalization: TextCapitalization.words,
-          autofillHints: const [AutofillHints.name],
-          textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(
-            labelText: 'Ad soyad',
-            errorMaxLines: 3,
-          ),
-        ),
+        FullNameField(key: const ValueKey('fullName'), controller: _fullName),
         gap,
         if (missing != null)
-          TextFormField(
-            key: const ValueKey('savedEmail'),
-            initialValue: missing.account.email,
-            readOnly: true,
-            decoration: const InputDecoration(
-              labelText: 'E-posta',
-              helperText: 'Değiştirilemez',
-            ),
-          )
+          ReadOnlyField(label: 'E-posta', value: missing.account.email)
         else
           EmailField(controller: _email),
         gap,

@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../models/user_role.dart';
+import '../../providers/profile_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../screens/auth/forgot_password_screen.dart';
 import '../../screens/auth/login_screen.dart';
 import '../../screens/auth/register_screen.dart';
 import '../../screens/home/home_screen.dart';
+import '../../screens/profile/profile_screen.dart';
+import '../../screens/settings/settings_screen.dart';
 import '../../screens/splash/session_splash_screen.dart';
 import '../../widgets/state_view.dart';
 import 'app_routes.dart';
@@ -15,7 +19,11 @@ import 'session_redirect.dart';
 final _everyRole = UserRole.values.toSet();
 
 /// AR-11: The roles of every page that needs a session.
-final _allowedRoles = {AppRoutes.home: _everyRole};
+final _allowedRoles = {
+  AppRoutes.home: _everyRole,
+  AppRoutes.profile: _everyRole,
+  AppRoutes.settings: _everyRole,
+};
 
 GoRouter createRouter(
   SessionProvider session, {
@@ -53,6 +61,20 @@ GoRouter createRouter(
             AppRoutes.accessDenied,
           ),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        builder: (context, state) => ChangeNotifierProvider(
+          create: (context) => ProfileProvider(
+            connectivity: context.read(),
+            users: context.read(),
+          ),
+          child: const ProfileScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => const SettingsScreen(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

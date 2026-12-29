@@ -4,13 +4,16 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'firebase_options.dart';
+import 'providers/theme_provider.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/user_repository.dart';
 import 'services/auth_service.dart';
 import 'services/connectivity_service.dart';
+import 'services/settings_service.dart';
 
 /// AR-30: `--dart-define=USE_EMULATOR=true` selects the local emulators.
 const _useEmulator = bool.fromEnvironment('USE_EMULATOR');
@@ -18,7 +21,9 @@ const _useEmulator = bool.fromEnvironment('USE_EMULATOR');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('tr_TR');
-  runApp(const PortfoyCepApp(initialize: _initialize));
+  final themes = ThemeProvider(SettingsService(SharedPreferencesAsync()));
+  await themes.load();
+  runApp(PortfoyCepApp(themes: themes, initialize: _initialize));
 }
 
 Future<AppDependencies> _initialize() async {
