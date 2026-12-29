@@ -57,6 +57,8 @@ class SessionHarness {
     when(auth.sendVerificationEmail).thenAnswer((_) async {});
     when(auth.signOut).thenAnswer((_) async => accounts.add(null));
     when(connectivity.ensureOnline).thenAnswer((_) async {});
+    when(connectivity.isOnline).thenAnswer((_) async => true);
+    when(() => connectivity.onlineChanges).thenAnswer((_) => online.stream);
     when(() => users.watch(any())).thenAnswer((_) => _watch());
     whenCreate().thenAnswer((_) async {
       emit(UserFound(userOf(ayse)));
@@ -71,6 +73,7 @@ class SessionHarness {
   final cache = MockLocalCacheRepository();
 
   final accounts = StreamController<AuthAccount?>();
+  final online = StreamController<bool>();
 
   StreamController<UserDocument>? _documents;
   UserDocument? _latest;

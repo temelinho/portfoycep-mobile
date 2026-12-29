@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'providers/connectivity_provider.dart';
+import 'providers/email_verification_provider.dart';
 import 'providers/session_provider.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/user_repository.dart';
@@ -52,9 +54,11 @@ class PortfoyCepApp extends StatelessWidget {
       ),
       builder: (dependencies) => MultiProvider(
         providers: [
-          Provider.value(value: dependencies.auth),
           Provider.value(value: dependencies.connectivity),
           Provider.value(value: dependencies.users),
+          ChangeNotifierProvider(
+            create: (_) => ConnectivityProvider(dependencies.connectivity),
+          ),
           ChangeNotifierProvider(
             create: (_) => SessionProvider(
               auth: dependencies.auth,
@@ -62,6 +66,17 @@ class PortfoyCepApp extends StatelessWidget {
               users: dependencies.users,
               cache: dependencies.cache,
             ),
+          ),
+          ChangeNotifierProxyProvider<
+            SessionProvider,
+            EmailVerificationProvider
+          >(
+            create: (_) => EmailVerificationProvider(
+              auth: dependencies.auth,
+              connectivity: dependencies.connectivity,
+            ),
+            // Registration and sign-out change the waiting time.
+            update: (_, _, verification) => verification!..syncWait(),
           ),
         ],
         child: const _RoutedApp(),

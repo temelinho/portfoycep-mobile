@@ -260,3 +260,11 @@ Kod adımları bittikçe doldurulur.
 - **İncelemede bulunan:** İlk çalıştırmada yedi test kaldı. Nedenleri uygulama kodu değil testlerdeydi: sahte arka uç, gerçek Firestore gibi belgenin son hâlini yeni dinleyiciye vermiyordu ve bir test beklenen durum listesini eksik yazmıştı. Sahte arka uç düzeltildi.
 - **Test:** `dart analyze` uyarısız, 129 uygulama testinin hepsi geçti. Web derlemesi 360 × 640 boyutunda açıldı: oturumsuz `/home` girişe yönlendi, giriş ve kayıt ekranları koyu temada doğru göründü, konsolda hata yok.
 - **Denenmeyen:** Gerçek hesapla kayıt ve giriş. Bunun için `users` kurallarının gerçek projeye gönderilmesi gerekiyor.
+
+**Adım 4: Ana sayfa ve e-posta doğrulama (2026-12-29)**
+
+- **Üretilen:** `EmailVerificationProvider`, `ConnectivityProvider`; doğrulama bandı, `UserAvatar`, giriş yapılmış sayfaların ortak düzeni (`screens/shared/signed_in_page.dart`); ana sayfanın asıl hâli.
+- **Değişen:** `AuthService` son doğrulama e-postasının gönderildiği zamanı bellekte tutuyor; 60 saniyelik bekleme bu yüzden kayıttaki ilk e-postayla başlıyor ve ekranlar arasında ortak.
+- **İncelemede bulunan:** Test, projede doğrudan ekli olmayan `fake_async` paketini kullanıyordu; paket eklenmedi, test Flutter'ın kendi saatiyle yeniden yazıldı.
+- **Test:** `dart analyze` uyarısız, 142 uygulama testinin hepsi geçti.
+- **Denenmeyen:** Gerçek e-postanın gelmesi ve bağlantısının çalışması; kurallar gönderilince denenecek.

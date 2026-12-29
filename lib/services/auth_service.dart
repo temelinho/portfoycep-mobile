@@ -10,6 +10,11 @@ class AuthService {
 
   final FirebaseAuth _auth;
 
+  /// When the current user last asked for a verification e-mail, in this run
+  /// of the app.
+  DateTime? get verificationSentAt => _verificationSentAt;
+  DateTime? _verificationSentAt;
+
   /// Emits the saved session first, then every sign-in, sign-out and refresh.
   /// Null means that nobody is signed in.
   Stream<AuthAccount?> get accountChanges => _auth.userChanges().map(_account);
@@ -41,8 +46,10 @@ class AuthService {
     }
   });
 
-  Future<void> sendVerificationEmail() =>
-      guard(() => _currentUser.sendEmailVerification());
+  Future<void> sendVerificationEmail() => guard(() async {
+    await _currentUser.sendEmailVerification();
+    _verificationSentAt = DateTime.now();
+  });
 
   /// Reads the verification state again from the server. Security Rules see
   /// the new state only after the token is renewed as well.
@@ -54,7 +61,10 @@ class AuthService {
   });
 
   /// Works without a connection.
-  Future<void> signOut() => guard(_auth.signOut);
+  Future<void> signOut() => guard(() async {
+    await _auth.signOut();
+    _verificationSentAt = null;
+  });
 
   User get _currentUser =>
       _auth.currentUser ??

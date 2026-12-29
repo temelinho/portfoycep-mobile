@@ -4,6 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:portfoycep/core/router/app_router.dart';
 import 'package:portfoycep/core/router/app_routes.dart';
 import 'package:portfoycep/core/theme/app_theme.dart';
+import 'package:portfoycep/models/auth_account.dart';
+import 'package:portfoycep/models/user_role.dart';
+import 'package:portfoycep/providers/connectivity_provider.dart';
+import 'package:portfoycep/providers/email_verification_provider.dart';
+import 'package:portfoycep/repositories/user_repository.dart';
+import 'package:portfoycep/services/connectivity_service.dart';
 import 'package:provider/provider.dart';
 
 import 'session_harness.dart';
@@ -29,8 +35,21 @@ Future<GoRouter> pumpRoutedApp(
   addTearDown(harness.session.dispose);
 
   await tester.pumpWidget(
-    ChangeNotifierProvider.value(
-      value: harness.session,
+    MultiProvider(
+      providers: [
+        Provider<UserRepository>.value(value: harness.users),
+        Provider<ConnectivityService>.value(value: harness.connectivity),
+        ChangeNotifierProvider.value(value: harness.session),
+        ChangeNotifierProvider(
+          create: (_) => ConnectivityProvider(harness.connectivity),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => EmailVerificationProvider(
+            auth: harness.auth,
+            connectivity: harness.connectivity,
+          )..syncWait(),
+        ),
+      ],
       child: MaterialApp.router(
         theme: theme ?? AppTheme.light,
         routerConfig: router,
@@ -43,5 +62,20 @@ Future<GoRouter> pumpRoutedApp(
     ),
   );
   await tester.pump();
+  return router;
+}
+
+/// Opens the home page of a signed-in user.
+Future<GoRouter> pumpSignedIn(
+  WidgetTester tester,
+  SessionHarness harness, {
+  AuthAccount account = ayse,
+  UserRole role = UserRole.customer,
+}) async {
+  final router = await pumpRoutedApp(tester, harness);
+  harness.accounts.add(account);
+  await tester.pumpAndSettle();
+  harness.emit(UserFound(userOf(account, role: role)));
+  await tester.pumpAndSettle();
   return router;
 }

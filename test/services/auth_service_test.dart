@@ -106,6 +106,15 @@ void main() {
   });
 
   group('e-posta doğrulama', () {
+    test('gönderme zamanı saklanır, çıkışta silinir', () async {
+      when(() => auth.signOut()).thenAnswer((_) async {});
+      expect(service.verificationSentAt, isNull);
+      await service.sendVerificationEmail();
+      expect(service.verificationSentAt, isNotNull);
+      await service.signOut();
+      expect(service.verificationSentAt, isNull);
+    });
+
     test('doğrulanmışsa oturum bilgisi zorla yenilenir', () async {
       when(() => user.emailVerified).thenReturn(true);
       expect((await service.refreshAccount()).emailVerified, isTrue);

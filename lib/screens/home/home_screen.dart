@@ -4,9 +4,13 @@ import 'package:provider/provider.dart';
 
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_dimens.dart';
+import '../../models/user_role.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
+import '../../widgets/user_avatar.dart';
 import '../auth/sign_out.dart';
+import '../shared/email_verification_section.dart';
+import '../shared/signed_in_page.dart';
 
 /// SCR-05.
 class HomeScreen extends StatefulWidget {
@@ -49,21 +53,29 @@ class _HomeScreenState extends State<HomeScreen> {
     final state = context.watch<SessionProvider>().state;
     // For a moment while the session ends, before the router reacts.
     if (state is! SessionSignedIn) return const Scaffold();
-    final firstName = state.user.fullName.split(' ').first;
+    final SessionSignedIn(:account, :user) = state;
 
-    return Scaffold(
-      appBar: AppBar(title: Text('Merhaba, $firstName')),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          children: [
-            OutlinedButton(
-              onPressed: () => confirmSignOut(context),
-              child: const Text('Çıkış yap'),
-            ),
-          ],
+    return SignedInPage(
+      title: 'Merhaba, ${user.fullName.split(' ').first}',
+      children: [
+        // Only customers can accept invitations, which need a verified address.
+        if (user.role == UserRole.customer && !account.emailVerified) ...[
+          EmailVerificationSection(account: account),
+          const SizedBox(height: AppSpacing.lg),
+        ],
+        Card(
+          child: ListTile(
+            leading: UserAvatar(fullName: user.fullName, image: user.avatar),
+            title: Text(user.fullName),
+            subtitle: Text(user.role.label),
+          ),
         ),
-      ),
+        const SizedBox(height: AppSpacing.lg),
+        OutlinedButton(
+          onPressed: () => confirmSignOut(context),
+          child: const Text('Çıkış yap'),
+        ),
+      ],
     );
   }
 }
