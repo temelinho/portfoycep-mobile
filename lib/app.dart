@@ -1,23 +1,84 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'providers/session_provider.dart';
+import 'repositories/local_cache_repository.dart';
+import 'repositories/user_repository.dart';
 import 'screens/splash/startup_gate.dart';
+import 'services/auth_service.dart';
+import 'services/connectivity_service.dart';
 
-class PortfoyCepApp extends StatefulWidget {
+/// Services and repositories that need a started Firebase (AR-02, AR-05).
+class AppDependencies {
+  const AppDependencies({
+    required this.auth,
+    required this.connectivity,
+    required this.users,
+    required this.cache,
+  });
+
+  final AuthService auth;
+  final ConnectivityService connectivity;
+  final UserRepository users;
+  final LocalCacheRepository cache;
+}
+
+class PortfoyCepApp extends StatelessWidget {
   const PortfoyCepApp({super.key, required this.initialize});
 
   /// Prepares the backend before the first screen opens.
-  final Future<void> Function() initialize;
+  final Future<AppDependencies> Function() initialize;
+
+  static const _title = 'PortföyCep';
+  static const _locale = Locale('tr', 'TR');
 
   @override
-  State<PortfoyCepApp> createState() => _PortfoyCepAppState();
+  Widget build(BuildContext context) {
+    return StartupGate(
+      initialize: initialize,
+      // Without a navigator, so that the address in the browser stays as is.
+      frame: (screen) => MaterialApp(
+        title: _title,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        locale: _locale,
+        supportedLocales: const [_locale],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        builder: (context, child) => screen,
+      ),
+      builder: (dependencies) => MultiProvider(
+        providers: [
+          Provider.value(value: dependencies.auth),
+          Provider.value(value: dependencies.connectivity),
+          Provider.value(value: dependencies.users),
+          ChangeNotifierProvider(
+            create: (_) => SessionProvider(
+              auth: dependencies.auth,
+              connectivity: dependencies.connectivity,
+              users: dependencies.users,
+              cache: dependencies.cache,
+            ),
+          ),
+        ],
+        child: const _RoutedApp(),
+      ),
+    );
+  }
 }
 
-class _PortfoyCepAppState extends State<PortfoyCepApp> {
-  final GoRouter _router = createRouter();
+class _RoutedApp extends StatefulWidget {
+  const _RoutedApp();
+
+  @override
+  State<_RoutedApp> createState() => _RoutedAppState();
+}
+
+class _RoutedAppState extends State<_RoutedApp> {
+  late final GoRouter _router = createRouter(context.read<SessionProvider>());
 
   @override
   void dispose() {
@@ -28,15 +89,13 @@ class _PortfoyCepAppState extends State<PortfoyCepApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'PortföyCep',
+      title: PortfoyCepApp._title,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      locale: const Locale('tr', 'TR'),
-      supportedLocales: const [Locale('tr', 'TR')],
+      locale: PortfoyCepApp._locale,
+      supportedLocales: const [PortfoyCepApp._locale],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       routerConfig: _router,
-      builder: (context, child) =>
-          StartupGate(initialize: widget.initialize, child: child!),
     );
   }
 }

@@ -251,3 +251,12 @@ Kod adımları bittikçe doldurulur.
 - **Prompttan ayrılan:** `deadline-exceeded` kodu promptta yoktu; Android'de süresi dolan transaction bu kodu verdiği için bağlantı hatası sayıldı.
 - **İncelemede bulunan:** Belge izleme testi ilk çalıştırmada kaldı. Neden kod değil, sahte Firestore'un transaction yazmasını beklemeden dönmesiydi; test yazmanın bitmesini bekliyor.
 - **Test:** `dart analyze` uyarısız, 87 uygulama testinin hepsi geçti. Kurallar değişmediği için kural testleri bilgisayarda çalıştırılmadı.
+
+**Adım 3: Oturum, yönlendirme ve giriş ekranları (2026-12-29)**
+
+- **Üretilen:** `SessionProvider` ve `SessionState`; `core/router/session_redirect.dart`; giriş, kayıt, tamamlama ve parola sıfırlama ekranları; bilgilendirme metni; hesap okunamadı ekranı; geçici ana sayfa. Ortak bileşenler: `FormPage`, `BusyButton`, `EmailField`, `PasswordField`, `PhoneField`.
+- **Değişen:** `StartupGate` hazırlanan servisleri alt ağaca aktarıyor; `main.dart` servisleri kuruyor.
+- **Prompttan ayrılan:** Giriş ve kayıt ekranları birbirinin üstüne açılmak yerine yer değiştiriyor, geri tuşu ayrıca yönetiliyor. Amaç, kayıt yarım kalınca ekranın ve yazılan bilgilerin kaybolmaması. Hesap okunamadı ekranı ayrı dosyada (`session_splash_screen.dart`), çünkü `SplashScreen` oturum bilgisi hazır olmadan da kullanılıyor.
+- **İncelemede bulunan:** İlk çalıştırmada yedi test kaldı. Nedenleri uygulama kodu değil testlerdeydi: sahte arka uç, gerçek Firestore gibi belgenin son hâlini yeni dinleyiciye vermiyordu ve bir test beklenen durum listesini eksik yazmıştı. Sahte arka uç düzeltildi.
+- **Test:** `dart analyze` uyarısız, 129 uygulama testinin hepsi geçti. Web derlemesi 360 × 640 boyutunda açıldı: oturumsuz `/home` girişe yönlendi, giriş ve kayıt ekranları koyu temada doğru göründü, konsolda hata yok.
+- **Denenmeyen:** Gerçek hesapla kayıt ve giriş. Bunun için `users` kurallarının gerçek projeye gönderilmesi gerekiyor.

@@ -59,7 +59,7 @@ class StateView<T> extends StatelessWidget {
   }
 }
 
-/// A centered icon and message, with an optional button.
+/// A centered icon and message, with optional buttons.
 class MessageView extends StatelessWidget {
   const MessageView({
     super.key,
@@ -67,17 +67,22 @@ class MessageView extends StatelessWidget {
     required this.message,
     this.actionLabel,
     this.onAction,
+    this.secondaryLabel,
+    this.onSecondary,
   });
 
   final IconData icon;
   final String message;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final String? secondaryLabel;
+  final VoidCallback? onSecondary;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final label = actionLabel;
+    final secondary = secondaryLabel;
 
     return Center(
       child: SingleChildScrollView(
@@ -95,6 +100,10 @@ class MessageView extends StatelessWidget {
             if (label != null) ...[
               const SizedBox(height: AppSpacing.lg),
               FilledButton(onPressed: onAction, child: Text(label)),
+            ],
+            if (secondary != null) ...[
+              const SizedBox(height: AppSpacing.sm),
+              TextButton(onPressed: onSecondary, child: Text(secondary)),
             ],
           ],
         ),

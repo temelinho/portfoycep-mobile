@@ -18,17 +18,17 @@ void main() {
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: const TextScaler.linear(1.3)),
-          child: child!,
+      StartupGate<void>(
+        initialize: initialize,
+        frame: (screen) => MaterialApp(
+          theme: AppTheme.light,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(1.3)),
+            child: screen,
+          ),
         ),
-        home: StartupGate(
-          initialize: initialize,
-          child: const Text('ilk sayfa'),
-        ),
+        builder: (_) => const MaterialApp(home: Text('ilk sayfa')),
       ),
     );
   }

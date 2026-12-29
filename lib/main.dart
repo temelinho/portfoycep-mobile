@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,10 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'app.dart';
 import 'firebase_options.dart';
+import 'repositories/local_cache_repository.dart';
+import 'repositories/user_repository.dart';
+import 'services/auth_service.dart';
+import 'services/connectivity_service.dart';
 
 /// AR-30: `--dart-define=USE_EMULATOR=true` selects the local emulators.
 const _useEmulator = bool.fromEnvironment('USE_EMULATOR');
@@ -13,10 +18,10 @@ const _useEmulator = bool.fromEnvironment('USE_EMULATOR');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('tr_TR');
-  runApp(const PortfoyCepApp(initialize: _initializeFirebase));
+  runApp(const PortfoyCepApp(initialize: _initialize));
 }
 
-Future<void> _initializeFirebase() async {
+Future<AppDependencies> _initialize() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // Verification and password reset e-mails are sent in Turkish.
@@ -28,4 +33,12 @@ Future<void> _initializeFirebase() async {
     await FirebaseAuth.instance.useAuthEmulator('localhost', 9099);
     FirebaseFirestore.instance.useFirestoreEmulator('localhost', 8080);
   }
+
+  final firestore = FirebaseFirestore.instance;
+  return AppDependencies(
+    auth: AuthService(FirebaseAuth.instance),
+    connectivity: ConnectivityService(Connectivity()),
+    users: UserRepository(firestore),
+    cache: LocalCacheRepository(firestore),
+  );
 }

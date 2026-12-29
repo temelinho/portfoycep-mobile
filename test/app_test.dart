@@ -1,12 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portfoycep/app.dart';
-import 'package:portfoycep/core/router/app_router.dart';
+
+import 'support/session_harness.dart';
 
 void main() {
-  testWidgets('uygulama Türkçe olarak açılış ekranıyla başlar', (tester) async {
-    await tester.pumpWidget(PortfoyCepApp(initialize: () async {}));
-    await tester.pumpAndSettle();
+  testWidgets('uygulama Türkçe açılır, oturum yoksa girişe geçer', (
+    tester,
+  ) async {
+    final harness = SessionHarness();
+    final started = Completer<AppDependencies>();
+    await tester.pumpWidget(PortfoyCepApp(initialize: () => started.future));
+    await tester.pump();
 
     final title = find.text('PortföyCep');
     expect(title, findsOneWidget);
@@ -14,19 +21,20 @@ void main() {
       Localizations.localeOf(tester.element(title)),
       const Locale('tr', 'TR'),
     );
-  });
 
-  testWidgets('bilinmeyen adres uyarı gösterir ve geri döndürür', (
-    tester,
-  ) async {
-    final router = createRouter(initialLocation: '/yok');
-    addTearDown(router.dispose);
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    started.complete(
+      AppDependencies(
+        auth: harness.auth,
+        connectivity: harness.connectivity,
+        users: harness.users,
+        cache: harness.cache,
+      ),
+    );
     await tester.pumpAndSettle();
-    expect(find.text('Bu sayfa bulunamadı.'), findsOneWidget);
+    expect(title, findsOneWidget);
 
-    await tester.tap(find.text('Ana sayfaya dön'));
+    harness.accounts.add(null);
     await tester.pumpAndSettle();
-    expect(find.text('PortföyCep'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Giriş yap'), findsOneWidget);
   });
 }

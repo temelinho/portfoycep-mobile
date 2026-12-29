@@ -1,0 +1,110 @@
+import 'dart:async';
+
+import 'package:mocktail/mocktail.dart';
+import 'package:portfoycep/models/app_user.dart';
+import 'package:portfoycep/models/auth_account.dart';
+import 'package:portfoycep/models/user_role.dart';
+import 'package:portfoycep/providers/session_provider.dart';
+import 'package:portfoycep/repositories/local_cache_repository.dart';
+import 'package:portfoycep/repositories/user_repository.dart';
+import 'package:portfoycep/services/auth_service.dart';
+import 'package:portfoycep/services/connectivity_service.dart';
+
+class MockAuthService extends Mock implements AuthService {}
+
+class MockConnectivityService extends Mock implements ConnectivityService {}
+
+class MockUserRepository extends Mock implements UserRepository {}
+
+class MockLocalCacheRepository extends Mock implements LocalCacheRepository {}
+
+const ayse = AuthAccount(
+  uid: 'u1',
+  email: 'ayse@example.com',
+  emailVerified: false,
+);
+
+AppUser userOf(AuthAccount account, {UserRole role = UserRole.customer}) =>
+    AppUser(
+      id: account.uid,
+      fullName: 'Ayşe Yılmaz',
+      email: account.email,
+      phone: '05321234567',
+      role: role,
+    );
+
+/// A [SessionProvider] whose backend is played by the test.
+class SessionHarness {
+  SessionHarness() {
+    registerFallbackValue(ayse);
+    when(() => auth.accountChanges).thenAnswer((_) => accounts.stream);
+    when(
+      () => auth.signIn(
+        email: any(named: 'email'),
+        password: any(named: 'password'),
+      ),
+    ).thenAnswer((_) async => accounts.add(ayse));
+    when(
+      () => auth.register(
+        email: any(named: 'email'),
+        password: any(named: 'password'),
+      ),
+    ).thenAnswer((_) async {
+      accounts.add(ayse);
+      return ayse;
+    });
+    when(() => auth.sendPasswordReset(any())).thenAnswer((_) async {});
+    when(auth.sendVerificationEmail).thenAnswer((_) async {});
+    when(auth.signOut).thenAnswer((_) async => accounts.add(null));
+    when(connectivity.ensureOnline).thenAnswer((_) async {});
+    when(() => users.watch(any())).thenAnswer((_) => _watch());
+    whenCreate().thenAnswer((_) async {
+      emit(UserFound(userOf(ayse)));
+    });
+    when(() => cache.clear(isInUse: any(named: 'isInUse')))
+        .thenAnswer((_) async {});
+  }
+
+  final auth = MockAuthService();
+  final connectivity = MockConnectivityService();
+  final users = MockUserRepository();
+  final cache = MockLocalCacheRepository();
+
+  final accounts = StreamController<AuthAccount?>();
+
+  StreamController<UserDocument>? _documents;
+  UserDocument? _latest;
+
+  bool get isDocumentWatched => _documents?.hasListener ?? false;
+
+  /// Changes the user document. Like Firestore, a later listener starts with
+  /// the latest value.
+  void emit(UserDocument document) {
+    _latest = document;
+    _documents?.add(document);
+  }
+
+  void emitError(Object error) => _documents!.addError(error);
+
+  Stream<UserDocument> _watch() {
+    // The callback gives `cancel` a future that widget tests can complete.
+    final documents = StreamController<UserDocument>(onCancel: () async {});
+    if (_latest case final latest?) documents.add(latest);
+    return (_documents = documents).stream;
+  }
+
+  late final session = SessionProvider(
+    auth: auth,
+    connectivity: connectivity,
+    users: users,
+    cache: cache,
+  );
+
+  When<Future<void>> whenCreate() => when(
+    () => users.create(
+      account: any(named: 'account'),
+      fullName: any(named: 'fullName'),
+      phone: any(named: 'phone'),
+    ),
+  );
+}
