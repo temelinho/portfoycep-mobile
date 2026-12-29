@@ -14,18 +14,21 @@ import 'repositories/user_repository.dart';
 import 'screens/splash/startup_gate.dart';
 import 'services/auth_service.dart';
 import 'services/connectivity_service.dart';
+import 'services/image_service.dart';
 
 /// Services and repositories that need a started Firebase (AR-02, AR-05).
 class AppDependencies {
   const AppDependencies({
     required this.auth,
     required this.connectivity,
+    required this.images,
     required this.users,
     required this.cache,
   });
 
   final AuthService auth;
   final ConnectivityService connectivity;
+  final ImageService images;
   final UserRepository users;
   final LocalCacheRepository cache;
 }
@@ -65,6 +68,7 @@ class PortfoyCepApp extends StatelessWidget {
         builder: (dependencies) => MultiProvider(
           providers: [
             Provider.value(value: dependencies.connectivity),
+            Provider.value(value: dependencies.images),
             Provider.value(value: dependencies.users),
             ChangeNotifierProvider(
               create: (_) => ConnectivityProvider(dependencies.connectivity),

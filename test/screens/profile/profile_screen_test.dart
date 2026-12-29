@@ -1,8 +1,12 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
 import 'package:portfoycep/models/app_user.dart';
+import 'package:portfoycep/widgets/user_avatar.dart';
 
 import '../../support/app_tester.dart';
 import '../../support/session_harness.dart';
@@ -102,5 +106,84 @@ void main() {
     expect(onSave(tester), isNull);
     // The text stays when the warning appears above the form.
     expect(find.text('Ayşe Demir'), findsWidgets);
+  });
+
+  group('profil fotoğrafı', () {
+    /// A valid PNG of one pixel, so that the avatar can draw it.
+    final photo = base64Decode(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk'
+      'YPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+    );
+
+    When<Future<Uint8List?>> whenPicked({required bool fromCamera}) => when(
+      () => harness.images.pick(
+        fromCamera: fromCamera,
+        maxBytes: 20 * 1024,
+        size: 256,
+      ),
+    );
+
+    Uint8List? shown(WidgetTester tester) =>
+        tester.widget<UserAvatar>(find.byType(UserAvatar)).image;
+
+    Future<void> choose(WidgetTester tester, String option) async {
+      await tester.tap(find.text('Fotoğrafı değiştir'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(option));
+      await tester.pumpAndSettle();
+    }
+
+    AppUser savedUser() =>
+        verify(() => harness.users.updateProfile(captureAny())).captured.single
+            as AppUser;
+
+    testWidgets('seçilir, kaydedilir, sonra kaldırılır', (tester) async {
+      whenPicked(fromCamera: false).thenAnswer((_) async => photo);
+      await openProfile(tester);
+      await choose(tester, 'Galeriden seç');
+      expect(shown(tester), photo);
+      verifyNever(() => harness.users.updateProfile(any()));
+
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(savedUser().avatar, photo);
+      expect(onSave(tester), isNull);
+
+      // The message covers the save button for a while.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      await choose(tester, 'Fotoğrafı kaldır');
+      expect(shown(tester), isNull);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(savedUser().avatar, isNull);
+    });
+
+    testWidgets('vazgeçmek hata değildir', (tester) async {
+      whenPicked(fromCamera: true).thenAnswer((_) async => null);
+      await openProfile(tester);
+      await choose(tester, 'Fotoğraf çek');
+      expect(find.byType(SnackBar), findsNothing);
+      expect(onSave(tester), isNull);
+    });
+
+    testWidgets('küçültülemeyen fotoğrafta mesaj çıkar', (tester) async {
+      whenPicked(fromCamera: false)
+          .thenThrow(AppException.rule('Fotoğraf küçültülemedi.'));
+      await openProfile(tester);
+      await choose(tester, 'Galeriden seç');
+      expect(find.text('Fotoğraf küçültülemedi.'), findsOneWidget);
+      expect(shown(tester), isNull);
+    });
+
+    testWidgets('Android uygulamayı kapattıysa seçim geri gelir', (
+      tester,
+    ) async {
+      when(() => harness.images.recoverLost(maxBytes: 20 * 1024, size: 256))
+          .thenAnswer((_) async => photo);
+      await openProfile(tester);
+      expect(shown(tester), photo);
+      expect(onSave(tester), isNotNull);
+    });
   });
 }

@@ -11,6 +11,7 @@ import 'package:portfoycep/repositories/local_cache_repository.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
 import 'package:portfoycep/services/auth_service.dart';
 import 'package:portfoycep/services/connectivity_service.dart';
+import 'package:portfoycep/services/image_service.dart';
 import 'package:portfoycep/services/settings_service.dart';
 
 class MockAuthService extends Mock implements AuthService {}
@@ -18,6 +19,8 @@ class MockAuthService extends Mock implements AuthService {}
 class MockConnectivityService extends Mock implements ConnectivityService {}
 
 class MockUserRepository extends Mock implements UserRepository {}
+
+class MockImageService extends Mock implements ImageService {}
 
 class MockSettingsService extends Mock implements SettingsService {}
 
@@ -44,6 +47,13 @@ class SessionHarness {
     registerFallbackValue(ayse);
     registerFallbackValue(userOf(ayse));
     registerFallbackValue(ThemeMode.system);
+    when(() => images.hasCamera).thenReturn(true);
+    when(
+      () => images.recoverLost(
+        maxBytes: any(named: 'maxBytes'),
+        size: any(named: 'size'),
+      ),
+    ).thenAnswer((_) async => null);
     when(settings.readThemeMode).thenAnswer((_) async => null);
     when(() => settings.saveThemeMode(any())).thenAnswer((_) async {});
     when(() => users.updateProfile(any())).thenAnswer(
@@ -84,6 +94,7 @@ class SessionHarness {
   final connectivity = MockConnectivityService();
   final users = MockUserRepository();
   final cache = MockLocalCacheRepository();
+  final images = MockImageService();
   final settings = MockSettingsService();
 
   late final themes = ThemeProvider(settings);

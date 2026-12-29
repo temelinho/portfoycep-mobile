@@ -276,3 +276,12 @@ Kod adımları bittikçe doldurulur.
 - **İncelemede bulunan:** İlk denemede yönlendirme dosyasında bir virgül eksikti, uygulama derlenmedi; düzeltildi.
 - **Test:** `dart analyze` uyarısız, 152 uygulama testinin hepsi geçti.
 - **Denenmeyen:** Profil ve ayarlar ekranları tarayıcıda gözle görülmedi, çünkü açılmaları için gerçek hesapla giriş gerekiyor.
+
+**Adım 6: Profil fotoğrafı (2026-12-29)**
+
+- **Üretilen:** `ImageService` (seçme, küçültme, Android'de kaybolan seçimi geri alma) ve profil ekranındaki fotoğraf seçenekleri. Fotoğraf, "Kaydet" düğmesine basılınca öteki bilgilerle birlikte yazılıyor.
+- **Prompttan ayrılan:** Kaybolan seçim uygulama açılışında değil, profil ekranı açılınca geri alınıyor; fotoğrafın ait olduğu form orada. Tarayıcıda "Fotoğraf çek" seçeneği gösterilmiyor, çünkü galeriyle aynı dosya penceresini açıyor.
+- **Eklenen:** Fotoğraf, küçültmeden önce en fazla 1600 piksel olarak alınıyor; Android'deki küçültme paketi çok büyük fotoğrafı tümüyle belleğe açıyor.
+- **İncelemede bulunan:** Bir test, kayıt mesajı "Kaydet" düğmesinin üstünü kapatmışken düğmeye bastığı için kaldı. Uygulama değişmedi, test mesajın kapanmasını bekliyor.
+- **Test:** `dart analyze` uyarısız, 163 uygulama testinin hepsi geçti. Küçültme ayrıca geçici bir sayfayla gerçek Chrome'da denendi: 917 KB'lık resim 19 KB'lık JPEG oldu (341 × 256), resim olmayan dosya hata verdi.
+- **Denenmeyen:** Android'de kamera, galeri ve kaybolan seçim.

@@ -3,6 +3,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,6 +14,7 @@ import 'repositories/local_cache_repository.dart';
 import 'repositories/user_repository.dart';
 import 'services/auth_service.dart';
 import 'services/connectivity_service.dart';
+import 'services/image_service.dart';
 import 'services/settings_service.dart';
 
 /// AR-30: `--dart-define=USE_EMULATOR=true` selects the local emulators.
@@ -43,6 +45,7 @@ Future<AppDependencies> _initialize() async {
   return AppDependencies(
     auth: AuthService(FirebaseAuth.instance),
     connectivity: ConnectivityService(Connectivity()),
+    images: ImageService(ImagePicker()),
     users: UserRepository(firestore),
     cache: LocalCacheRepository(firestore),
   );

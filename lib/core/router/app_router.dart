@@ -67,6 +67,7 @@ GoRouter createRouter(
         builder: (context, state) => ChangeNotifierProvider(
           create: (context) => ProfileProvider(
             connectivity: context.read(),
+            images: context.read(),
             users: context.read(),
           ),
           child: const ProfileScreen(),

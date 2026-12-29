@@ -28,6 +28,7 @@ void main() {
       AppDependencies(
         auth: harness.auth,
         connectivity: harness.connectivity,
+        images: harness.images,
         users: harness.users,
         cache: harness.cache,
       ),

@@ -10,6 +10,7 @@ import 'package:portfoycep/providers/connectivity_provider.dart';
 import 'package:portfoycep/providers/email_verification_provider.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
 import 'package:portfoycep/services/connectivity_service.dart';
+import 'package:portfoycep/services/image_service.dart';
 import 'package:provider/provider.dart';
 
 import 'session_harness.dart';
@@ -39,6 +40,7 @@ Future<GoRouter> pumpRoutedApp(
       providers: [
         Provider<UserRepository>.value(value: harness.users),
         Provider<ConnectivityService>.value(value: harness.connectivity),
+        Provider<ImageService>.value(value: harness.images),
         ChangeNotifierProvider.value(value: harness.session),
         ChangeNotifierProvider.value(value: harness.themes),
         ChangeNotifierProvider(
