@@ -8,15 +8,25 @@ class BusyButton extends StatelessWidget {
     required this.label,
     required this.isBusy,
     required this.onPressed,
+    this.isDestructive = false,
   });
 
   final String label;
   final bool isBusy;
   final VoidCallback? onPressed;
+  final bool isDestructive;
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return FilledButton(
+      style: isDestructive
+          ? FilledButton.styleFrom(
+              backgroundColor: colors.error,
+              foregroundColor: colors.onError,
+            )
+          : null,
       onPressed: isBusy ? null : onPressed,
       child: isBusy
           ? SizedBox.square(

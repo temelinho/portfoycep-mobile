@@ -208,3 +208,12 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 - **Kural okuma sayısı (AU-12):** Danışman kabulü 6, mal sahibi kabulü 6 çağrı.
 - **Test:** `dart analyze` uyarısız, 241 uygulama testinin hepsi geçti. Kural testleri yazıldı (TS-20, TS-22 – TS-25, TS-27, TS-28), GitHub kuyruğunda.
 - **Denenmeyen:** Gerçek hesapla davet kabulü; bunun için doğrulanmış e-posta gerekiyor.
+
+**Adım 5: Danışmanlar ve alt menü (2026-12-31)**
+
+- **Üretilen:** `AgentRepository`, danışman listesi ve ayrıntısı, ofisten çıkarma, alt ve yan menü (`app_shell.dart`), ana sayfada danışman sayısı, `users` ve `agents` içindeki çıkarma kuralları, `agents` dizini.
+- **Eklenen:** Çıkarma sırasında kart bu arada değişmişse ayrıntı yeniden okunuyor. Ana sayfa sekmesine her dönüşte sayılar yenileniyor. Geri tuşu önce ana sayfaya, oradan uygulama dışına çıkıyor (`05`, 3. bölüm).
+- **Bilinen sınır:** Danışman listesini Firestore sıralıyor; Ç, İ, Ş gibi harfle başlayan adlar Türkçe sıraya göre değil, listenin sonunda geliyor.
+- **Kural okuma sayısı (AU-12):** Çıkarma 5 çağrı.
+- **Test:** `dart analyze` uyarısız, 267 uygulama testinin hepsi geçti. Kural testleri yazıldı (TS-26), GitHub kuyruğunda.
+- **Denenmeyen:** Gerçek hesapla çıkarma, Android.

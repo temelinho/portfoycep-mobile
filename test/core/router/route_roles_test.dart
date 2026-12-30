@@ -11,6 +11,8 @@ const _pages = {
   AppRoutes.office: {UserRole.officeOwner},
   AppRoutes.invitations: {UserRole.officeOwner},
   AppRoutes.myInvitations: {UserRole.customer, UserRole.propertyOwner},
+  AppRoutes.agents: {UserRole.officeOwner},
+  '/agents/a1': {UserRole.officeOwner},
 };
 
 void main() {

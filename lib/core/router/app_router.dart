@@ -4,10 +4,14 @@ import 'package:provider/provider.dart';
 
 import '../../models/user_role.dart';
 import '../../providers/profile_provider.dart';
+import '../../providers/agent_detail_provider.dart';
+import '../../providers/agents_provider.dart';
 import '../../providers/location_provider.dart';
 import '../../providers/sent_invitations_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
+import '../../screens/agent/agent_detail_screen.dart';
+import '../../screens/agent/agent_list_screen.dart';
 import '../../screens/auth/forgot_password_screen.dart';
 import '../../screens/auth/login_screen.dart';
 import '../../screens/auth/register_screen.dart';
@@ -17,6 +21,7 @@ import '../../screens/invitation/sent_invitations_screen.dart';
 import '../../screens/office/office_form_screen.dart';
 import '../../screens/profile/profile_screen.dart';
 import '../../screens/settings/settings_screen.dart';
+import '../../screens/shell/app_shell.dart';
 import '../../screens/splash/session_splash_screen.dart';
 import '../../widgets/state_view.dart';
 import 'app_routes.dart';
@@ -33,6 +38,30 @@ final _allowedRoles = {
   AppRoutes.office: {UserRole.officeOwner},
   AppRoutes.invitations: {UserRole.officeOwner},
   AppRoutes.myInvitations: {UserRole.customer, UserRole.propertyOwner},
+  AppRoutes.agents: {UserRole.officeOwner},
+  AppRoutes.agentDetail: {UserRole.officeOwner},
+};
+
+/// The first page of each tab. Pages opened from it cover the menu.
+GoRoute _tabRoute(AppTab tab) => switch (tab) {
+  AppTab.home => GoRoute(
+    path: AppRoutes.home,
+    builder: (context, state) => HomeScreen(
+      isAccessDenied: state.uri.queryParameters.containsKey(
+        AppRoutes.accessDenied,
+      ),
+    ),
+  ),
+  AppTab.agents => GoRoute(
+    path: AppRoutes.agents,
+    builder: (context, state) => ChangeNotifierProvider(
+      create: (context) => AgentsProvider(
+        agents: context.read(),
+        officeId: context.read<SessionProvider>().user?.officeId ?? '',
+      ),
+      child: const AgentListScreen(),
+    ),
+  ),
 };
 
 GoRouter createRouter(
@@ -73,12 +102,22 @@ GoRouter createRouter(
         path: AppRoutes.forgotPassword,
         builder: (context, state) => const ForgotPasswordScreen(),
       ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(shell: shell),
+        branches: [
+          for (final tab in AppTab.values)
+            StatefulShellBranch(routes: [_tabRoute(tab)]),
+        ],
+      ),
       GoRoute(
-        path: AppRoutes.home,
-        builder: (context, state) => HomeScreen(
-          isAccessDenied: state.uri.queryParameters.containsKey(
-            AppRoutes.accessDenied,
+        path: AppRoutes.agentDetail,
+        builder: (context, state) => ChangeNotifierProvider(
+          create: (context) => AgentDetailProvider(
+            agents: context.read(),
+            connectivity: context.read(),
+            id: state.pathParameters['id']!,
           ),
+          child: const AgentDetailScreen(),
         ),
       ),
       GoRoute(

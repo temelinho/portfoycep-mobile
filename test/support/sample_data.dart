@@ -1,3 +1,4 @@
+import 'package:portfoycep/models/agent.dart';
 import 'package:portfoycep/models/city.dart';
 import 'package:portfoycep/models/invitation.dart';
 import 'package:portfoycep/models/office.dart';
@@ -45,4 +46,21 @@ Invitation invitationOf(
   status: status,
   ownerId: role == UserRole.propertyOwner ? 'w1' : null,
   createdAt: DateTime.utc(2026, 12, 22, 11),
+);
+
+/// Joined on 22 December 2026.
+Agent agentOf(
+  String id, {
+  String fullName = 'Ali Demir',
+  AgentStatus status = AgentStatus.active,
+  int openPropertyCount = 0,
+}) => Agent(
+  id: id,
+  officeId: 'o1',
+  officeName: 'Yılmaz Emlak',
+  fullName: fullName,
+  phone: '05321234567',
+  status: status,
+  openPropertyCount: openPropertyCount,
+  joinedAt: DateTime.utc(2026, 12, 22, 11),
 );

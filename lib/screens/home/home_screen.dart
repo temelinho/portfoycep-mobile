@@ -79,11 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (invitations > 0) InvitationBand(count: invitations),
       ],
       UserRole.agent => const [OfficeCard()],
-      UserRole.officeOwner => [
-        const OfficeCard(),
-        if (user.officeId case final officeId?)
-          OfficeSummarySection(key: ValueKey(officeId), officeId: officeId),
-      ],
+      UserRole.officeOwner => const [OfficeCard(), OfficeSummarySection()],
     };
 
     return SignedInPage(

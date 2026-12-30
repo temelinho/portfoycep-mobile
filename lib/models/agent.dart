@@ -78,4 +78,8 @@ class Agent {
   /// Drafts, published and paused properties (BR-04).
   final int openPropertyCount;
   final DateTime joinedAt;
+
+  /// Why this agent cannot be removed while [openPropertyCount] is not zero.
+  String get handOverFirst =>
+      'Önce $openPropertyCount ilanını başka bir danışmana devredin.';
 }

@@ -11,6 +11,7 @@ import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/session_provider.dart';
 import 'package:portfoycep/providers/theme_provider.dart';
 import 'package:portfoycep/core/state/result_page.dart';
+import 'package:portfoycep/repositories/agent_repository.dart';
 import 'package:portfoycep/repositories/invitation_repository.dart';
 import 'package:portfoycep/repositories/local_cache_repository.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
@@ -37,6 +38,8 @@ class MockLocationRepository extends Mock implements LocationRepository {}
 class MockOfficeRepository extends Mock implements OfficeRepository {}
 
 class MockInvitationRepository extends Mock implements InvitationRepository {}
+
+class MockAgentRepository extends Mock implements AgentRepository {}
 
 class MockImageService extends Mock implements ImageService {}
 
@@ -99,6 +102,12 @@ class SessionHarness {
     when(() => offices.read(any())).thenAnswer((_) async => yilmazEmlak);
     when(() => offices.found(any())).thenAnswer((_) async {});
     when(() => offices.update(any())).thenAnswer((_) async {});
+    when(() => agents.countActive(any())).thenAnswer((_) async => 0);
+    when(() => agents.active(any(), after: any(named: 'after')))
+        .thenAnswer((_) async => const ResultPage([]));
+    when(
+      () => agents.read(any()),
+    ).thenAnswer((call) async => agentOf('${call.positionalArguments.single}'));
     registerFallbackValue(invitationOf('i1'));
     when(() => invitations.received(any())).thenAnswer((_) async => []);
     when(invitations.newId).thenReturn('yeni');
@@ -161,6 +170,7 @@ class SessionHarness {
   final locations = MockLocationRepository();
   final offices = MockOfficeRepository();
   final invitations = MockInvitationRepository();
+  final agents = MockAgentRepository();
   final cache = MockLocalCacheRepository();
   final images = MockImageService();
   final settings = MockSettingsService();

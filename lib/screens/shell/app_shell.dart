@@ -1,0 +1,100 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../../core/theme/app_dimens.dart';
+import '../../models/user_role.dart';
+import '../../providers/office_summary_provider.dart';
+import '../../providers/session_provider.dart';
+
+/// Every tab of the app. The order is the order of the branches in the
+/// router.
+enum AppTab {
+  home('Ana sayfa', Icons.home_outlined),
+  agents('Danışmanlar', Icons.badge_outlined);
+
+  const AppTab(this.label, this.icon);
+
+  final String label;
+  final IconData icon;
+}
+
+/// AR-13: The menu of each role. Every module adds its own tabs.
+const _tabsOf = {
+  UserRole.customer: [AppTab.home],
+  UserRole.agent: [AppTab.home],
+  UserRole.propertyOwner: [AppTab.home],
+  UserRole.officeOwner: [AppTab.home, AppTab.agents],
+};
+
+/// Shows the menu of the role below or beside its pages. A role with a
+/// single tab has no menu.
+class AppShell extends StatelessWidget {
+  const AppShell({super.key, required this.shell});
+
+  final StatefulNavigationShell shell;
+
+  void _open(BuildContext context, AppTab tab) {
+    // Invitations or agents may have changed on another tab.
+    if (tab == AppTab.home) context.read<OfficeSummaryProvider>().reload();
+    // Pressing the open tab goes back to its first page.
+    shell.goBranch(tab.index, initialLocation: tab.index == shell.currentIndex);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final role = context.watch<SessionProvider>().user?.role;
+    final tabs = _tabsOf[role] ?? const [AppTab.home];
+    final selected = tabs.indexOf(AppTab.values[shell.currentIndex]);
+    // For a moment after the role changed, before the router reacts.
+    final hasMenu = tabs.length > 1 && selected >= 0;
+    final isWide = MediaQuery.sizeOf(context).width >= AppSizes.wideLayout;
+
+    return PopScope(
+      // The back key leaves the app only from the home page.
+      canPop: shell.currentIndex == AppTab.home.index,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _open(context, AppTab.home);
+      },
+      child: Scaffold(
+        body: Row(
+          children: [
+            if (hasMenu && isWide) ...[
+              SafeArea(
+                right: false,
+                child: NavigationRail(
+                  labelType: NavigationRailLabelType.all,
+                  selectedIndex: selected,
+                  onDestinationSelected: (index) => _open(context, tabs[index]),
+                  destinations: [
+                    for (final tab in tabs)
+                      NavigationRailDestination(
+                        icon: Icon(tab.icon),
+                        label: Text(tab.label),
+                      ),
+                  ],
+                ),
+              ),
+              const VerticalDivider(width: 1),
+            ],
+            // Keeps the pages when the menu moves.
+            Expanded(key: const ValueKey('page'), child: shell),
+          ],
+        ),
+        bottomNavigationBar: hasMenu && !isWide
+            ? NavigationBar(
+                selectedIndex: selected,
+                onDestinationSelected: (index) => _open(context, tabs[index]),
+                destinations: [
+                  for (final tab in tabs)
+                    NavigationDestination(
+                      icon: Icon(tab.icon),
+                      label: tab.label,
+                    ),
+                ],
+              )
+            : null,
+      ),
+    );
+  }
+}

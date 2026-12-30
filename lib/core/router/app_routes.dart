@@ -12,6 +12,10 @@ abstract final class AppRoutes {
   static const office = '/office';
   static const invitations = '/invitations';
   static const myInvitations = '/my-invitations';
+  static const agents = '/agents';
+  static const agentDetail = '/agents/:id';
+
+  static String agentPath(String id) => '/agents/$id';
 
   /// Added to [home] when somebody opens a page that their role may not see.
   static const accessDenied = 'erisim-yok';

@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:portfoycep/core/errors/app_exception.dart';
+import 'package:portfoycep/models/user_role.dart';
+import 'package:portfoycep/repositories/user_repository.dart';
+
+import '../../support/app_tester.dart';
+import '../../support/session_harness.dart';
+
+void main() {
+  late SessionHarness harness;
+
+  setUp(() => harness = SessionHarness());
+
+  Future<void> openHome(
+    WidgetTester tester, {
+    UserRole role = UserRole.officeOwner,
+  }) => pumpSignedIn(
+    tester,
+    harness,
+    role: role,
+    officeId: role == UserRole.officeOwner || role == UserRole.agent
+        ? 'o1'
+        : null,
+  );
+
+  int? selectedTab(WidgetTester tester) =>
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
+
+  for (final role in UserRole.values) {
+    final hasMenu = role == UserRole.officeOwner;
+    testWidgets('${role.label}: alt menü ${hasMenu ? 'vardır' : 'yoktur'}', (
+      tester,
+    ) async {
+      await openHome(tester, role: role);
+      expect(
+        find.byType(NavigationBar),
+        hasMenu ? findsOneWidget : findsNothing,
+      );
+    });
+  }
+
+  testWidgets('rol değişince menü yeniden giriş yapmadan değişir (AR-13)', (
+    tester,
+  ) async {
+    await openHome(tester, role: UserRole.customer);
+    harness.emit(
+      UserFound(userOf(ayse, role: UserRole.officeOwner, officeId: 'o1')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('ana sayfaya dönünce sayılar yenilenir', (tester) async {
+    when(() => harness.agents.countActive('o1')).thenAnswer((_) async => 4);
+    await openHome(tester);
+    expect(find.text('4 danışman'), findsOneWidget);
+    expect(find.text('0 bekleyen davet'), findsOneWidget);
+
+    await tester.tap(find.text('4 danışman'));
+    await tester.pumpAndSettle();
+    expect(selectedTab(tester), 1);
+
+    when(() => harness.agents.countActive('o1')).thenAnswer((_) async => 3);
+    await tester.tap(find.text('Ana sayfa'));
+    await tester.pumpAndSettle();
+    expect(selectedTab(tester), 0);
+    expect(find.text('3 danışman'), findsOneWidget);
+  });
+
+  testWidgets('sayılar okunamazsa yeniden denenir', (tester) async {
+    when(() => harness.agents.countActive('o1'))
+        .thenAnswer((_) async => throw AppException(AppErrorKind.network));
+    await openHome(tester);
+    expect(find.text('İnternet bağlantısı kurulamadı.'), findsOneWidget);
+    when(() => harness.agents.countActive('o1')).thenAnswer((_) async => 1);
+    await tester.tap(find.text('Tekrar dene'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 danışman'), findsOneWidget);
+  });
+
+  testWidgets('geri tuşu önce ana sayfaya döner', (tester) async {
+    await openHome(tester);
+    await tester.tap(find.text('Danışmanlar'));
+    await tester.pumpAndSettle();
+    expect(selectedTab(tester), 1);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(selectedTab(tester), 0);
+  });
+
+  testWidgets('600 dp ve üzerinde yan menü çıkar, sayfa korunur', (
+    tester,
+  ) async {
+    await openHome(tester);
+    await tester.tap(find.text('Danışmanlar'));
+    await tester.pumpAndSettle();
+    tester.view.physicalSize = const Size(900, 600);
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.text('Ofisinizde henüz danışman yok.'), findsOneWidget);
+    verify(() => harness.agents.active('o1', after: any(named: 'after')))
+        .called(1);
+  });
+}

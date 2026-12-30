@@ -155,6 +155,20 @@ service cloud.firestore {
           || samePerson(getAfter(agentPath(uid)).data, user);
       }
 
+      // The office owner removes an agent without open properties (BR-04). The
+      // card is closed in the same request.
+      function leavesOffice(user) {
+        return changesOnly(['role', 'officeId', 'updatedAt'])
+          && resource.data.role == 'agent'
+          && user.role == 'customer'
+          && user.officeId == null
+          && user.updatedAt == request.time
+          && can('agent.remove')
+          && ownsOffice(resource.data.officeId)
+          && get(agentPath(uid)).data.openPropertyCount == 0
+          && getAfter(agentPath(uid)).data.status == 'left';
+      }
+
       // AU-01: Each way to change the document is a separate rule, so one
       // request cannot combine two of them.
       allow update: if signedInAs(uid)
@@ -165,6 +179,7 @@ service cloud.firestore {
       allow update: if signedInAs(uid) && becomesAgent(request.resource.data);
       allow update: if signedInAs(uid)
         && becomesPropertyOwner(request.resource.data);
+      allow update: if leavesOffice(request.resource.data);
     }
 
     match /offices/{officeId} {
@@ -323,6 +338,16 @@ service cloud.firestore {
         && request.resource.data.officeName
           == getAfter(officePath(resource.data.officeId)).data.name
         && request.resource.data.updatedAt == request.time;
+
+      // The agent is removed; the user document changes with the card.
+      allow update: if can('agent.remove')
+        && ownsOffice(resource.data.officeId)
+        && resource.data.status == 'active'
+        && resource.data.openPropertyCount == 0
+        && changesOnly(['status', 'updatedAt'])
+        && request.resource.data.status == 'left'
+        && request.resource.data.updatedAt == request.time
+        && getAfter(userPath(uid)).data.role == 'customer';
     }
 
     // Agents get access together with the property module.

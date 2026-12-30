@@ -8,11 +8,13 @@ import 'core/theme/app_theme.dart';
 import 'providers/connectivity_provider.dart';
 import 'providers/email_verification_provider.dart';
 import 'providers/office_provider.dart';
+import 'providers/office_summary_provider.dart';
 import 'providers/open_deals_checker.dart';
 import 'providers/permission_provider.dart';
 import 'providers/received_invitations_provider.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
+import 'repositories/agent_repository.dart';
 import 'repositories/invitation_repository.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/location_repository.dart';
@@ -35,6 +37,7 @@ class AppDependencies {
     required this.locations,
     required this.offices,
     required this.invitations,
+    required this.agents,
     required this.cache,
   });
 
@@ -46,6 +49,7 @@ class AppDependencies {
   final LocationRepository locations;
   final OfficeRepository offices;
   final InvitationRepository invitations;
+  final AgentRepository agents;
   final LocalCacheRepository cache;
 }
 
@@ -88,6 +92,7 @@ class PortfoyCepApp extends StatelessWidget {
             Provider.value(value: dependencies.users),
             Provider.value(value: dependencies.locations),
             Provider.value(value: dependencies.invitations),
+            Provider.value(value: dependencies.agents),
             ChangeNotifierProvider(
               create: (_) => ConnectivityProvider(dependencies.connectivity),
             ),
@@ -126,6 +131,13 @@ class PortfoyCepApp extends StatelessWidget {
               ),
               update: (_, session, received) =>
                   received!..follow(session.state),
+            ),
+            ChangeNotifierProxyProvider<SessionProvider, OfficeSummaryProvider>(
+              create: (_) => OfficeSummaryProvider(
+                agents: dependencies.agents,
+                invitations: dependencies.invitations,
+              ),
+              update: (_, session, summary) => summary!..follow(session.state),
             ),
             ChangeNotifierProxyProvider<
               SessionProvider,

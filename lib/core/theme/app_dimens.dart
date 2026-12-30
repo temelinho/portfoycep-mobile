@@ -17,4 +17,7 @@ abstract final class AppSizes {
 
   /// Forms and details do not grow wider than this on large screens.
   static const contentMaxWidth = 600.0;
+
+  /// From this width on, the menu is beside the page instead of below it.
+  static const wideLayout = 600.0;
 }

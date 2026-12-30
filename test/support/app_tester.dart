@@ -10,10 +10,12 @@ import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/connectivity_provider.dart';
 import 'package:portfoycep/providers/email_verification_provider.dart';
 import 'package:portfoycep/providers/office_provider.dart';
+import 'package:portfoycep/providers/office_summary_provider.dart';
 import 'package:portfoycep/providers/open_deals_checker.dart';
 import 'package:portfoycep/providers/permission_provider.dart';
 import 'package:portfoycep/providers/received_invitations_provider.dart';
 import 'package:portfoycep/providers/session_provider.dart';
+import 'package:portfoycep/repositories/agent_repository.dart';
 import 'package:portfoycep/repositories/invitation_repository.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
@@ -52,6 +54,7 @@ Future<GoRouter> pumpRoutedApp(
         Provider<ImageService>.value(value: harness.images),
         Provider<LocationRepository>.value(value: harness.locations),
         Provider<InvitationRepository>.value(value: harness.invitations),
+        Provider<AgentRepository>.value(value: harness.agents),
         ChangeNotifierProvider.value(value: harness.session),
         ChangeNotifierProxyProvider<SessionProvider, PermissionProvider>(
           create: (_) => PermissionProvider(harness.roles),
@@ -77,6 +80,13 @@ Future<GoRouter> pumpRoutedApp(
             openDeals: const OpenDealsChecker(),
           ),
           update: (_, session, received) => received!..follow(session.state),
+        ),
+        ChangeNotifierProxyProvider<SessionProvider, OfficeSummaryProvider>(
+          create: (_) => OfficeSummaryProvider(
+            agents: harness.agents,
+            invitations: harness.invitations,
+          ),
+          update: (_, session, summary) => summary!..follow(session.state),
         ),
         ChangeNotifierProvider.value(value: harness.themes),
         ChangeNotifierProvider(
