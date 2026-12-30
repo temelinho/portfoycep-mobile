@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:portfoycep/core/router/app_router.dart';
 import 'package:portfoycep/core/router/app_routes.dart';
 import 'package:portfoycep/core/theme/app_theme.dart';
@@ -12,6 +13,7 @@ import 'package:portfoycep/providers/office_provider.dart';
 import 'package:portfoycep/providers/open_deals_checker.dart';
 import 'package:portfoycep/providers/permission_provider.dart';
 import 'package:portfoycep/providers/session_provider.dart';
+import 'package:portfoycep/repositories/invitation_repository.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
 import 'package:portfoycep/services/connectivity_service.dart';
@@ -29,6 +31,7 @@ Future<GoRouter> pumpRoutedApp(
   Size size = const Size(360, 640),
   ThemeData? theme,
 }) async {
+  await initializeDateFormatting('tr_TR');
   tester.view
     ..physicalSize = size
     ..devicePixelRatio = 1;
@@ -47,6 +50,7 @@ Future<GoRouter> pumpRoutedApp(
         Provider<ConnectivityService>.value(value: harness.connectivity),
         Provider<ImageService>.value(value: harness.images),
         Provider<LocationRepository>.value(value: harness.locations),
+        Provider<InvitationRepository>.value(value: harness.invitations),
         ChangeNotifierProvider.value(value: harness.session),
         ChangeNotifierProxyProvider<SessionProvider, PermissionProvider>(
           create: (_) => PermissionProvider(harness.roles),

@@ -101,6 +101,32 @@ void main() {
     expect(data['createdAt'], createdAt);
   });
 
+  test('K29: yeni ad yalnızca bekleyen davetlere yazılır', () async {
+    await seedUser('customer');
+    await found();
+    for (final (id, status) in [('i1', 'pending'), ('i2', 'accepted')]) {
+      await firestore.doc('invitations/$id').set({
+        'officeId': 'o1',
+        'officeName': 'Yılmaz Emlak',
+        'status': status,
+      });
+    }
+    await offices.update(
+      const Office(
+        id: 'o1',
+        name: 'Yeni Emlak',
+        phone: '04221234567',
+        address: 'İnönü Caddesi No: 1',
+        cityId: '44',
+        districtId: '44-battalgazi',
+        ownerId: 'u1',
+      ),
+    );
+    await pumpEventQueue();
+    expect((await dataOf('invitations/i1'))!['officeName'], 'Yeni Emlak');
+    expect((await dataOf('invitations/i2'))!['officeName'], 'Yılmaz Emlak');
+  });
+
   test('ofis yoksa veya bozuksa hata verir', () async {
     Matcher throwsKind(AppErrorKind kind) =>
         throwsA(isA<AppException>().having((e) => e.kind, 'kind', kind));

@@ -33,6 +33,7 @@ void main() {
         roles: harness.roles,
         locations: harness.locations,
         offices: harness.offices,
+        invitations: harness.invitations,
         cache: harness.cache,
       ),
     );

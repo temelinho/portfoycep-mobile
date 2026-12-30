@@ -9,6 +9,7 @@ import '../../support/session_harness.dart';
 const _pages = {
   AppRoutes.newOffice: {UserRole.customer},
   AppRoutes.office: {UserRole.officeOwner},
+  AppRoutes.invitations: {UserRole.officeOwner},
 };
 
 void main() {

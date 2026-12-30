@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../core/constants/collections.dart';
 import '../core/errors/app_exception.dart';
 import '../core/errors/error_mapper.dart';
+import '../models/invitation.dart';
 import '../models/office.dart';
 import '../models/user_role.dart';
 import 'guarded_transaction.dart';
@@ -52,10 +53,39 @@ class OfficeRepository {
       });
   });
 
-  Future<void> update(Office office) =>
-      _firestore.guardedTransaction((transaction) async {
-        transaction.update(_offices.doc(office.id), _details(office));
-      });
+  /// Waiting invitations show the name of the office, so a new name is
+  /// written there as well (K29).
+  Future<void> update(Office office) async {
+    final isRenamed = (await read(office.id)).name != office.name;
+    final invitations = isRenamed
+        ? await guard(
+            () => _firestore
+                .collection(Collections.invitations)
+                .where('officeId', isEqualTo: office.id)
+                .where('status', isEqualTo: InvitationStatus.pending.id)
+                .get(),
+          )
+        : null;
+
+    await _firestore.guardedTransaction((transaction) async {
+      final waiting = <DocumentReference>[];
+      for (final document in [...?invitations?.docs]) {
+        // Answered since the query? Then it does not change any more.
+        final current = await transaction.get(document.reference);
+        if (current.data()?['status'] == InvitationStatus.pending.id) {
+          waiting.add(document.reference);
+        }
+      }
+
+      transaction.update(_offices.doc(office.id), _details(office));
+      for (final invitation in waiting) {
+        transaction.update(invitation, {
+          'officeName': office.name,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+      }
+    });
+  }
 
   static Map<String, dynamic> _details(Office office) => {
     'name': office.name,

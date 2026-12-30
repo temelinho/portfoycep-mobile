@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/state/view_state.dart';
+import '../../models/app_user.dart';
 import '../../models/permission.dart';
 import '../../models/user_role.dart';
 import '../../providers/permission_provider.dart';
@@ -15,6 +16,7 @@ import '../../widgets/user_avatar.dart';
 import '../shared/email_verification_section.dart';
 import '../shared/signed_in_page.dart';
 import 'office_card.dart';
+import 'office_summary_section.dart';
 
 /// SCR-05.
 class HomeScreen extends StatefulWidget {
@@ -87,6 +89,13 @@ class _HomeScreenState extends State<HomeScreen> {
           gap,
         ],
         if (user.officeId != null) ...[const OfficeCard(), gap],
+        if (user case AppUser(
+          role: UserRole.officeOwner,
+          :final officeId?,
+        )) ...[
+          OfficeSummarySection(key: ValueKey(officeId), officeId: officeId),
+          gap,
+        ],
         if (permissions.can(Permission.officeCreate)) ...[
           Card(
             child: ListTile(

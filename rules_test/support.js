@@ -91,3 +91,28 @@ export const allowed = (name, request) =>
   test(`geçer: ${name}`, () => assertSucceeds(request()));
 export const denied = (name, request) =>
   test(`reddedilir: ${name}`, () => assertFails(request()));
+
+export const invitationOf = (changes = {}) => ({
+  officeId: 'o1',
+  officeName: 'Yılmaz Emlak',
+  email: 'musteri@example.com',
+  role: 'agent',
+  ownerId: null,
+  status: 'pending',
+  respondedBy: null,
+  respondedAt: null,
+  createdAt: now(),
+  updatedAt: now(),
+  ...changes,
+});
+
+export const ownerOf = (createdBy, changes = {}) => ({
+  officeId: 'o1',
+  createdBy,
+  fullName: 'Hasan Kaya',
+  phone: '05331234567',
+  userId: null,
+  createdAt: now(),
+  updatedAt: now(),
+  ...changes,
+});

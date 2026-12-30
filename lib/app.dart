@@ -12,6 +12,7 @@ import 'providers/open_deals_checker.dart';
 import 'providers/permission_provider.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
+import 'repositories/invitation_repository.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/location_repository.dart';
 import 'repositories/office_repository.dart';
@@ -32,6 +33,7 @@ class AppDependencies {
     required this.roles,
     required this.locations,
     required this.offices,
+    required this.invitations,
     required this.cache,
   });
 
@@ -42,6 +44,7 @@ class AppDependencies {
   final RoleRepository roles;
   final LocationRepository locations;
   final OfficeRepository offices;
+  final InvitationRepository invitations;
   final LocalCacheRepository cache;
 }
 
@@ -83,6 +86,7 @@ class PortfoyCepApp extends StatelessWidget {
             Provider.value(value: dependencies.images),
             Provider.value(value: dependencies.users),
             Provider.value(value: dependencies.locations),
+            Provider.value(value: dependencies.invitations),
             ChangeNotifierProvider(
               create: (_) => ConnectivityProvider(dependencies.connectivity),
             ),

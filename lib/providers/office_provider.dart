@@ -10,9 +10,10 @@ import '../repositories/office_repository.dart';
 import '../services/connectivity_service.dart';
 import 'open_deals_checker.dart';
 import 'session_state.dart';
+import 'single_operation.dart';
 
 /// The office of the signed-in owner or agent. Loading for other roles.
-class OfficeProvider extends ChangeNotifier {
+class OfficeProvider extends ChangeNotifier with SingleOperation {
   OfficeProvider({
     required this._connectivity,
     required this._locations,
@@ -26,8 +27,6 @@ class OfficeProvider extends ChangeNotifier {
   final OpenDealsChecker _openDeals;
 
   String? _officeId;
-  Future<void>? _saving;
-  bool _isDisposed = false;
 
   ViewState<Office> _state = const ViewLoading();
   ViewState<Office> get state => _state;
@@ -35,8 +34,6 @@ class OfficeProvider extends ChangeNotifier {
   /// Such as `Battalgazi, Malatya`. Null until it is read.
   String? _place;
   String? get place => _place;
-
-  bool get isBusy => _saving != null;
 
   String newId() => _offices.newId();
 
@@ -74,7 +71,7 @@ class OfficeProvider extends ChangeNotifier {
           .firstOrNull;
       if (office.id != _officeId) return;
       _place = [?district?.name, city.name].join(', ');
-      _notify();
+      notify();
     } on AppException {
       // The office is shown without its place.
     }
@@ -92,34 +89,13 @@ class OfficeProvider extends ChangeNotifier {
     await _readPlace(office);
   });
 
-  /// A second call while saving gets the running one (AR-09).
-  Future<void> _save(Future<void> Function() action) {
-    if (_saving case final running?) return running;
-    final saving =
-        Future(() async {
-          await _connectivity.ensureOnline();
-          await action();
-        }).whenComplete(() {
-          _saving = null;
-          _notify();
-        });
-    _saving = saving;
-    _notify();
-    return saving;
-  }
+  Future<void> _save(Future<void> Function() action) => runOnce(() async {
+    await _connectivity.ensureOnline();
+    await action();
+  });
 
   void _set(ViewState<Office> state) {
     _state = state;
-    _notify();
-  }
-
-  void _notify() {
-    if (!_isDisposed) notifyListeners();
-  }
-
-  @override
-  void dispose() {
-    _isDisposed = true;
-    super.dispose();
+    notify();
   }
 }

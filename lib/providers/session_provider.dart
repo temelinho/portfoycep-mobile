@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../core/errors/app_exception.dart';
+import '../models/app_user.dart';
 import '../models/auth_account.dart';
 import '../repositories/local_cache_repository.dart';
 import '../repositories/user_repository.dart';
@@ -56,6 +57,11 @@ class SessionProvider extends ChangeNotifier {
 
   SessionState _state = const SessionUnknown();
   SessionState get state => _state;
+
+  AppUser? get user => switch (_state) {
+    SessionSignedIn(:final user) => user,
+    _ => null,
+  };
 
   /// True while an operation runs. Buttons are disabled meanwhile (AR-09).
   bool get isBusy => _operation != null;

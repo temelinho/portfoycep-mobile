@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'firebase_options.dart';
 import 'providers/theme_provider.dart';
+import 'repositories/invitation_repository.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/location_repository.dart';
 import 'repositories/office_repository.dart';
@@ -53,6 +54,7 @@ Future<AppDependencies> _initialize() async {
     roles: RoleRepository(firestore),
     locations: LocationRepository(firestore),
     offices: OfficeRepository(firestore),
+    invitations: InvitationRepository(firestore),
     cache: LocalCacheRepository(firestore),
   );
 }

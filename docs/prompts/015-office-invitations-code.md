@@ -188,3 +188,13 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 - **Kural okuma sayısı (AU-12):** Ofis kurma 5 çağrı (`users`, `roles`, işlem sonrası `users`, ofisin varlığı, işlem sonrası ofis), ofis güncelleme 2.
 - **Test:** `dart analyze` uyarısız, 196 uygulama testinin hepsi geçti. Kural testleri yazıldı (TS-19, TS-20); GitHub'daki çalıştırma, Actions gecikmesi yüzünden bu kayıt yazılırken kuyruktaydı.
 - **Denenmeyen:** Gerçek hesapla ofis kurma.
+
+**Adım 3: Davet gönderme (2026-12-31)**
+
+- **Üretilen:** `Invitation` ve `Owner` modelleri, `InvitationRepository`, gönderilen davetler ekranı ve davet paneli, ofis sahibi ana sayfasında bekleyen davet sayısı, `invitations` ve `owners` kuralları, `invitations` dizini. Ofis adı değişince bekleyen davetler de güncelleniyor (K29).
+- **Ortak parçalar:** Sayfalı liste (`PagedList`, `PagedListView`, `ListPage`) ve tek işlem kuralı (`SingleOperation`) sonraki modüllerde de kullanılacak biçimde yazıldı.
+- **Eklenen:** Listelerde "Yenile" düğmesi var, çünkü Chrome'da fareyle aşağı çekilemiyor. Hesabına bağlanmış mal sahibi yeniden davet edilirse neden yazıyor.
+- **İncelemede bulunan:** Sayfa sorgusunda sıra AR-16'ya ters yazılmıştı, test yakaladı ve düzeltildi.
+- **Kural okuma sayısı (AU-12):** Mal sahibi daveti 4 çağrı, iptal 2, ofis adı değişikliği 3 (aynı belgeler önbellekten sayılır).
+- **Test:** `dart analyze` uyarısız, 221 uygulama testinin hepsi geçti. Kural testleri yazıldı (TS-20, TS-21, TS-25), GitHub kuyruğunda.
+- **Denenmeyen:** Gerçek hesapla davet gönderme.

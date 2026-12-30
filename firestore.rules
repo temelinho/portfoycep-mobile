@@ -14,6 +14,10 @@ service cloud.firestore {
       return /databases/$(database)/documents/offices/$(officeId);
     }
 
+    function ownerPath(ownerId) {
+      return /databases/$(database)/documents/owners/$(ownerId);
+    }
+
     // The user document before this request (AU-02).
     function me() {
       return get(userPath(request.auth.uid)).data;
@@ -129,6 +133,83 @@ service cloud.firestore {
         && changesOnly(['name', 'phone', 'address', 'cityId', 'districtId',
           'updatedAt'])
         && validOffice(request.resource.data);
+    }
+
+    match /invitations/{invitationId} {
+      function validInvitation(invitation) {
+        let fields = ['officeId', 'officeName', 'email', 'role', 'ownerId',
+          'status', 'respondedBy', 'respondedAt', 'createdAt', 'updatedAt'];
+        return invitation.keys().hasOnly(fields)
+          && invitation.keys().hasAll(fields)
+          && invitation.email is string
+          && invitation.email == invitation.email.lower()
+          && invitation.email.size() <= 254
+          && invitation.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]{2,}$')
+          && invitation.status == 'pending'
+          && invitation.respondedBy == null
+          && invitation.respondedAt == null
+          && invitation.createdAt == request.time
+          && invitation.updatedAt == request.time;
+      }
+
+      // The record may be created in the same request (K26).
+      function hasFreeOwner(invitation) {
+        let owner = getAfter(ownerPath(invitation.ownerId)).data;
+        return owner.officeId == invitation.officeId && owner.userId == null;
+      }
+
+      function validTarget(invitation) {
+        return (invitation.role == 'agent' && invitation.ownerId == null)
+          || (invitation.role == 'property_owner' && hasFreeOwner(invitation));
+      }
+
+      function managesPending(permission) {
+        return can(permission) && ownsOffice(resource.data.officeId)
+          && resource.data.status == 'pending'
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      allow get, list: if can('invitation.manage')
+        && ownsOffice(resource.data.officeId);
+      allow create: if can('invitation.manage')
+        && ownsOffice(request.resource.data.officeId)
+        && validInvitation(request.resource.data)
+        && request.resource.data.officeName
+          == get(officePath(request.resource.data.officeId)).data.name
+        && validTarget(request.resource.data);
+
+      // The office owner takes it back.
+      allow update: if managesPending('invitation.manage')
+        && changesOnly(['status', 'updatedAt'])
+        && request.resource.data.status == 'cancelled';
+
+      // The office has a new name (K29).
+      allow update: if managesPending('office.update')
+        && changesOnly(['officeName', 'updatedAt'])
+        && request.resource.data.officeName
+          == getAfter(officePath(resource.data.officeId)).data.name;
+    }
+
+    // Agents get access together with the property module.
+    match /owners/{ownerId} {
+      function validOwner(owner) {
+        let fields = ['officeId', 'createdBy', 'fullName', 'phone', 'userId',
+          'createdAt', 'updatedAt'];
+        return owner.keys().hasOnly(fields) && owner.keys().hasAll(fields)
+          && owner.createdBy == request.auth.uid
+          && validFullName(owner.fullName)
+          && validPersonPhone(owner.phone)
+          && owner.userId == null
+          && owner.createdAt == request.time
+          && owner.updatedAt == request.time;
+      }
+
+      allow get, list: if request.auth != null
+        && (resource.data.userId == request.auth.uid
+          || ownsOffice(resource.data.officeId));
+      allow create: if can('owner.manage')
+        && ownsOffice(request.resource.data.officeId)
+        && validOwner(request.resource.data);
     }
 
     // Reference data, written only by tool/seed (AU-05).

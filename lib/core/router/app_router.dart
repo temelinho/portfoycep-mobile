@@ -5,12 +5,14 @@ import 'package:provider/provider.dart';
 import '../../models/user_role.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/location_provider.dart';
+import '../../providers/sent_invitations_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
 import '../../screens/auth/forgot_password_screen.dart';
 import '../../screens/auth/login_screen.dart';
 import '../../screens/auth/register_screen.dart';
 import '../../screens/home/home_screen.dart';
+import '../../screens/invitation/sent_invitations_screen.dart';
 import '../../screens/office/office_form_screen.dart';
 import '../../screens/profile/profile_screen.dart';
 import '../../screens/settings/settings_screen.dart';
@@ -28,6 +30,7 @@ final _allowedRoles = {
   AppRoutes.settings: _everyRole,
   AppRoutes.newOffice: {UserRole.customer},
   AppRoutes.office: {UserRole.officeOwner},
+  AppRoutes.invitations: {UserRole.officeOwner},
 };
 
 GoRouter createRouter(
@@ -102,6 +105,17 @@ GoRouter createRouter(
             child: OfficeFormScreen(isNew: isNew),
           ),
         ),
+      GoRoute(
+        path: AppRoutes.invitations,
+        builder: (context, state) => ChangeNotifierProvider(
+          create: (context) => SentInvitationsProvider(
+            connectivity: context.read(),
+            invitations: context.read(),
+            officeId: context.read<SessionProvider>().user?.officeId ?? '',
+          ),
+          child: const SentInvitationsScreen(),
+        ),
+      ),
     ],
     errorBuilder: (context, state) => Scaffold(
       body: MessageView(

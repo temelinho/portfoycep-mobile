@@ -10,6 +10,8 @@ import 'package:portfoycep/models/permission.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/session_provider.dart';
 import 'package:portfoycep/providers/theme_provider.dart';
+import 'package:portfoycep/core/state/result_page.dart';
+import 'package:portfoycep/repositories/invitation_repository.dart';
 import 'package:portfoycep/repositories/local_cache_repository.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
 import 'package:portfoycep/repositories/office_repository.dart';
@@ -33,6 +35,8 @@ class MockRoleRepository extends Mock implements RoleRepository {}
 class MockLocationRepository extends Mock implements LocationRepository {}
 
 class MockOfficeRepository extends Mock implements OfficeRepository {}
+
+class MockInvitationRepository extends Mock implements InvitationRepository {}
 
 class MockImageService extends Mock implements ImageService {}
 
@@ -89,6 +93,16 @@ class SessionHarness {
     when(() => offices.read(any())).thenAnswer((_) async => yilmazEmlak);
     when(() => offices.found(any())).thenAnswer((_) async {});
     when(() => offices.update(any())).thenAnswer((_) async {});
+    when(invitations.newId).thenReturn('yeni');
+    when(invitations.newOwnerId).thenReturn('w1');
+    when(() => invitations.countPending(any())).thenAnswer((_) async => 0);
+    when(
+      () => invitations.sent(
+        any(),
+        isPending: any(named: 'isPending'),
+        after: any(named: 'after'),
+      ),
+    ).thenAnswer((_) async => const ResultPage([]));
     when(() => images.hasCamera).thenReturn(true);
     when(
       () => images.recoverLost(
@@ -138,6 +152,7 @@ class SessionHarness {
   final roles = MockRoleRepository();
   final locations = MockLocationRepository();
   final offices = MockOfficeRepository();
+  final invitations = MockInvitationRepository();
   final cache = MockLocalCacheRepository();
   final images = MockImageService();
   final settings = MockSettingsService();
