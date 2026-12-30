@@ -12,6 +12,12 @@ abstract final class Validators {
   static String? fullName(String? value) =>
       _length(value, 'Ad soyad', Limits.fullNameMin, Limits.fullNameMax);
 
+  static String? officeName(String? value) =>
+      _length(value, 'Ofis adı', Limits.officeNameMin, Limits.officeNameMax);
+
+  static String? officeAddress(String? value) =>
+      _length(value, 'Adres', Limits.officeAddressMin, Limits.officeAddressMax);
+
   static String? title(String? value) =>
       _length(value, 'Başlık', Limits.titleMin, Limits.titleMax);
 

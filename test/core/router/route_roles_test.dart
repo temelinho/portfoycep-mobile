@@ -1,0 +1,40 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:portfoycep/core/router/app_routes.dart';
+import 'package:portfoycep/models/user_role.dart';
+
+import '../../support/app_tester.dart';
+import '../../support/session_harness.dart';
+
+/// TS-35: pages of the office module and the roles that may open them.
+const _pages = {
+  AppRoutes.newOffice: {UserRole.customer},
+  AppRoutes.office: {UserRole.officeOwner},
+};
+
+void main() {
+  for (final MapEntry(key: path, value: roles) in _pages.entries) {
+    for (final role in UserRole.values) {
+      final opens = roles.contains(role);
+      testWidgets(
+        'TS-35: $path, ${role.label}: ${opens ? 'açılır' : 'açılmaz'}',
+        (tester) async {
+          final hasOffice =
+              role == UserRole.officeOwner || role == UserRole.agent;
+          final router = await pumpSignedIn(
+            tester,
+            SessionHarness(),
+            role: role,
+            officeId: hasOffice ? 'o1' : null,
+          );
+          router.go(path);
+          await tester.pumpAndSettle();
+          expect(router.state.uri.path, opens ? path : AppRoutes.home);
+          expect(
+            find.text('Bu sayfaya erişiminiz yok.'),
+            opens ? findsNothing : findsOneWidget,
+          );
+        },
+      );
+    }
+  }
+}

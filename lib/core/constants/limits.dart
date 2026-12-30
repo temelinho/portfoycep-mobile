@@ -2,6 +2,10 @@
 abstract final class Limits {
   static const fullNameMin = 3;
   static const fullNameMax = 60;
+  static const officeNameMin = 3;
+  static const officeNameMax = 60;
+  static const officeAddressMin = 10;
+  static const officeAddressMax = 200;
   static const passwordMin = 8;
   static const titleMin = 10;
   static const titleMax = 80;

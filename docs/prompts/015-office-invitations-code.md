@@ -179,3 +179,12 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 - **İncelemede bulunan:** Vikipedi listesindeki "Karadeniz Ereğli" resmî adıyla "Ereğli" yapıldı. Bilgisayardaki ilk test çalıştırması bir tip hatası yüzünden takıldı, hata düzeltildi.
 - **Test:** `dart analyze` uyarısız, 172 uygulama testinin hepsi geçti. Betiğin gerçek proje korumaları (anahtar yoksa ve emülatör açıkken durması) denendi.
 - **Denenmeyen:** Betiğin gerçek projede çalışması.
+
+**Adım 2: Ofis kurma ve düzenleme (2026-12-31)**
+
+- **Üretilen:** `Office` modeli, `OfficeRepository`, `OfficeProvider`, `LocationProvider`, `OpenDealsChecker`; ofis formu (`/office/new`, `/office`); ana sayfada ofis kartı ve "Ofis kur"; `offices` kuralı ve `users` içindeki ofis kurma geçişi.
+- **Eklenen:** Rol değiştiği için kapanan sayfadan ana sayfaya uyarısız dönülür. Ofis kurma yinelenirse ikinci ofis oluşmaz; kimlik form açılınca üretilir ve kullanıcı belgesi önce okunur.
+- **Prompttan ayrılan:** Ofis adı değişince davet ve kartların güncellenmesi (K29) bu koleksiyonların açıldığı 3. ve 4. adıma kaldı. Kuralların ve başlangıç verisinin gerçek projeye gönderilmesi bu adımdan önce değil, modülün kodu bitince sorulacak; o zamana kadar uygulama gerçek hesapla denenmez.
+- **Kural okuma sayısı (AU-12):** Ofis kurma 5 çağrı (`users`, `roles`, işlem sonrası `users`, ofisin varlığı, işlem sonrası ofis), ofis güncelleme 2.
+- **Test:** `dart analyze` uyarısız, 196 uygulama testinin hepsi geçti. Kural testleri yazıldı (TS-19, TS-20); GitHub'daki çalıştırma, Actions gecikmesi yüzünden bu kayıt yazılırken kuyruktaydı.
+- **Denenmeyen:** Gerçek hesapla ofis kurma.

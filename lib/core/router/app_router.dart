@@ -4,11 +4,14 @@ import 'package:provider/provider.dart';
 
 import '../../models/user_role.dart';
 import '../../providers/profile_provider.dart';
+import '../../providers/location_provider.dart';
 import '../../providers/session_provider.dart';
+import '../../providers/session_state.dart';
 import '../../screens/auth/forgot_password_screen.dart';
 import '../../screens/auth/login_screen.dart';
 import '../../screens/auth/register_screen.dart';
 import '../../screens/home/home_screen.dart';
+import '../../screens/office/office_form_screen.dart';
 import '../../screens/profile/profile_screen.dart';
 import '../../screens/settings/settings_screen.dart';
 import '../../screens/splash/session_splash_screen.dart';
@@ -23,20 +26,31 @@ final _allowedRoles = {
   AppRoutes.home: _everyRole,
   AppRoutes.profile: _everyRole,
   AppRoutes.settings: _everyRole,
+  AppRoutes.newOffice: {UserRole.customer},
+  AppRoutes.office: {UserRole.officeOwner},
 };
 
 GoRouter createRouter(
   SessionProvider session, {
   String initialLocation = AppRoutes.splash,
 }) {
+  UserRole? lastRole;
+
   return GoRouter(
     initialLocation: initialLocation,
     refreshListenable: session,
-    redirect: (context, state) => sessionRedirect(
-      session: session.state,
-      path: state.fullPath,
-      allowedRoles: _allowedRoles,
-    ),
+    redirect: (context, state) {
+      final current = session.state;
+      final role = current is SessionSignedIn ? current.user.role : null;
+      final hasRoleChanged = lastRole != null && role != lastRole;
+      lastRole = role;
+      return sessionRedirect(
+        session: current,
+        path: state.fullPath,
+        allowedRoles: _allowedRoles,
+        hasRoleChanged: hasRoleChanged,
+      );
+    },
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -77,6 +91,17 @@ GoRouter createRouter(
         path: AppRoutes.settings,
         builder: (context, state) => const SettingsScreen(),
       ),
+      for (final (path, isNew) in const [
+        (AppRoutes.newOffice, true),
+        (AppRoutes.office, false),
+      ])
+        GoRoute(
+          path: path,
+          builder: (context, state) => ChangeNotifierProvider(
+            create: (context) => LocationProvider(context.read()),
+            child: OfficeFormScreen(isNew: isNew),
+          ),
+        ),
     ],
     errorBuilder: (context, state) => Scaffold(
       body: MessageView(

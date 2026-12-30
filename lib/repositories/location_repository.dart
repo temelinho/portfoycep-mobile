@@ -22,6 +22,21 @@ class LocationRepository {
     return cities;
   }
 
+  /// Reads a single document when the list is not needed.
+  Future<City> city(String id) async {
+    final known = _cities?.where((city) => city.id == id).firstOrNull;
+    if (known != null) return known;
+    return guard(() async {
+      final snapshot = await _firestore
+          .collection(Collections.locations)
+          .doc(id)
+          .get();
+      final data = snapshot.data();
+      if (data == null) throw AppException(AppErrorKind.notFound);
+      return City.fromMap(id, data);
+    });
+  }
+
   Future<List<City>> _read() async {
     final snapshot = await _firestore.collection(Collections.locations).get();
     // Without a connection Firestore answers with an empty local cache.

@@ -4,4 +4,5 @@ abstract final class Collections {
   static const users = 'users';
   static const roles = 'roles';
   static const locations = 'locations';
+  static const offices = 'offices';
 }

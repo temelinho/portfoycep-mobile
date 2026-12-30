@@ -69,4 +69,18 @@ void main() {
     );
     expect(redirect(signedIn(UserRole.agent), '/reports'), isNull);
   });
+
+  test('rol değişince kapanan sayfadan uyarısız dönülür', () {
+    expect(
+      sessionRedirect(
+        session: SessionSignedIn(ayse, userOf(ayse)),
+        path: '/reports',
+        allowedRoles: const {
+          '/reports': {UserRole.agent},
+        },
+        hasRoleChanged: true,
+      ),
+      AppRoutes.home,
+    );
+  });
 }

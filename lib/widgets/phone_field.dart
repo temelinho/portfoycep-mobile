@@ -4,30 +4,42 @@ import 'package:flutter/services.dart';
 import '../core/utils/formatters.dart';
 import '../core/utils/validators.dart';
 
-/// Mobile phone of a person, shown as `0532 123 45 67`. Read the stored form
-/// with [Formatters.digitsOf].
+/// Phone number, shown as `0532 123 45 67`. Read the stored form with
+/// [Formatters.digitsOf].
 class PhoneField extends StatelessWidget {
+  /// Mobile phone of a person.
   const PhoneField({
     super.key,
     required this.controller,
     this.textInputAction = TextInputAction.next,
-  });
+  }) : _validator = Validators.personPhone,
+       _hint = '05';
+
+  /// Also accepts landlines.
+  const PhoneField.office({
+    super.key,
+    required this.controller,
+    this.textInputAction = TextInputAction.next,
+  }) : _validator = Validators.officePhone,
+       _hint = '0';
 
   final TextEditingController controller;
   final TextInputAction textInputAction;
+  final FormFieldValidator<String> _validator;
+  final String _hint;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
-      validator: Validators.personPhone,
+      validator: _validator,
       keyboardType: TextInputType.phone,
       inputFormatters: const [PhoneInputFormatter()],
       autofillHints: const [AutofillHints.telephoneNumber],
       textInputAction: textInputAction,
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
         labelText: 'Telefon',
-        hintText: '05',
+        hintText: _hint,
         errorMaxLines: 3,
       ),
     );

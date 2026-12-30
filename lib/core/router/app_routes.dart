@@ -8,6 +8,8 @@ abstract final class AppRoutes {
   static const home = '/home';
   static const profile = '/profile';
   static const settings = '/settings';
+  static const newOffice = '/office/new';
+  static const office = '/office';
 
   /// Added to [home] when somebody opens a page that their role may not see.
   static const accessDenied = 'erisim-yok';

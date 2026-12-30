@@ -8,6 +8,8 @@ import 'package:portfoycep/models/auth_account.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/connectivity_provider.dart';
 import 'package:portfoycep/providers/email_verification_provider.dart';
+import 'package:portfoycep/providers/office_provider.dart';
+import 'package:portfoycep/providers/open_deals_checker.dart';
 import 'package:portfoycep/providers/permission_provider.dart';
 import 'package:portfoycep/providers/session_provider.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
@@ -51,6 +53,15 @@ Future<GoRouter> pumpRoutedApp(
           update: (_, session, permissions) =>
               permissions!..follow(session.state),
         ),
+        ChangeNotifierProxyProvider<SessionProvider, OfficeProvider>(
+          create: (_) => OfficeProvider(
+            connectivity: harness.connectivity,
+            locations: harness.locations,
+            offices: harness.offices,
+            openDeals: const OpenDealsChecker(),
+          ),
+          update: (_, session, office) => office!..follow(session.state),
+        ),
         ChangeNotifierProvider.value(value: harness.themes),
         ChangeNotifierProvider(
           create: (_) => ConnectivityProvider(harness.connectivity),
@@ -83,11 +94,12 @@ Future<GoRouter> pumpSignedIn(
   SessionHarness harness, {
   AuthAccount account = ayse,
   UserRole role = UserRole.customer,
+  String? officeId,
 }) async {
   final router = await pumpRoutedApp(tester, harness);
   harness.accounts.add(account);
   await tester.pumpAndSettle();
-  harness.emit(UserFound(userOf(account, role: role)));
+  harness.emit(UserFound(userOf(account, role: role, officeId: officeId)));
   await tester.pumpAndSettle();
   return router;
 }

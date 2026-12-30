@@ -12,6 +12,7 @@ import 'firebase_options.dart';
 import 'providers/theme_provider.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/location_repository.dart';
+import 'repositories/office_repository.dart';
 import 'repositories/role_repository.dart';
 import 'repositories/user_repository.dart';
 import 'services/auth_service.dart';
@@ -51,6 +52,7 @@ Future<AppDependencies> _initialize() async {
     users: UserRepository(firestore),
     roles: RoleRepository(firestore),
     locations: LocationRepository(firestore),
+    offices: OfficeRepository(firestore),
     cache: LocalCacheRepository(firestore),
   );
 }

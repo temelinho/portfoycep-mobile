@@ -10,12 +10,15 @@ const _signedOutPaths = {
 
 /// Decides which page a session may open (AR-12). Returns null to stay on
 /// [path]. [allowedRoles] has the roles of each protected page.
+/// [hasRoleChanged] is true when the role changed while [path] was open: the
+/// page closes without a warning, because the user did nothing wrong.
 ///
 /// This only guides the user; Security Rules protect the data.
 String? sessionRedirect({
   required SessionState session,
   required String? path,
   required Map<String, Set<UserRole>> allowedRoles,
+  bool hasRoleChanged = false,
 }) {
   String? openOnly(String target) => path == target ? null : target;
 
@@ -32,6 +35,8 @@ String? sessionRedirect({
       }
       final roles = allowedRoles[path];
       if (roles == null || roles.contains(user.role)) return null;
-      return '${AppRoutes.home}?${AppRoutes.accessDenied}';
+      return hasRoleChanged
+          ? AppRoutes.home
+          : '${AppRoutes.home}?${AppRoutes.accessDenied}';
   }
 }

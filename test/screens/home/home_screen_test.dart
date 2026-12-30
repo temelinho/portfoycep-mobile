@@ -7,6 +7,7 @@ import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/widgets/offline_banner.dart';
 
 import '../../support/app_tester.dart';
+import '../../support/sample_data.dart';
 import '../../support/session_harness.dart';
 
 const _verified = AuthAccount(
@@ -107,6 +108,51 @@ void main() {
     await tester.pumpAndSettle();
     verify(harness.auth.refreshAccount).called(1);
     expect(find.byType(SnackBar), findsNothing);
+  });
+
+  group('ofis bölümü', () {
+    testWidgets('ofis okunamazsa yalnızca o bölüm hata gösterir', (
+      tester,
+    ) async {
+      when(() => harness.offices.read(any()))
+          .thenThrow(AppException(AppErrorKind.network));
+      await pumpSignedIn(
+        tester,
+        harness,
+        role: UserRole.officeOwner,
+        officeId: 'o1',
+      );
+      expect(find.text('İnternet bağlantısı kurulamadı.'), findsOneWidget);
+      expect(find.text('Ofis sahibi'), findsOneWidget);
+
+      when(() => harness.offices.read('o1'))
+          .thenAnswer((_) async => yilmazEmlak);
+      await tester.tap(find.text('Tekrar dene'));
+      await tester.pumpAndSettle();
+      expect(find.text('Yılmaz Emlak'), findsOneWidget);
+    });
+
+    testWidgets('danışman ofisini görür, düzenleyemez', (tester) async {
+      await pumpSignedIn(tester, harness, role: UserRole.agent, officeId: 'o1');
+      await tester.tap(find.text('Yılmaz Emlak'));
+      await tester.pumpAndSettle();
+      expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    });
+
+    testWidgets('K12: izinler okunamazsa düğme gizlenir, hata yazar', (
+      tester,
+    ) async {
+      when(() => harness.roles.permissionsOf(any()))
+          .thenThrow(AppException(AppErrorKind.network));
+      await pumpSignedIn(tester, harness, account: _verified);
+      expect(find.text('Ofis kur'), findsNothing);
+
+      when(() => harness.roles.permissionsOf(any()))
+          .thenAnswer((_) async => permissionsOf(UserRole.customer));
+      await tester.tap(find.text('Tekrar dene'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ofis kur'), findsOneWidget);
+    });
   });
 
   testWidgets('NFR-05: bağlantı kesilince uyarı çıkar, düğmeler kapanır', (

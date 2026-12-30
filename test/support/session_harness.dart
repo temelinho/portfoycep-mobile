@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:mocktail/mocktail.dart';
@@ -10,12 +12,15 @@ import 'package:portfoycep/providers/session_provider.dart';
 import 'package:portfoycep/providers/theme_provider.dart';
 import 'package:portfoycep/repositories/local_cache_repository.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
+import 'package:portfoycep/repositories/office_repository.dart';
 import 'package:portfoycep/repositories/role_repository.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
 import 'package:portfoycep/services/auth_service.dart';
 import 'package:portfoycep/services/connectivity_service.dart';
 import 'package:portfoycep/services/image_service.dart';
 import 'package:portfoycep/services/settings_service.dart';
+
+import 'sample_data.dart';
 
 class MockAuthService extends Mock implements AuthService {}
 
@@ -26,6 +31,8 @@ class MockUserRepository extends Mock implements UserRepository {}
 class MockRoleRepository extends Mock implements RoleRepository {}
 
 class MockLocationRepository extends Mock implements LocationRepository {}
+
+class MockOfficeRepository extends Mock implements OfficeRepository {}
 
 class MockImageService extends Mock implements ImageService {}
 
@@ -39,14 +46,26 @@ const ayse = AuthAccount(
   emailVerified: false,
 );
 
-AppUser userOf(AuthAccount account, {UserRole role = UserRole.customer}) =>
-    AppUser(
-      id: account.uid,
-      fullName: 'Ayşe Yılmaz',
-      email: account.email,
-      phone: '05321234567',
-      role: role,
-    );
+AppUser userOf(
+  AuthAccount account, {
+  UserRole role = UserRole.customer,
+  String? officeId,
+}) => AppUser(
+  id: account.uid,
+  fullName: 'Ayşe Yılmaz',
+  email: account.email,
+  phone: '05321234567',
+  role: role,
+  officeId: officeId,
+);
+
+/// The permissions that are written to the real project.
+Set<Permission> permissionsOf(UserRole role) {
+  final roles =
+      jsonDecode(File('tool/seed/roles.json').readAsStringSync()) as Map;
+  final ids = (roles[role.id] as Map)['permissions'] as List;
+  return ids.map(Permission.tryParse).nonNulls.toSet();
+}
 
 /// A [SessionProvider] whose backend is played by the test.
 class SessionHarness {
@@ -55,9 +74,21 @@ class SessionHarness {
     registerFallbackValue(userOf(ayse));
     registerFallbackValue(ThemeMode.system);
     registerFallbackValue(UserRole.customer);
-    // Tests that need another permission replace this.
-    when(() => roles.permissionsOf(any()))
-        .thenAnswer((_) async => Permission.values.toSet());
+    registerFallbackValue(yilmazEmlak);
+    when(() => roles.permissionsOf(any())).thenAnswer(
+      (call) async =>
+          permissionsOf(call.positionalArguments.single as UserRole),
+    );
+    when(locations.cities).thenAnswer((_) async => cities);
+    when(() => locations.city(any())).thenAnswer(
+      (call) async => cities.firstWhere(
+        (city) => city.id == call.positionalArguments.single,
+      ),
+    );
+    when(offices.newId).thenReturn(yilmazEmlak.id);
+    when(() => offices.read(any())).thenAnswer((_) async => yilmazEmlak);
+    when(() => offices.found(any())).thenAnswer((_) async {});
+    when(() => offices.update(any())).thenAnswer((_) async {});
     when(() => images.hasCamera).thenReturn(true);
     when(
       () => images.recoverLost(
@@ -106,6 +137,7 @@ class SessionHarness {
   final users = MockUserRepository();
   final roles = MockRoleRepository();
   final locations = MockLocationRepository();
+  final offices = MockOfficeRepository();
   final cache = MockLocalCacheRepository();
   final images = MockImageService();
   final settings = MockSettingsService();

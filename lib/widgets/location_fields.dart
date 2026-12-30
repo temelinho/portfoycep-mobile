@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+
+import '../core/theme/app_dimens.dart';
+import '../models/city.dart';
+
+/// City and district choice. Changing the city clears the district.
+class LocationFields extends StatelessWidget {
+  const LocationFields({
+    super.key,
+    required this.cities,
+    required this.cityId,
+    required this.districtId,
+    required this.onChanged,
+  });
+
+  final List<City> cities;
+  final String? cityId;
+  final String? districtId;
+  final void Function(String? cityId, String? districtId) onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final districts =
+        cities.where((city) => city.id == cityId).firstOrNull?.districts ??
+        const <District>[];
+
+    return Column(
+      children: [
+        DropdownButtonFormField<String>(
+          key: const ValueKey('city'),
+          initialValue: cityId,
+          isExpanded: true,
+          menuMaxHeight: _menuMaxHeight,
+          decoration: const InputDecoration(labelText: 'İl'),
+          items: [
+            for (final city in cities)
+              DropdownMenuItem(value: city.id, child: Text(city.name)),
+          ],
+          validator: (id) => id == null ? 'İl seçin.' : null,
+          onChanged: (id) {
+            if (id != cityId) onChanged(id, null);
+          },
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        DropdownButtonFormField<String>(
+          // A new field for each city, because it keeps its own value.
+          key: ValueKey('district-$cityId'),
+          initialValue: districtId,
+          isExpanded: true,
+          menuMaxHeight: _menuMaxHeight,
+          decoration: const InputDecoration(labelText: 'İlçe'),
+          disabledHint: const Text('Önce il seçin'),
+          items: [
+            for (final district in districts)
+              DropdownMenuItem(value: district.id, child: Text(district.name)),
+          ],
+          validator: (id) => id == null ? 'İlçe seçin.' : null,
+          onChanged: districts.isEmpty ? null : (id) => onChanged(cityId, id),
+        ),
+      ],
+    );
+  }
+
+  static const _menuMaxHeight = 400.0;
+}

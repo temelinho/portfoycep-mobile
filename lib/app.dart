@@ -7,11 +7,14 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/connectivity_provider.dart';
 import 'providers/email_verification_provider.dart';
+import 'providers/office_provider.dart';
+import 'providers/open_deals_checker.dart';
 import 'providers/permission_provider.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/location_repository.dart';
+import 'repositories/office_repository.dart';
 import 'repositories/role_repository.dart';
 import 'repositories/user_repository.dart';
 import 'screens/splash/startup_gate.dart';
@@ -28,6 +31,7 @@ class AppDependencies {
     required this.users,
     required this.roles,
     required this.locations,
+    required this.offices,
     required this.cache,
   });
 
@@ -37,6 +41,7 @@ class AppDependencies {
   final UserRepository users;
   final RoleRepository roles;
   final LocationRepository locations;
+  final OfficeRepository offices;
   final LocalCacheRepository cache;
 }
 
@@ -95,6 +100,15 @@ class PortfoyCepApp extends StatelessWidget {
               lazy: false,
               update: (_, session, permissions) =>
                   permissions!..follow(session.state),
+            ),
+            ChangeNotifierProxyProvider<SessionProvider, OfficeProvider>(
+              create: (_) => OfficeProvider(
+                connectivity: dependencies.connectivity,
+                locations: dependencies.locations,
+                offices: dependencies.offices,
+                openDeals: const OpenDealsChecker(),
+              ),
+              update: (_, session, office) => office!..follow(session.state),
             ),
             ChangeNotifierProxyProvider<
               SessionProvider,
