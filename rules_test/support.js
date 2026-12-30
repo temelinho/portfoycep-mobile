@@ -116,3 +116,17 @@ export const ownerOf = (createdBy, changes = {}) => ({
   updatedAt: now(),
   ...changes,
 });
+
+export const agentOf = (changes = {}) => ({
+  officeId: 'o1',
+  officeName: 'Yılmaz Emlak',
+  fullName: 'Ayşe Yılmaz',
+  phone: '05321234567',
+  avatar: null,
+  status: 'active',
+  openPropertyCount: 0,
+  joinedAt: now(),
+  createdAt: now(),
+  updatedAt: now(),
+  ...changes,
+});

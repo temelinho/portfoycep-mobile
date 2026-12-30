@@ -2,19 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
-import 'package:portfoycep/models/auth_account.dart';
+
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/widgets/offline_banner.dart';
 
 import '../../support/app_tester.dart';
 import '../../support/sample_data.dart';
 import '../../support/session_harness.dart';
-
-const _verified = AuthAccount(
-  uid: 'u1',
-  email: 'ayse@example.com',
-  emailVerified: true,
-);
 
 void main() {
   late SessionHarness harness;
@@ -26,14 +20,14 @@ void main() {
   });
 
   testWidgets('doğrulanmış kullanıcıda bant yoktur', (tester) async {
-    await pumpSignedIn(tester, harness, account: _verified);
+    await pumpSignedIn(tester, harness, account: verifiedAyse);
     expect(find.text('Merhaba, Ayşe'), findsOneWidget);
     expect(find.text('Müşteri'), findsOneWidget);
     expect(band, findsNothing);
   });
 
   testWidgets('bant yalnızca müşterinin ana sayfasındadır', (tester) async {
-    await pumpSignedIn(tester, harness, role: UserRole.agent);
+    await pumpSignedIn(tester, harness, role: UserRole.agent, officeId: 'o1');
     expect(find.text('Emlak danışmanı'), findsOneWidget);
     expect(band, findsNothing);
   });
@@ -52,8 +46,8 @@ void main() {
     );
 
     when(harness.auth.refreshAccount).thenAnswer((_) async {
-      harness.accounts.add(_verified);
-      return _verified;
+      harness.accounts.add(verifiedAyse);
+      return verifiedAyse;
     });
     await tester.tap(find.text('Doğruladım'));
     await tester.pumpAndSettle();
@@ -144,7 +138,7 @@ void main() {
     ) async {
       when(() => harness.roles.permissionsOf(any()))
           .thenThrow(AppException(AppErrorKind.network));
-      await pumpSignedIn(tester, harness, account: _verified);
+      await pumpSignedIn(tester, harness, account: verifiedAyse);
       expect(find.text('Ofis kur'), findsNothing);
 
       when(() => harness.roles.permissionsOf(any()))

@@ -198,3 +198,13 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 - **Kural okuma sayısı (AU-12):** Mal sahibi daveti 4 çağrı, iptal 2, ofis adı değişikliği 3 (aynı belgeler önbellekten sayılır).
 - **Test:** `dart analyze` uyarısız, 221 uygulama testinin hepsi geçti. Kural testleri yazıldı (TS-20, TS-21, TS-25), GitHub kuyruğunda.
 - **Denenmeyen:** Gerçek hesapla davet gönderme.
+
+**Adım 4: Gelen davetler ve roller (2026-12-31)**
+
+- **Üretilen:** `Agent` modeli, gelen davetler ekranı, ana sayfada davet bandı, danışman ve mal sahibi davetinin kabulü, ret, danışman kartı, profilin kartla birlikte güncellenmesi; `users` içindeki iki kabul geçişi, `agents` kuralları ve `owners` hesap bağlama kuralı. Ofis adı değişince danışman kartları da güncelleniyor (K29).
+- **Eklenen:** `agents` belgesine `joinedAt` alanı eklendi (`04` güncellendi): danışman ayrıntısı katılma tarihini gösteriyor, yeniden etkinleşen kartta ise `createdAt` ilk katılmayı gösterirdi. "Gelen davetler" ve "Ofis bilgileri" `05`'teki ekran akışına uygun olarak profilden de açılıyor.
+- **Prompttan ayrılan:** `agent_repository.dart` ve ana sayfadaki danışman sayısı, ilk kullanıldıkları 5. adıma kaldı. Ana sayfa bölümleri ayrı bileşenlerde, hangi rolde hangisinin göründüğü `home_screen.dart` içinde tek bir `switch` ifadesinde.
+- **İncelemede bulunan:** Eski bir ana sayfa testinde ofisi olmayan danışman vardı; kuralların izin vermediği bu test verisine ofis eklendi, beklenen sonuç değişmedi.
+- **Kural okuma sayısı (AU-12):** Danışman kabulü 6, mal sahibi kabulü 6 çağrı.
+- **Test:** `dart analyze` uyarısız, 241 uygulama testinin hepsi geçti. Kural testleri yazıldı (TS-20, TS-22 – TS-25, TS-27, TS-28), GitHub kuyruğunda.
+- **Denenmeyen:** Gerçek hesapla davet kabulü; bunun için doğrulanmış e-posta gerekiyor.

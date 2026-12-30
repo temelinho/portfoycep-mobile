@@ -50,6 +50,12 @@ const ayse = AuthAccount(
   emailVerified: false,
 );
 
+const verifiedAyse = AuthAccount(
+  uid: 'u1',
+  email: 'ayse@example.com',
+  emailVerified: true,
+);
+
 AppUser userOf(
   AuthAccount account, {
   UserRole role = UserRole.customer,
@@ -93,6 +99,8 @@ class SessionHarness {
     when(() => offices.read(any())).thenAnswer((_) async => yilmazEmlak);
     when(() => offices.found(any())).thenAnswer((_) async {});
     when(() => offices.update(any())).thenAnswer((_) async {});
+    registerFallbackValue(invitationOf('i1'));
+    when(() => invitations.received(any())).thenAnswer((_) async => []);
     when(invitations.newId).thenReturn('yeni');
     when(invitations.newOwnerId).thenReturn('w1');
     when(() => invitations.countPending(any())).thenAnswer((_) async => 0);

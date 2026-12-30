@@ -12,6 +12,7 @@ import '../../screens/auth/forgot_password_screen.dart';
 import '../../screens/auth/login_screen.dart';
 import '../../screens/auth/register_screen.dart';
 import '../../screens/home/home_screen.dart';
+import '../../screens/invitation/my_invitations_screen.dart';
 import '../../screens/invitation/sent_invitations_screen.dart';
 import '../../screens/office/office_form_screen.dart';
 import '../../screens/profile/profile_screen.dart';
@@ -31,6 +32,7 @@ final _allowedRoles = {
   AppRoutes.newOffice: {UserRole.customer},
   AppRoutes.office: {UserRole.officeOwner},
   AppRoutes.invitations: {UserRole.officeOwner},
+  AppRoutes.myInvitations: {UserRole.customer, UserRole.propertyOwner},
 };
 
 GoRouter createRouter(
@@ -115,6 +117,10 @@ GoRouter createRouter(
           ),
           child: const SentInvitationsScreen(),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.myInvitations,
+        builder: (context, state) => const MyInvitationsScreen(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

@@ -101,11 +101,18 @@ void main() {
     expect(data['createdAt'], createdAt);
   });
 
-  test('K29: yeni ad yalnızca bekleyen davetlere yazılır', () async {
+  test('K29: yeni ad bekleyen davetlere ve etkin kartlara yazılır', () async {
     await seedUser('customer');
     await found();
     for (final (id, status) in [('i1', 'pending'), ('i2', 'accepted')]) {
       await firestore.doc('invitations/$id').set({
+        'officeId': 'o1',
+        'officeName': 'Yılmaz Emlak',
+        'status': status,
+      });
+    }
+    for (final (id, status) in [('a1', 'active'), ('a2', 'left')]) {
+      await firestore.doc('agents/$id').set({
         'officeId': 'o1',
         'officeName': 'Yılmaz Emlak',
         'status': status,
@@ -125,6 +132,8 @@ void main() {
     await pumpEventQueue();
     expect((await dataOf('invitations/i1'))!['officeName'], 'Yeni Emlak');
     expect((await dataOf('invitations/i2'))!['officeName'], 'Yılmaz Emlak');
+    expect((await dataOf('agents/a1'))!['officeName'], 'Yeni Emlak');
+    expect((await dataOf('agents/a2'))!['officeName'], 'Yılmaz Emlak');
   });
 
   test('ofis yoksa veya bozuksa hata verir', () async {

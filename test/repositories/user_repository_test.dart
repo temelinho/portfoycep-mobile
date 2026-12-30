@@ -94,6 +94,20 @@ void main() {
     }
   });
 
+  test('TS-28: danışmanın profiliyle kartı da değişir', () async {
+    await create();
+    await firestore.doc('users/u1').update({'role': 'agent'});
+    await firestore.doc('agents/u1').set({'fullName': 'Ayşe', 'phone': '0'});
+    final found = await repository.watch('u1').first as UserFound;
+    await repository.updateProfile(found.user.copyWith(phone: '05551112233'));
+    await pumpEventQueue();
+
+    final card = (await firestore.doc('agents/u1').get()).data()!;
+    expect((await document())['phone'], '05551112233');
+    expect(card['phone'], '05551112233');
+    expect(card['fullName'], 'Ayşe Yılmaz');
+  });
+
   test('belge canlı izlenir (AR-13)', () async {
     await create();
     final roles = repository

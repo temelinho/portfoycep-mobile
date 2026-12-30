@@ -6,6 +6,7 @@ import '../core/errors/error_mapper.dart';
 import '../models/app_user.dart';
 import '../models/auth_account.dart';
 import '../models/user_role.dart';
+import 'guarded_transaction.dart';
 
 /// What is known about a user document.
 @immutable
@@ -43,8 +44,6 @@ class UserNotCached extends UserDocument {
 class UserRepository {
   UserRepository(this._firestore);
 
-  static const _writeTimeout = Duration(seconds: 15);
-
   final FirebaseFirestore _firestore;
 
   /// Follows the document in real time (AR-13).
@@ -81,39 +80,44 @@ class UserRepository {
     required AuthAccount account,
     required String fullName,
     required String phone,
-  }) => guard(
-    () => _firestore.runTransaction((transaction) async {
-      final document = _document(account.uid);
-      if ((await transaction.get(document)).exists) return;
+  }) => _firestore.guardedTransaction((transaction) async {
+    final document = _document(account.uid);
+    if ((await transaction.get(document)).exists) return;
 
-      transaction.set(document, {
-        'fullName': fullName,
-        'email': account.email.toLowerCase(),
-        'phone': phone,
-        'role': UserRole.customer.id,
-        'officeId': null,
-        'invitationId': null,
-        'ownerIds': <String>[],
-        'avatar': null,
-        'consentAt': FieldValue.serverTimestamp(),
-        'createdAt': FieldValue.serverTimestamp(),
-        'updatedAt': FieldValue.serverTimestamp(),
-      });
-    }, timeout: _writeTimeout),
-  );
+    transaction.set(document, {
+      'fullName': fullName,
+      'email': account.email.toLowerCase(),
+      'phone': phone,
+      'role': UserRole.customer.id,
+      'officeId': null,
+      'invitationId': null,
+      'ownerIds': <String>[],
+      'avatar': null,
+      'consentAt': FieldValue.serverTimestamp(),
+      'createdAt': FieldValue.serverTimestamp(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  });
 
-  /// Saves the fields that users may change themselves (AU-01).
-  Future<void> updateProfile(AppUser user) => guard(
-    () => _firestore.runTransaction((transaction) async {
-      final avatar = user.avatar;
-      transaction.update(_document(user.id), {
-        'fullName': user.fullName,
-        'phone': user.phone,
-        'avatar': avatar == null ? null : Blob(avatar),
-        'updatedAt': FieldValue.serverTimestamp(),
+  /// Saves the fields that users may change themselves (AU-01). The public
+  /// card of an agent changes with them.
+  Future<void> updateProfile(AppUser user) =>
+      _firestore.guardedTransaction((transaction) async {
+        final avatar = user.avatar;
+        final changes = {
+          'fullName': user.fullName,
+          'phone': user.phone,
+          'avatar': avatar == null ? null : Blob(avatar),
+          'updatedAt': FieldValue.serverTimestamp(),
+        };
+        transaction.update(_document(user.id), changes);
+        if (user.role == UserRole.agent) {
+          transaction.update(
+            _firestore.collection(Collections.agents).doc(user.id),
+            changes,
+          );
+        }
       });
-    }, timeout: _writeTimeout),
-  );
 
   DocumentReference<Map<String, dynamic>> _document(String uid) =>
       _firestore.collection(Collections.users).doc(uid);

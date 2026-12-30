@@ -5,16 +5,18 @@ import 'package:provider/provider.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/state/view_state.dart';
-import '../../models/app_user.dart';
 import '../../models/permission.dart';
 import '../../models/user_role.dart';
 import '../../providers/permission_provider.dart';
+import '../../providers/received_invitations_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
 import '../../widgets/error_card.dart';
 import '../../widgets/user_avatar.dart';
 import '../shared/email_verification_section.dart';
 import '../shared/signed_in_page.dart';
+import 'found_office_card.dart';
+import 'invitation_band.dart';
 import 'office_card.dart';
 import 'office_summary_section.dart';
 
@@ -63,7 +65,26 @@ class _HomeScreenState extends State<HomeScreen> {
     if (state is! SessionSignedIn) return const Scaffold();
     final SessionSignedIn(:account, :user) = state;
     final permissions = context.watch<PermissionProvider>();
-    const gap = SizedBox(height: AppSpacing.lg);
+    final invitations = context.watch<ReceivedInvitationsProvider>().count;
+
+    // Only finished modules have a section here (K25).
+    final sections = switch (user.role) {
+      UserRole.customer => [
+        // Invitations need a verified address.
+        if (!account.emailVerified) EmailVerificationSection(account: account),
+        if (invitations > 0) InvitationBand(count: invitations),
+        if (permissions.can(Permission.officeCreate)) const FoundOfficeCard(),
+      ],
+      UserRole.propertyOwner => [
+        if (invitations > 0) InvitationBand(count: invitations),
+      ],
+      UserRole.agent => const [OfficeCard()],
+      UserRole.officeOwner => [
+        const OfficeCard(),
+        if (user.officeId case final officeId?)
+          OfficeSummarySection(key: ValueKey(officeId), officeId: officeId),
+      ],
+    };
 
     return SignedInPage(
       title: 'Merhaba, ${user.fullName.split(' ').first}',
@@ -79,37 +100,11 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ],
       children: [
-        if (permissions.state case ViewError(:final error)) ...[
-          ErrorCard(message: error.message, onRetry: permissions.retry),
-          gap,
-        ],
-        // Only customers can accept invitations, which need a verified address.
-        if (user.role == UserRole.customer && !account.emailVerified) ...[
-          EmailVerificationSection(account: account),
-          gap,
-        ],
-        if (user.officeId != null) ...[const OfficeCard(), gap],
-        if (user case AppUser(
-          role: UserRole.officeOwner,
-          :final officeId?,
-        )) ...[
-          OfficeSummarySection(key: ValueKey(officeId), officeId: officeId),
-          gap,
-        ],
-        if (permissions.can(Permission.officeCreate)) ...[
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.add_business_outlined),
-              title: const Text('Ofis kur'),
-              subtitle: const Text(
-                'Emlak ofisiniz varsa danışmanlarınızla birlikte yönetin.',
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push(AppRoutes.newOffice),
-            ),
-          ),
-          gap,
-        ],
+        for (final section in [
+          if (permissions.state case ViewError(:final error))
+            ErrorCard(message: error.message, onRetry: permissions.retry),
+          ...sections,
+        ]) ...[section, const SizedBox(height: AppSpacing.lg)],
         Card(
           child: ListTile(
             leading: UserAvatar(fullName: user.fullName, image: user.avatar),

@@ -12,6 +12,7 @@ import 'package:portfoycep/providers/email_verification_provider.dart';
 import 'package:portfoycep/providers/office_provider.dart';
 import 'package:portfoycep/providers/open_deals_checker.dart';
 import 'package:portfoycep/providers/permission_provider.dart';
+import 'package:portfoycep/providers/received_invitations_provider.dart';
 import 'package:portfoycep/providers/session_provider.dart';
 import 'package:portfoycep/repositories/invitation_repository.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
@@ -65,6 +66,17 @@ Future<GoRouter> pumpRoutedApp(
             openDeals: const OpenDealsChecker(),
           ),
           update: (_, session, office) => office!..follow(session.state),
+        ),
+        ChangeNotifierProxyProvider<
+          SessionProvider,
+          ReceivedInvitationsProvider
+        >(
+          create: (_) => ReceivedInvitationsProvider(
+            connectivity: harness.connectivity,
+            invitations: harness.invitations,
+            openDeals: const OpenDealsChecker(),
+          ),
+          update: (_, session, received) => received!..follow(session.state),
         ),
         ChangeNotifierProvider.value(value: harness.themes),
         ChangeNotifierProvider(

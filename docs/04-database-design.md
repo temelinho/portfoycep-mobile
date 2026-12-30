@@ -140,6 +140,7 @@ Uygulama menüleri ve Security Rules izinleri aynı belgeden okur. İstemciden y
 | `avatar` | bytes? | En fazla 20 KB |
 | `status` | string | `active`, `left`; ayrılan danışmanın kartı geçmiş kayıtlar için kalır |
 | `openPropertyCount` | int | Taslak, yayında ve pasif ilan sayısı (BR-04) |
+| `joinedAt` | timestamp | Şu anki ofise katılma zamanı; kart yeniden etkinleşince yenilenir (K27) |
 
 ### owners
 

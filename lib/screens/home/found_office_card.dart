@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/router/app_routes.dart';
+
+class FoundOfficeCard extends StatelessWidget {
+  const FoundOfficeCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        leading: const Icon(Icons.add_business_outlined),
+        title: const Text('Ofis kur'),
+        subtitle: const Text(
+          'Emlak ofisiniz varsa danışmanlarınızla birlikte yönetin.',
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push(AppRoutes.newOffice),
+      ),
+    );
+  }
+}

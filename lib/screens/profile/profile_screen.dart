@@ -10,6 +10,7 @@ import '../../core/router/app_routes.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/app_user.dart';
+import '../../models/user_role.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/session_provider.dart';
@@ -176,7 +177,50 @@ class _ProfileFormState extends State<_ProfileForm> with FormSubmitter {
         ReadOnlyField(label: 'E-posta', value: account.email),
         gap,
         ReadOnlyField(label: 'Rol', value: _user.role.label),
+        ...switch (_user.role) {
+          UserRole.customer || UserRole.propertyOwner => [
+            gap,
+            _PageLink(
+              icon: Icons.mail_outline,
+              label: 'Gelen davetler',
+              onTap: () => context.push(AppRoutes.myInvitations),
+            ),
+          ],
+          UserRole.officeOwner => [
+            gap,
+            _PageLink(
+              icon: Icons.storefront_outlined,
+              label: 'Ofis bilgileri',
+              onTap: () => context.push(AppRoutes.office),
+            ),
+          ],
+          UserRole.agent => const <Widget>[],
+        },
       ],
+    );
+  }
+}
+
+class _PageLink extends StatelessWidget {
+  const _PageLink({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        leading: Icon(icon),
+        title: Text(label),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: onTap,
+      ),
     );
   }
 }

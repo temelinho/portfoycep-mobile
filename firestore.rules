@@ -18,6 +18,26 @@ service cloud.firestore {
       return /databases/$(database)/documents/owners/$(ownerId);
     }
 
+    function invitationPath(invitationId) {
+      return /databases/$(database)/documents/invitations/$(invitationId);
+    }
+
+    function agentPath(uid) {
+      return /databases/$(database)/documents/agents/$(uid);
+    }
+
+    // The public card of an agent shows the same person as the user document.
+    function samePerson(a, b) {
+      return a.fullName == b.fullName && a.phone == b.phone
+        && a.avatar == b.avatar;
+    }
+
+    // BR-03: The address in the session, once it is verified.
+    function hasVerifiedEmail(email) {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == email;
+    }
+
     // The user document before this request (AU-02).
     function me() {
       return get(userPath(request.auth.uid)).data;
@@ -95,12 +115,56 @@ service cloud.firestore {
       allow get: if signedInAs(uid);
       allow create: if signedInAs(uid) && validNewUser(request.resource.data);
 
+      // The invitation is waiting and this request closes it.
+      function acceptsInvitation(user) {
+        let invitation = get(invitationPath(user.invitationId)).data;
+        return hasVerifiedEmail(invitation.email)
+          && invitation.status == 'pending'
+          && invitation.role == user.role
+          && getAfter(invitationPath(user.invitationId)).data.status
+            == 'accepted'
+          && user.updatedAt == request.time;
+      }
+
+      // A customer joins the office of the invitation, together with a card.
+      function becomesAgent(user) {
+        let card = getAfter(agentPath(uid)).data;
+        return changesOnly(['role', 'officeId', 'invitationId', 'updatedAt'])
+          && resource.data.role == 'customer'
+          && user.role == 'agent'
+          && acceptsInvitation(user)
+          && user.officeId == get(invitationPath(user.invitationId)).data.officeId
+          && card.officeId == user.officeId
+          && card.status == 'active';
+      }
+
+      // Exactly the record of the invitation is added to the list (BR-02).
+      function becomesPropertyOwner(user) {
+        let ownerId = get(invitationPath(user.invitationId)).data.ownerId;
+        return changesOnly(['role', 'ownerIds', 'invitationId', 'updatedAt'])
+          && resource.data.role in ['customer', 'property_owner']
+          && user.role == 'property_owner'
+          && acceptsInvitation(user)
+          && user.ownerIds == resource.data.ownerIds.concat([ownerId])
+          && getAfter(ownerPath(ownerId)).data.userId == uid;
+      }
+
+      // The card of an agent changes in the same request.
+      function keepsCard(user) {
+        return resource.data.role != 'agent'
+          || samePerson(getAfter(agentPath(uid)).data, user);
+      }
+
       // AU-01: Each way to change the document is a separate rule, so one
       // request cannot combine two of them.
       allow update: if signedInAs(uid)
         && changesOnly(['fullName', 'phone', 'avatar', 'updatedAt'])
-        && validProfile(request.resource.data);
+        && validProfile(request.resource.data)
+        && keepsCard(request.resource.data);
       allow update: if signedInAs(uid) && foundsOffice(request.resource.data);
+      allow update: if signedInAs(uid) && becomesAgent(request.resource.data);
+      allow update: if signedInAs(uid)
+        && becomesPropertyOwner(request.resource.data);
     }
 
     match /offices/{officeId} {
@@ -169,6 +233,22 @@ service cloud.firestore {
           && request.resource.data.updatedAt == request.time;
       }
 
+      // The user document that accepts the invitation is checked by its own
+      // rule, which needs this change as well.
+      function answers(invitation) {
+        return hasVerifiedEmail(resource.data.email)
+          && resource.data.status == 'pending'
+          && changesOnly(['status', 'respondedBy', 'respondedAt', 'updatedAt'])
+          && invitation.respondedBy == request.auth.uid
+          && invitation.respondedAt == request.time
+          && invitation.updatedAt == request.time
+          && (invitation.status == 'rejected'
+            || (invitation.status == 'accepted'
+              && getAfter(userPath(request.auth.uid)).data.invitationId
+                == invitationId));
+      }
+
+      allow get, list: if hasVerifiedEmail(resource.data.email);
       allow get, list: if can('invitation.manage')
         && ownsOffice(resource.data.officeId);
       allow create: if can('invitation.manage')
@@ -177,6 +257,9 @@ service cloud.firestore {
         && request.resource.data.officeName
           == get(officePath(request.resource.data.officeId)).data.name
         && validTarget(request.resource.data);
+
+      // The invited person accepts or rejects it.
+      allow update: if answers(request.resource.data);
 
       // The office owner takes it back.
       allow update: if managesPending('invitation.manage')
@@ -188,6 +271,58 @@ service cloud.firestore {
         && changesOnly(['officeName', 'updatedAt'])
         && request.resource.data.officeName
           == getAfter(officePath(resource.data.officeId)).data.name;
+    }
+
+    match /agents/{uid} {
+      // The agent accepts an invitation in the same request; the rule of the
+      // user document checks it.
+      function joins(card) {
+        let user = getAfter(userPath(uid)).data;
+        return signedInAs(uid)
+          && me().role == 'customer'
+          && user.role == 'agent'
+          && card.officeId == user.officeId
+          && card.officeName
+            == get(invitationPath(user.invitationId)).data.officeName
+          && samePerson(card, user)
+          && card.status == 'active'
+          && card.openPropertyCount == 0
+          && card.joinedAt == request.time
+          && card.updatedAt == request.time;
+      }
+
+      function hasExactFields(card) {
+        let fields = ['officeId', 'officeName', 'fullName', 'phone', 'avatar',
+          'status', 'openPropertyCount', 'joinedAt', 'createdAt', 'updatedAt'];
+        return card.keys().hasOnly(fields) && card.keys().hasAll(fields);
+      }
+
+      allow read: if request.auth != null;
+      allow create: if hasExactFields(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && joins(request.resource.data);
+
+      // An agent who was removed joins an office again (K27).
+      allow update: if resource.data.status == 'left'
+        && changesOnly(['officeId', 'officeName', 'fullName', 'phone',
+          'avatar', 'status', 'openPropertyCount', 'joinedAt', 'updatedAt'])
+        && joins(request.resource.data);
+
+      // The agent changes their profile.
+      allow update: if signedInAs(uid)
+        && resource.data.status == 'active'
+        && changesOnly(['fullName', 'phone', 'avatar', 'updatedAt'])
+        && samePerson(request.resource.data, getAfter(userPath(uid)).data)
+        && request.resource.data.updatedAt == request.time;
+
+      // The office has a new name (K29).
+      allow update: if can('office.update')
+        && ownsOffice(resource.data.officeId)
+        && resource.data.status == 'active'
+        && changesOnly(['officeName', 'updatedAt'])
+        && request.resource.data.officeName
+          == getAfter(officePath(resource.data.officeId)).data.name
+        && request.resource.data.updatedAt == request.time;
     }
 
     // Agents get access together with the property module.
@@ -210,6 +345,16 @@ service cloud.firestore {
       allow create: if can('owner.manage')
         && ownsOffice(request.resource.data.officeId)
         && validOwner(request.resource.data);
+
+      // The invited person links their account. The rule of the user document
+      // checks that the invitation names this record.
+      allow update: if request.auth != null
+        && resource.data.userId == null
+        && changesOnly(['userId', 'updatedAt'])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.updatedAt == request.time
+        && !(ownerId in me().ownerIds)
+        && ownerId in getAfter(userPath(request.auth.uid)).data.ownerIds;
     }
 
     // Reference data, written only by tool/seed (AU-05).

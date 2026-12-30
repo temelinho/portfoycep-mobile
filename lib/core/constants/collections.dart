@@ -7,4 +7,5 @@ abstract final class Collections {
   static const offices = 'offices';
   static const invitations = 'invitations';
   static const owners = 'owners';
+  static const agents = 'agents';
 }

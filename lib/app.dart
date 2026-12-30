@@ -10,6 +10,7 @@ import 'providers/email_verification_provider.dart';
 import 'providers/office_provider.dart';
 import 'providers/open_deals_checker.dart';
 import 'providers/permission_provider.dart';
+import 'providers/received_invitations_provider.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
 import 'repositories/invitation_repository.dart';
@@ -113,6 +114,18 @@ class PortfoyCepApp extends StatelessWidget {
                 openDeals: const OpenDealsChecker(),
               ),
               update: (_, session, office) => office!..follow(session.state),
+            ),
+            ChangeNotifierProxyProvider<
+              SessionProvider,
+              ReceivedInvitationsProvider
+            >(
+              create: (_) => ReceivedInvitationsProvider(
+                connectivity: dependencies.connectivity,
+                invitations: dependencies.invitations,
+                openDeals: const OpenDealsChecker(),
+              ),
+              update: (_, session, received) =>
+                  received!..follow(session.state),
             ),
             ChangeNotifierProxyProvider<
               SessionProvider,
