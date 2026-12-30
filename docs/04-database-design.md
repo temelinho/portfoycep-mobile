@@ -297,7 +297,7 @@ Mal sahibi bildirimi `owners` kimliğine yazılır, çünkü teklif veren müşt
 | `propertyTitle`, `listPrice` | `properties` | Güncellenmez; işlemin yapıldığı andaki değerdir |
 | `cityName`, `districtName` | `locations` | Sabit veri |
 | `agents.fullName`, `phone`, `avatar` | `users` | Profil güncellenince aynı toplu yazmada |
-| `agents.officeName` | `offices` | Ofis adı değişince ofis sahibi danışman kartlarını günceller |
+| `agents.officeName`, bekleyen `invitations.officeName` | `offices` | Ofis adı değişince ofis sahibi, etkin danışman kartlarını ve bekleyen davetleri aynı toplu yazmada günceller (K29) |
 | `ownerName`, `ownerPhone` | `owners` | Mal sahibi kaydı düzenlenince açık ilanlarında |
 | `customerName`, `customerPhone` | `users` | Güncellenmez; randevu veya teklif anındaki değerdir |
 
@@ -307,9 +307,12 @@ Mal sahibi bildirimi `owners` kimliğine yazılır, çünkü teklif veren müşt
 |---|---|
 | Kayıt | `users` |
 | Ofis kurma | `offices`, `users` (rol, ofis) |
-| Danışman daveti kabulü | `invitations`, `users`, `agents` |
+| Ofis adı değişikliği | `offices`, etkin `agents`, bekleyen `invitations` |
+| Mal sahibi daveti | `owners` (ilk davette), `invitations` (K26) |
+| Danışman daveti kabulü | `invitations`, `users`, `agents` (oluşturma; eski kart varsa yeniden etkinleştirme, K27) |
 | Mal sahibi daveti kabulü | `invitations`, `users` (`ownerIds`), `owners` (`userId`) |
 | Danışman çıkarma | `users`, `agents` (`left`) |
+| Danışmanın profil güncellemesi | `users`, `agents` |
 | İlan oluşturma | `properties`, `property_private`, `agents` (sayaç +1) |
 | Taslak silme | `properties`, `property_private`, `property_images`, `agents` (sayaç −1) |
 | Fiyat veya durum değişikliği | `properties` (`revision` +1), `activity_logs`; kapanış ve yeniden açılışta `agents` sayacı |
@@ -362,6 +365,8 @@ Firestore tek alanlı dizinleri kendisi oluşturur. Aşağıdakiler `firestore.i
 
 | Sorgu | Dizin |
 |---|---|
+| Ofisin danışmanları | `officeId`, `status`, `fullName` |
+| Ofisin davetleri | `officeId`, `status`, `createdAt` ↓ |
 | Yayındaki ilanlar, en yeni | `status`, *filtre alanı*, `publishedAt` ↓ |
 | Yayındaki ilanlar, fiyata göre | `status`, *filtre alanı*, `price` ↑ ve ↓ |
 | Danışmanın ilanları | `agentId`, `status`, `updatedAt` ↓ |

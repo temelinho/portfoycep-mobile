@@ -120,7 +120,7 @@ flowchart LR
 | MÜ | E-posta doğrulanmamışsa doğrulama bandı, bekleyen davet varsa davet bandı · sırası müşteride olan teklifler · yaklaşan randevu · etkin talepler ve uyan ilanlara kısayol · yeni ilanlar |
 | ED | Onay bekleyen randevular · yanıt bekleyen teklifler · bugünün randevuları · ilan sayıları · "İlan ekle" düğmesi |
 | OS | İlan sayıları (duruma göre) · bugünkü randevu ve açık teklif sayısı · Randevular ve Teklifler kısayolu · danışman özeti · bekleyen davetler |
-| MS | Mülkleri ve durumları · açık teklifler · yaklaşan randevular |
+| MS | Bekleyen davet varsa davet bandı · mülkleri ve durumları · açık teklifler · yaklaşan randevular |
 
 Yeni kaydolan müşterinin ana sayfasında liste yerine üç başlangıç adımı görünür: ilan ara, talep oluştur, ofis kur.
 

@@ -216,6 +216,8 @@ Kesin kabulü her zaman danışman verir. Müşteri karşı teklifi onayladığ�
 | E-posta | Geçerli biçimde |
 | Kişi telefonu | 05 ile başlayan 11 hane |
 | Ofis telefonu | 0 ile başlayan 11 hane |
+| Ofis adı | 3–60 karakter (K28) |
+| Ofis adresi | 10–200 karakter (K28) |
 | Parola | En az 8 karakter, en az bir harf ve bir rakam |
 | İlan başlığı | 10–80 karakter |
 | İlan açıklaması | 20–2000 karakter |

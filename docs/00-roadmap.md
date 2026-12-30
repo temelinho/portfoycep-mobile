@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Son güncelleme** | 2026-12-27 |
+| **Son güncelleme** | 2026-12-31 |
 | **Prompt** | [P-007](prompts/007-roadmap.md) |
 
 Modüller tek tek, uçtan uca bitirilir: her modül veri modeli, güvenlik kuralı, ekran ve testiyle birlikte tamamlanır. Bu dosya her aşama bitince güncellenir.
@@ -15,7 +15,7 @@ Modüller tek tek, uçtan uca bitirilir: her modül veri modeli, güvenlik kural
 | 2. Tasarım | `03` mimari, `04` veritabanı, `05` ekranlar, `06` yetkiler | Koleksiyonlar, ekranlar ve yetki matrisi onaylı | Bitti |
 | 3. Kurulum | Flutter projesi, Firebase bağlantısı, tema, yönlendirme, CI | Boş uygulama telefonda açılıyor ve Firebase'e bağlanıyor | Sürüyor |
 | 4A. [Hesap ve oturum](modules/01-account-session.md) | Kayıt, giriş, çıkış, e-posta doğrulama, profil | Kullanıcı kaydolup giriyor, oturumu korunuyor | Sürüyor |
-| 4B. Ofis ve davetler | Roller ve izinler, ofis kurma, davetler | Her rol kendi ana sayfasını görüyor | Bekliyor |
+| 4B. [Ofis ve davetler](modules/02-office-invitations.md) | Roller ve izinler, ofis kurma, davetler | Her rol kendi ana sayfasını görüyor | Doküman onay bekliyor |
 | 5. Portföy | İlan ekleme, düzenleme, fotoğraf, ayrıntı | Danışman ilan giriyor, müşteri görüyor | Bekliyor |
 | 6. Arama ve favoriler | Filtreleme, sayfalama, favoriler | Müşteri aradığı ilanı buluyor | Bekliyor |
 | 7. Randevular | Talep, onay, iptal, çakışma kontrolü | Randevu iki tarafta da görünüyor | Bekliyor |
@@ -43,4 +43,5 @@ Güvenlik kuralları ve testler sona bırakılmaz, 4. aşamadan itibaren her mod
 | `flutter_image_compress` ileriki Flutter sürümlerinde derlenmeyebilir (`03`, 2. bölüm) | Flutter yükseltilirse |
 | Çıkışta Firestore önbelleğinin silinmesi cihazda denenmeli (`06`, 1. bölüm) | 4. aşama |
 | Denemeler Chrome'da yapılıyor (K22); her modül teslimden önce Android'de de denenmeli | Her modül |
+| Doğrulama e-postası öğrencinin kutusuna ulaşmadı; davet kabulü doğrulanmış e-posta istiyor (BR-03) | 4B kabul denemesinden önce |
 | Sanal cihazda debug açılışı 26 saniye sürdü; release derlemesinde ölçülmeli | 4. aşama |

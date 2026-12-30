@@ -43,7 +43,7 @@ Kullanıcı rol alanını tek başına değiştiremez. Her geçiş başka bir be
 |---|---|
 | Kayıt | Belge kimliği `uid`, rol `customer`, ofis boş, `ownerIds` boş, e-posta oturumdakiyle aynı |
 | Ofis kurma | Kullanıcı müşteri; ofis daha önce yok ve aynı işlemde bu kullanıcının sahipliğiyle oluşuyor |
-| Danışman daveti | Davet bekliyor; e-posta oturumdakiyle aynı ve doğrulanmış; rol ve ofis davettekiyle aynı; davet aynı işlemde kabul ediliyor; danışman kartı oluşuyor |
+| Danışman daveti | Davet bekliyor; e-posta oturumdakiyle aynı ve doğrulanmış; rol ve ofis davettekiyle aynı; davet aynı işlemde kabul ediliyor; danışman kartı oluşuyor veya `left` durumundan yeniden etkinleşiyor |
 | Mal sahibi daveti | Yukarıdaki davet koşulları; `ownerIds` listesine yalnızca davetteki kayıt ekleniyor; kullanıcı müşteri veya mal sahibi |
 | Danışman çıkarma | İşlemi yapan aynı ofisin sahibi; `openPropertyCount` sıfır; kart `left` oluyor; rol `customer`, ofis boş |
 
@@ -107,7 +107,7 @@ O = oluşturma, R = okuma, G = güncelleme, S = silme. Boş hücre erişim yok d
 | `roles` | R | R | R | R |
 | `offices` | R G kendi ofisi | R kendi ofisi | | O (ofis kurma) |
 | `invitations` | O R G ofis (iptal) | | R G kendine gelen | R G kendine gelen |
-| `agents` | R herkes; G ofis (çıkarma, sayaç) | O R G kendi; R herkes | R herkes | R herkes; O (davet kabulü) |
+| `agents` | R herkes; G ofis (çıkarma, sayaç) | O R G kendi; R herkes | R herkes | R herkes; O G (davet kabulü, K27) |
 | `owners` | O R G ofis | O R G kendi eklediği | R G kendi (hesap bağlama) | G (hesap bağlama) |
 | `customers` | R ofis | O R G kendi | | |
 | `properties` | R yayında ve ofis; G ofis; S ofis taslağı | O; R yayında ve kendi; G kendi; S kendi taslağı | R yayında ve bağlı mülk | R yayında |
@@ -186,6 +186,8 @@ Sunucu kodu olmadığı için (K4) aşağıdakiler uygulamaya bağlıdır. Hiçb
 | BR-12, BR-13, BR-15 diğer kayıtlar | Danışman kapanan ilanın diğer tekliflerini açık bırakır | İkinci satış yine olamaz |
 | `imageCount` | Danışman fotoğrafsız ilanı yayına alır | Yalnızca kendi ilanı eksik görünür |
 | `openPropertyCount` | Danışman kendi sayacını yanlış yazar | Çıkarma engellenebilir veya ilanlar devredilmeden çıkarılabilir; ilanlar ofis sahibinde kalır |
+| Aynı adrese ikinci bekleyen davet | Ofis sahibi aynı kişiye iki davet gönderir | Biri kabul edilince diğeri rol koşulunu sağlamaz veya ikinci mal sahibi kaydını bağlar |
+| Ofis adının kart ve davetlere yazılması | Ofis sahibi yalnızca ofis belgesini değiştirir | Kendi kartlarında eski ad görünür |
 | Bildirim yazılması | Danışman bildirim göndermez | Kayıt ilgili ekranda yine görünür |
 
 ## 9. Test planı
