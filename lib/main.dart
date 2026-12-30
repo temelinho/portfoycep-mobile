@@ -11,6 +11,8 @@ import 'app.dart';
 import 'firebase_options.dart';
 import 'providers/theme_provider.dart';
 import 'repositories/local_cache_repository.dart';
+import 'repositories/location_repository.dart';
+import 'repositories/role_repository.dart';
 import 'repositories/user_repository.dart';
 import 'services/auth_service.dart';
 import 'services/connectivity_service.dart';
@@ -47,6 +49,8 @@ Future<AppDependencies> _initialize() async {
     connectivity: ConnectivityService(Connectivity()),
     images: ImageService(ImagePicker()),
     users: UserRepository(firestore),
+    roles: RoleRepository(firestore),
+    locations: LocationRepository(firestore),
     cache: LocalCacheRepository(firestore),
   );
 }

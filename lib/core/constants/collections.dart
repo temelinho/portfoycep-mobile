@@ -2,4 +2,6 @@
 /// Each module adds its own.
 abstract final class Collections {
   static const users = 'users';
+  static const roles = 'roles';
+  static const locations = 'locations';
 }

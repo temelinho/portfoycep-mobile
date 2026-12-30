@@ -59,6 +59,15 @@ service cloud.firestore {
         && validProfile(request.resource.data);
     }
 
+    // Reference data, written only by tool/seed (AU-05).
+    match /roles/{role} {
+      allow read: if request.auth != null;
+    }
+
+    match /locations/{city} {
+      allow read: if request.auth != null;
+    }
+
     // AU-06: Closed by default. Each module adds a match block for its own
     // collections; this block never grants access.
     match /{document=**} {

@@ -1,0 +1,49 @@
+{
+  "office_owner": {
+    "name": "Ofis sahibi",
+    "permissions": [
+      "office.update",
+      "invitation.manage",
+      "agent.remove",
+      "property.update",
+      "property.delete",
+      "property.transfer",
+      "owner.manage",
+      "customer.read",
+      "report.view",
+      "log.view"
+    ]
+  },
+  "agent": {
+    "name": "Emlak danışmanı",
+    "permissions": [
+      "property.create",
+      "property.update",
+      "property.delete",
+      "owner.manage",
+      "customer.read",
+      "customer.manage",
+      "appointment.create",
+      "appointment.decide",
+      "appointment.cancel",
+      "offer.decide",
+      "request.match",
+      "report.view"
+    ]
+  },
+  "property_owner": {
+    "name": "Mal sahibi",
+    "permissions": []
+  },
+  "customer": {
+    "name": "Müşteri",
+    "permissions": [
+      "office.create",
+      "favorite.manage",
+      "appointment.create",
+      "appointment.cancel",
+      "offer.create",
+      "request.manage"
+    ]
+  }
+}

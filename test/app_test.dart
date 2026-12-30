@@ -30,6 +30,8 @@ void main() {
         connectivity: harness.connectivity,
         images: harness.images,
         users: harness.users,
+        roles: harness.roles,
+        locations: harness.locations,
         cache: harness.cache,
       ),
     );

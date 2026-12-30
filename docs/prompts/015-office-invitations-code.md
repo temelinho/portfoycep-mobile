@@ -169,4 +169,13 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 
 ## Sonuç ve inceleme
 
-Kod henüz yazılmadı.
+**Kural testlerinin yeri:** Yapay zekânın "Kural testleri için bilgisayarında Firestore test sunucusunu arka planda açıp kapatabilir miyim?" sorusuna öğrenci "Hayır, yalnızca GitHub'da" cevabını verdi. Kural testleri bu yüzden her push'tan sonra GitHub Actions'ta çalışır; hata çıkarsa ayrı bir düzeltme commit'i yapılır.
+
+**Adım 1: Başlangıç verisi ve izinler (2026-12-31)**
+
+- **Üretilen:** `tool/seed/` (betik, 4 rol, 81 il ve 973 ilçe); `Permission` ve `City` modelleri; `RoleRepository`, `LocationRepository`, `PermissionProvider`; `roles` ve `locations` kuralları ve testleri.
+- **Eklenen:** GitHub Actions kural testinden önce kurulum betiğini de emülatörde çalıştırıyor. Kalan kural testleri çalıştırmanın özet sayfasında görünüyor (`rules_test/github_reporter.js`).
+- **Prompttan ayrılan:** `users.test.js` ve `default_closed.test.js` ortak hazırlık dosyasına taşınmadı; çalışan testlere dokunulmadı, `support.js` dosyasını yeni testler kullanıyor.
+- **İncelemede bulunan:** Vikipedi listesindeki "Karadeniz Ereğli" resmî adıyla "Ereğli" yapıldı. Bilgisayardaki ilk test çalıştırması bir tip hatası yüzünden takıldı, hata düzeltildi.
+- **Test:** `dart analyze` uyarısız, 172 uygulama testinin hepsi geçti. Betiğin gerçek proje korumaları (anahtar yoksa ve emülatör açıkken durması) denendi.
+- **Denenmeyen:** Betiğin gerçek projede çalışması.

@@ -8,6 +8,9 @@ import 'package:portfoycep/models/auth_account.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/connectivity_provider.dart';
 import 'package:portfoycep/providers/email_verification_provider.dart';
+import 'package:portfoycep/providers/permission_provider.dart';
+import 'package:portfoycep/providers/session_provider.dart';
+import 'package:portfoycep/repositories/location_repository.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
 import 'package:portfoycep/services/connectivity_service.dart';
 import 'package:portfoycep/services/image_service.dart';
@@ -41,7 +44,13 @@ Future<GoRouter> pumpRoutedApp(
         Provider<UserRepository>.value(value: harness.users),
         Provider<ConnectivityService>.value(value: harness.connectivity),
         Provider<ImageService>.value(value: harness.images),
+        Provider<LocationRepository>.value(value: harness.locations),
         ChangeNotifierProvider.value(value: harness.session),
+        ChangeNotifierProxyProvider<SessionProvider, PermissionProvider>(
+          create: (_) => PermissionProvider(harness.roles),
+          update: (_, session, permissions) =>
+              permissions!..follow(session.state),
+        ),
         ChangeNotifierProvider.value(value: harness.themes),
         ChangeNotifierProvider(
           create: (_) => ConnectivityProvider(harness.connectivity),

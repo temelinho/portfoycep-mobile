@@ -33,13 +33,16 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: rules_test/package-lock.json
+          cache-dependency-path: |
+            rules_test/package-lock.json
+            tool/seed/package-lock.json
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 25
       - run: npm ci --prefix rules_test
+      - run: npm ci --prefix tool/seed
       - run: >-
           npx --yes firebase-tools@16.0.1 emulators:exec
           --only firestore --project demo-portfoycep
-          "npm test --prefix rules_test"
+          "npm run seed --prefix tool/seed && npm test --prefix rules_test"

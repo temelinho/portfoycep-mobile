@@ -7,9 +7,12 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/connectivity_provider.dart';
 import 'providers/email_verification_provider.dart';
+import 'providers/permission_provider.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
 import 'repositories/local_cache_repository.dart';
+import 'repositories/location_repository.dart';
+import 'repositories/role_repository.dart';
 import 'repositories/user_repository.dart';
 import 'screens/splash/startup_gate.dart';
 import 'services/auth_service.dart';
@@ -23,6 +26,8 @@ class AppDependencies {
     required this.connectivity,
     required this.images,
     required this.users,
+    required this.roles,
+    required this.locations,
     required this.cache,
   });
 
@@ -30,6 +35,8 @@ class AppDependencies {
   final ConnectivityService connectivity;
   final ImageService images;
   final UserRepository users;
+  final RoleRepository roles;
+  final LocationRepository locations;
   final LocalCacheRepository cache;
 }
 
@@ -70,6 +77,7 @@ class PortfoyCepApp extends StatelessWidget {
             Provider.value(value: dependencies.connectivity),
             Provider.value(value: dependencies.images),
             Provider.value(value: dependencies.users),
+            Provider.value(value: dependencies.locations),
             ChangeNotifierProvider(
               create: (_) => ConnectivityProvider(dependencies.connectivity),
             ),
@@ -80,6 +88,13 @@ class PortfoyCepApp extends StatelessWidget {
                 users: dependencies.users,
                 cache: dependencies.cache,
               ),
+            ),
+            ChangeNotifierProxyProvider<SessionProvider, PermissionProvider>(
+              create: (_) => PermissionProvider(dependencies.roles),
+              // The home page shows the error when they cannot be read.
+              lazy: false,
+              update: (_, session, permissions) =>
+                  permissions!..follow(session.state),
             ),
             ChangeNotifierProxyProvider<
               SessionProvider,

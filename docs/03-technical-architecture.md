@@ -43,6 +43,8 @@ Sunucu kodu yoktur (K4). Yetki ve veri doğruluğu Firestore Security Rules ile 
 
 Geliştirme paketleri: `flutter_lints` ^6.0.0, `mocktail` ^1.0.5, `fake_cloud_firestore` ^4.5.0, `firebase_auth_mocks` ^0.16.0.
 
+`tool/seed/` klasöründeki kurulum betiği `firebase-admin` 14.7.0 kullanır (K31); uygulamaya girmez.
+
 Yeni paket eklemek bu tablonun güncellenmesini gerektirir.
 
 `flutter_image_compress` derlemede Kotlin Gradle Plugin uyarısı verir: paket güncellenmezse ileriki Flutter sürümlerinde derlenmeyecektir. Proje Flutter 3.47.5 sürümünde kalacağı için bugün engel değildir; Flutter yükseltilmeden önce kontrol edilir.
@@ -97,6 +99,7 @@ lib/
 └── widgets/                # state_view.dart, property_card.dart ...
 test/                       # lib/ ile aynı klasör düzeni
 rules_test/                 # Security Rules testleri (Node.js)
+tool/seed/                  # Başlangıç verisi ve kurulum betiği (Node.js)
 firestore.rules
 firestore.indexes.json
 ```

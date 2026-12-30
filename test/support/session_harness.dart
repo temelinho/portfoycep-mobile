@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/models/app_user.dart';
 import 'package:portfoycep/models/auth_account.dart';
+import 'package:portfoycep/models/permission.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/session_provider.dart';
 import 'package:portfoycep/providers/theme_provider.dart';
 import 'package:portfoycep/repositories/local_cache_repository.dart';
+import 'package:portfoycep/repositories/location_repository.dart';
+import 'package:portfoycep/repositories/role_repository.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
 import 'package:portfoycep/services/auth_service.dart';
 import 'package:portfoycep/services/connectivity_service.dart';
@@ -19,6 +22,10 @@ class MockAuthService extends Mock implements AuthService {}
 class MockConnectivityService extends Mock implements ConnectivityService {}
 
 class MockUserRepository extends Mock implements UserRepository {}
+
+class MockRoleRepository extends Mock implements RoleRepository {}
+
+class MockLocationRepository extends Mock implements LocationRepository {}
 
 class MockImageService extends Mock implements ImageService {}
 
@@ -47,6 +54,10 @@ class SessionHarness {
     registerFallbackValue(ayse);
     registerFallbackValue(userOf(ayse));
     registerFallbackValue(ThemeMode.system);
+    registerFallbackValue(UserRole.customer);
+    // Tests that need another permission replace this.
+    when(() => roles.permissionsOf(any()))
+        .thenAnswer((_) async => Permission.values.toSet());
     when(() => images.hasCamera).thenReturn(true);
     when(
       () => images.recoverLost(
@@ -93,6 +104,8 @@ class SessionHarness {
   final auth = MockAuthService();
   final connectivity = MockConnectivityService();
   final users = MockUserRepository();
+  final roles = MockRoleRepository();
+  final locations = MockLocationRepository();
   final cache = MockLocalCacheRepository();
   final images = MockImageService();
   final settings = MockSettingsService();
