@@ -5,14 +5,18 @@
 | **Tarih** | 2026-12-31 |
 | **Aşama** | Kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Taslak |
+| **Durum** | Prompt onaylandı, kod sürüyor |
 | **Çıktı** | `lib/` içinde aşağıdaki dosyalar, `firestore.rules`, `firestore.indexes.json`, `rules_test/`, `test/`, `tool/seed/` |
 
 ## Öğrenci isteği
 
 > basla yap hepsini her işten sonra commit at
 
-İstek [P-014](014-office-invitations-doc.md) ile ortaktır. Aşağıdaki detaylı promptu yapay zekâ, modül dokümanından yazdı. Kod, öğrenci modül dokümanını ve bu promptu onaylayınca başlar.
+İstek [P-014](014-office-invitations-doc.md) ile ortaktır. Aşağıdaki detaylı promptu yapay zekâ, modül dokümanından yazdı. Dokümanın, promptun ve K26 – K31 kararlarının onayı:
+
+> Onaylıyorum, başla
+
+Önceki istekle birlikte bu onay altı adımın tamamını kapsar: her adım ayrı test edilir, ayrı commit ve push edilir. Gerçek Firebase projesini değiştiren işler yine ayrıca sorulur.
 
 ## Referans dokümanlar
 

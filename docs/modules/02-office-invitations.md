@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Prompt** | [P-014](../prompts/014-office-invitations-doc.md) |
 | **Aşama** | 4B ([yol haritası](../00-roadmap.md)) |
 | **Dayandığı dokümanlar** | [02](../02-functional-requirements.md) 1. ve 10. bölüm, [04](../04-database-design.md) `roles`, `offices`, `invitations`, `agents`, `owners`, `locations`, [05](../05-ui-ux-guidelines.md) SCR-05, 24 – 28, [06](../06-authentication-authorization.md) 2 – 8. bölüm |
@@ -264,7 +264,9 @@ Gerçek Firebase projesine kural, dizin veya başlangıç verisi gönderen her i
 - Gerçek projede üç ayrı hesapla ofis kurma, danışman daveti, mal sahibi daveti ve çıkarma denenmiştir.
 - 4A modülünün açık kalan denemeleri (doğrulama e-postası, Android) tamamlanmıştır; doğrulanmış e-posta olmadan davet kabulü gerçek projede denenemez.
 
-## 12. Onay bekleyen kararlar
+## 12. Kararlar
+
+2026-12-31 tarihinde kabul edildi.
 
 | No | Karar | Gerekçe |
 |---|---|---|

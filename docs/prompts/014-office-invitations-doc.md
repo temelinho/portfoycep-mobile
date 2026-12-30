@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-31 |
 | **Aşama** | Doküman |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Taslak |
+| **Durum** | Onaylandı |
 | **Çıktı** | `docs/modules/02-office-invitations.md`; uyum için `00`, `02`, `04`, `05` ve `06` dokümanları |
 
 ## Öğrenci isteği
@@ -63,5 +63,5 @@ Yapay zekânın "4B (ofis, davetler ve roller) modülünün dokümanını yazmay
 - **Üretilen:** `docs/modules/02-office-invitations.md`: beş akış, beş ekran, 21 test senaryosu, altı kod adımı.
 - **Diğer dokümanlarda değişen:** `02`'ye ofis adı ve adres sınırı; `04`'e birlikte yazılan belgeler ve iki dizin; `05`'te mal sahibinin ana sayfasına davet bandı; `06`'ya kartın yeniden etkinleşmesi ve backend'in uygulayamadığı iki kontrol; yol haritasına bağlantı ve e-posta riski eklendi.
 - **Tasarımda bulunan:** Mal sahibi daveti bir `owners` kaydı istiyordu ama kaydı oluşturan ekran sonraki modüldeydi. Ofisten çıkarılan danışman, eski kartı durduğu ve yalnızca kart oluşturmaya izin verildiği için bir daha danışman olamazdı. Uygulamanın davet e-postası gönderemeyeceği hiçbir yerde yazmıyordu. Üçü de K26, K27 ve K30 ile çözüldü.
-- **Öğrenci incelemesi:** Bekliyor (K26 – K31).
+- **Öğrenci incelemesi:** "Onaylıyorum, başla". K26 – K31 kararları kabul edildi.
 - **Test:** Doküman olduğu için kod testi yok.
