@@ -1,0 +1,168 @@
+# P-015: Ofis, davetler ve roller modülü kodu
+
+| | |
+|---|---|
+| **Tarih** | 2026-12-31 |
+| **Aşama** | Kod |
+| **Araç** | Claude Code (Claude Opus 5.6) |
+| **Durum** | Taslak |
+| **Çıktı** | `lib/` içinde aşağıdaki dosyalar, `firestore.rules`, `firestore.indexes.json`, `rules_test/`, `test/`, `tool/seed/` |
+
+## Öğrenci isteği
+
+> basla yap hepsini her işten sonra commit at
+
+İstek [P-014](014-office-invitations-doc.md) ile ortaktır. Aşağıdaki detaylı promptu yapay zekâ, modül dokümanından yazdı. Kod, öğrenci modül dokümanını ve bu promptu onaylayınca başlar.
+
+## Referans dokümanlar
+
+- `docs/modules/02-office-invitations.md`: bu promptun ana kaynağı; akışlar, ekranlar, yetkiler, TS-18 – TS-38
+- `docs/02-functional-requirements.md`: FR-OFF, BR-01 – BR-04, BR-18, 11. bölüm
+- `docs/03-technical-architecture.md`: katmanlar, AR kuralları, hata mesajları
+- `docs/04-database-design.md`: alanlar, 6, 7, 9 ve 12. bölüm
+- `docs/05-ui-ux-guidelines.md`: rotalar, menü, boş durum metinleri, ölçüler
+- `docs/06-authentication-authorization.md`: geçişler, izinler, AU kuralları
+
+## Prompt
+
+### Amaç ve kapsam
+
+PortföyCep'in ofis, davet ve rol modülünü modül dokümanına göre kodla. Modül bitince bir müşteri ofis kurabilmeli, davet gönderebilmeli; davet edilen kişi kabul edince rolü, menüsü ve ana sayfası yeniden giriş yapmadan değişmelidir.
+
+İlan, mal sahibi listesi ve bildirim **yazılmaz**.
+
+Kod, `feature/auth` dalının ucundan açılan `feature/office` dalında yazılır. Her adım ayrı test edilir, prompt kaydına yazılır, ayrı commit ve push edilir:
+
+| Adım | Yazılacaklar | Senaryolar |
+|---|---|---|
+| 1 | `tool/seed/` (betik, `roles.json`, `locations.json`), `models/permission.dart`, `models/city.dart`, `repositories/role_repository.dart`, `repositories/location_repository.dart`, `providers/permission_provider.dart`, `roles` ve `locations` kuralları | TS-18, TS-38 |
+| 2 | `models/office.dart`, `repositories/office_repository.dart`, `providers/office_provider.dart`, `screens/office/office_form_screen.dart`, ofis kurma geçişi, ofis sahibi ana sayfası | TS-19, TS-20, TS-29 |
+| 3 | `models/invitation.dart`, `models/owner.dart`, `repositories/invitation_repository.dart`, gönderilen davetler ekranı ve davet paneli | TS-21, TS-25, TS-30 |
+| 4 | `models/agent.dart`, `repositories/agent_repository.dart`, gelen davetler ekranı, iki kabul geçişi, profilin kartla birlikte güncellenmesi, role göre ana sayfalar | TS-22 – TS-25, TS-28, TS-31 – TS-33 |
+| 5 | Danışman listesi ve ayrıntısı, ofisten çıkarma, `screens/shell/app_shell.dart` (alt ve yan menü) | TS-26, TS-27, TS-34 |
+| 6 | Uçtan uca deneme, kayıtların tamamlanması | Bütünü |
+
+TS-35 – TS-37 ekran yazılan her adımda uygulanır.
+
+### Veri modelleri ve koleksiyonlar
+
+Alanlar `04` dokümanındaki gibidir. Modeller `fromMap` ile okunur; eksik veya yanlış tipte alan `AppException` verir (AR-37).
+
+| Model | Not |
+|---|---|
+| `Permission` (enum) | `06`'nın 3. bölümündeki 21 izin; `id` değeri `office.create` biçimindedir |
+| `City`, `District` | Uygulama açıkken bellekte tutulur; form her açıldığında 81 belge yeniden okunmaz (NFR-09) |
+| `Office` | |
+| `Invitation`, `InvitationStatus` | `ownerId` yalnızca mal sahibi davetinde dolu |
+| `Agent`, `AgentStatus` | |
+| `Owner` | Bu modülde yalnızca davetle oluşturulur ve bağlanır |
+
+`Collections` sınıfına altı yeni ad eklenir. `firestore.indexes.json` dosyasına iki dizin eklenir: `agents` (`officeId`, `status`, `fullName`) ve `invitations` (`officeId`, `status`, `createdAt` ↓). Gelen davet sorgusu yalnızca eşitlik kullandığı için dizin istemez.
+
+**Başlangıç verisi**
+
+- `tool/seed/` ayrı bir Node.js klasörüdür ve tek bağımlılığı `firebase-admin` paketidir (K31). Betik aynı verilerle tekrar çalıştırılabilir, listede olmayan belgeyi silmez.
+- Varsayılan hedef emülatördür. Gerçek proje ancak `--project portfoycep` açıkça yazılırsa ve `GOOGLE_APPLICATION_CREDENTIALS` tanımlıysa kullanılır. Anahtarın yolu veya içeriği ekrana yazılmaz.
+- `.gitignore` dosyasına servis hesabı anahtarı kalıpları eklenir.
+- İl ve ilçe listesi, lisansı açık bir kaynaktan alınır; kaynak ve tarih `tool/seed/README.md` dosyasına yazılır. 81 il, her ilde en az bir ilçe ve benzersiz kimlik testle denetlenir. İlçe sayısı resmî sayıyla karşılaştırılır.
+
+### Ekranlar ve davranışlar
+
+İçerik ve metinler modül dokümanının 4. ve 5. bölümündeki gibidir.
+
+| Ekran | Dosya | Rota | Roller |
+|---|---|---|---|
+| SCR-24 | `screens/agent/agent_list_screen.dart` | `/agents` | OS |
+| SCR-25 | `screens/agent/agent_detail_screen.dart` | `/agents/:id` | OS |
+| SCR-26 | `screens/invitation/sent_invitations_screen.dart`, `invite_sheet.dart` | `/invitations` | OS |
+| SCR-27 | `screens/invitation/my_invitations_screen.dart` | `/my-invitations` | MÜ, MS |
+| SCR-28 | `screens/office/office_form_screen.dart` | `/office/new` MÜ, `/office` OS | |
+
+- Ana sayfa role göre ayrı bileşenlere bölünür (`screens/home/`); ortak düzen `SignedInPage` olarak kalır.
+- Listeler `ViewState` ve `StateView` ile gösterilir (AR-07, AR-08); 20'şer okunur ve aşağı çekilerek yenilenir (AR-16, AR-17).
+- Alt menü `StatefulShellRoute` ile kurulur; sekme değişince sayfanın yeri korunur. Sekmeler role göre tek bir tabloda yazılır, sonraki modüller yalnızca satır ekler. Tek sekmeli rolde menü çizilmez.
+- İptal, ret, kabul, çıkarma ve ofis kurma onay ister (NFR-08).
+- Mal sahibi, danışman davetini görür ama "Kabul et" kapalıdır ve altında "Mal sahibi hesabıyla danışman olunamaz." yazar (BR-03).
+
+### İş kuralları
+
+**Transaction'lar.** Bütün yazmalar `runTransaction` ile ve 15 saniye sınırıyla yapılır; bağlantı yoksa kuyruğa girmez (AR-19, AR-20). Yeni kimlikler yazmadan önce üretilir (AR-21).
+
+- **Kabul:** Davet transaction içinde yeniden okunur. Beklemede değilse hiçbir şey yazılmaz ve "Bu davet artık geçerli değil." hatası verilir. Danışmanda kart okunur: yoksa oluşturulur, `left` ise yeniden etkinleştirilir (K27).
+- **Okunamayan belgeler:** Davet edilen kişi `owners` kaydını, ofis sahibi de danışmanın `users` belgesini okuyamaz. Bu iki belge transaction içinde okunmadan güncellenir; doğruluğunu kural denetler.
+- **Ofis adı değişikliği:** Etkin kartlar ve bekleyen davetler önce sorguyla bulunur, sonra ofisle birlikte yazılır (K29).
+- **Yinelenen davet:** Göndermeden önce aynı ofisten aynı adrese bekleyen davet aranır. Bu denetim uygulamadadır.
+- **BR-18:** `core` veya ekran içine dağılmaz; tek bir `OpenDealsChecker` sınıfı ofis kurma ve davet kabulünden önce çağrılır. Bu modülde denetleyecek kayıt olmadığı için boş liste döner.
+
+**İzinler.** `PermissionProvider`, oturumdaki rolün `roles` belgesini okur ve düğmelerin görünmesini belirler (K12). Belge okunamazsa izin gerektiren düğmeler gizlenir, ana sayfada hata ve "Tekrar dene" gösterilir. Rota koruması oturumdaki role bakar.
+
+**Rol değişince yönlendirme.** Açık sayfa yeni role kapalıysa ana sayfaya uyarısız dönülür; "Bu sayfaya erişiminiz yok." yalnızca rol değişmemişse gösterilir. Karar yine ekran açmadan denenebilen işlevdedir.
+
+### Yetkilendirme
+
+Koşullar modül dokümanının 7. bölümündedir. Uygulama ayrıntıları:
+
+- `06`'nın 6. bölümündeki `me()`, `can()` ve `ownOffice()` işlevleri dosyanın başına eklenir.
+- Birlikte yazılan belgeler `getAfter()` ile karşılıklı doğrulanır: kullanıcı belgesi daveti ve kartı, davet kullanıcı belgesini, kart kullanıcı belgesini denetler. Biri eksikse işlemin tamamı reddedilir.
+- Her güncellemede değişen alanlar `affectedKeys().hasOnly()` ile sınırlanır (AU-07); zamanlar `request.time` olur (AU-10).
+- `get` ve `list` ayrı yazılır (AU-11). Gelen davet listesi, sorguda oturumdaki e-posta süzgeci olmadan reddedilir.
+- E-posta karşılaştırması `request.auth.token.email.lower()` iledir ve `email_verified` istenir (BR-03).
+- `users` güncelleme kuralı beş ayrı koşulun "veya" birleşimidir: profil, ofis kurma, danışman kabulü, mal sahibi kabulü, çıkarma. Her biri kendi değişebilecek alanlarını ayrıca sınırlar; iki geçiş tek istekte birleştirilemez.
+- Belge okuma çağrısı her geçiş için sayılır ve kural dosyasında değil bu kayıtta yazılır: işlem başına en fazla 10, transaction başına en fazla 20 (AU-12).
+- Kurallar yayındaki 4A davranışını değiştirmez; `users.test.js` testleri olduğu gibi geçmeye devam eder.
+
+Kuralların, dizinlerin ve başlangıç verisinin gerçek projeye gönderilmesi 2. adımdan önce öğrenciye ayrıca sorulur. Sıra önemlidir: `roles` verisi olmadan ofis kurulamaz.
+
+### Hata yönetimi ve validasyon
+
+- Sınırlar `core/constants/limits.dart`, denetimler `core/utils/validators.dart` içine eklenir: ofis adı 3–60, adres 10–200 karakter, ofis telefonu 0 ile başlayan 11 hane, e-posta biçimi. Aynı sınırlar kurallarda da vardır (AU-09).
+- Kaydedilen metinlerin başındaki ve sonundaki boşluk atılır, e-posta küçük harfe çevrilir.
+- İl değişince seçili ilçe temizlenir. İl listesi okunamazsa form yerine hata ve "Tekrar dene" gösterilir.
+- Sunucu hatası formu silmez. İnternet yokken gönderme düğmeleri kapalıdır (NFR-05).
+- Kabul veya çıkarma sırasında `permission-denied` dönerse kayıt bu arada değişmiş olabilir; liste yenilenir ve mesaj gösterilir.
+- Günlüğe e-posta, ad, telefon veya kimlik yazılmaz (AR-15).
+
+### Diğer modüllerle ilişkiler
+
+- `UserRepository.updateProfile` danışmanda kartı da aynı transaction'da yazar; profil ekranı değişmez.
+- Portföy modülü `PermissionProvider`, `LocationRepository`, `agents` sayacı ve `owners` kaydını kullanır.
+- Bildirimler modülü davet yanıtına bildirim ekler; bu modülde ofis sahibi sonucu gönderilen davetler listesinde görür.
+- `default_closed.test.js` listesinden bu modülde açılan koleksiyonlar çıkarılır, diğerleri kapalı kalır.
+
+### Kodlama standartları
+
+- AR-01 – AR-22 ve AR-35 – AR-40 geçerlidir. Uygulamaya yeni paket eklenmez; `firebase-admin` yalnızca `tool/seed/` içindedir.
+- Yeni davranış önce var olan bileşenlerle kurulur: `FormPage`, `BusyButton`, `PhoneField`, `EmailField`, `StatusChip`, `ConfirmDialog`, `StateView`, `UserAvatar`.
+- Kural testleri konu başına ayrı dosyadadır; ortak hazırlık `rules_test/support.js` dosyasına taşınır.
+- Her adımın sonunda `dart format`, `flutter analyze`, `flutter test` ve kural testleri hatasız olmalıdır. Kural testleri GitHub Actions'ta çalışır; bilgisayarda emülatör açmadan önce öğrenciye sorulur.
+
+### Beklenen test senaryoları
+
+Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı senaryo numarasını içerir.
+
+| Senaryo | Nasıl denenir |
+|---|---|
+| TS-18 – TS-28 | `rules_test/`, emülatörde. İzinler `tool/seed/roles.json` dosyasından okunur. Her reddedilen isteğin geçen eşi vardır (AU-13) ve tek farkı reddedilme nedenidir. |
+| TS-29, TS-32 | Oturum, yönlendirme ve ekran testi birlikte |
+| TS-30, TS-33 | Repository testi `fake_cloud_firestore` ile; mesajlar ekran testiyle |
+| TS-31, TS-34, TS-36 | Ekran testleri |
+| TS-35 | Yönlendirme işlevi, beş rota ve dört rolün bütün eşleşmeleriyle |
+| TS-37 | Her yeni ekran 360 dp genişlik ve 1,3 kat yazıyla |
+| TS-38 | Veri dosyalarını okuyan birim testi; `Permission` değerleri `roles.json` ile karşılaştırılır |
+
+### Kabul kriterleri
+
+- TS-18 – TS-38 geçer, GitHub Actions'ın iki işi de yeşildir.
+- Gerçek projede üç hesapla ofis kurma, iki tür davet ve çıkarma Chrome'da görülmüştür.
+- Rolünü davetsiz değiştirmeyi deneyen her istek backend tarafından reddedilir.
+- Modül Android'de de denenmiştir.
+- Dokümanlar kodun son hâliyle aynıdır.
+
+## Düzeltme promptları
+
+| Sıra | İstek | Neden | Değişen |
+|---|---|---|---|
+
+## Sonuç ve inceleme
+
+Kod henüz yazılmadı.

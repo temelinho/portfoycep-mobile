@@ -45,3 +45,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-012](012-account-session-doc.md) | 2026-12-27 | Hesap ve oturum modülü dokümanı | `docs/modules/01-account-session.md` | Onaylandı |
 | [P-013](013-account-session-code.md) | 2026-12-27 | Hesap ve oturum modülü kodu | `lib/`, `firestore.rules`, `rules_test/`, `test/` | Prompt onaylandı, kod sürüyor |
 | [P-014](014-office-invitations-doc.md) | 2026-12-31 | Ofis, davetler ve roller modülü dokümanı | `docs/modules/02-office-invitations.md` | Taslak |
+| [P-015](015-office-invitations-code.md) | 2026-12-31 | Ofis, davetler ve roller modülü kodu | `lib/`, `firestore.rules`, `rules_test/`, `test/`, `tool/seed/` | Taslak |

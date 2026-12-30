@@ -181,6 +181,7 @@ Yazma işlemlerinde izin (`roles`) ve sahiplik birlikte aranır (AU-04).
 | `invitations` | Okuma | Ofis sahibi kendi ofisininkini; davet edilen, doğrulanmış e-postasına geleni |
 | | Oluşturma | `invitation.manage`; kendi ofisi ve ofisin gerçek adı; rol `agent` veya `property_owner`; `ownerId` yalnızca mal sahibinde ve ofisin bağlanmamış kaydı |
 | | İptal | `invitation.manage`, kendi ofisi, durum bekliyor |
+| | Ofis adı güncelleme | `office.update`, kendi ofisi, durum bekliyor; yalnızca `officeName`, ofisin yeni adıyla aynı (K29) |
 | | Yanıt | E-posta aynı ve doğrulanmış, durum bekliyor; kabulde kullanıcı belgesi aynı işlemde bu davetle değişiyor |
 | `agents` | Okuma | Oturum açık |
 | | Oluşturma, yeniden etkinleştirme | Yalnızca davet kabulüyle birlikte; bilgiler kullanıcı belgesiyle aynı, sayaç sıfır |
@@ -217,7 +218,7 @@ Numaralar 01. modülden devam eder; aynı numara iki modülde kullanılmaz.
 |---|---|---|
 | TS-18 | `roles` ve `locations` okuma | Oturumsuz okuma, istemciden yazma |
 | TS-19 | Müşterinin ofis kurması | Yalnızca rolünü değiştirme, yalnızca ofis yazma, var olan ofise sahip olma, başkası adına kurma, danışmanın veya ofis sahibinin kurması |
-| TS-20 | Ofis sahibinin kendi ofisini güncellemesi | Başka ofis, danışmanın güncellemesi, `ownerId` değişikliği, sınır dışı alan |
+| TS-20 | Ofis sahibinin kendi ofisini, adla birlikte kart ve bekleyen davetleri güncellemesi | Başka ofis, karta veya davete ofisinkinden farklı ad yazma, danışmanın güncellemesi, `ownerId` değişikliği, sınır dışı alan |
 | TS-21 | Danışman ve mal sahibi daveti oluşturma | Danışmanın veya müşterinin davet göndermesi, başka ofis adına, `office_owner` rolüyle, başka ofisin kaydıyla, sahte ofis adıyla |
 | TS-22 | Davet edilenin kendi davetini okuması | Doğrulanmamış e-posta, başkasının daveti, süzgeçsiz liste |
 | TS-23 | Danışman davetinin kabulü (AC-03) | Doğrulanmamış veya farklı e-posta, iptal edilmiş veya kullanılmış davet, başka rol veya ofis, kart yazmadan, daveti kapatmadan, mal sahibinin kabulü |
