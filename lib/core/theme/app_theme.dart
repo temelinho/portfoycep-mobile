@@ -70,6 +70,10 @@ abstract final class AppTheme {
         backgroundColor: background,
         foregroundColor: scheme.onSurface,
       ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
+      ),
       cardTheme: CardThemeData(
         color: scheme.surface,
         margin: EdgeInsets.zero,

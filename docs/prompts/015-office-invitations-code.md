@@ -217,3 +217,8 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 - **Kural okuma sayısı (AU-12):** Çıkarma 5 çağrı.
 - **Test:** `dart analyze` uyarısız, 267 uygulama testinin hepsi geçti. Kural testleri yazıldı (TS-26), GitHub kuyruğunda.
 - **Denenmeyen:** Gerçek hesapla çıkarma, Android.
+
+**Adım 6: Uçtan uca deneme ve kayıtlar (sürüyor)**
+
+- **Görsel denetim (2026-12-31):** Sekiz yeni ekran 360 × 640 boyutunda ve 1,3 kat yazıyla, örnek veriyle çizdirilip incelendi. Danışman ayrıntısındaki gereksiz "Değiştirilemez" yazıları kaldırıldı, "Davet et" düğmesi ana renge çevrildi. Düzeltmeden sonra 267 uygulama testinin hepsi yeniden geçti.
+- **Kalan:** GitHub'daki kural testlerinin sonucu, kuralların, dizinlerin ve başlangıç verisinin gerçek projeye gönderilmesi, üç hesapla Chrome denemesi, Android denemesi.

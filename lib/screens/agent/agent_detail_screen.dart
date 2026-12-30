@@ -14,7 +14,7 @@ import '../../providers/permission_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../widgets/busy_button.dart';
 import '../../widgets/confirm_dialog.dart';
-import '../../widgets/read_only_field.dart';
+
 import '../../widgets/state_view.dart';
 import '../../widgets/user_avatar.dart';
 import '../shared/signed_in_page.dart';
@@ -103,14 +103,34 @@ class _AgentDetail extends StatelessWidget {
           style: theme.textTheme.titleLarge,
         ),
         gap,
-        ReadOnlyField(label: 'Telefon', value: Formatters.phone(agent.phone)),
-        gap,
-        ReadOnlyField(
-          label: 'Ofise katılma',
-          value: Formatters.longDate(agent.joinedAt),
+        Card(
+          child: Column(
+            children: [
+              for (final (icon, label, value) in [
+                (
+                  Icons.phone_outlined,
+                  'Telefon',
+                  Formatters.phone(agent.phone),
+                ),
+                (
+                  Icons.event_outlined,
+                  'Ofise katılma',
+                  Formatters.longDate(agent.joinedAt),
+                ),
+                (
+                  Icons.home_work_outlined,
+                  'Açık ilan',
+                  '${agent.openPropertyCount}',
+                ),
+              ])
+                ListTile(
+                  leading: Icon(icon),
+                  title: Text(label),
+                  subtitle: Text(value),
+                ),
+            ],
+          ),
         ),
-        gap,
-        ReadOnlyField(label: 'Açık ilan', value: '${agent.openPropertyCount}'),
         gap,
         if (!isOwnAgent)
           const Text('Bu danışman ofisinizde değil.')
