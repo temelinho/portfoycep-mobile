@@ -5,32 +5,13 @@
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
-import { applicationDefault, initializeApp } from 'firebase-admin/app';
-import { getFirestore } from 'firebase-admin/firestore';
+import { connect, fail } from './connect.js';
 
 const collections = ['roles', 'locations'];
 
-const fail = (message) => {
-  console.error(message);
-  process.exit(1);
-};
-
 const { values } = parseArgs({ options: { project: { type: 'string' } } });
 
-if (values.project) {
-  if (process.env.FIRESTORE_EMULATOR_HOST) {
-    fail('FIRESTORE_EMULATOR_HOST tanımlıyken gerçek projeye yazılamaz.');
-  }
-  if (!process.env.GOOGLE_APPLICATION_CREDENTIALS) {
-    fail('GOOGLE_APPLICATION_CREDENTIALS tanımlı değil. README dosyasına bakın.');
-  }
-  initializeApp({ projectId: values.project, credential: applicationDefault() });
-} else {
-  process.env.FIRESTORE_EMULATOR_HOST ??= 'localhost:8080';
-  initializeApp({ projectId: 'demo-portfoycep' });
-}
-
-const db = getFirestore();
+const db = connect(values.project);
 
 for (const name of collections) {
   const file = new URL(`./${name}.json`, import.meta.url);

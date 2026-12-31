@@ -166,6 +166,7 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 
 | Sıra | İstek | Neden | Değişen |
 |---|---|---|---|
+| 1 | "actım ve hesap kurdum kendi mailimle sen şimdi suni veri koy biraz bu sekılde cok bos" | Yeni kurulan ofiste ekranlar boş görünüyordu. Veriler ekrana gömülmedi, gerçek veritabanına yazıldı. | `tool/seed/demo.js`, `connect.js`, `seed.js`, `README.md` |
 
 ## Sonuç ve inceleme
 
@@ -227,4 +228,6 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 - **Denetim:** Oturum açmadan yapılan dokuz okuma ve bir yazma isteğinin hepsi gerçek projede reddedildi (403).
 - **Tarayıcı denetimi (2026-12-31):** Web derlemesi açıldı: giriş ekranı doğru göründü, oturumsuz `/agents` adresi girişe yönlendi, konsolda hata yok. Giriş gerektiren ekranlar gerçek hesapla henüz açılmadı.
 - **Başlangıç verisi (2026-12-31):** Öğrenci hizmet hesabı anahtarını oluşturdu ("indirdim indirilenler kalsorunde bak bi"). `tool/seed/seed.js`, boş olan `roles` ve `locations` koleksiyonlarına 4 rol ve 81 il belgesi yazdı. Belgeler geri okunup dosyalarla karşılaştırıldı, 85'i de aynı. Anahtar repo dışında; işi bitti, öğrenci silecek.
+- **Gerçek hesapla deneme (2026-12-31):** Öğrenci Chrome'da kaydoldu ve ofisini kurdu. Gerçek projede ofis belgesinin oluştuğu ve rolün `office_owner` olduğu görüldü.
+- **Demo verisi (2026-12-31):** `demo.js` öğrencinin ofisine 38 belge yazdı: 7 danışman, 5 mal sahibi kaydı, 17 davet ve 9 kullanıcı belgesi. Uygulamanın danışman ve davet sorguları gerçek projede çalıştırıldı, yeni dizinler cevap verdi. Danışman, kullanıcı ve davet ilişkilerinde tutarsızlık yok.
 - **Kalan:** Doğrulama e-postası, üç hesapla Chrome denemesi, Android denemesi.
