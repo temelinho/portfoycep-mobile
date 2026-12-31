@@ -59,7 +59,7 @@ class EmailVerificationBanner extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              '$email adresine gönderdiğimiz bağlantıya dokunun.',
+              '$email adresine gelen bağlantıya dokunun.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.foreground,
               ),

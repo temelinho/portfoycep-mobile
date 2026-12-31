@@ -227,6 +227,7 @@ Ek testler:
 
 | Sıra | İstek | Neden | Değişen |
 |---|---|---|---|
+| 1 | "spama ya da normale mail gelmedi" ve "Hadi be. Devam et, kalan işleri yap. Commit at her seferinde." | Kayıttaki gönderim başarısız olsa bile bant "gönderdiğimiz bağlantı" diyordu. Eklenen spam hatırlatması küçük ekranda öteki içeriği aşağı ittiği ve iki test kaldığı için geri alındı. E-postanın neden gelmediği bulunamadı. | `lib/widgets/email_verification_banner.dart` |
 
 ## Sonuç ve inceleme
 
