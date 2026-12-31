@@ -226,4 +226,5 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 - **Gerçek projeye gönderme (2026-12-31):** `firestore.rules` ve `firestore.indexes.json`, testlerden geçen `ecbdcdf` commit'indeki hâliyle `portfoycep` projesine gönderildi.
 - **Denetim:** Oturum açmadan yapılan dokuz okuma ve bir yazma isteğinin hepsi gerçek projede reddedildi (403).
 - **Tarayıcı denetimi (2026-12-31):** Web derlemesi açıldı: giriş ekranı doğru göründü, oturumsuz `/agents` adresi girişe yönlendi, konsolda hata yok. Giriş gerektiren ekranlar gerçek hesapla henüz açılmadı.
-- **Kalan:** Başlangıç verisinin yüklenmesi (hizmet hesabı anahtarını öğrenci oluşturacak), doğrulama e-postası, üç hesapla Chrome denemesi, Android denemesi.
+- **Başlangıç verisi (2026-12-31):** Öğrenci hizmet hesabı anahtarını oluşturdu ("indirdim indirilenler kalsorunde bak bi"). `tool/seed/seed.js`, boş olan `roles` ve `locations` koleksiyonlarına 4 rol ve 81 il belgesi yazdı. Belgeler geri okunup dosyalarla karşılaştırıldı, 85'i de aynı. Anahtar repo dışında; işi bitti, öğrenci silecek.
+- **Kalan:** Doğrulama e-postası, üç hesapla Chrome denemesi, Android denemesi.
