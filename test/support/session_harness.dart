@@ -102,6 +102,12 @@ class SessionHarness {
     when(() => offices.read(any())).thenAnswer((_) async => yilmazEmlak);
     when(() => offices.found(any())).thenAnswer((_) async {});
     when(() => offices.update(any())).thenAnswer((_) async {});
+    when(
+      () => invitations.agentEmail(
+        officeId: any(named: 'officeId'),
+        agentId: any(named: 'agentId'),
+      ),
+    ).thenAnswer((_) async => null);
     when(() => agents.countActive(any())).thenAnswer((_) async => 0);
     when(() => agents.active(any(), after: any(named: 'after')))
         .thenAnswer((_) async => const ResultPage([]));

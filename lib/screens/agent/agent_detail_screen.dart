@@ -84,6 +84,7 @@ class _AgentDetail extends StatelessWidget {
     );
     final isOnline = context.watch<ConnectivityProvider>().isOnline;
     final hasProperties = agent.openPropertyCount > 0;
+    final email = context.watch<AgentDetailProvider>().email;
     const gap = SizedBox(height: AppSpacing.lg);
 
     return Column(
@@ -107,6 +108,7 @@ class _AgentDetail extends StatelessWidget {
           child: Column(
             children: [
               for (final (icon, label, value) in [
+                if (email != null) (Icons.mail_outlined, 'E-posta', email),
                 (
                   Icons.phone_outlined,
                   'Telefon',

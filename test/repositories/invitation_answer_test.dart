@@ -153,6 +153,17 @@ void main() {
     expect(await dataOf('agents/u1'), card);
   });
 
+  test('ofis, danışmanın adresini kabul ettiği davetten bulur', () async {
+    await seedInvitation('i1');
+    await seedInvitation('i2', email: 'baska@example.com');
+    Future<String?> emailIn(String officeId) =>
+        invitations.agentEmail(officeId: officeId, agentId: 'u1');
+    expect(await emailIn('o1'), isNull);
+    await accept('i1');
+    expect(await emailIn('o1'), 'ayse@example.com');
+    expect(await emailIn('o2'), isNull);
+  });
+
   test('ret yalnızca daveti değiştirir', () async {
     await seedInvitation('i1');
     await invitations.reject('i1', uid: 'u1');

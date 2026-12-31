@@ -114,7 +114,9 @@ GoRouter createRouter(
         builder: (context, state) => ChangeNotifierProvider(
           create: (context) => AgentDetailProvider(
             agents: context.read(),
+            invitations: context.read(),
             connectivity: context.read(),
+            officeId: context.read<SessionProvider>().user?.officeId ?? '',
             id: state.pathParameters['id']!,
           ),
           child: const AgentDetailScreen(),

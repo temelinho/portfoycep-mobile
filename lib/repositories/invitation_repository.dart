@@ -60,6 +60,23 @@ class InvitationRepository {
     ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   });
 
+  /// The address of an agent, from the invitation that they accepted. It is
+  /// not on their card, because every signed-in user can read cards.
+  Future<String?> agentEmail({
+    required String officeId,
+    required String agentId,
+  }) => guard(() async {
+    final found = await _invitations
+        .where('officeId', isEqualTo: officeId)
+        .where('respondedBy', isEqualTo: agentId)
+        .where('status', isEqualTo: InvitationStatus.accepted.id)
+        .limit(1)
+        .get();
+    if (found.docs.isEmpty) return null;
+    final document = found.docs.single;
+    return Invitation.fromMap(document.id, document.data()).email;
+  });
+
   Future<int> countPending(String officeId) => guard(() async {
     final result = await _pendingOf(officeId).count().get();
     return result.count ?? 0;

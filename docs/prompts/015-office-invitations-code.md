@@ -167,6 +167,7 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 | Sıra | İstek | Neden | Değişen |
 |---|---|---|---|
 | 1 | "actım ve hesap kurdum kendi mailimle sen şimdi suni veri koy biraz bu sekılde cok bos" | Yeni kurulan ofiste ekranlar boş görünüyordu. Veriler ekrana gömülmedi, gerçek veritabanına yazıldı. | `tool/seed/demo.js`, `connect.js`, `seed.js`, `README.md` |
+| 2 | "danısanın maili de olsun ofiste" (isteğin tamamı [P-016](016-account-types.md) içinde) | Ofis, danışmanın e-postasını göremiyordu. Danışman kartını oturum açan herkes okuyabildiği için adres karta yazılmadı; danışmanın kabul ettiği davetten okunuyor. Güvenlik kuralı değişmedi. 268 uygulama testinin hepsi geçti. | `agent_detail_screen.dart`, `agent_detail_provider.dart`, `invitation_repository.dart` ve testleri |
 
 ## Sonuç ve inceleme
 

@@ -6,6 +6,7 @@ import '../core/errors/app_exception.dart';
 import '../core/state/view_state.dart';
 import '../models/agent.dart';
 import '../repositories/agent_repository.dart';
+import '../repositories/invitation_repository.dart';
 import '../services/connectivity_service.dart';
 import 'single_operation.dart';
 
@@ -13,22 +14,33 @@ import 'single_operation.dart';
 class AgentDetailProvider extends ChangeNotifier with SingleOperation {
   AgentDetailProvider({
     required this._agents,
+    required this._invitations,
     required this._connectivity,
+    required this._officeId,
     required this._id,
   }) {
     unawaited(reload());
   }
 
   final AgentRepository _agents;
+  final InvitationRepository _invitations;
   final ConnectivityService _connectivity;
+
+  /// The office of the signed-in user.
+  final String _officeId;
   final String _id;
 
   ViewState<Agent> _state = const ViewLoading();
   ViewState<Agent> get state => _state;
 
+  /// Null when the agent did not join this office.
+  String? _email;
+  String? get email => _email;
+
   Future<void> reload() async {
     _set(const ViewLoading());
     try {
+      _email = await _invitations.agentEmail(officeId: _officeId, agentId: _id);
       _set(ViewData(await _agents.read(_id)));
     } on AppException catch (error) {
       _set(ViewError(error));

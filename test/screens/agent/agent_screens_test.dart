@@ -49,6 +49,8 @@ void main() {
     tester,
   ) async {
     whenAgents([agentOf('a1', openPropertyCount: 2)]);
+    when(() => harness.invitations.agentEmail(officeId: 'o1', agentId: 'a1'))
+        .thenAnswer((_) async => 'ali@example.com');
     await openList(tester);
     expect(find.text('Ali Demir'), findsOneWidget);
     expect(find.text('0532 123 45 67\n2 açık ilan'), findsOneWidget);
@@ -56,6 +58,7 @@ void main() {
     await tester.tap(find.text('Ali Demir'));
     await tester.pumpAndSettle();
     expect(find.text('22 Aralık 2026 Salı'), findsOneWidget);
+    expect(find.text('ali@example.com'), findsOneWidget);
   });
 
   testWidgets('TS-36: boş liste davete, hata yeniden denemeye götürür', (

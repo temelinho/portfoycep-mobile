@@ -100,7 +100,7 @@ Rol gerçek zamanlı dinlenir (AR-13). Açık sayfa yeni role kapalıysa ana say
 | Ekran | Rol | İçerik ve davranış |
 |---|---|---|
 | SCR-24 Danışmanlar | OS | Etkin danışmanlar: resim, ad, telefon, açık ilan sayısı; "Danışman davet et", gönderilen davetlere geçiş |
-| SCR-25 Danışman ayrıntısı | OS | Kart bilgileri, ofise katılma tarihi, "Ofisten çıkar" |
+| SCR-25 Danışman ayrıntısı | OS | Kart bilgileri, kabul edilen davetteki e-posta, ofise katılma tarihi, "Ofisten çıkar" |
 | SCR-26 Gönderilen davetler | OS | "Bekleyen" ve "Sonuçlanan" süzgeci; e-posta, rol, tarih, durum etiketi; "İptal et" veya "Yeniden davet et" |
 | SCR-27 Gelen davetler | MÜ, MS | Bekleyen davetler; "Kabul et", "Reddet". E-posta doğrulanmamışsa liste yerine doğrulama bandı |
 | SCR-28 Ofis bilgileri | MÜ kurar, OS düzenler | Ofis adı, telefon, il, ilçe, adres |

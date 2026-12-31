@@ -2,6 +2,7 @@ import { after, before, beforeEach, describe } from 'node:test';
 
 import {
   collection,
+  limit,
   getCountFromServer,
   getDocs,
   orderBy,
@@ -14,6 +15,7 @@ import {
   allowed,
   dbOf,
   denied,
+  invitationOf,
   now,
   officeOf,
   roleDocuments,
@@ -38,6 +40,10 @@ beforeEach(async () => {
     'users/ilanli': userOf('ilanli', { role: 'agent', officeId: 'o1' }),
     'agents/danisman': agentOf(),
     'agents/ilanli': agentOf({ openPropertyCount: 3 }),
+    'invitations/kabul': invitationOf({
+      status: 'accepted',
+      respondedBy: 'danisman',
+    }),
     'offices/o1': officeOf('sahip'),
     'offices/o2': officeOf('diger', { name: 'Kaya Emlak' }),
   });
@@ -99,4 +105,21 @@ describe('danışmanları listeleme', () => {
     getDocs(query(active(), orderBy('fullName'))),
   );
   allowed('sayı', () => getCountFromServer(active()));
+});
+
+describe('danışmanın e-postasını kabul ettiği davetten bulma', () => {
+  const emailOf = (reader) =>
+    getDocs(
+      query(
+        collection(dbOf(env, reader), 'invitations'),
+        where('officeId', '==', 'o1'),
+        where('respondedBy', '==', 'danisman'),
+        where('status', '==', 'accepted'),
+        limit(1),
+      ),
+    );
+
+  allowed('ofis sahibi bulur', () => emailOf('sahip'));
+  denied('başka ofisin sahibi', () => emailOf('diger'));
+  denied('ofisin başka danışmanı', () => emailOf('ilanli'));
 });
