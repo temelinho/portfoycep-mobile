@@ -221,4 +221,8 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 **Adım 6: Uçtan uca deneme ve kayıtlar (sürüyor)**
 
 - **Görsel denetim (2026-12-31):** Sekiz yeni ekran 360 × 640 boyutunda ve 1,3 kat yazıyla, örnek veriyle çizdirilip incelendi. Danışman ayrıntısındaki gereksiz "Değiştirilemez" yazıları kaldırıldı, "Davet et" düğmesi ana renge çevrildi. Düzeltmeden sonra 267 uygulama testinin hepsi yeniden geçti.
-- **Kalan:** GitHub'daki kural testlerinin sonucu, kuralların, dizinlerin ve başlangıç verisinin gerçek projeye gönderilmesi, üç hesapla Chrome denemesi, Android denemesi.
+- **Kural testleri (2026-12-31):** GitHub Actions'taki arıza geçince 22–30. çalıştırmaların hepsi başarılı oldu. 4B kural testleri böylece ilk kez çalıştı ve düzeltme gerektirmedi.
+- **Öğrenci isteği:** "Hadi be. Devam et, kalan işleri yap. Commit at her seferinde." (kuralların ve dizinlerin gerçek projeye gönderilmesi sorusuna cevap)
+- **Gerçek projeye gönderme (2026-12-31):** `firestore.rules` ve `firestore.indexes.json`, testlerden geçen `ecbdcdf` commit'indeki hâliyle `portfoycep` projesine gönderildi.
+- **Denetim:** Oturum açmadan yapılan dokuz okuma ve bir yazma isteğinin hepsi gerçek projede reddedildi (403).
+- **Kalan:** Başlangıç verisinin yüklenmesi (hizmet hesabı anahtarını öğrenci oluşturacak), doğrulama e-postası, üç hesapla Chrome denemesi, Android denemesi.
