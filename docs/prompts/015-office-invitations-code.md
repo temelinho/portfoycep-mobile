@@ -225,4 +225,5 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 - **Öğrenci isteği:** "Hadi be. Devam et, kalan işleri yap. Commit at her seferinde." (kuralların ve dizinlerin gerçek projeye gönderilmesi sorusuna cevap)
 - **Gerçek projeye gönderme (2026-12-31):** `firestore.rules` ve `firestore.indexes.json`, testlerden geçen `ecbdcdf` commit'indeki hâliyle `portfoycep` projesine gönderildi.
 - **Denetim:** Oturum açmadan yapılan dokuz okuma ve bir yazma isteğinin hepsi gerçek projede reddedildi (403).
+- **Tarayıcı denetimi (2026-12-31):** Web derlemesi açıldı: giriş ekranı doğru göründü, oturumsuz `/agents` adresi girişe yönlendi, konsolda hata yok. Giriş gerektiren ekranlar gerçek hesapla henüz açılmadı.
 - **Kalan:** Başlangıç verisinin yüklenmesi (hizmet hesabı anahtarını öğrenci oluşturacak), doğrulama e-postası, üç hesapla Chrome denemesi, Android denemesi.
