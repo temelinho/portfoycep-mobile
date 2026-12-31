@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-31 |
 | **Aşama** | Doküman ve kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Taslak, onay bekliyor |
+| **Durum** | Prompt onaylandı, kod sürüyor |
 | **Çıktı** | `docs/`, `lib/`, `firestore.rules`, `rules_test/`, `test/`, `tool/seed/demo.js` |
 
 ## Öğrenci isteği
@@ -112,7 +112,7 @@ Sonraki modüller yetkiyi `role` ve izinlerden okumaya devam eder; `accountType`
 4. Ana sayfalar, gelen davetler, "Ofis yöneticisi" yazısı, demo verisi
 5. Kuralların gerçek projeye gönderilmesi (ayrıca onay istenir)
 
-### Onay bekleyen kararlar
+### Kararlar (2026-12-31 tarihinde onaylandı)
 
 | No | Karar | Neden |
 |---|---|---|
@@ -128,4 +128,9 @@ Sonraki modüller yetkiyi `role` ve izinlerden okumaya devam eder; `accountType`
 
 ## Sonuç ve inceleme
 
-Onaydan sonra doldurulur.
+**Öğrenci onayı (2026-12-31):** "Onaylıyorum, başla". K32 – K35 kararları kabul edildi.
+
+**Adım 1: Dokümanlar (2026-12-31)**
+
+- **Değişen:** `01` (K2), `02` (FR-AUTH-01, FR-OFF-01, BR-01, BR-03), `04` (`users`), `06` (rol geçişleri, AU-01) ve iki modül dokümanı.
+- **Ad farkı:** Dokümanlarda rolün adı "ofis sahibi" olarak kalıyor, ekranlarda "Ofis yöneticisi" yazacak. `02` dokümanının başında belirtildi.

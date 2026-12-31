@@ -96,6 +96,7 @@ erDiagram
 |---|---|---|
 | `fullName`, `email`, `phone` | string | `email` küçük harfle |
 | `role` | string | `roles` belge kimliği; kayıtta `customer` |
+| `accountType` | string | `office_owner`, `agent` veya `customer`; kayıtta seçilir, değişmez. Yalnızca geçilebilecek rolü sınırlar (K32 – K34). Alanı olmayan eski belgede tür, roldür (K35) |
 | `officeId` | string? | Ofis sahibi ve danışmanda dolu |
 | `ownerIds` | string[] | Bağlı mal sahibi kayıtları; birden fazla ofiste olabilir (BR-02) |
 | `invitationId` | string? | Son kabul edilen davet; kurallar rol değişimini bununla doğrular |

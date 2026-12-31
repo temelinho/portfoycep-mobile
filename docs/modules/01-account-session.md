@@ -21,7 +21,7 @@ Kullanıcı bu modülle hesap açar, giriş yapar, profilini yönetir ve güvenl
 
 Parola ve e-posta değiştirme ile hesap silme `02` dokümanında yoktur, yapılmaz. Parolasını değiştirmek isteyen kullanıcı parola sıfırlamayı kullanır.
 
-Bu modülde kaydolan herkes müşteridir. Diğer roller 4B'de, ofis kurarak veya davet kabul ederek oluşur.
+Kaydolan kişi hesap türünü seçer (K32), ama rolü müşteri olarak başlar. Diğer roller 4B'de, ofis kurarak veya davet kabul ederek oluşur.
 
 ## 2. Gereksinimler
 
@@ -108,9 +108,9 @@ Dördüncü adım başarısız olursa çıkış geri alınmaz. Uygulama oturumsu
 | Ekran | İçerik ve davranış |
 |---|---|
 | SCR-01 Açılış | Oturum belli olana kadar logo; okunamadıysa hata durumu |
-| SCR-02 Giriş | E-posta, parola (göster/gizle), "Giriş yap", "Parolamı unuttum", "Hesap oluştur" |
-| SCR-03 Kayıt | Ad soyad, e-posta, telefon, parola, bilgilendirme kutusu, "Hesap oluştur" |
-| SCR-03 tamamlama hâli | "Kaydınızı tamamlayın" başlığı; e-posta salt okunur, parola sorulmaz; "Çıkış yap" |
+| SCR-02 Giriş | E-posta, parola (göster/gizle), "Giriş yap", "Parolamı unuttum", "Hesap oluştur", hesap türlerinin açıklaması |
+| SCR-03 Kayıt | Hesap türü (zorunlu, seçili gelmez), ad soyad, e-posta, telefon, parola, bilgilendirme kutusu, "Hesap oluştur" |
+| SCR-03 tamamlama hâli | "Kaydınızı tamamlayın" başlığı; hesap türü yine sorulur, e-posta salt okunur, parola sorulmaz; "Çıkış yap" |
 | SCR-04 Parola sıfırlama | E-posta, "Bağlantı gönder"; gönderilince mesaj ve "Girişe dön" |
 | SCR-05 Ana sayfa | "Merhaba, Ayşe", doğrulama bandı, profile giden resim |
 | SCR-30 Profil | Fotoğraf, ad, telefon düzenlenir; e-posta ve rol salt okunur; Ayarlar'a geçiş |
@@ -155,6 +155,7 @@ Yalnızca `users/{uid}` kullanılır; alanlar `04` dokümanındadır.
 | `role` | `customer` |
 | `officeId`, `invitationId`, `avatar` | Boş |
 | `ownerIds` | Boş liste |
+| `accountType` | Formda seçilen hesap türü |
 | `consentAt`, `createdAt`, `updatedAt` | Sunucu zamanı |
 
 E-posta doğrulama durumu Firestore'a yazılmaz, oturumdan okunur. Tema seçimi cihazda saklanır ve çıkışta silinmez; kişisel veri değildir. Parola hiçbir yere kaydedilmez.

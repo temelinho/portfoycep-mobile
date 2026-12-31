@@ -48,7 +48,7 @@ Yanıtlanan veya iptal edilen davet bir daha değişmez. Aynı kişi yeniden dav
 
 ### Ofis kurma
 
-1. Müşteri ana sayfadaki "Ofis kur" kartından formu açar.
+1. Ofis yöneticisi hesabı açan kullanıcı ana sayfadaki "Ofis kur" kartından formu açar. Danışman ve müşteri hesabında bu kart yoktur.
 2. Ofis adı, telefon, il, ilçe ve adres girilir.
 3. `offices` belgesi ve kullanıcının rolü aynı işlemde yazılır (`06`, 2. bölüm).
 4. Ofis sahibi ana sayfası ve menüsü, yeniden giriş yapmadan açılır.
@@ -70,12 +70,16 @@ Ofis kurmak için e-posta doğrulaması gerekmez; doğrulama yalnızca davetler 
 
 | Kullanıcı | Danışman daveti | Mal sahibi daveti |
 |---|---|---|
-| Müşteri | Kabul edebilir | Kabul edebilir |
-| Mal sahibi | Kabul edemez; düğme kapalıdır, nedeni yazar | Kabul edebilir, yeni kayıt listesine eklenir (BR-02) |
+| Danışman hesabı | Kabul edebilir | Kabul edemez |
+| Müşteri | Kabul edemez | Kabul edebilir |
+| Mal sahibi | Kabul edemez | Kabul edebilir, yeni kayıt listesine eklenir (BR-02) |
+| Ofis yöneticisi hesabı, ofis kurmadan önce | Kabul edemez | Kabul edemez |
+
+Kabul edilemeyen davette düğme kapalıdır ve nedeni yazar; davet reddedilebilir.
 
 1. E-postası doğrulanmış kullanıcı ana sayfada davet bandını görür (K19).
 2. SCR-27'de daveti gönderen ofisin adı ve önerilen rol yazar.
-3. Kabul penceresi sonucu söyler: "Yılmaz Emlak ofisinde emlak danışmanı olacaksınız. Müşteri hesabınıza ancak ofisten çıkarılırsanız dönersiniz."
+3. Kabul penceresi sonucu söyler: "Yılmaz Emlak ofisinde emlak danışmanı olacaksınız."
 4. Davet, kullanıcının rolü ve danışman kartı (veya mal sahibi kaydı) aynı transaction'da yazılır (AR-19).
 5. Yeni rolün ana sayfası açılır.
 
@@ -111,7 +115,9 @@ Yalnızca bitmiş modüllerin bölümleri görünür (K25).
 
 | Rol | Bu modülde görünen |
 |---|---|
-| MÜ | Doğrulama bandı, davet bandı, "Ofis kur" kartı |
+| MÜ, ofis yöneticisi hesabı | "Ofis kur" kartı |
+| MÜ, danışman hesabı | Doğrulama bandı, davet bandı, davet yoksa "Ofisinizden davet bekleniyor" kartı |
+| MÜ, müşteri hesabı | Doğrulama bandı, davet bandı |
 | MS | Davet bandı |
 | ED | Ofis adı |
 | OS | Ofis adı ve düzenlemeye geçiş, danışman sayısı, bekleyen davet sayısı |
@@ -217,7 +223,7 @@ Numaralar 01. modülden devam eder; aynı numara iki modülde kullanılmaz.
 | No | Geçmeli | Reddedilmeli |
 |---|---|---|
 | TS-18 | `roles` ve `locations` okuma | Oturumsuz okuma, istemciden yazma |
-| TS-19 | Müşterinin ofis kurması | Yalnızca rolünü değiştirme, yalnızca ofis yazma, var olan ofise sahip olma, başkası adına kurma, danışmanın veya ofis sahibinin kurması |
+| TS-19 | Ofis yöneticisi hesabının ofis kurması | Yalnızca rolünü değiştirme, yalnızca ofis yazma, var olan ofise sahip olma, başkası adına kurma, danışmanın veya ofis sahibinin kurması |
 | TS-20 | Ofis sahibinin kendi ofisini, adla birlikte kart ve bekleyen davetleri güncellemesi | Başka ofis, karta veya davete ofisinkinden farklı ad yazma, danışmanın güncellemesi, `ownerId` değişikliği, sınır dışı alan |
 | TS-21 | Danışman ve mal sahibi daveti oluşturma | Danışmanın veya müşterinin davet göndermesi, başka ofis adına, `office_owner` rolüyle, başka ofisin kaydıyla, sahte ofis adıyla |
 | TS-22 | Davet edilenin kendi davetini okuması | Doğrulanmamış e-posta, başkasının daveti, süzgeçsiz liste |
@@ -232,7 +238,7 @@ Numaralar 01. modülden devam eder; aynı numara iki modülde kullanılmaz.
 
 | No | Senaryo | Beklenen |
 |---|---|---|
-| TS-29 | Müşteri ofis kurar | Ofis sahibi ana sayfası ve menüsü açılır, erişim uyarısı çıkmaz |
+| TS-29 | Ofis yöneticisi hesabı ofis kurar | Ofis sahibi ana sayfası ve menüsü açılır, erişim uyarısı çıkmaz |
 | TS-30 | Hatalı e-posta, kendi adresi, bekleyen davet | Davet gönderilmez, neden yazar |
 | TS-31 | Doğrulanmamış müşteri | Davet yerine doğrulama bandı görünür |
 | TS-32 | Davet kabulü (AC-03) | Yeni rolün ana sayfası yeniden giriş yapmadan açılır |
@@ -276,3 +282,7 @@ Gerçek Firebase projesine kural, dizin veya başlangıç verisi gönderen her i
 | K29 | Ofis adı değişince bekleyen davetlerdeki ad da güncellenir | Kabulde kart adı davetten yazılır; eski ad kalırsa kart yanlış ofis adı gösterir |
 | K30 | Uygulama davet e-postası göndermez, ofis sahibinden haber vermesi istenir | Sunucu kodu yoktur (K4); söylenmezse davet edilen kişi e-posta bekler |
 | K31 | Başlangıç verisi `firebase-admin` paketini kullanan ayrı bir betikle yazılır | Hazır veriyi istemci yazamaz (AU-05); paket uygulamaya girmez, yalnızca `tool/seed/` içindedir ve ücretsizdir |
+| K32 | Kayıtta üç hesap türü vardır: ofis yöneticisi, emlak danışmanı, müşteri veya mal sahibi | Kişi hangi yoldan ilerleyeceğini baştan görür; hesap yalnızca o yolda ilerler |
+| K33 | Hesap türü yetki vermez; danışman yine ofisten davet alır | Yoksa herkes kendini bir ofisin danışmanı yapabilirdi |
+| K34 | Hesap türü sonradan değişmez; yanlış seçen kişi başka e-postayla kaydolur | Kuralı basit tutar; değiştirme ekranı gerekmez |
+| K35 | `accountType` alanı olmayan eski hesapta tür, rolden anlaşılır | Var olan belgeleri değiştirmek gerekmez |

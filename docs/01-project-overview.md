@@ -81,7 +81,7 @@ Bu kararlar veri modelini ve güvenlik kurallarını etkiler.
 | No | Konu | Karar | Gerekçe | Durum |
 |---|---|---|---|---|
 | K1 | Ofis sayısı | Birden fazla ofis; her danışman tek bir ofise bağlı | `offices` koleksiyonu anlam kazanır ve ofisler arası veri ayrımı güvenlik kurallarında gösterilebilir | Kabul edildi (2026-12-22) |
-| K2 | Rol atama | Herkes müşteri olarak kaydolur. Danışman ve mal sahibi rolünü ofis sahibi atar | Kendine yetki verme açığını önler | Kabul edildi (2026-12-22) |
+| K2 | Rol atama | Herkes müşteri rolüyle kaydolur, hesap türü yalnızca hangi role geçebileceğini belirler (K32, K33). Danışman ve mal sahibi rolünü ofis sahibi atar | Kendine yetki verme açığını önler | Kabul edildi (2026-12-22) |
 | K3 | İlk ofis sahibi | Kullanıcı ofis oluşturur ve yalnızca o ofisin sahibi olur | Elle veritabanı müdahalesi gerekmez | Kabul edildi (2026-12-22) |
 | K4 | Altyapı maliyeti | Yalnızca ücretsiz hizmetler kullanılır | Ücretli plan ve kart tanımlama istenmiyor | Kabul edildi (2026-12-22) |
 

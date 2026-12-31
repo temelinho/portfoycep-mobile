@@ -8,7 +8,7 @@
 
 Bu doküman uygulamanın ne yapacağını tanımlar. Modül dokümanları, promptlar ve testler buradaki numaralara atıf yapar. Bir gereksinim kaldırılırsa numarası tekrar kullanılmaz.
 
-**Roller:** OS = ofis sahibi, ED = emlak danışmanı, MS = mal sahibi, MÜ = müşteri
+**Roller:** OS = ofis sahibi (ekranlarda "Ofis yöneticisi"), ED = emlak danışmanı, MS = mal sahibi, MÜ = müşteri
 
 **Öncelik:** Z = zorunlu, İ = isteğe bağlı (zorunlular bittikten sonra yapılır)
 
@@ -16,7 +16,7 @@ Bu doküman uygulamanın ne yapacağını tanımlar. Modül dokümanları, promp
 
 | No | Gereksinim | Rol | Öncelik |
 |---|---|---|---|
-| FR-AUTH-01 | Kullanıcı ad soyad, e-posta, telefon ve parola ile kaydolur. Yeni hesabın rolü her zaman müşteridir. | Herkes | Z |
+| FR-AUTH-01 | Kullanıcı ad soyad, e-posta, telefon ve parola ile kaydolur ve hesap türünü seçer: ofis yöneticisi, emlak danışmanı, müşteri veya mal sahibi. Tür yetki vermez; yeni hesabın rolü her zaman müşteridir. | Herkes | Z |
 | FR-AUTH-02 | Kullanıcı e-posta ve parola ile giriş yapar. | Herkes | Z |
 | FR-AUTH-03 | Kullanıcı çıkış yapar. Çıkıştan sonra korumalı ekranlara geri dönülemez. | Herkes | Z |
 | FR-AUTH-04 | Oturum, uygulama kapatılıp açıldığında korunur. | Herkes | Z |
@@ -30,7 +30,7 @@ Bu doküman uygulamanın ne yapacağını tanımlar. Modül dokümanları, promp
 
 | No | Gereksinim | Rol | Öncelik |
 |---|---|---|---|
-| FR-OFF-01 | Bir ofise bağlı olmayan müşteri, yeni ofis oluşturur ve o ofisin sahibi olur. | MÜ | Z |
+| FR-OFF-01 | Ofis yöneticisi hesabı açan ve henüz ofisi olmayan kullanıcı, yeni ofis oluşturur ve o ofisin sahibi olur. | MÜ | Z |
 | FR-OFF-02 | Ofis sahibi ofis adı, telefon ve adres bilgilerini günceller. | OS | Z |
 | FR-OFF-03 | Ofis sahibi, e-posta adresiyle danışman veya mal sahibi daveti oluşturur. | OS | Z |
 | FR-OFF-04 | Davet edilen kullanıcı daveti uygulamada görür, kabul eder veya reddeder. Kabul edince rolü değişir. | MÜ, MS | Z |
@@ -188,9 +188,9 @@ Kesin kabulü her zaman danışman verir. Müşteri karşı teklifi onayladığ�
 
 | No | Kural |
 |---|---|
-| BR-01 | Bir kullanıcının aynı anda tek rolü vardır. Danışman ve ofis sahibi tek ofise bağlıdır. |
+| BR-01 | Bir kullanıcının aynı anda tek rolü vardır. Danışman ve ofis sahibi tek ofise bağlıdır. Hesap türü kayıtta seçilir ve değişmez: ofis yöneticisi danışman, danışman ofis yöneticisi olamaz (K32, K34). |
 | BR-02 | Mal sahibinin birden fazla ofiste kaydı olabilir. |
-| BR-03 | Davet yalnızca davetteki e-posta ile kaydolmuş ve e-postasını doğrulamış kullanıcı tarafından kabul edilir. Müşteri her iki daveti, mal sahibi yalnızca mal sahibi davetini kabul edebilir. |
+| BR-03 | Davet yalnızca davetteki e-posta ile kaydolmuş ve e-postasını doğrulamış kullanıcı tarafından kabul edilir. Danışman davetini yalnızca danışman hesabı, mal sahibi davetini yalnızca müşteri veya mal sahibi hesabı kabul edebilir. |
 | BR-04 | Üzerinde taslak, yayında veya pasif ilan bulunan danışman ofisten çıkarılamaz; ilanları önce başka bir danışmana devredilir. |
 | BR-05 | İlan; zorunlu alanları dolu, en az bir fotoğrafı ve bağlı bir mal sahibi kaydı varsa yayına alınır. |
 | BR-06 | Randevu ve teklif yalnızca yayındaki ilana oluşturulur. |

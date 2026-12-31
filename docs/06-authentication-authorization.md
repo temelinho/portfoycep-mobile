@@ -30,24 +30,26 @@ Tek giriş yöntemi e-posta ve paroladır.
 ```mermaid
 stateDiagram-v2
     [*] --> Müşteri: kayıt
-    Müşteri --> OfisSahibi: ofis kurar
-    Müşteri --> Danışman: danışman davetini kabul eder
-    Müşteri --> MalSahibi: mal sahibi davetini kabul eder
+    Müşteri --> OfisSahibi: yönetici hesabı ofis kurar
+    Müşteri --> Danışman: danışman hesabı daveti kabul eder
+    Müşteri --> MalSahibi: müşteri hesabı mal sahibi davetini kabul eder
     MalSahibi --> MalSahibi: başka ofisin davetini kabul eder
     Danışman --> Müşteri: ofisten çıkarılır
 ```
+
+Diyagramdaki "Müşteri" roldür. Hangi oka gidilebileceğini kayıtta seçilen `accountType` belirler (K32).
 
 Kullanıcı rol alanını tek başına değiştiremez. Her geçiş başka bir belgeyle aynı toplu yazmada yapılır ve kural ikisini birlikte doğrular.
 
 | Geçiş | Backend'in doğruladığı |
 |---|---|
-| Kayıt | Belge kimliği `uid`, rol `customer`, ofis boş, `ownerIds` boş, e-posta oturumdakiyle aynı |
-| Ofis kurma | Kullanıcı müşteri; ofis daha önce yok ve aynı işlemde bu kullanıcının sahipliğiyle oluşuyor |
-| Danışman daveti | Davet bekliyor; e-posta oturumdakiyle aynı ve doğrulanmış; rol ve ofis davettekiyle aynı; davet aynı işlemde kabul ediliyor; danışman kartı oluşuyor veya `left` durumundan yeniden etkinleşiyor |
-| Mal sahibi daveti | Yukarıdaki davet koşulları; `ownerIds` listesine yalnızca davetteki kayıt ekleniyor; kullanıcı müşteri veya mal sahibi |
+| Kayıt | Belge kimliği `uid`, rol `customer`, hesap türü üç değerden biri, ofis boş, `ownerIds` boş, e-posta oturumdakiyle aynı |
+| Ofis kurma | Rol müşteri, hesap türü ofis yöneticisi; ofis daha önce yok ve aynı işlemde bu kullanıcının sahipliğiyle oluşuyor |
+| Danışman daveti | Hesap türü danışman; davet bekliyor; e-posta oturumdakiyle aynı ve doğrulanmış; rol ve ofis davettekiyle aynı; davet aynı işlemde kabul ediliyor; danışman kartı oluşuyor veya `left` durumundan yeniden etkinleşiyor |
+| Mal sahibi daveti | Yukarıdaki davet koşulları; `ownerIds` listesine yalnızca davetteki kayıt ekleniyor; hesap türü müşteri, rol müşteri veya mal sahibi |
 | Danışman çıkarma | İşlemi yapan aynı ofisin sahibi; `openPropertyCount` sıfır; kart `left` oluyor; rol `customer`, ofis boş |
 
-- **AU-01** Rol, ofis ve `ownerIds` alanları yalnızca bu geçişlerle değişir. Profil güncellemesi yalnızca ad, telefon ve profil resmini değiştirebilir.
+- **AU-01** Rol, ofis ve `ownerIds` alanları yalnızca bu geçişlerle değişir. Profil güncellemesi yalnızca ad, telefon ve profil resmini değiştirebilir. `accountType` kayıttan sonra hiç değişmez.
 - **AU-02** Yetki her istekte `users` belgesinden okunduğu için çıkarılan danışmanın erişimi yeniden giriş beklenmeden kesilir.
 - **AU-03** Ofis sahibinin rolü uygulamadan bırakılamaz ve devredilemez. Bu işlem kapsam dışıdır.
 
