@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Tarih** | 2027-01-01 |
-| **Aşama** | Tasarım önerisi |
+| **Aşama** | Tasarım ve kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Tasarım seçimi bekleniyor |
-| **Çıktı** | `docs/design/design-options.html` |
+| **Durum** | Tasarım seçildi, uygulama onayı bekleniyor |
+| **Çıktı** | `docs/design/`, `docs/05-ui-ux-guidelines.md`, `lib/`, `assets/`, `test/` |
 
 ## Öğrenci isteği
 
@@ -38,6 +38,77 @@ Uygulamanın bugünkü eksikleri: logo ve marka yok, görsel yok, bütün öğel
 
 Çizimlerdeki kişiler, ilanlar ve sayılar uydurmadır. İlan, teklif ve randevu alanları ilgili modüller yazılınca gerçek veriyle dolar.
 
+## Seçim
+
+> c1, c2, b3, c3 bunları begendim
+
+| Ekran | Kaynak |
+|---|---|
+| Giriş | C |
+| Ana sayfa | C |
+| Danışmanlar | B3 ve C3 aynı ekrandır, birleştirildi: üstte B'nin lacivert alanı, altta C'nin kişi kartları |
+
+Kalan ekranlar aynı dille çizildi: `docs/design/design-selected.html`.
+
+## Uygulama promptu
+
+### Amaç ve kapsam
+
+Var olan 12 ekranı seçilen tasarıma geçir. Davranış, veri ve yetki değişmez.
+
+Kapsam dışı: ilan, teklif ve randevu ekranları; bildirim zili; arama. Bunlar kendi modüllerinde bu tasarımla yazılır. Sahte veri gösterilmez.
+
+### Kararlar
+
+| No | Karar | Gerekçe |
+|---|---|---|
+| K38 | Ana renk `#7040CC`, lacivert yüzey `#0A0E27`; eski petrol yeşili kalkar | Öğrencinin kendi markasının dili |
+| K39 | Uygulama ilk açılışta açık temayla gelir; koyu tema ve "Sistem" Ayarlar'da kalır | Tasarım açık tema üzerine kuruldu; bugün sistemi koyu olan kullanıcı uygulamayı koyu görüyor |
+| K40 | Davetler, Danışmanlar sayfasının ikinci sekmesidir; `/invitations` adresi korunur | Ekip ve davet tek yerden yönetilir |
+| K41 | Yazı tipi Roboto kalır, yeni paket eklenmez; logo ve çizimler projeye aittir | Lisans sorunu olmaz, uygulama büyümez |
+
+### Görsel dil
+
+| Öğe | Değer |
+|---|---|
+| Zemin, metin, ikincil metin | `#FFFFFF`, `#1D1D1F`, `#6E6E73` |
+| Açık lila yüzey | `#F5F2FB` |
+| Köşe | Düğme ve alan 14, kart 18, alt sayfa 30 |
+| Yazı | Karşılama 32, sayfa başlığı 26, sayı 28; hepsi kalın ve sıkı aralıklı |
+| Koyu tema | Zemin `#0A0E27`, kart `#151A38`, vurgu `#D6BDFF` |
+
+Bütün metin ve zemin çiftleri en az 4,5:1 kontrast sağlar; bir test bunu hesaplar.
+
+### Ekranlar
+
+| Ekran | Değişiklik |
+|---|---|
+| Açılış | Logo ve uygulama adı |
+| Giriş | Üstte ev çizimi, logo, "Doğru ev, doğru kişi."; alanlar simgeli |
+| Kayıt, parola sıfırlama | Hesap türleri simgeli kartlar olur |
+| Ana sayfa | Logo ve profil resmi, selamlama, çizimli ofis kartı, danışman ve davet sayıları. İlan modülü gelince C2'deki ilan kartları eklenir. |
+| Ana sayfa, diğer roller | Aynı düzen; davet, doğrulama ve bekleme kartları yeni biçimde |
+| Danışmanlar, gönderilen davetler | Lacivert üst alan, sayılı iki sekme, iki sütun kişi kartı, davet satırları |
+| Danışman ayrıntısı | Lacivert üst alan, büyük resim, iletişim satırları |
+| Gelen davetler, ofis formu, profil, ayarlar | Yeni alan, kart ve düğme biçimi |
+| Simge | Android ve tarayıcı simgesi yeni logo olur |
+
+### Testler
+
+- Var olan testler geçmeye devam eder. Yeri değişen öğeler için test yalnızca yeni yolu izler, beklenen davranış değişmez.
+- Her ekran 360 dp genişlikte ve 1,3 kat yazıyla taşmadan açılır (TS-37); iki tema da denenir.
+- Renk kontrastı testi eklenir.
+
+### Adımlar
+
+Her adım ayrı commit olur.
+
+1. `05` dokümanı, tema, ölçüler, logo ve çizimler
+2. Açılış, giriş, kayıt, parola sıfırlama
+3. Ana sayfalar ve alt menü
+4. Danışmanlar, danışman ayrıntısı, davetler
+5. Ofis formu, profil, ayarlar, uygulama simgesi; Chrome'da iki temayla deneme
+
 ## Sonuç
 
-Seçim bekleniyor. Seçilen öneri için uygulama promptu bu dosyaya eklenir ve ayrıca onaya sunulur; ondan önce kod yazılmaz.
+Onay bekleniyor.
