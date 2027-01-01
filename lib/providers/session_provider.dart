@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../core/errors/app_exception.dart';
+import '../models/account_type.dart';
 import '../models/app_user.dart';
 import '../models/auth_account.dart';
 import '../repositories/local_cache_repository.dart';
@@ -73,6 +74,7 @@ class SessionProvider extends ChangeNotifier {
       });
 
   Future<void> register({
+    required AccountType accountType,
     required String fullName,
     required String email,
     required String phone,
@@ -82,7 +84,7 @@ class SessionProvider extends ChangeNotifier {
     _isRegistering = true;
     try {
       final account = await _auth.register(email: email, password: password);
-      await _createDocument(account, fullName, phone);
+      await _createDocument(account, accountType, fullName, phone);
     } finally {
       _isRegistering = false;
       _refreshState();
@@ -91,13 +93,14 @@ class SessionProvider extends ChangeNotifier {
 
   /// Continues a registration whose document could not be written.
   Future<void> completeRegistration({
+    required AccountType accountType,
     required String fullName,
     required String phone,
   }) => _run(() async {
     await _connectivity.ensureOnline();
     final account = _account;
     if (account == null) return;
-    await _createDocument(account, fullName, phone);
+    await _createDocument(account, accountType, fullName, phone);
   });
 
   Future<void> sendPasswordReset(String email) => _run(() async {
@@ -130,10 +133,16 @@ class SessionProvider extends ChangeNotifier {
 
   Future<void> _createDocument(
     AuthAccount account,
+    AccountType accountType,
     String fullName,
     String phone,
   ) async {
-    await _users.create(account: account, fullName: fullName, phone: phone);
+    await _users.create(
+      account: account,
+      accountType: accountType,
+      fullName: fullName,
+      phone: phone,
+    );
     try {
       if (!account.emailVerified) await _auth.sendVerificationEmail();
     } on AppException {

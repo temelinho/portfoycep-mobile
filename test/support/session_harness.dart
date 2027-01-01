@@ -90,6 +90,7 @@ class SessionHarness {
     registerFallbackValue(userOf(ayse));
     registerFallbackValue(ThemeMode.system);
     registerFallbackValue(UserRole.customer);
+    registerFallbackValue(AccountType.customer);
     registerFallbackValue(yilmazEmlak);
     when(() => roles.permissionsOf(any())).thenAnswer(
       (call) async =>
@@ -220,6 +221,7 @@ class SessionHarness {
   When<Future<void>> whenCreate() => when(
     () => users.create(
       account: any(named: 'account'),
+      accountType: any(named: 'accountType'),
       fullName: any(named: 'fullName'),
       phone: any(named: 'phone'),
     ),

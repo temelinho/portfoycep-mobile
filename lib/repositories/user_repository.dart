@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import '../core/constants/collections.dart';
 import '../core/errors/error_mapper.dart';
+import '../models/account_type.dart';
 import '../models/app_user.dart';
 import '../models/auth_account.dart';
 import '../models/user_role.dart';
@@ -74,10 +75,12 @@ class UserRepository {
     return isFromCache ? const UserNotCached() : const UserMissing();
   }
 
-  /// Writes the document of a new customer. Does nothing when it exists, so
+  /// Writes the document of a new account. Every role starts as a customer;
+  /// [accountType] limits what it can become (K33). Does nothing when it exists, so
   /// it is safe to try again after a lost answer.
   Future<void> create({
     required AuthAccount account,
+    required AccountType accountType,
     required String fullName,
     required String phone,
   }) => _firestore.guardedTransaction((transaction) async {
@@ -89,6 +92,7 @@ class UserRepository {
       'email': account.email.toLowerCase(),
       'phone': phone,
       'role': UserRole.customer.id,
+      'accountType': accountType.id,
       'officeId': null,
       'invitationId': null,
       'ownerIds': <String>[],

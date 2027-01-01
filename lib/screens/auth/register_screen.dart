@@ -6,6 +6,7 @@ import '../../core/router/app_routes.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/utils/validators.dart';
+import '../../models/account_type.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
 import '../../widgets/busy_button.dart';
@@ -15,6 +16,7 @@ import '../../widgets/full_name_field.dart';
 import '../../widgets/password_field.dart';
 import '../../widgets/phone_field.dart';
 import '../../widgets/read_only_field.dart';
+import 'account_type_field.dart';
 import 'consent_dialog.dart';
 import 'sign_out.dart';
 
@@ -33,6 +35,9 @@ class _RegisterScreenState extends State<RegisterScreen> with FormSubmitter {
   final _phone = TextEditingController();
   final _password = TextEditingController();
 
+  /// The form is not sent while this is null.
+  AccountType? _accountType;
+
   @override
   void dispose() {
     _fullName.dispose();
@@ -49,8 +54,13 @@ class _RegisterScreenState extends State<RegisterScreen> with FormSubmitter {
 
     return submit(
       () => isCompleting
-          ? session.completeRegistration(fullName: fullName, phone: phone)
+          ? session.completeRegistration(
+              accountType: _accountType!,
+              fullName: fullName,
+              phone: phone,
+            )
           : session.register(
+              accountType: _accountType!,
               fullName: fullName,
               email: _email.text.trim(),
               phone: phone,
@@ -85,6 +95,11 @@ class _RegisterScreenState extends State<RegisterScreen> with FormSubmitter {
           const Text('Hesabınız açıldı ancak bilgileriniz henüz kaydedilmedi.'),
           gap,
         ],
+        AccountTypeField(
+          key: const ValueKey('accountType'),
+          onChanged: (type) => _accountType = type,
+        ),
+        gap,
         FullNameField(key: const ValueKey('fullName'), controller: _fullName),
         gap,
         if (missing != null)

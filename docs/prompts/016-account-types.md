@@ -141,3 +141,9 @@ Sonraki modüller yetkiyi `role` ve izinlerden okumaya devam eder; `accountType`
 - **Değişen testler:** Eski kural testlerinde aynı müşteri hem ofis kuruyor hem danışman oluyordu. Onaylanan karar bunu yasakladığı için testlere ayrı danışman ve yönetici hesapları eklendi; müşterinin reddedildiği de artık test ediliyor.
 - **Kural okuma sayısı (AU-12):** Değişmedi.
 - **Test:** `dart analyze` uyarısız, 270 uygulama testinin hepsi geçti. Kural testleri (TS-38 – TS-42) GitHub'da çalışacak.
+
+**Adım 3: Kayıt ve giriş ekranları (2027-01-01)**
+
+- **Üretilen:** Kayıtta ve kaydı tamamlamada zorunlu "Hesap türü" seçimi (`account_type_field.dart`), girişte hesap türlerinin açıklaması.
+- **Test:** `dart analyze` uyarısız, 272 uygulama testinin hepsi geçti.
+- **Denenmeyen:** Gerçek kayıt. Canlı kurallar `accountType` alanını henüz tanımadığı için yeni sürüm, kurallar gönderilmeden açılmamalı.

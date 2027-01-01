@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
 import 'package:portfoycep/models/auth_account.dart';
 import 'package:portfoycep/models/user_role.dart';
@@ -39,6 +40,7 @@ void main() {
   }
 
   Future<void> register() => session.register(
+    accountType: AccountType.agent,
     fullName: 'Ayşe Yılmaz',
     email: 'ayse@example.com',
     phone: '05321234567',
@@ -118,6 +120,7 @@ void main() {
       verify(
         () => harness.users.create(
           account: ayse,
+          accountType: AccountType.agent,
           fullName: 'Ayşe Yılmaz',
           phone: '05321234567',
         ),
@@ -138,6 +141,7 @@ void main() {
         harness.emit(UserFound(userOf(ayse)));
       });
       await session.completeRegistration(
+        accountType: AccountType.agent,
         fullName: 'Ayşe Yılmaz',
         phone: '05321234567',
       );

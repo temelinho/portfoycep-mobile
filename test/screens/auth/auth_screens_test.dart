@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
 import 'package:portfoycep/core/router/app_routes.dart';
 import 'package:portfoycep/core/theme/app_theme.dart';
@@ -102,6 +103,15 @@ void main() {
       await tester.pumpAndSettle();
     });
 
+    testWidgets('TS-43: hesap türleri giriş ekranında yazar', (tester) async {
+      await pumpRoutedApp(tester, harness);
+      await signedOut(tester);
+      expect(
+        find.textContaining('Ofis yöneticisi, emlak danışmanı ve müşteriler'),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('başarılı giriş ana sayfayı açar', (tester) async {
       final router = await pumpRoutedApp(tester, harness);
       await signedOut(tester);
@@ -128,6 +138,7 @@ void main() {
     }
 
     Future<void> fillForm(WidgetTester tester) async {
+      await tapVisible(tester, find.text('Emlak danışmanı'));
       await tester.enterText(field('Ad soyad'), 'Ayşe Yılmaz');
       await tester.enterText(field('E-posta'), 'ayse@example.com');
       await tester.enterText(field('Telefon'), '05321234567');
@@ -143,6 +154,7 @@ void main() {
       await tester.tap(button('Hesap oluştur'));
       await tester.pumpAndSettle();
       for (final message in [
+        'Hesap türünü seçin.',
         'Ad soyad en az 3 karakter olmalı.',
         'Geçerli bir e-posta adresi yazın.',
         'Telefon 05 ile başlamalı ve 11 haneli olmalı.',
@@ -164,6 +176,20 @@ void main() {
       expect(find.textContaining('üniversite ders projesidir'), findsNothing);
     });
 
+    testWidgets('TS-43: üç hesap türü açıklanır, hiçbiri seçili gelmez', (
+      tester,
+    ) async {
+      await openForm(tester);
+      for (final type in AccountType.values) {
+        expect(find.text(type.label), findsOneWidget);
+      }
+      expect(find.text('Bu seçim sonradan değiştirilemez.'), findsOneWidget);
+      final group = tester.widget<RadioGroup<AccountType>>(
+        find.byType(RadioGroup<AccountType>),
+      );
+      expect(group.groupValue, isNull);
+    });
+
     testWidgets('TS-07: kayıt ana sayfayı açar (AC-01)', (tester) async {
       await openForm(tester);
       await fillForm(tester);
@@ -175,6 +201,7 @@ void main() {
       verify(
         () => harness.users.create(
           account: ayse,
+          accountType: AccountType.agent,
           fullName: 'Ayşe Yılmaz',
           phone: '05321234567',
         ),

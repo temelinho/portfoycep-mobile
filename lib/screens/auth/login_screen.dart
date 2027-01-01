@@ -74,6 +74,13 @@ class _LoginScreenState extends State<LoginScreen> with FormSubmitter {
           onPressed: isBusy ? null : () => context.go(AppRoutes.register),
           child: const Text('Hesap oluştur'),
         ),
+        const SizedBox(height: AppSpacing.lg),
+        Text(
+          'Ofis yöneticisi, emlak danışmanı ve müşteriler aynı yerden giriş '
+          'yapar. Hesabınızın türüne göre sayfanız açılır.',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
       ],
     );
   }

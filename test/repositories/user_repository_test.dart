@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
 import 'package:portfoycep/models/auth_account.dart';
 import 'package:portfoycep/models/user_role.dart';
@@ -29,6 +30,7 @@ void main() {
   Future<void> create([String fullName = 'Ayşe Yılmaz']) async {
     await repository.create(
       account: _account,
+      accountType: AccountType.agent,
       fullName: fullName,
       phone: '05321234567',
     );
@@ -46,6 +48,7 @@ void main() {
       'email',
       'phone',
       'role',
+      'accountType',
       'officeId',
       'invitationId',
       'ownerIds',
@@ -56,6 +59,7 @@ void main() {
     });
     expect(data['email'], 'ayse@example.com');
     expect(data['role'], 'customer');
+    expect(data['accountType'], 'agent');
     expect(data['officeId'], isNull);
     expect(data['ownerIds'], isEmpty);
     expect(data['consentAt'], isA<Timestamp>());
