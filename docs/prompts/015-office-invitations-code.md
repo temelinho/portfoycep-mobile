@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-31 |
 | **Aşama** | Kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Prompt onaylandı, kod sürüyor |
+| **Durum** | Kod bitti, deneme bekliyor |
 | **Çıktı** | `lib/` içinde aşağıdaki dosyalar, `firestore.rules`, `firestore.indexes.json`, `rules_test/`, `test/`, `tool/seed/` |
 
 ## Öğrenci isteği
@@ -220,7 +220,7 @@ Senaryoların tam metni modül dokümanının 9. bölümündedir. Test adı sena
 - **Test:** `dart analyze` uyarısız, 267 uygulama testinin hepsi geçti. Kural testleri yazıldı (TS-26), GitHub kuyruğunda.
 - **Denenmeyen:** Gerçek hesapla çıkarma, Android.
 
-**Adım 6: Uçtan uca deneme ve kayıtlar (sürüyor)**
+**Adım 6: Uçtan uca deneme ve kayıtlar**
 
 - **Görsel denetim (2026-12-31):** Sekiz yeni ekran 360 × 640 boyutunda ve 1,3 kat yazıyla, örnek veriyle çizdirilip incelendi. Danışman ayrıntısındaki gereksiz "Değiştirilemez" yazıları kaldırıldı, "Davet et" düğmesi ana renge çevrildi. Düzeltmeden sonra 267 uygulama testinin hepsi yeniden geçti.
 - **Kural testleri (2026-12-31):** GitHub Actions'taki arıza geçince 22–30. çalıştırmaların hepsi başarılı oldu. 4B kural testleri böylece ilk kez çalıştı ve düzeltme gerektirmedi.

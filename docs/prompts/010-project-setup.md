@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-22 |
 | **Aşama** | Kurulum |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Prompt onaylandı; A ve C bitti, B sürüyor |
+| **Durum** | Kod bitti, Android denemesi bekliyor |
 | **Çıktı** | Flutter projesi, `lib/core/`, `lib/app.dart`, `lib/main.dart`, `test/`, `rules_test/`, `firestore.rules`, `.github/workflows/ci.yml` |
 
 ## Öğrenci isteği
@@ -132,7 +132,7 @@ GitHub Actions, her push ve pull request'te `flutter analyze`, `flutter test` ve
 - **Test:** `flutter analyze` uyarısız, 43 testin hepsi geçti; GitHub Actions'ta da geçti. Bir bileşene bilerek `cloud_firestore` importu eklendi, mimari test kaldı; import geri alındı.
 - **Cihazda deneme:** Debug APK derlendi, Android 15 sanal cihaza yüklendi. Açılış ekranı açık ve koyu temada doğru göründü, günlükte uygulama hatası yok. Kapatıp açınca ilk ekranın gelmesi 26 saniye sürdü. Cihaz yeni açılmıştı ve derleme hata ayıklama modundaydı; süre release derlemesinde ayrıca ölçülecek.
 
-### Bölüm B (sürüyor)
+### Bölüm B
 
 **Firebase Console adımları (2026-12-26):** Yapay zekâ, öğrencinin açtığı oturumda, onun isteğiyle yaptı.
 

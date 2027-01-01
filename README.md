@@ -82,18 +82,19 @@ portfoycep-mobile/
 │   ├── 04-database-design.md              # Koleksiyonlar, alanlar, ilişkiler
 │   ├── 05-ui-ux-guidelines.md             # Ekranlar, navigasyon, tasarım kuralları
 │   ├── 06-authentication-authorization.md # Kimlik doğrulama, rol-yetki matrisi
-│   ├── 07-implementation-plan.md          # Kalan işlerin saatli planı
+│   ├── 07-implementation-plan.md          # Son modüllerin saatli planı
+│   ├── 08-acceptance-check.md             # Kabul senaryoları ve kanıtları
+│   ├── design/                            # Tasarım önerileri
 │   │
 │   ├── modules/                           # Modül bazında gereksinim dokümanları
-│   │   ├── user-management.md
-│   │   ├── role-management.md
-│   │   ├── property-management.md
-│   │   ├── appointment.md
-│   │   ├── offer.md
-│   │   ├── customer-request.md
-│   │   ├── dashboard.md
-│   │   ├── notification.md
-│   │   └── reporting.md
+│   │   ├── 01-account-session.md
+│   │   ├── 02-office-invitations.md
+│   │   ├── 03-portfolio.md
+│   │   ├── 04-search-favorites.md
+│   │   ├── 05-appointments-notifications.md
+│   │   ├── 06-offers.md
+│   │   ├── 07-customers-requests.md
+│   │   └── 08-reports.md
 │   │
 │   └── prompts/                           # Yapay zekâya verilen promptlar (sıralı)
 │       ├── README.md                      # Prompt kaydı ve kurallar
@@ -110,6 +111,8 @@ portfoycep-mobile/
 │   └── widgets/       # Ortak bileşenler
 │
 ├── test/              # Birim ve widget testleri
+├── rules_test/        # Güvenlik kuralı testleri
+├── tool/              # Örnek veri betiği, davet e-postası sunucusu
 └── firestore.rules    # Backend yetkilendirme kuralları
 ```
 
@@ -120,17 +123,27 @@ Geliştirme akışı: **Gereksinim (`docs/`) → Prompt (`docs/prompts/`) → Ko
 
 ## 🚀 Kurulum
 
+Flutter 3.47.5 gerekir. Firebase ayarları repoda hazırdır, ayrıca yapılandırma istemez.
+
 ```bash
 git clone https://github.com/temelinho/portfoycep-mobile.git
 cd portfoycep-mobile
 flutter pub get
-flutterfire configure
 flutter run
 ```
 
+Android paketi: `flutter build apk --release`. Çıktı `build/app/outputs/flutter-apk/app-release.apk` dosyasıdır. Paket deneme anahtarıyla imzalanır; telefona kurulabilir, Google Play'e yüklenemez.
+
+| İş | Komut veya dosya |
+|---|---|
+| Uygulama testleri | `flutter test` |
+| Güvenlik kuralı testleri | GitHub Actions'ta her push ile çalışır |
+| Örnek veri | [tool/seed/README.md](tool/seed/README.md) |
+| Davet e-postası sunucusu (isteğe bağlı) | [tool/mailer/README.md](tool/mailer/README.md) |
+
 ## 📌 Durum
 
-🚧 Hesap, ofis, davet, portföy, arama, randevu, teklif, müşteri, talep ve rapor modülleri tamamlandı; teslim hazırlığı sürüyor. Güncel durum: [docs/00-roadmap.md](docs/00-roadmap.md)
+Bütün modüllerin kodu, güvenlik kuralları ve testleri tamamlandı. Gerçek hesapla ve Android cihazda yapılacak denemeler: [docs/08-acceptance-check.md](docs/08-acceptance-check.md). Aşamalar: [docs/00-roadmap.md](docs/00-roadmap.md)
 
 ## 👤 Geliştirici
 

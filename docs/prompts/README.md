@@ -40,12 +40,12 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-007](007-roadmap.md) | 2026-12-22 | Yol haritası | `docs/00-roadmap.md` | Onaylandı |
 | [P-008](008-ui-ux-guidelines.md) | 2026-12-22 | UI/UX dokümanı | `docs/05-ui-ux-guidelines.md` | Onaylandı |
 | [P-009](009-authentication-authorization.md) | 2026-12-22 | Kimlik doğrulama ve yetkilendirme dokümanı | `docs/06-authentication-authorization.md` | Onaylandı |
-| [P-010](010-project-setup.md) | 2026-12-22 | Proje kurulumu | Flutter projesi, `lib/core/`, `firestore.rules`, CI | A ve C bitti, B sürüyor |
+| [P-010](010-project-setup.md) | 2026-12-22 | Proje kurulumu | Flutter projesi, `lib/core/`, `firestore.rules`, CI | Kod bitti, Android denemesi bekliyor |
 | [P-011](011-claude-rules.md) | 2026-12-26 | Yapay zekâ çalışma kuralları | `CLAUDE.md` | Onaylandı |
 | [P-012](012-account-session-doc.md) | 2026-12-27 | Hesap ve oturum modülü dokümanı | `docs/modules/01-account-session.md` | Onaylandı |
-| [P-013](013-account-session-code.md) | 2026-12-27 | Hesap ve oturum modülü kodu | `lib/`, `firestore.rules`, `rules_test/`, `test/` | Prompt onaylandı, kod sürüyor |
+| [P-013](013-account-session-code.md) | 2026-12-27 | Hesap ve oturum modülü kodu | `lib/`, `firestore.rules`, `rules_test/`, `test/` | Kod bitti, deneme bekliyor |
 | [P-014](014-office-invitations-doc.md) | 2026-12-31 | Ofis, davetler ve roller modülü dokümanı | `docs/modules/02-office-invitations.md` | Onaylandı |
-| [P-015](015-office-invitations-code.md) | 2026-12-31 | Ofis, davetler ve roller modülü kodu | `lib/`, `firestore.rules`, `rules_test/`, `test/`, `tool/seed/` | Prompt onaylandı, kod sürüyor |
+| [P-015](015-office-invitations-code.md) | 2026-12-31 | Ofis, davetler ve roller modülü kodu | `lib/`, `firestore.rules`, `rules_test/`, `test/`, `tool/seed/` | Kod bitti, deneme bekliyor |
 | [P-016](016-account-types.md) | 2026-12-31 | Hesap türleri | `docs/`, `lib/`, `firestore.rules`, `rules_test/`, `test/` | Kod bitti, deneme bekliyor |
 | [P-017](017-invitation-email.md) | 2027-01-01 | Davet e-postası | `docs/`, `tool/mailer/`, `lib/`, `test/` | Bitti |
 | [P-018](018-design-refresh.md) | 2027-01-01 | Arayüz yenileme | `docs/design/`, `docs/05-ui-ux-guidelines.md`, `lib/`, `assets/` | Tamamlandı |

@@ -9,22 +9,24 @@ Modüller tek tek, uçtan uca bitirilir: her modül veri modeli, güvenlik kural
 
 Kalan aşamaların günlük planı: [`07`](07-implementation-plan.md)
 
+"Denenecek": Kod, kurallar ve testler bitti; gerçek hesapla veya Android cihazda deneme kaldı ([`08`](08-acceptance-check.md)).
+
 ## Aşamalar
 
 | Aşama | Kapsam | Bitti sayılması için | Durum |
 |---|---|---|---|
 | 1. Analiz | `01` genel bakış, `02` gereksinimler | Her rolün ne yapabildiği yazılı | Bitti |
 | 2. Tasarım | `03` mimari, `04` veritabanı, `05` ekranlar, `06` yetkiler | Koleksiyonlar, ekranlar ve yetki matrisi onaylı | Bitti |
-| 3. Kurulum | Flutter projesi, Firebase bağlantısı, tema, yönlendirme, CI | Boş uygulama telefonda açılıyor ve Firebase'e bağlanıyor | Sürüyor |
-| 4A. [Hesap ve oturum](modules/01-account-session.md) | Kayıt, giriş, çıkış, e-posta doğrulama, profil | Kullanıcı kaydolup giriyor, oturumu korunuyor | Sürüyor |
-| 4B. [Ofis ve davetler](modules/02-office-invitations.md) | Roller ve izinler, ofis kurma, davetler | Her rol kendi ana sayfasını görüyor | Sürüyor |
+| 3. Kurulum | Flutter projesi, Firebase bağlantısı, tema, yönlendirme, CI | Boş uygulama telefonda açılıyor ve Firebase'e bağlanıyor | Denenecek |
+| 4A. [Hesap ve oturum](modules/01-account-session.md) | Kayıt, giriş, çıkış, e-posta doğrulama, profil | Kullanıcı kaydolup giriyor, oturumu korunuyor | Denenecek |
+| 4B. [Ofis ve davetler](modules/02-office-invitations.md) | Roller ve izinler, ofis kurma, davetler | Her rol kendi ana sayfasını görüyor | Denenecek |
 | 5. [Portföy](modules/03-portfolio.md) | İlan ekleme, düzenleme, fotoğraf, ayrıntı | Danışman ilan giriyor, müşteri görüyor | Denenecek |
 | 6. [Arama ve favoriler](modules/04-search-favorites.md) | Filtreleme, sayfalama, favoriler | Müşteri aradığı ilanı buluyor | Denenecek |
 | 7. [Randevular ve bildirimler](modules/05-appointments-notifications.md) | Talep, onay, iptal, çakışma kontrolü, bildirim ekranı | Randevu iki tarafta da görünüyor, karşı taraf bildirim alıyor | Denenecek |
 | 8. [Teklifler](modules/06-offers.md) | Teklif, karşı teklif, kabul, ret | Kabul edilince ilanın durumu değişiyor | Denenecek |
 | 9. [Müşteriler ve talepler](modules/07-customers-requests.md) | Müşteri defteri, müşteri talebi, eşleştirme | Uygun ilan çıkınca müşteri haber alıyor | Denenecek |
 | 10. [Raporlar](modules/08-reports.md) | Ofis ve danışman istatistikleri | Ofis sahibi gerçek verileri görüyor | Denenecek |
-| 11. Teslim | Genel test, demo verisi, APK, README | Temiz kurulumda sorunsuz çalışıyor | Bekliyor |
+| 11. Teslim | Genel test, demo verisi, APK, README | Temiz kurulumda sorunsuz çalışıyor | Denenecek |
 
 Güvenlik kuralları ve testler sona bırakılmaz, 4. aşamadan itibaren her modülle birlikte yazılır.
 

@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-27 |
 | **Aşama** | Kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Prompt onaylandı, kod sürüyor |
+| **Durum** | Kod bitti, deneme bekliyor |
 | **Çıktı** | `lib/` içinde aşağıdaki dosyalar, `firestore.rules`, `rules_test/users.test.js`, `test/` |
 
 ## Öğrenci isteği
