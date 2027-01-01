@@ -23,14 +23,14 @@ void main() {
 
   Future<void> openProfile(WidgetTester tester) async {
     await pumpSignedIn(tester, harness);
-    await tester.tap(find.byTooltip('Profil'));
+    await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
   }
 
   testWidgets('bilgiler görünür, e-posta ve rol düzenlenemez', (tester) async {
     await openProfile(tester);
     expect(find.text('0532 123 45 67'), findsOneWidget);
-    // The home page below the profile shows the band as well.
+    // The home page behind this tab shows the band as well.
     expect(find.text('E-postanızı doğrulayın'), findsOneWidget);
     expect(find.text('ayse@example.com'), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
@@ -52,7 +52,7 @@ void main() {
 
   testWidgets('FR-AUTH-08: ad ve telefon kaydedilir', (tester) async {
     await openProfile(tester);
-    await tester.enterText(field('Ad soyad'), ' Ayşe Demir ');
+    await tester.enterText(field('Ad soyad'), ' Fatma Demir ');
     await tester.enterText(field('Telefon'), '05551112233');
     await tester.pumpAndSettle();
     await tester.tap(save);
@@ -61,15 +61,14 @@ void main() {
     final saved =
         verify(() => harness.users.updateProfile(captureAny())).captured.single
             as AppUser;
-    expect(saved.fullName, 'Ayşe Demir');
+    expect(saved.fullName, 'Fatma Demir');
     expect(saved.phone, '05551112233');
     expect(find.text('Profiliniz güncellendi.'), findsOneWidget);
     expect(onSave(tester), isNull);
 
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(find.text('Ana sayfa'));
     await tester.pumpAndSettle();
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
-    expect(find.text('Ayşe Demir'), findsOneWidget);
+    expect(find.text('Merhaba, Fatma'), findsOneWidget);
   });
 
   testWidgets('hatalı değer gönderilmez', (tester) async {
@@ -127,6 +126,7 @@ void main() {
         tester.widget<UserAvatar>(find.byType(UserAvatar)).image;
 
     Future<void> choose(WidgetTester tester, String option) async {
+      await tester.ensureVisible(find.text('Fotoğrafı değiştir'));
       await tester.tap(find.text('Fotoğrafı değiştir'));
       await tester.pumpAndSettle();
       await tester.tap(find.text(option));

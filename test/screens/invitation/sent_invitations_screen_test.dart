@@ -43,7 +43,7 @@ void main() {
       role: UserRole.officeOwner,
       officeId: 'o1',
     );
-    await tester.tap(find.textContaining('bekleyen davet'));
+    await tester.tap(find.text('Bekleyen davet'));
     await tester.pumpAndSettle();
   }
 
@@ -65,7 +65,7 @@ void main() {
         .thenAnswer((_) async => 3);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.text('3 bekleyen davet'), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
   });
 
   testWidgets('FR-OFF-03: danışman davet edilir, haber vermesi istenir', (

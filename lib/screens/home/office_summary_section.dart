@@ -30,12 +30,12 @@ class OfficeSummarySection extends StatelessWidget {
         children: [
           _NumberCard(
             number: numbers?.agents,
-            label: 'danışman',
+            label: 'Danışman',
             onTap: () => context.go(AppRoutes.agents),
           ),
           _NumberCard(
             number: numbers?.pendingInvitations,
-            label: 'bekleyen davet',
+            label: 'Bekleyen davet',
             onTap: () async {
               await context.push(AppRoutes.invitations);
               // Invitations may have been sent or cancelled there.
@@ -62,18 +62,30 @@ class _NumberCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Expanded(
       child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Row(
-              children: [
-                Expanded(child: Text('${number ?? '…'} $label')),
-                const Icon(Icons.chevron_right),
-              ],
+        color: theme.colorScheme.surfaceContainer,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.card),
+        ),
+        // Read as one button, such as "4 Danışman".
+        child: MergeSemantics(
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${number ?? '…'}',
+                    style: theme.textTheme.headlineSmall,
+                  ),
+                  Text(label, style: theme.textTheme.bodySmall),
+                ],
+              ),
             ),
           ),
         ),

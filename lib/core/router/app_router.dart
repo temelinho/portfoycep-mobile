@@ -62,6 +62,17 @@ GoRoute _tabRoute(AppTab tab) => switch (tab) {
       child: const AgentListScreen(),
     ),
   ),
+  AppTab.profile => GoRoute(
+    path: AppRoutes.profile,
+    builder: (context, state) => ChangeNotifierProvider(
+      create: (context) => ProfileProvider(
+        connectivity: context.read(),
+        images: context.read(),
+        users: context.read(),
+      ),
+      child: const ProfileScreen(),
+    ),
+  ),
 };
 
 GoRouter createRouter(
@@ -120,17 +131,6 @@ GoRouter createRouter(
             id: state.pathParameters['id']!,
           ),
           child: const AgentDetailScreen(),
-        ),
-      ),
-      GoRoute(
-        path: AppRoutes.profile,
-        builder: (context, state) => ChangeNotifierProvider(
-          create: (context) => ProfileProvider(
-            connectivity: context.read(),
-            images: context.read(),
-            users: context.read(),
-          ),
-          child: const ProfileScreen(),
         ),
       ),
       GoRoute(

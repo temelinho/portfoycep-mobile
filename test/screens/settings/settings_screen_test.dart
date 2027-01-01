@@ -9,7 +9,7 @@ void main() {
   testWidgets('NFR-07: seçilen tema uygulanır ve saklanır', (tester) async {
     final harness = SessionHarness();
     await pumpSignedIn(tester, harness);
-    await tester.tap(find.byTooltip('Profil'));
+    await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Ayarlar'));
     await tester.pumpAndSettle();

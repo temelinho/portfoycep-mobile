@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../widgets/icon_box.dart';
+
 /// Shown to an agent account that is not in an office (K33).
 class WaitingForInvitationCard extends StatelessWidget {
   const WaitingForInvitationCard({super.key});
@@ -8,7 +10,7 @@ class WaitingForInvitationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Card(
       child: ListTile(
-        leading: Icon(Icons.hourglass_empty),
+        leading: IconBox(Icons.hourglass_empty),
         title: Text('Ofisinizden davet bekleniyor'),
         subtitle: Text(
           'Ofis yöneticinizden, bu hesabın e-posta adresine danışman daveti '

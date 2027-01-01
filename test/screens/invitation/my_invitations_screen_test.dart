@@ -181,7 +181,7 @@ void main() {
 
   testWidgets('gelen davetler profilden de açılır', (tester) async {
     await pumpSignedIn(tester, harness, account: verifiedAyse);
-    await tester.tap(find.byTooltip('Profil'));
+    await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Gelen davetler'));
     await tester.tap(find.text('Gelen davetler'));

@@ -13,11 +13,11 @@ import '../../providers/received_invitations_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
 import '../../widgets/error_card.dart';
-import '../../widgets/user_avatar.dart';
 import '../shared/email_verification_section.dart';
 import '../shared/signed_in_page.dart';
 import 'found_office_card.dart';
 import 'invitation_band.dart';
+import 'office_actions_section.dart';
 import 'office_card.dart';
 import 'office_summary_section.dart';
 import 'waiting_for_invitation_card.dart';
@@ -58,8 +58,6 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  void _openProfile() => context.push(AppRoutes.profile);
-
   @override
   Widget build(BuildContext context) {
     final state = context.watch<SessionProvider>().state;
@@ -86,37 +84,32 @@ class _HomeScreenState extends State<HomeScreen> {
         if (invitations > 0) InvitationBand(count: invitations),
       ],
       UserRole.agent => const [OfficeCard()],
-      UserRole.officeOwner => const [OfficeCard(), OfficeSummarySection()],
+      UserRole.officeOwner => const [
+        OfficeCard(),
+        OfficeSummarySection(),
+        OfficeActionsSection(),
+      ],
     };
 
+    final text = Theme.of(context).textTheme;
+    final greeting = 'Merhaba, ${user.fullName.split(' ').first}';
+
     return SignedInPage(
-      title: 'Merhaba, ${user.fullName.split(' ').first}',
-      actions: [
-        IconButton(
-          tooltip: 'Profil',
-          onPressed: _openProfile,
-          icon: UserAvatar(
-            fullName: user.fullName,
-            image: user.avatar,
-            radius: 16,
-          ),
-        ),
-      ],
+      title: greeting,
+      showsLogo: true,
       children: [
+        Semantics(
+          header: true,
+          child: Text(greeting, style: text.headlineSmall),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(user.roleLabel, style: text.bodySmall),
+        const SizedBox(height: AppSpacing.lg),
         for (final section in [
           if (permissions.state case ViewError(:final error))
             ErrorCard(message: error.message, onRetry: permissions.retry),
           ...sections,
         ]) ...[section, const SizedBox(height: AppSpacing.lg)],
-        Card(
-          child: ListTile(
-            leading: UserAvatar(fullName: user.fullName, image: user.avatar),
-            title: Text(user.fullName),
-            subtitle: Text(user.roleLabel),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: _openProfile,
-          ),
-        ),
       ],
     );
   }

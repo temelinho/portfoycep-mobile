@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_routes.dart';
+import '../../widgets/icon_box.dart';
 
 class FoundOfficeCard extends StatelessWidget {
   const FoundOfficeCard({super.key});
@@ -10,7 +11,7 @@ class FoundOfficeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        leading: const Icon(Icons.add_business_outlined),
+        leading: const IconBox(Icons.add_business_outlined),
         title: const Text('Ofis kur'),
         subtitle: const Text(
           'Ofisinizi kurun, danışmanlarınızı davet edip birlikte yönetin.',

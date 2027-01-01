@@ -286,7 +286,7 @@ void main() {
     ) async {
       final router = await pumpSignedIn(tester, harness);
       router
-        ..push<void>(AppRoutes.profile).ignore()
+        ..go(AppRoutes.profile)
         ..push<void>(AppRoutes.settings).ignore();
       await tester.pumpAndSettle();
       await tester.tap(find.text('Çıkış yap'));
@@ -303,7 +303,7 @@ void main() {
     testWidgets('çıkıştan vazgeçilebilir', (tester) async {
       final router = await pumpSignedIn(tester, harness);
       router
-        ..push<void>(AppRoutes.profile).ignore()
+        ..go(AppRoutes.profile)
         ..push<void>(AppRoutes.settings).ignore();
       await tester.pumpAndSettle();
       await tester.tap(find.text('Çıkış yap'));

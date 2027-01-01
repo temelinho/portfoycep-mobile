@@ -122,3 +122,9 @@ Her adım ayrı commit olur.
 
 - **Üretilen:** Girişte çizim, logo ve "Doğru ev, doğru kişi." başlığı; kayıtta hesap türü kartları; alanlarda simgeler; açılışta yeni logo. `PageBar` ile geniş ekranda başlık içerikle aynı hizadadır, formlar en fazla 480 dp genişliktedir.
 - **Kontrol:** Analiz temiz, 287 test geçti. Testlerin beklentisi değişmedi.
+
+**Adım 3: Ana sayfalar ve alt menü (2027-01-01)**
+
+- **Üretilen:** Çizimli ofis kartı, iki sayı kutusu, "Davet gönder" ve "Ofis bilgileri" satırları. Profil her rolde alt menünün son sekmesi (K42).
+- **Değişen testler:** Menü artık her rolde olduğu için sekmelerin adı denetleniyor. Profil, üst çubuktaki resim yerine menüden açılıyor.
+- **Kontrol:** Analiz temiz, 287 test geçti.

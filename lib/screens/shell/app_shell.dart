@@ -11,7 +11,8 @@ import '../../providers/session_provider.dart';
 /// router.
 enum AppTab {
   home('Ana sayfa', Icons.home_outlined),
-  agents('Danışmanlar', Icons.badge_outlined);
+  agents('Danışmanlar', Icons.people_outline),
+  profile('Profil', Icons.person_outline);
 
   const AppTab(this.label, this.icon);
 
@@ -21,14 +22,13 @@ enum AppTab {
 
 /// AR-13: The menu of each role. Every module adds its own tabs.
 const _tabsOf = {
-  UserRole.customer: [AppTab.home],
-  UserRole.agent: [AppTab.home],
-  UserRole.propertyOwner: [AppTab.home],
-  UserRole.officeOwner: [AppTab.home, AppTab.agents],
+  UserRole.customer: [AppTab.home, AppTab.profile],
+  UserRole.agent: [AppTab.home, AppTab.profile],
+  UserRole.propertyOwner: [AppTab.home, AppTab.profile],
+  UserRole.officeOwner: [AppTab.home, AppTab.agents, AppTab.profile],
 };
 
-/// Shows the menu of the role below or beside its pages. A role with a
-/// single tab has no menu.
+/// Shows the menu of the role below or beside its pages.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.shell});
 
@@ -47,7 +47,7 @@ class AppShell extends StatelessWidget {
     final tabs = _tabsOf[role] ?? const [AppTab.home];
     final selected = tabs.indexOf(AppTab.values[shell.currentIndex]);
     // For a moment after the role changed, before the router reacts.
-    final hasMenu = tabs.length > 1 && selected >= 0;
+    final hasMenu = selected >= 0;
     final isWide = MediaQuery.sizeOf(context).width >= AppSizes.wideLayout;
 
     return PopScope(

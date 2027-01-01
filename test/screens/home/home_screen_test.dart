@@ -50,6 +50,9 @@ void main() {
       harness.accounts.add(verifiedAyse);
       return verifiedAyse;
     });
+    // The message covers the button for a while.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Doğruladım'));
     await tester.pumpAndSettle();
     expect(find.text('E-postanız doğrulandı.'), findsOneWidget);

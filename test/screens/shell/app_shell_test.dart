@@ -28,16 +28,21 @@ void main() {
   int? selectedTab(WidgetTester tester) =>
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
 
+  List<String> tabs(WidgetTester tester) => [
+    for (final tab in tester.widgetList<NavigationDestination>(
+      find.byType(NavigationDestination),
+    ))
+      tab.label,
+  ];
+
   for (final role in UserRole.values) {
-    final hasMenu = role == UserRole.officeOwner;
-    testWidgets('${role.label}: alt menü ${hasMenu ? 'vardır' : 'yoktur'}', (
-      tester,
-    ) async {
+    testWidgets('K42: ${role.label} menüsü Profil ile biter', (tester) async {
       await openHome(tester, role: role);
-      expect(
-        find.byType(NavigationBar),
-        hasMenu ? findsOneWidget : findsNothing,
-      );
+      expect(tabs(tester), [
+        'Ana sayfa',
+        if (role == UserRole.officeOwner) 'Danışmanlar',
+        'Profil',
+      ]);
     });
   }
 
@@ -49,16 +54,16 @@ void main() {
       UserFound(userOf(ayse, role: UserRole.officeOwner, officeId: 'o1')),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(tabs(tester), contains('Danışmanlar'));
   });
 
   testWidgets('ana sayfaya dönünce sayılar yenilenir', (tester) async {
     when(() => harness.agents.countActive('o1')).thenAnswer((_) async => 4);
     await openHome(tester);
-    expect(find.text('4 danışman'), findsOneWidget);
-    expect(find.text('0 bekleyen davet'), findsOneWidget);
+    expect(find.text('4'), findsOneWidget);
+    expect(find.text('0'), findsOneWidget);
 
-    await tester.tap(find.text('4 danışman'));
+    await tester.tap(find.text('4'));
     await tester.pumpAndSettle();
     expect(selectedTab(tester), 1);
 
@@ -66,7 +71,7 @@ void main() {
     await tester.tap(find.text('Ana sayfa'));
     await tester.pumpAndSettle();
     expect(selectedTab(tester), 0);
-    expect(find.text('3 danışman'), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
   });
 
   testWidgets('sayılar okunamazsa yeniden denenir', (tester) async {
@@ -77,7 +82,7 @@ void main() {
     when(() => harness.agents.countActive('o1')).thenAnswer((_) async => 1);
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
-    expect(find.text('1 danışman'), findsOneWidget);
+    expect(find.text('1'), findsOneWidget);
   });
 
   testWidgets('geri tuşu önce ana sayfaya döner', (tester) async {
