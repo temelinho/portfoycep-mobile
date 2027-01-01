@@ -41,6 +41,7 @@ void main() {
       await openHome(tester, role: role);
       expect(tabs(tester), [
         'Ana sayfa',
+        if (role == UserRole.customer) ...['Ara', 'Favoriler'],
         if (role == UserRole.officeOwner || role == UserRole.agent) 'Portföy',
         if (role == UserRole.propertyOwner) 'Mülklerim',
         if (role == UserRole.officeOwner) 'Danışmanlar',

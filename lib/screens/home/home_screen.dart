@@ -17,6 +17,7 @@ import '../shared/email_verification_section.dart';
 import '../shared/signed_in_page.dart';
 import 'found_office_card.dart';
 import 'invitation_band.dart';
+import 'latest_properties_section.dart';
 import 'office_actions_section.dart';
 import 'office_card.dart';
 import 'office_summary_section.dart';
@@ -81,9 +82,11 @@ class _HomeScreenState extends State<HomeScreen> {
           InvitationBand(count: invitations)
         else if (user.accountType == AccountType.agent)
           const WaitingForInvitationCard(),
+        const LatestPropertiesSection(),
       ],
       UserRole.propertyOwner => [
         if (invitations > 0) InvitationBand(count: invitations),
+        const LatestPropertiesSection(),
       ],
       UserRole.agent => const [
         OfficeCard(),
@@ -105,6 +108,15 @@ class _HomeScreenState extends State<HomeScreen> {
     return SignedInPage(
       title: greeting,
       showsLogo: true,
+      actions: [
+        // A customer has a tab for it (K50).
+        if (user.role != UserRole.customer)
+          IconButton(
+            tooltip: 'İlan ara',
+            icon: const Icon(Icons.search),
+            onPressed: () => context.go(AppRoutes.search),
+          ),
+      ],
       children: [
         Semantics(
           header: true,

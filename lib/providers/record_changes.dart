@@ -3,6 +3,7 @@ import 'dart:async';
 /// What changed. Later modules add their own records.
 enum RecordKind {
   property,
+  favorite,
 
   /// The home page was opened again: others may have changed anything.
   home,

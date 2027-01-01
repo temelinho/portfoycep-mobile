@@ -95,10 +95,14 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
     try {
       property = await _properties.read(_id);
     } on AppException catch (error) {
-      if (error.kind != AppErrorKind.permissionDenied) rethrow;
+      // Does not tell whether the number exists.
+      if (error.kind != AppErrorKind.permissionDenied &&
+          error.kind != AppErrorKind.notFound) {
+        rethrow;
+      }
       throw AppException(
         AppErrorKind.notFound,
-        message: 'Bu ilan artık yayında değil.',
+        message: 'Bu ilan yayında değil veya bulunamadı.',
       );
     }
     final isManaged = manages(property);

@@ -11,12 +11,16 @@ class LocationFields extends StatelessWidget {
     required this.cityId,
     required this.districtId,
     required this.onChanged,
+    this.isOptional = false,
   });
 
   final List<City> cities;
   final String? cityId;
   final String? districtId;
   final void Function(String? cityId, String? districtId) onChanged;
+
+  /// Lets a filter include every city or district.
+  final bool isOptional;
 
   @override
   Widget build(BuildContext context) {
@@ -37,10 +41,11 @@ class LocationFields extends StatelessWidget {
             prefixIcon: Icon(Icons.location_city_outlined),
           ),
           items: [
+            if (isOptional) const DropdownMenuItem(child: Text('Tümü')),
             for (final city in cities)
               DropdownMenuItem(value: city.id, child: Text(city.name)),
           ],
-          validator: (id) => id == null ? 'İl seçin.' : null,
+          validator: (id) => id == null && !isOptional ? 'İl seçin.' : null,
           onChanged: (id) {
             if (id != cityId) onChanged(id, null);
           },
@@ -59,10 +64,11 @@ class LocationFields extends StatelessWidget {
           ),
           disabledHint: const Text('Önce il seçin'),
           items: [
+            if (isOptional) const DropdownMenuItem(child: Text('Tümü')),
             for (final district in districts)
               DropdownMenuItem(value: district.id, child: Text(district.name)),
           ],
-          validator: (id) => id == null ? 'İlçe seçin.' : null,
+          validator: (id) => id == null && !isOptional ? 'İlçe seçin.' : null,
           onChanged: districts.isEmpty ? null : (id) => onChanged(cityId, id),
         ),
       ],

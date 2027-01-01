@@ -10,12 +10,12 @@ import '../../core/theme/app_dimens.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/activity_log.dart';
 import '../../models/agent.dart';
+import '../../models/permission.dart';
 import '../../models/property.dart';
 import '../../models/property_details.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../providers/permission_provider.dart';
 import '../../providers/property_detail_provider.dart';
-import '../../models/permission.dart';
 import '../../widgets/action_bar.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/icon_box.dart';
@@ -26,6 +26,7 @@ import '../../widgets/reason_dialog.dart';
 import '../../widgets/state_view.dart';
 import '../../widgets/user_avatar.dart';
 import 'agent_picker.dart';
+import 'favorite_button.dart';
 import 'photo_gallery.dart';
 
 enum _MenuAction {
@@ -56,6 +57,11 @@ class PropertyDetailScreen extends StatelessWidget {
       appBar: PageBar(
         title: const Text('İlan'),
         actions: [
+          if (page != null &&
+              context.watch<PermissionProvider>().can(
+                Permission.favoriteManage,
+              ))
+            FavoriteButton(property: page.property),
           if (page != null && isManaged)
             _ManageMenu(
               property: page.property,

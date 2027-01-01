@@ -15,6 +15,8 @@ const _pages = {
   AppRoutes.agents: {UserRole.officeOwner},
   '/agents/a1': {UserRole.officeOwner},
   '/agents/a1/properties': {UserRole.officeOwner},
+  AppRoutes.search: {...UserRole.values},
+  AppRoutes.favorites: {UserRole.customer},
   AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
   AppRoutes.portfolio: {
     UserRole.officeOwner,

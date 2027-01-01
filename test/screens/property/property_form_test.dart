@@ -59,7 +59,7 @@ void main() {
       find.byKey(const ValueKey('district-44')),
       'Battalgazi',
     );
-    await tap(tester, find.text('Mal sahibi'));
+    await tap(tester, find.byIcon(Icons.key_outlined));
     await tester.tap(find.text('Hasan Kaya'));
     await tester.pumpAndSettle();
     await tap(tester, button('Devam et'));

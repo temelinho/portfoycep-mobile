@@ -69,10 +69,14 @@ class PropertyCard extends StatelessWidget {
 
 /// Small copy of the cover, or an icon without photos.
 class PropertyThumb extends StatelessWidget {
-  const PropertyThumb({super.key, required this.property, this.size = 92});
+  const PropertyThumb({
+    super.key,
+    required this.property,
+    this.size = const Size.square(92),
+  });
 
   final Property property;
-  final double size;
+  final Size size;
 
   @override
   Widget build(BuildContext context) {
@@ -84,8 +88,8 @@ class PropertyThumb extends StatelessWidget {
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppRadius.control),
-      child: SizedBox.square(
-        dimension: size,
+      child: SizedBox.fromSize(
+        size: size,
         child: switch (property.coverThumb) {
           final image? => Image.memory(
             image,

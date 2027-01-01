@@ -12,6 +12,8 @@ import '../../providers/session_provider.dart';
 /// router.
 enum AppTab {
   home('Ana sayfa', Icons.home_outlined),
+  search('Ara', Icons.search),
+  favorites('Favoriler', Icons.favorite_border),
   portfolio('Portföy', Icons.home_work_outlined),
   agents('Danışmanlar', Icons.people_outline),
   profile('Profil', Icons.person_outline);
@@ -28,7 +30,12 @@ enum AppTab {
 
 /// AR-13: The menu of each role. Every module adds its own tabs.
 const _tabsOf = {
-  UserRole.customer: [AppTab.home, AppTab.profile],
+  UserRole.customer: [
+    AppTab.home,
+    AppTab.search,
+    AppTab.favorites,
+    AppTab.profile,
+  ],
   UserRole.agent: [AppTab.home, AppTab.portfolio, AppTab.profile],
   UserRole.propertyOwner: [AppTab.home, AppTab.portfolio, AppTab.profile],
   UserRole.officeOwner: [
@@ -59,9 +66,12 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final role = context.watch<SessionProvider>().user?.role;
     final tabs = _tabsOf[role] ?? const [AppTab.home];
-    final selected = tabs.indexOf(AppTab.values[shell.currentIndex]);
-    // For a moment after the role changed, before the router reacts.
-    final hasMenu = selected >= 0;
+    final tab = tabs.indexOf(AppTab.values[shell.currentIndex]);
+    // Pages without a tab, such as the search of an agent, are opened from the
+    // home page (K50).
+    final selected = tab < 0 ? 0 : tab;
+    // For a moment while the session ends, before the router reacts.
+    final hasMenu = role != null;
     final isWide = MediaQuery.sizeOf(context).width >= AppSizes.wideLayout;
 
     return PopScope(

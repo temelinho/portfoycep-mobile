@@ -15,6 +15,8 @@ abstract final class AppRoutes {
   static const agents = '/agents';
   static const agentDetail = '/agents/:id';
 
+  static const search = '/search';
+  static const favorites = '/favorites';
   static const owners = '/owners';
   static const portfolio = '/portfolio';
   static const newProperty = '/properties/new';

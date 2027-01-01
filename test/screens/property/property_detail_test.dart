@@ -224,6 +224,6 @@ void main() {
     final router = await pumpSignedIn(tester, harness);
     router.push(AppRoutes.propertyPath(id)).ignore();
     await tester.pumpAndSettle();
-    expect(find.text('Bu ilan artık yayında değil.'), findsOneWidget);
+    expect(find.text('Bu ilan yayında değil veya bulunamadı.'), findsOneWidget);
   });
 }

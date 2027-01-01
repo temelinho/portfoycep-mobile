@@ -8,11 +8,13 @@ import '../../models/user_role.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/agent_detail_provider.dart';
 import '../../providers/agents_provider.dart';
+import '../../providers/favorites_provider.dart';
 import '../../providers/location_provider.dart';
 import '../../providers/owners_provider.dart';
 import '../../providers/portfolio_provider.dart';
 import '../../providers/property_detail_provider.dart';
 import '../../providers/property_form_provider.dart';
+import '../../providers/search_provider.dart';
 import '../../providers/sent_invitations_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
@@ -29,6 +31,8 @@ import '../../screens/profile/profile_screen.dart';
 import '../../screens/property/portfolio_screen.dart';
 import '../../screens/property/property_detail_screen.dart';
 import '../../screens/property/property_form_screen.dart';
+import '../../screens/search/favorites_screen.dart';
+import '../../screens/search/search_screen.dart';
 import '../../screens/settings/settings_screen.dart';
 import '../../screens/shell/app_shell.dart';
 import '../../screens/splash/session_splash_screen.dart';
@@ -50,6 +54,8 @@ final _allowedRoles = {
   AppRoutes.agents: {UserRole.officeOwner},
   AppRoutes.agentDetail: {UserRole.officeOwner},
   AppRoutes.agentProperties: {UserRole.officeOwner},
+  AppRoutes.search: _everyRole,
+  AppRoutes.favorites: {UserRole.customer},
   AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
   AppRoutes.portfolio: {
     UserRole.officeOwner,
@@ -69,6 +75,33 @@ List<GoRoute> _tabRoutes(AppTab tab) => switch (tab) {
       builder: (context, state) => HomeScreen(
         isAccessDenied: state.uri.queryParameters.containsKey(
           AppRoutes.accessDenied,
+        ),
+      ),
+    ),
+  ],
+  AppTab.search => [
+    GoRoute(
+      path: AppRoutes.search,
+      builder: (context, state) => ChangeNotifierProvider(
+        create: (context) =>
+            SearchProvider(properties: context.read(), changes: context.read()),
+        child: const SearchScreen(),
+      ),
+    ),
+  ],
+  AppTab.favorites => [
+    GoRoute(
+      path: AppRoutes.favorites,
+      builder: (context, state) => _withUser(
+        context,
+        (user) => ChangeNotifierProvider(
+          create: (context) => FavoritesProvider(
+            favorites: context.read(),
+            connectivity: context.read(),
+            changes: context.read(),
+            userId: user.id,
+          ),
+          child: const FavoritesScreen(),
         ),
       ),
     ),
