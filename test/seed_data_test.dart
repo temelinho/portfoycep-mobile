@@ -34,7 +34,37 @@ Map<String, Set<String>> _documentedPermissions() {
   return result;
 }
 
+/// Names of the photos that the demo listings use, such as `villa_1`.
+Set<String> _demoPhotos() {
+  final script = File('tool/seed/demo_portfolio.js').readAsStringSync();
+  return {
+    for (final match in RegExp(r"'([a-z]+_\d)'").allMatches(script))
+      match.group(1)!,
+  };
+}
+
 void main() {
+  test('TS-94: demo fotoğrafları ilan fotoğrafının sınırlarına uyar', () {
+    final names = _demoPhotos();
+    expect(names, isNotEmpty);
+    expect(
+      {
+        for (final file in Directory('tool/seed/demo_photos').listSync())
+          file.uri.pathSegments.last,
+      },
+      {
+        for (final name in names) ...['$name.jpg', '${name}_thumb.jpg'],
+      },
+    );
+    for (final name in names) {
+      for (final (file, limit) in [(name, 200), ('${name}_thumb', 20)]) {
+        final bytes = File('tool/seed/demo_photos/$file.jpg').readAsBytesSync();
+        expect(bytes.take(2), [0xFF, 0xD8], reason: file);
+        expect(bytes.length, lessThanOrEqualTo(limit * 1024), reason: file);
+      }
+    }
+  });
+
   group('TS-38: başlangıç verisi', () {
     test('roller yetkilendirme dokümanıyla aynıdır', () {
       final roles = _read('roles');

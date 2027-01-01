@@ -261,6 +261,7 @@ Numaralar 01. modülden devam eder; aynı numara iki modülde kullanılmaz.
 | TS-92 | Ofise katılmamış emlakçının izinleri ve adresleri | Müşteri izinleri yok; favori, randevu formu ve talep adresleri ana sayfaya döner |
 | TS-93 | Ofise katılmamış emlakçının menüsü, ana sayfası, ilan ayrıntısı | Ana sayfa, Ara, Profil; randevu, teklif ve favori düğmesi yok |
 | TS-38 | Başlangıç verisi | Dört rol `06` ile aynı, 81 il, tekrar eden kimlik yok |
+| TS-94 | Demo ilanlarının fotoğrafları | Her fotoğraf var, JPEG; en fazla 200 KB, küçük resim en fazla 20 KB |
 
 ## 10. Kod adımları
 

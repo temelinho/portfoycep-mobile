@@ -1,12 +1,12 @@
 // Fills an office with invented people, listings, appointments and offers, so
 // that its pages are not empty.
 //
-//   node demo.js --office <id> [--project portfoycep] [--remove]
+//   node demo.js --office <id> [--project portfoycep] [--remove | --photos]
 //
 // Ids start with "demo-", numbers of listings with 900000. Documents that exist
-// are left as they are, so running it again only adds what is missing. The
-// people have no Authentication account, so
-// nobody can sign in as them.
+// are left as they are, so running it again only adds what is missing. With
+// --photos only the photos of the demo listings are written again. The people
+// have no Authentication account, so nobody can sign in as them.
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
@@ -46,9 +46,11 @@ const { values } = parseArgs({
     project: { type: 'string' },
     office: { type: 'string' },
     remove: { type: 'boolean' },
+    photos: { type: 'boolean' },
   },
 });
 if (!values.office) fail('--office ile ofisin kimliğini verin.');
+if (values.remove && values.photos) fail('--remove ve --photos birlikte verilemez.');
 
 const db = connect(values.project);
 const officeId = values.office;
@@ -191,6 +193,29 @@ if (values.remove) {
   const records = saved.filter(({ ref }) => ref.path.split('/').length === 2);
   for (const { ref } of records) await db.recursiveDelete(ref);
   console.log(`${office.name}: ${records.length} demo kaydı silindi.`);
+} else if (values.photos) {
+  const imagesOf = ({ ref }) =>
+    saved.filter((other) => other.ref.parent.path === `${ref.path}/property_images`);
+  const listings = saved.filter(({ ref, exists }) => exists && ref.parent.id === 'properties');
+  // Photos that somebody added or deleted in the app are left alone.
+  const untouched = listings.filter((listing) => {
+    const images = imagesOf(listing);
+    return images.every(({ exists }) => exists)
+      && listing.data().imageCount === images.length;
+  });
+  for (const listing of untouched) {
+    const batch = db.batch();
+    const { coverThumb } = documents[listing.ref.path];
+    batch.update(listing.ref, { coverThumb });
+    for (const { ref } of imagesOf(listing)) {
+      batch.update(ref, { data: documents[ref.path].data });
+    }
+    await batch.commit();
+  }
+  console.log(
+    `${office.name}: ${untouched.length} demo ilanının fotoğrafları yenilendi, `
+      + `${listings.length - untouched.length} ilan atlandı.`,
+  );
 } else {
   for (const { uid } of agentsOf) {
     const card = saved.find(({ ref }) => ref.path === `agents/${uid}`).data();

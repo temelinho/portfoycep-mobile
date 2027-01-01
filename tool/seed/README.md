@@ -25,13 +25,15 @@ Bu komut yerel emülatöre yazar. Betik tekrar çalıştırılabilir: aynı belg
 
 ```bash
 node demo.js --office <ofis kimliği>
+node demo.js --office <ofis kimliği> --photos
 node demo.js --office <ofis kimliği> --remove
 ```
 
 - Kimlikler `demo-` ile, ilan numaraları `900000` ile başlar. Var olan belgeye dokunulmaz; betik yeniden çalıştırılınca yalnızca eksikler yazılır.
+- `--photos` yalnızca demo ilanlarının fotoğraflarını yeniden yazar. Fotoğrafı uygulamadan eklenmiş veya silinmiş ilan atlanır.
 - `--remove` bu betiğin kayıtlarını, altlarındaki belgelerle siler. Gerçek bir kullanıcının demo ilanına verdiği teklif veya istediği randevu silinmez.
 - Randevu saatleri betiğin çalıştığı güne göredir. Sunumdan önce tazelemek için önce `--remove`, sonra yazma komutu çalıştırılır.
-- `demo_photos` içindeki resimler proje için çizilmiştir, gerçek ev fotoğrafı değildir.
+- `demo_photos` içindeki fotoğraflar Gemini ile üretilmiştir (K74); gösterdikleri evler gerçek değildir. Kullanılan promptlar [P-029](../../docs/prompts/029-real-images.md) kaydındadır.
 - E-postalar `example.com` adresidir, telefonlar `0500 000 00 01` gibi gerçek olmayan numaralardır.
 - Bu kişilerin Authentication hesabı yoktur, onlarla giriş yapılamaz.
 
