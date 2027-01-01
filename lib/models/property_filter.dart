@@ -25,6 +25,7 @@ class PropertyFilter {
     this.minPrice,
     this.maxPrice,
     this.minArea,
+    this.minBedrooms = 0,
     this.sort = PropertySort.newest,
   });
 
@@ -36,6 +37,9 @@ class PropertyFilter {
   final int? minPrice;
   final int? maxPrice;
   final int? minArea;
+
+  /// Set by a request of a customer, not by the filter page.
+  final int minBedrooms;
   final PropertySort sort;
 
   /// Number shown on the filter button. The order is not a filter.
@@ -55,7 +59,8 @@ class PropertyFilter {
   bool fitsNumbers(PropertyContent content) =>
       content.price >= (minPrice ?? 0) &&
       content.price <= (maxPrice ?? content.price) &&
-      content.areaM2 >= (minArea ?? 0);
+      content.areaM2 >= (minArea ?? 0) &&
+      RoomLayouts.bedrooms(content.roomLayout) >= minBedrooms;
 
   PropertyFilter withTransactionType(TransactionType? type) => PropertyFilter(
     transactionType: type,
@@ -66,6 +71,7 @@ class PropertyFilter {
     minPrice: minPrice,
     maxPrice: maxPrice,
     minArea: minArea,
+    minBedrooms: minBedrooms,
     sort: sort,
   );
 
@@ -78,6 +84,7 @@ class PropertyFilter {
     minPrice,
     maxPrice,
     minArea,
+    minBedrooms,
     sort,
   ];
 

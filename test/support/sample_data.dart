@@ -1,6 +1,8 @@
 import 'package:portfoycep/models/appointment.dart';
 import 'package:portfoycep/models/agent.dart';
 import 'package:portfoycep/models/city.dart';
+import 'package:portfoycep/models/customer.dart';
+import 'package:portfoycep/models/customer_request.dart';
 import 'package:portfoycep/models/invitation.dart';
 import 'package:portfoycep/models/offer.dart';
 import 'package:portfoycep/models/office.dart';
@@ -192,4 +194,48 @@ Offer offerOf({
   eventCount: eventCount,
   closeReason: closeReason,
   updatedAt: DateTime.utc(2026, 12, 22, 11),
+);
+
+Customer customerOf(
+  String id, {
+  String fullName = 'Can Er',
+  String agentId = 'u1',
+  String? userId,
+}) => Customer(
+  id: id,
+  officeId: 'o1',
+  agentId: agentId,
+  fullName: fullName,
+  phone: '05351234567',
+  userId: userId,
+);
+
+/// A flat for sale with three bedrooms in Malatya, like [contentOf].
+RequestContent requestContentOf({
+  int minPrice = 3000000,
+  int maxPrice = 5000000,
+  int minBedrooms = 3,
+  String? districtId,
+}) => RequestContent(
+  transactionType: TransactionType.forSale,
+  propertyType: PropertyType.apartment,
+  cityId: '44',
+  cityName: 'Malatya',
+  districtId: districtId,
+  districtName: districtId == null ? null : 'Yeşilyurt',
+  minPrice: minPrice,
+  maxPrice: maxPrice,
+  minBedrooms: minBedrooms,
+);
+
+CustomerRequest requestOf(
+  String id, {
+  RequestStatus status = RequestStatus.active,
+  RequestContent? content,
+}) => CustomerRequest(
+  id: id,
+  customerId: id.split('_').first,
+  status: status,
+  content: content ?? requestContentOf(),
+  createdAt: DateTime.utc(2026, 12, 22, 11),
 );

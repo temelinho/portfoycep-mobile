@@ -1141,6 +1141,137 @@ service cloud.firestore {
         || offer.ownerId in me().ownerIds;
     }
 
+    match /customers/{customerId} {
+      // K61: A user of the app has one possible id in the book of an agent.
+      function validCustomer(customer) {
+        let fields = ['officeId', 'agentId', 'userId', 'fullName', 'phone',
+          'email', 'createdAt', 'updatedAt'];
+        return customer.keys().hasOnly(fields)
+          && customer.keys().hasAll(fields)
+          && customer.agentId == request.auth.uid
+          && customer.officeId == me().officeId
+          && (customer.userId == null
+            ? customerId.matches('^[A-Za-z0-9]+$')
+            : customer.userId is string
+              && customerId == request.auth.uid + '_' + customer.userId)
+          && validContact(customer)
+          && customer.createdAt == request.time;
+      }
+
+      function validContact(customer) {
+        return validFullName(customer.fullName)
+          && validPersonPhone(customer.phone)
+          && (customer.email == null || (customer.email is string
+            && customer.email.size() <= 100
+            && customer.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]{2,}$')))
+          && customer.updatedAt == request.time;
+      }
+
+      function isMine(customer) {
+        return customer.agentId == request.auth.uid
+          && customer.officeId == me().officeId;
+      }
+
+      // An agent learns whether a user is already in their own book.
+      allow get: if can('customer.read')
+        && (resource == null
+          ? customerId.matches('^' + request.auth.uid + '_[A-Za-z0-9]+$')
+          : managesProperty(resource.data));
+      allow list: if can('customer.read') && managesProperty(resource.data);
+      allow create: if can('customer.manage')
+        && validCustomer(request.resource.data);
+      allow update: if can('customer.manage') && isMine(resource.data)
+        && changesOnly(['fullName', 'phone', 'email', 'updatedAt'])
+        && validContact(request.resource.data);
+
+      match /customer_notes/{noteId} {
+        function saved() {
+          return get(/databases/$(database)/documents/customers/$(customerId)).data;
+        }
+
+        allow read: if can('customer.read') && managesProperty(saved());
+        allow create: if can('customer.manage') && isMine(saved())
+          && request.resource.data.keys()
+            .hasOnly(['text', 'createdBy', 'createdAt'])
+          && validText(request.resource.data.text, 1, 500)
+          && request.resource.data.createdBy == request.auth.uid
+          && request.resource.data.createdAt == request.time;
+        allow delete: if can('customer.manage') && isMine(saved());
+      }
+    }
+
+    match /customer_requests/{requestId} {
+      function validRequest(wanted) {
+        let fields = ['customerId', 'status', 'transactionType',
+          'propertyType', 'cityId', 'cityName', 'districtId', 'districtName',
+          'minPrice', 'maxPrice', 'minBedrooms', 'createdAt', 'updatedAt'];
+        return wanted.keys().hasOnly(fields) && wanted.keys().hasAll(fields)
+          && wanted.transactionType in ['for_sale', 'for_rent']
+          && wanted.propertyType in ['apartment', 'villa', 'detached',
+            'office', 'shop', 'land']
+          && wanted.cityId is string && wanted.cityId.matches('^[0-9]{2}$')
+          && validText(wanted.cityName, 2, 40)
+          && (wanted.districtId == null
+            ? wanted.districtName == null
+            : wanted.districtId is string
+              && wanted.districtId
+                .matches('^' + wanted.cityId + '-[a-z0-9-]{1,40}$')
+              && validText(wanted.districtName, 2, 40))
+          && validWhole(wanted.minPrice, 0, 1000000000)
+          && validWhole(wanted.maxPrice, 1, 1000000000)
+          && wanted.minPrice <= wanted.maxPrice
+          && validWhole(wanted.minBedrooms, 0, 20)
+          && wanted.updatedAt == request.time;
+      }
+
+      // BR-16: Five possible ids for each customer.
+      function isMyPlace() {
+        return requestId.matches('^' + request.auth.uid + '_[1-5]$');
+      }
+
+      function isNew(wanted) {
+        return wanted.customerId == request.auth.uid
+          && wanted.status == 'active'
+          && wanted.createdAt == request.time;
+      }
+
+      function isOpen() {
+        return resource.data.status in ['active', 'paused'];
+      }
+
+      allow get: if request.auth != null
+        && (resource == null ? isMyPlace() : canReadRequest());
+      allow list: if request.auth != null && canReadRequest();
+
+      // K66: An office owner publishes properties too.
+      function canReadRequest() {
+        return resource.data.customerId == request.auth.uid
+          || (resource.data.status == 'active'
+            && (can('request.match') || can('property.update')));
+      }
+
+      allow create: if can('request.manage') && isMyPlace()
+        && validRequest(request.resource.data)
+        && isNew(request.resource.data);
+
+      // K64: The place of a closed request is used again.
+      allow update: if can('request.manage') && isMyPlace()
+        && resource.data.status == 'closed'
+        && validRequest(request.resource.data)
+        && isNew(request.resource.data);
+
+      allow update: if can('request.manage') && isMyPlace() && isOpen()
+        && changesOnly(['transactionType', 'propertyType', 'cityId',
+          'cityName', 'districtId', 'districtName', 'minPrice', 'maxPrice',
+          'minBedrooms', 'updatedAt'])
+        && validRequest(request.resource.data);
+
+      allow update: if can('request.manage') && isMyPlace() && isOpen()
+        && changesOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['active', 'paused', 'closed']
+        && request.resource.data.updatedAt == request.time;
+    }
+
     match /notifications/{notificationId} {
       // K56: A user, or the owner record or office of the user.
       function isRecipient(id) {
@@ -1230,6 +1361,29 @@ service cloud.firestore {
           && notification.params.amount == null;
       }
 
+      // K65: The id holds the number of the request, so that the rule finds it.
+      function tellsMatch(notification) {
+        let property = get(propertyPath(notification.sourceId)).data;
+        let number = notificationId.split('_')[2].replace('matched', '');
+        let wanted = get(/databases/$(database)/documents/customer_requests/$(notification.recipientId + '_' + number)).data;
+        return notification.type == 'request_matched'
+          && hasId(notification, number)
+          && managesProperty(property)
+          && property.status == 'published'
+          && wanted.status == 'active'
+          && property.transactionType == wanted.transactionType
+          && property.propertyType == wanted.propertyType
+          && property.cityId == wanted.cityId
+          && (wanted.districtId == null
+            || property.districtId == wanted.districtId)
+          && property.price >= wanted.minPrice
+          && property.price <= wanted.maxPrice
+          && property.bedroomCount >= wanted.minBedrooms
+          && notification.params.subject == property.title
+          && notification.params.startAt == null
+          && notification.params.amount == null;
+      }
+
       allow read: if request.auth != null
         && isRecipient(resource.data.recipientId);
       allow create: if request.auth != null
@@ -1241,7 +1395,9 @@ service cloud.firestore {
           || (request.resource.data.sourceType == 'invitation'
             && tellsInvitation(request.resource.data))
           || (request.resource.data.sourceType == 'property'
-            && tellsTransfer(request.resource.data)));
+            && (request.resource.data.type == 'request_matched'
+              ? tellsMatch(request.resource.data)
+              : tellsTransfer(request.resource.data))));
       allow update: if request.auth != null
         && isRecipient(resource.data.recipientId)
         && changesOnly(['isRead']) && request.resource.data.isRead == true;

@@ -7,6 +7,7 @@ import '../core/state/result_page.dart';
 import '../core/utils/appointment_times.dart';
 import '../core/utils/formatters.dart';
 import '../models/app_user.dart';
+import '../models/customer.dart';
 import '../models/appointment.dart';
 import '../models/property.dart';
 import '../models/record_scope.dart';
@@ -75,6 +76,20 @@ class AppointmentRepository {
       keep: (appointment) => !appointment.isUpcomingAt(now),
     );
   }
+
+  /// FR-CRM-03: What a user of the app did with one agent, the latest first.
+  Future<List<Appointment>> ofCustomer(Customer customer) => guard(() async {
+    final found = await _appointments
+        .where('officeId', isEqualTo: customer.officeId)
+        .where('agentId', isEqualTo: customer.agentId)
+        .where('customerId', isEqualTo: customer.userId)
+        .limit(50)
+        .get();
+    return [
+      for (final document in found.docs)
+        Appointment.fromMap(document.id, document.data()),
+    ]..sort((a, b) => b.startAt.compareTo(a.startAt));
+  });
 
   Future<Appointment> read(String id) => guard(() async {
     final data = (await _appointments.doc(id).get()).data();

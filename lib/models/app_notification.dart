@@ -70,6 +70,11 @@ enum NotificationType {
     NotificationSource.invitation,
     'Davetiniz reddedildi',
   ),
+  requestMatched(
+    'request_matched',
+    NotificationSource.property,
+    'Talebinize uyan ilan',
+  ),
   propertyTransferred(
     'property_transferred',
     NotificationSource.property,

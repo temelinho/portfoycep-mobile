@@ -5,6 +5,7 @@ import '../core/errors/app_exception.dart';
 import '../core/errors/error_mapper.dart';
 import '../core/state/result_page.dart';
 import '../models/app_user.dart';
+import '../models/customer.dart';
 import '../models/appointment.dart' show CustomerContact;
 import '../models/offer.dart';
 import '../models/property.dart';
@@ -48,6 +49,20 @@ class OfferRepository {
     parse: Offer.fromMap,
     compare: (a, b) => b.updatedAt.compareTo(a.updatedAt),
   );
+
+  /// FR-CRM-03: What a user of the app did with one agent, the latest first.
+  Future<List<Offer>> ofCustomer(Customer customer) => guard(() async {
+    final found = await _offers
+        .where('officeId', isEqualTo: customer.officeId)
+        .where('agentId', isEqualTo: customer.agentId)
+        .where('customerId', isEqualTo: customer.userId)
+        .limit(50)
+        .get();
+    return [
+      for (final document in found.docs)
+        Offer.fromMap(document.id, document.data()),
+    ]..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+  });
 
   Future<Offer> read(String id) => guard(() async {
     final data = (await _offers.doc(id).get()).data();
