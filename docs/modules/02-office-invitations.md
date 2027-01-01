@@ -62,7 +62,15 @@ Ofis kurmak için e-posta doğrulaması gerekmez; doğrulama yalnızca davetler 
 | Danışman | E-posta | `invitations` |
 | Mal sahibi | E-posta, ad soyad, telefon | `owners` ve `invitations`, aynı işlemde (K26) |
 
-- Sunucu kodu olmadığı için **uygulama davet e-postası gönderemez.** Panelde ve başarı mesajında şu yazar: "Davet, kişi bu e-postayla kaydolup adresini doğrulayınca uygulamada görünür. Kendisine haber verin."
+- Davet oluşunca uygulama, yerel e-posta sunucusundan (`tool/mailer`) kişiye e-posta göndermesini ister (K36). Sonuç mesajda yazar:
+
+  | Durum | Mesaj |
+  |---|---|
+  | E-posta gitti | "Davet gönderildi, e-posta iletildi." |
+  | Davet oluştu, e-posta gitmedi | "Davet oluşturuldu ama e-posta gönderilemedi. Kendisine haber verin." |
+  | Sunucu adresi verilmemiş sürüm | "Davet, kişi bu e-postayla kaydolup adresini doğrulayınca uygulamada görünür. Kendisine haber verin." |
+
+- "Yeniden davet et" yeni bir davet oluşturur ve e-postayı yeniden gönderir.
 - Aynı adrese bekleyen davet varsa yenisi oluşturulmaz: "Bu adrese bekleyen bir davetiniz var." Ofis sahibi kendi adresini davet edemez.
 - Reddedilen veya iptal edilen davette "Yeniden davet et" düğmesi vardır. Mal sahibinde aynı `owners` kaydı kullanılır, ikinci kayıt oluşmaz.
 
@@ -247,6 +255,8 @@ Numaralar 01. modülden devam eder; aynı numara iki modülde kullanılmaz.
 | TS-35 | Beş yeni rota, dört rol | Yalnızca 5. bölümdeki roller açabilir |
 | TS-36 | Listeler: yükleniyor, boş, hata, çevrimdışı | `05`'in 6. bölümündeki metinler, düğmeler kapalı |
 | TS-37 | 360 dp genişlik, 1,3 kat yazı | Taşma olmaz |
+| TS-44 | Davet e-postası: gitti, gitmedi, sunucu adresi yok | Üç durumda da davet oluşur, doğru mesaj çıkar |
+| TS-45 | E-posta sunucusu: yetkisiz, yabancı site, yanıtlanmış davet, ikinci istek, `example.com` | E-posta gönderilmez |
 | TS-38 | Başlangıç verisi | Dört rol `06` ile aynı, 81 il, tekrar eden kimlik yok |
 
 ## 10. Kod adımları
@@ -280,9 +290,11 @@ Gerçek Firebase projesine kural, dizin veya başlangıç verisi gönderen her i
 | K27 | Ofisten çıkarılan danışman yeniden davet edilirse eski kartı yeniden etkinleşir | Kart kimliği `uid` olduğu için ikinci kart oluşturulamaz; `06` yalnızca oluşturmaya izin veriyordu |
 | K28 | Ofis adı 3–60, ofis adresi 10–200 karakterdir | `02`'nin 11. bölümünde bu alanların sınırı yoktu; sınırsız alan kuralda denetlenemez |
 | K29 | Ofis adı değişince bekleyen davetlerdeki ad da güncellenir | Kabulde kart adı davetten yazılır; eski ad kalırsa kart yanlış ofis adı gösterir |
-| K30 | Uygulama davet e-postası göndermez, ofis sahibinden haber vermesi istenir | Sunucu kodu yoktur (K4); söylenmezse davet edilen kişi e-posta bekler |
+| K30 | Uygulama davet e-postası göndermez, ofis sahibinden haber vermesi istenir. **K36 ile değişti (2027-01-01)** | Sunucu kodu yoktur (K4); söylenmezse davet edilen kişi e-posta bekler |
 | K31 | Başlangıç verisi `firebase-admin` paketini kullanan ayrı bir betikle yazılır | Hazır veriyi istemci yazamaz (AU-05); paket uygulamaya girmez, yalnızca `tool/seed/` içindedir ve ücretsizdir |
 | K32 | Kayıtta üç hesap türü vardır: ofis yöneticisi, emlak danışmanı, müşteri veya mal sahibi | Kişi hangi yoldan ilerleyeceğini baştan görür; hesap yalnızca o yolda ilerler |
 | K33 | Hesap türü yetki vermez; danışman yine ofisten davet alır | Yoksa herkes kendini bir ofisin danışmanı yapabilirdi |
 | K34 | Hesap türü sonradan değişmez; yanlış seçen kişi başka e-postayla kaydolur | Kuralı basit tutar; değiştirme ekranı gerekmez |
 | K35 | `accountType` alanı olmayan eski hesapta tür, rolden anlaşılır | Var olan belgeleri değiştirmek gerekmez |
+| K36 | Davet e-postasını yerelde çalışan `tool/mailer` sunucusu Gmail ile gönderir; K30'un yerini alır | Kişi davetten kendiliğinden haberdar olur; Gmail ücretsizdir, K4 bozulmaz |
+| K37 | E-posta sunucusu yardımcıdır: kapalıyken davet yine oluşur | Davetin geçerliliği Firestore kurallarına bağlı kalır |

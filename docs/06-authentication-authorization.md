@@ -180,7 +180,7 @@ Bildirimi, işlemi yapan kullanıcının uygulaması yazar. Kural şunları iste
 
 ## 8. Backend'in tam uygulayamadığı kontroller
 
-Sunucu kodu olmadığı için (K4) aşağıdakiler uygulamaya bağlıdır. Hiçbiri başkasının verisine erişim sağlamaz.
+Veriye erişen sunucu kodu olmadığı için (K4) aşağıdakiler uygulamaya bağlıdır. Hiçbiri başkasının verisine erişim sağlamaz.
 
 | Kontrol | Değiştirilmiş bir uygulama ne yapabilir | Etkisi |
 |---|---|---|
@@ -191,6 +191,18 @@ Sunucu kodu olmadığı için (K4) aşağıdakiler uygulamaya bağlıdır. Hiçb
 | Aynı adrese ikinci bekleyen davet | Ofis sahibi aynı kişiye iki davet gönderir | Biri kabul edilince diğeri rol koşulunu sağlamaz veya ikinci mal sahibi kaydını bağlar |
 | Ofis adının kart ve davetlere yazılması | Ofis sahibi yalnızca ofis belgesini değiştirir | Kendi kartlarında eski ad görünür |
 | Bildirim yazılması | Danışman bildirim göndermez | Kayıt ilgili ekranda yine görünür |
+
+### E-posta sunucusu (K36)
+
+`tool/mailer` isteği yapanın oturum anahtarıyla Firestore'dan daveti ve kullanıcıyı okur. Servis hesabı anahtarı kullanmaz, güvenlik kurallarını atlamaz.
+
+| Kötüye kullanım | Engel |
+|---|---|
+| Sunucuyu başkasına e-posta atmak için kullanmak | Alıcı ve metin istekten alınmaz, davetten okunur |
+| Başka ofisin daveti için gönderim | Kullanıcı davetin ofisinin yöneticisi olmalıdır |
+| Aynı kişiye art arda gönderim | Bekleyen her davet için bir kez gönderilir |
+| Başka bir siteden istek | Yalnızca uygulamanın adresine izin verilir; sunucu yalnızca bu bilgisayardan erişilir |
+| Gmail parolasının sızması | Google hesabının asıl parolası değil, iptal edilebilen uygulama parolası kullanılır; `.env` repoya girmez (AR-28) |
 
 ## 9. Test planı
 

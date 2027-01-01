@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman ve kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Onay bekliyor |
+| **Durum** | Prompt onaylandı, kod sürüyor |
 | **Çıktı** | `docs/`, `tool/mailer/`, `lib/`, `test/`, `.github/workflows/` |
 
 ## Öğrenci isteği
@@ -90,4 +90,9 @@ Davet alan kişi bu Gmail adresini gönderen olarak görür.
 
 ## Sonuç
 
-Onay bekleniyor.
+- **Öğrenci sorusu:** "ücretsiz değil mi bu ve sınırsız". Yanıt: ücretsiz, ama Gmail günde yaklaşık 500 e-postayla sınırlar.
+- **Onay:** "onaylıyorum, başla" (2027-01-01)
+
+**Adım 1: Dokümanlar (2027-01-01)**
+
+- **Üretilen:** K36 ve K37; `01`, `03`, `06` ve modül dokümanındaki karşılıkları, TS-44 ve TS-45.

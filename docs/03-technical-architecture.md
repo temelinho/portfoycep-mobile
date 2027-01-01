@@ -19,10 +19,13 @@ Provider (ChangeNotifier)
       ▼                          │
 Repository ───────────► Cloud Firestore ◄── Security Rules
       │
-Service ──────────────► Firebase Authentication, kamera/galeri, bağlantı durumu
+Service ──────────────► Firebase Authentication, kamera/galeri, bağlantı durumu,
+                        yerel e-posta sunucusu (tool/mailer)
 ```
 
-Sunucu kodu yoktur (K4). Yetki ve veri doğruluğu Firestore Security Rules ile korunur; uygulamadaki kontroller yalnızca kullanıcı deneyimi içindir.
+Veriye erişen sunucu kodu yoktur (K4). Yetki ve veri doğruluğu Firestore Security Rules ile korunur; uygulamadaki kontroller yalnızca kullanıcı deneyimi içindir.
+
+Tek sunucu, davet e-postasını gönderen `tool/mailer` betiğidir (K36). Firestore'a kullanıcının kendi oturum anahtarıyla bağlanır, bu yüzden o da güvenlik kurallarına tabidir. Kapalı olması hiçbir kaydı etkilemez (K37).
 
 ## 2. Teknolojiler ve paketler
 
@@ -40,10 +43,13 @@ Sunucu kodu yoktur (K4). Yetki ve veri doğruluğu Firestore Security Rules ile 
 | `connectivity_plus` | ^7.3.2 | Bağlantı durumu |
 | `shared_preferences` | ^2.5.6 | Tema tercihi |
 | `fl_chart` | ^1.3.2 | Rapor grafikleri |
+| `http` | ^1.6.0 | Yerel e-posta sunucusuna istek |
 
 Geliştirme paketleri: `flutter_lints` ^6.0.0, `mocktail` ^1.0.5, `fake_cloud_firestore` ^4.5.0, `firebase_auth_mocks` ^0.16.0.
 
 `tool/seed/` klasöründeki kurulum betiği `firebase-admin` 14.7.0 kullanır (K31); uygulamaya girmez.
+
+`tool/mailer/` klasöründeki e-posta sunucusu `nodemailer` 11.4.1 kullanır (K36); uygulamaya girmez.
 
 Yeni paket eklemek bu tablonun güncellenmesini gerektirir.
 
@@ -66,7 +72,7 @@ Yeni paket eklemek bu tablonun güncellenmesini gerektirir.
 | `widgets/` | Birden fazla ekranda kullanılan bileşenler | `models`, `core` |
 | `providers/` | Ekran durumu, kullanıcı işlemlerinin sırası | `repositories`, `services`, `models`, `core` |
 | `repositories/` | Firestore okuma ve yazma, iş kuralı içeren toplu işlemler | `models`, `core` |
-| `services/` | Authentication, fotoğraf seçme ve küçültme, bağlantı durumu | `models`, `core` |
+| `services/` | Authentication, fotoğraf seçme ve küçültme, bağlantı durumu, davet e-postası isteği | `models`, `core` |
 | `models/` | Değişmez veri sınıfları, enumlar | `core` |
 | `core/` | Tema, router, hata sınıfları, doğrulama, biçimlendirme | Aşağıdaki istisna dışında hiçbiri |
 
@@ -100,6 +106,7 @@ lib/
 test/                       # lib/ ile aynı klasör düzeni
 rules_test/                 # Security Rules testleri (Node.js)
 tool/seed/                  # Başlangıç verisi ve kurulum betiği (Node.js)
+tool/mailer/                # Davet e-postası gönderen yerel sunucu (Node.js)
 firestore.rules
 firestore.indexes.json
 ```

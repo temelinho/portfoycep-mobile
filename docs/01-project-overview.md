@@ -92,7 +92,7 @@ Bu kararlar veri modelini ve güvenlik kurallarını etkiler.
 | Kimlik doğrulama ve veri | Firebase Spark planı: Authentication ve Cloud Firestore |
 | İlan fotoğrafları | Cihazda küçültülür (hedef en fazla 200 KB) ve `property_images` koleksiyonunda her fotoğraf ayrı belge olarak tutulur |
 | Bildirimler | `notifications` koleksiyonu gerçek zamanlı dinlenir; bildirim uygulama açıkken görünür |
-| Sunucu kodu | Başlangıçta yok. Zorunlu olursa Vercel'in ücretsiz Hobby planında bir fonksiyon eklenir |
+| Sunucu kodu | Yalnızca davet e-postası gönderen, bu bilgisayarda çalışan `tool/mailer` (K36). Başka bir iş için zorunlu olursa Vercel'in ücretsiz Hobby planında bir fonksiyon eklenir |
 
 Uyulması gereken sınırlar:
 

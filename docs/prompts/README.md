@@ -47,4 +47,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-014](014-office-invitations-doc.md) | 2026-12-31 | Ofis, davetler ve roller modülü dokümanı | `docs/modules/02-office-invitations.md` | Onaylandı |
 | [P-015](015-office-invitations-code.md) | 2026-12-31 | Ofis, davetler ve roller modülü kodu | `lib/`, `firestore.rules`, `rules_test/`, `test/`, `tool/seed/` | Prompt onaylandı, kod sürüyor |
 | [P-016](016-account-types.md) | 2026-12-31 | Hesap türleri | `docs/`, `lib/`, `firestore.rules`, `rules_test/`, `test/` | Kod bitti, deneme bekliyor |
-| [P-017](017-invitation-email.md) | 2027-01-01 | Davet e-postası | `docs/`, `tool/mailer/`, `lib/`, `test/` | Onay bekliyor |
+| [P-017](017-invitation-email.md) | 2027-01-01 | Davet e-postası | `docs/`, `tool/mailer/`, `lib/`, `test/` | Prompt onaylandı, kod sürüyor |
