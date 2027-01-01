@@ -102,3 +102,4 @@ Davet alan kişi bu Gmail adresini gönderen olarak görür.
 - **Üretilen:** `tool/mailer/`: `server.js` (ayarlar ve Gmail), `app.js` (istek denetimi), `invitations.js` (Firestore'dan okuma), `message.js` (e-posta metni); GitHub Actions'ta `mailer` işi.
 - **Sınırı:** "Bir kez gönderilir" bilgisi bellektedir, sunucu yeniden başlayınca silinir.
 - **Test:** 13 sunucu testinin hepsi geçti. Testlerde Gmail ve Firestore'un yerine sahteleri kullanıldı, gerçek gönderim henüz denenmedi.
+- **Hata ve düzeltme:** Paket kurulumu başarısız olduğu hâlde `bcb1215` gönderildi; `package-lock.json` eksik olduğu için GitHub'daki `mailer` işi geçemez. Kurulum klasörün içinde yinelendi, kilit dosyası ayrı commit'le eklendi.
