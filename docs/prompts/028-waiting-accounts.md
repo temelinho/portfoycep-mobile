@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman ve kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Uygulanıyor |
+| **Durum** | Tamamlandı; kurallar gerçek projeye gönderilmedi |
 | **Çıktı** | `firestore.rules`, `rules_test/`, `lib/`, `test/`, `docs/` |
 
 ## Öğrenci isteği
@@ -80,7 +80,8 @@ Koşul tek yerde yazılır: uygulamada `AppUser.isCustomer`, kurallarda `isCusto
 
 ## Sonuç ve inceleme
 
-- **Üretilen:**
-- **İncelemede bulunan:**
-- **Elle yapılan değişiklik:**
-- **Test:**
+- **Üretilen:** Kurallarda `isCustomerAccount()`, uygulamada `AppUser.isCustomer`; menü, ana sayfa, ilan ayrıntısı, izinler ve yönlendirme buna bakar.
+- **İncelemede bulunan:** Ofisteki emlakçının `appointment.create` izni olduğu için, uygulama dışından kendini müşteri yazarak randevu oluşturabiliyordu. Aynı koşul bunu da kapattı.
+- **Elle yapılan değişiklik:** Yok.
+- **Test:** `dart analyze` uyarısız, bütün uygulama testleri geçti. TS-91 dahil bütün kural testleri GitHub Actions'ta geçti (`8eb7fa6`).
+- **Kalan:** `firestore.rules` dosyasının gerçek projeye gönderilmesi öğrencinin onayını bekliyor.
