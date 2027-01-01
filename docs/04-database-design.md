@@ -385,7 +385,7 @@ Firestore tek alanlı dizinleri kendisi oluşturur. Aşağıdakiler `firestore.i
 | Rapor: teklifler | `officeId` veya `agentId`, `createdAt` |
 
 - *Filtre alanı* için `transactionType`, `propertyType`, `cityId`, `districtId` ve `roomLayout` başına bir dizin tanımlanır. Eşitlik filtreleri birlikte kullanıldığında Firestore bu dizinleri birleştirir; her kombinasyon için ayrı dizin gerekmez.
-- En küçük alan filtresinin dizini arama modülünde, gerçek Firebase projesinde denenerek kesinleştirilir. Emülatör eksik dizini bildirmez.
+- En küçük alan ve "en yeni" sıralamasındaki fiyat aralığı için dizin yoktur; uygulama uygun olmayan ilanları eler ve sonraki sayfayı okur (K48). Emülatör eksik dizini bildirmez; dizinler gerçek projede denenir.
 - Eşleşen taleplerde üst fiyat, ilçe ve oda koşulu sonuçlar üzerinde uygulamada kontrol edilir.
 - `avatar`, `coverThumb`, `data`, `description` ve `note` alanlarının otomatik dizini kapatılır. Bu alanlarla sorgu yapılmaz; dizin yalnızca depolama harcar.
 
