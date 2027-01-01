@@ -147,3 +147,12 @@ Sonraki modüller yetkiyi `role` ve izinlerden okumaya devam eder; `accountType`
 - **Üretilen:** Kayıtta ve kaydı tamamlamada zorunlu "Hesap türü" seçimi (`account_type_field.dart`), girişte hesap türlerinin açıklaması.
 - **Test:** `dart analyze` uyarısız, 272 uygulama testinin hepsi geçti.
 - **Denenmeyen:** Gerçek kayıt. Canlı kurallar `accountType` alanını henüz tanımadığı için yeni sürüm, kurallar gönderilmeden açılmamalı.
+
+**Adım 4: Ana sayfalar ve davetler (2027-01-01)**
+
+- **Üretilen:** Ofisi olmayan yönetici yalnızca "Ofis kur", ofisi olmayan danışman "Ofisinizden davet bekleniyor" kartını görüyor. Ofis kurma sayfası öteki türlere kapalı. Türe uymayan davet kabul edilemiyor, nedeni yazıyor. "Ofis sahibi" yazısı ekranlarda "Ofis yöneticisi" oldu.
+- **Eklenen:** Ofisi olmayan yönetici ve danışmanın adının altında "Müşteri" yerine seçtiği tür yazıyor.
+- **Değişen testler:** Onaylanan kararlarla değişen yazılar ve hesap türleri eski testlerde güncellendi.
+- **Canlıda kalan fark:** `roles/office_owner` belgesindeki ad hâlâ "Ofis sahibi". Uygulama bu adı okumuyor; başlangıç verisi bir daha yüklenince düzelir.
+- **Test:** `dart analyze` uyarısız, 278 uygulama testinin hepsi geçti.
+- **Kalan:** Kuralların gerçek projeye gönderilmesi, gerçek kayıtla deneme.

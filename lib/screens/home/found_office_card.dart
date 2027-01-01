@@ -13,7 +13,7 @@ class FoundOfficeCard extends StatelessWidget {
         leading: const Icon(Icons.add_business_outlined),
         title: const Text('Ofis kur'),
         subtitle: const Text(
-          'Emlak ofisiniz varsa danışmanlarınızla birlikte yönetin.',
+          'Ofisinizi kurun, danışmanlarınızı davet edip birlikte yönetin.',
         ),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push(AppRoutes.newOffice),

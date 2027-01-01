@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portfoycep/core/router/app_routes.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/user_role.dart';
 
 import '../../support/app_tester.dart';
@@ -28,6 +29,9 @@ void main() {
             tester,
             SessionHarness(),
             role: role,
+            accountType: path == AppRoutes.newOffice
+                ? AccountType.officeOwner
+                : null,
             officeId: hasOffice ? 'o1' : null,
           );
           router.go(path);
@@ -40,5 +44,21 @@ void main() {
         },
       );
     }
+  }
+
+  for (final type in [AccountType.agent, AccountType.customer]) {
+    testWidgets('K32: ${type.label} hesabı ofis kurma sayfasını açamaz', (
+      tester,
+    ) async {
+      final router = await pumpSignedIn(
+        tester,
+        SessionHarness(),
+        accountType: type,
+      );
+      router.go(AppRoutes.newOffice);
+      await tester.pumpAndSettle();
+      expect(router.state.uri.path, AppRoutes.home);
+      expect(find.text('Bu sayfaya erişiminiz yok.'), findsOneWidget);
+    });
   }
 }

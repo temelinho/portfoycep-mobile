@@ -1,3 +1,4 @@
+import '../../models/account_type.dart';
 import '../../models/user_role.dart';
 import '../../providers/session_state.dart';
 import 'app_routes.dart';
@@ -34,7 +35,12 @@ String? sessionRedirect({
         return AppRoutes.home;
       }
       final roles = allowedRoles[path];
-      if (roles == null || roles.contains(user.role)) return null;
+      // Accounts of every type start as customers (K33).
+      final mayFoundOffice = user.accountType == AccountType.officeOwner;
+      if ((roles == null || roles.contains(user.role)) &&
+          (path != AppRoutes.newOffice || mayFoundOffice)) {
+        return null;
+      }
       return hasRoleChanged
           ? AppRoutes.home
           : '${AppRoutes.home}?${AppRoutes.accessDenied}';

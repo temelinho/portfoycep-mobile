@@ -5,6 +5,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:portfoycep/core/router/app_router.dart';
 import 'package:portfoycep/core/router/app_routes.dart';
 import 'package:portfoycep/core/theme/app_theme.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/auth_account.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/connectivity_provider.dart';
@@ -120,12 +121,17 @@ Future<GoRouter> pumpSignedIn(
   SessionHarness harness, {
   AuthAccount account = ayse,
   UserRole role = UserRole.customer,
+  AccountType? accountType,
   String? officeId,
 }) async {
   final router = await pumpRoutedApp(tester, harness);
   harness.accounts.add(account);
   await tester.pumpAndSettle();
-  harness.emit(UserFound(userOf(account, role: role, officeId: officeId)));
+  harness.emit(
+    UserFound(
+      userOf(account, role: role, accountType: accountType, officeId: officeId),
+    ),
+  );
   await tester.pumpAndSettle();
   return router;
 }

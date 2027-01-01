@@ -15,7 +15,7 @@ class ConsentDialog extends StatelessWidget {
       'hizmetinde saklanır; bu hizmet verileri başka ülkelerde de '
       'işleyebilir.\n\n'
       'Randevu istediğinizde veya teklif verdiğinizde adınızı ve telefonunuzu '
-      'yalnızca ilanın danışmanı ve ofis sahibi görür. Emlak danışmanı '
+      'yalnızca ilanın danışmanı ve ofis yöneticisi görür. Emlak danışmanı '
       'olursanız adınız, telefonunuz ve fotoğrafınız ilanlarınızda herkese '
       'görünür. Bilgileriniz reklam için kullanılmaz ve satılmaz.\n\n'
       'Bilgilerinizi Profil ekranından düzeltebilirsiniz.';

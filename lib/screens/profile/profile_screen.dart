@@ -176,7 +176,7 @@ class _ProfileFormState extends State<_ProfileForm> with FormSubmitter {
         gap,
         ReadOnlyField(label: 'E-posta', value: account.email),
         gap,
-        ReadOnlyField(label: 'Rol', value: _user.role.label),
+        ReadOnlyField(label: 'Rol', value: _user.roleLabel),
         ...switch (_user.role) {
           UserRole.customer || UserRole.propertyOwner => [
             gap,

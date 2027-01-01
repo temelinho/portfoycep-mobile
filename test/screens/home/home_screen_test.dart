@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
 
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/widgets/offline_banner.dart';
 
@@ -117,7 +118,7 @@ void main() {
         officeId: 'o1',
       );
       expect(find.text('İnternet bağlantısı kurulamadı.'), findsOneWidget);
-      expect(find.text('Ofis sahibi'), findsOneWidget);
+      expect(find.text('Ofis yöneticisi'), findsOneWidget);
 
       when(() => harness.offices.read('o1'))
           .thenAnswer((_) async => yilmazEmlak);
@@ -138,7 +139,7 @@ void main() {
     ) async {
       when(() => harness.roles.permissionsOf(any()))
           .thenThrow(AppException(AppErrorKind.network));
-      await pumpSignedIn(tester, harness, account: verifiedAyse);
+      await pumpSignedIn(tester, harness, accountType: AccountType.officeOwner);
       expect(find.text('Ofis kur'), findsNothing);
 
       when(() => harness.roles.permissionsOf(any()))
@@ -146,6 +147,38 @@ void main() {
       await tester.tap(find.text('Tekrar dene'));
       await tester.pumpAndSettle();
       expect(find.text('Ofis kur'), findsOneWidget);
+    });
+  });
+
+  group('TS-43: ofisi olmayan hesabın ana sayfası', () {
+    final found = find.text('Ofis kur');
+    final waiting = find.text('Ofisinizden davet bekleniyor');
+
+    testWidgets('ofis yöneticisi yalnızca ofis kurar', (tester) async {
+      await pumpSignedIn(tester, harness, accountType: AccountType.officeOwner);
+      expect(found, findsOneWidget);
+      expect(find.text('Ofis yöneticisi'), findsOneWidget);
+      expect(waiting, findsNothing);
+      expect(band, findsNothing);
+    });
+
+    testWidgets('danışman davet bekler, ofis kuramaz', (tester) async {
+      await pumpSignedIn(
+        tester,
+        harness,
+        account: verifiedAyse,
+        accountType: AccountType.agent,
+      );
+      expect(waiting, findsOneWidget);
+      expect(find.text('Emlak danışmanı'), findsOneWidget);
+      expect(found, findsNothing);
+    });
+
+    testWidgets('müşteri ikisini de görmez', (tester) async {
+      await pumpSignedIn(tester, harness, account: verifiedAyse);
+      expect(find.text('Müşteri'), findsOneWidget);
+      expect(found, findsNothing);
+      expect(waiting, findsNothing);
     });
   });
 

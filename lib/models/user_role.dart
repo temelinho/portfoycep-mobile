@@ -1,7 +1,7 @@
 /// Role of an account. [id] is the value stored in Firestore (AR-24) and the
 /// document id in the `roles` collection.
 enum UserRole {
-  officeOwner('office_owner', 'Ofis sahibi'),
+  officeOwner('office_owner', 'Ofis yöneticisi'),
   agent('agent', 'Emlak danışmanı'),
   propertyOwner('property_owner', 'Mal sahibi'),
   customer('customer', 'Müşteri');

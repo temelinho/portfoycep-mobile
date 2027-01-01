@@ -60,6 +60,13 @@ class AppUser {
   final UserRole role;
   final AccountType accountType;
 
+  /// What the account is called on screen. Until an office owner or agent has
+  /// an office, [role] is still customer.
+  String get roleLabel =>
+      role == UserRole.customer && accountType != AccountType.customer
+      ? accountType.label
+      : role.label;
+
   /// Set only for office owners and agents.
   final String? officeId;
 

@@ -8,6 +8,7 @@ import '../../core/errors/app_exception.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/utils/formatters.dart';
+import '../../models/account_type.dart';
 import '../../models/invitation.dart';
 import '../../models/user_role.dart';
 import '../../providers/connectivity_provider.dart';
@@ -68,8 +69,7 @@ class _MyInvitationsScreenState extends State<MyInvitationsScreen> {
   static String _resultOf(Invitation invitation, UserRole role) {
     final office = invitation.officeName;
     if (invitation.role == UserRole.agent) {
-      return '$office ofisinde emlak danışmanı olacaksınız. Müşteri '
-          'hesabınıza ancak ofisten çıkarılırsanız dönersiniz.';
+      return '$office ofisinde emlak danışmanı olacaksınız.';
     }
     if (role == UserRole.propertyOwner) {
       return '$office ofisindeki mülkleriniz de listenize eklenecek.';
@@ -146,7 +146,7 @@ class _MyInvitationsScreenState extends State<MyInvitationsScreen> {
                 for (final invitation in invitations)
                   _InvitationCard(
                     invitation: invitation,
-                    role: user.role,
+                    accountType: user.accountType,
                     onAccept: isOpen
                         ? () => _accept(invitation, user.role)
                         : null,
@@ -163,15 +163,15 @@ class _MyInvitationsScreenState extends State<MyInvitationsScreen> {
 class _InvitationCard extends StatelessWidget {
   const _InvitationCard({
     required this.invitation,
-    required this.role,
+    required this.accountType,
     required this.onAccept,
     required this.onReject,
   });
 
   final Invitation invitation;
 
-  /// The role of the invited user.
-  final UserRole role;
+  /// The type of the invited account.
+  final AccountType accountType;
   final VoidCallback? onAccept;
   final VoidCallback? onReject;
 
@@ -179,8 +179,7 @@ class _InvitationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     // BR-03
-    final canAccept =
-        role == UserRole.customer || invitation.role == UserRole.propertyOwner;
+    final canAccept = accountType.canBecome(invitation.role);
 
     return Card(
       child: Padding(
@@ -197,7 +196,11 @@ class _InvitationCard extends StatelessWidget {
             ),
             if (!canAccept) ...[
               const SizedBox(height: AppSpacing.sm),
-              const Text('Mal sahibi hesabıyla danışman olunamaz.'),
+              Text(
+                invitation.role == UserRole.agent
+                    ? 'Bu davet danışman hesabı içindir.'
+                    : 'Bu davet müşteri hesabı içindir.',
+              ),
             ],
             const SizedBox(height: AppSpacing.sm),
             OverflowBar(

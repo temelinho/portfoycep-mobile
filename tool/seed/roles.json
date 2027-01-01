@@ -1,6 +1,6 @@
 {
   "office_owner": {
-    "name": "Ofis sahibi",
+    "name": "Ofis yöneticisi",
     "permissions": [
       "office.update",
       "invitation.manage",

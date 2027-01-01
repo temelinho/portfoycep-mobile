@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/invitation.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
@@ -26,8 +27,15 @@ void main() {
   Future<void> open(
     WidgetTester tester, {
     UserRole role = UserRole.customer,
+    AccountType? accountType,
   }) async {
-    await pumpSignedIn(tester, harness, account: verifiedAyse, role: role);
+    await pumpSignedIn(
+      tester,
+      harness,
+      account: verifiedAyse,
+      role: role,
+      accountType: accountType,
+    );
     await tester.tap(find.textContaining('davetiniz var'));
     await tester.pumpAndSettle();
   }
@@ -62,7 +70,7 @@ void main() {
         UserFound(userOf(ayse, role: UserRole.agent, officeId: 'o1')),
       );
     });
-    await open(tester);
+    await open(tester, accountType: AccountType.agent);
     expect(find.text('Önerilen rol: Emlak danışmanı'), findsOneWidget);
 
     await tester.tap(accept);
@@ -95,7 +103,7 @@ void main() {
       whenReceived([]);
       throw AppException.rule('Bu davet artık geçerli değil.');
     });
-    await open(tester);
+    await open(tester, accountType: AccountType.agent);
     await confirmAccept(tester);
     expect(find.text('Bu davet artık geçerli değil.'), findsOneWidget);
     expect(find.text('Size gelen davet yok.'), findsOneWidget);
@@ -106,12 +114,25 @@ void main() {
   ) async {
     whenReceived([invitationOf('i1')]);
     await open(tester, role: UserRole.propertyOwner);
-    expect(
-      find.text('Mal sahibi hesabıyla danışman olunamaz.'),
-      findsOneWidget,
-    );
+    expect(find.text('Bu davet danışman hesabı içindir.'), findsOneWidget);
     expect(tester.widget<FilledButton>(accept).onPressed, isNull);
   });
+
+  testWidgets(
+    'BR-03: danışman mal sahibi davetini kabul edemez, reddedebilir',
+    (tester) async {
+      whenReceived([invitationOf('i1', role: UserRole.propertyOwner)]);
+      await open(tester, accountType: AccountType.agent);
+      expect(find.text('Bu davet müşteri hesabı içindir.'), findsOneWidget);
+      expect(tester.widget<FilledButton>(accept).onPressed, isNull);
+      expect(
+        tester
+            .widget<TextButton>(find.widgetWithText(TextButton, 'Reddet'))
+            .onPressed,
+        isNotNull,
+      );
+    },
+  );
 
   testWidgets('BR-02: mal sahibi ikinci ofisin davetini kabul eder', (
     tester,
@@ -141,7 +162,7 @@ void main() {
     tester,
   ) async {
     whenReceived([invitationOf('i1')]);
-    await open(tester);
+    await open(tester, accountType: AccountType.agent);
     harness.online.add(false);
     await tester.pumpAndSettle();
     expect(tester.widget<FilledButton>(accept).onPressed, isNull);

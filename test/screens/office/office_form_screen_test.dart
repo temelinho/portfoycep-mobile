@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/office.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
@@ -31,7 +32,7 @@ void main() {
   }
 
   Future<void> openNew(WidgetTester tester) async {
-    await pumpSignedIn(tester, harness);
+    await pumpSignedIn(tester, harness, accountType: AccountType.officeOwner);
     await tester.ensureVisible(find.text('Ofis kur'));
     await tester.tap(find.text('Ofis kur'));
     await tester.pumpAndSettle();
@@ -73,7 +74,7 @@ void main() {
     expect(find.text('Bu sayfaya erişiminiz yok.'), findsNothing);
     expect(find.text('Yılmaz Emlak'), findsOneWidget);
     expect(find.text('Battalgazi, Malatya'), findsOneWidget);
-    expect(find.text('Ofis sahibi'), findsOneWidget);
+    expect(find.text('Ofis yöneticisi'), findsOneWidget);
     expect(find.text('Ofis kur'), findsNothing);
   });
 

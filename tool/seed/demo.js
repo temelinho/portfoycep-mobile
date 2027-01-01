@@ -86,6 +86,7 @@ function addUser(uid, { fullName, email, phone, days, ...role }) {
     officeId: null,
     ownerIds: [],
     ...role,
+    accountType: role.role === 'agent' ? 'agent' : 'customer',
     consentAt: daysAgo(days),
     createdAt: daysAgo(days),
     updatedAt: daysAgo(days - 1),

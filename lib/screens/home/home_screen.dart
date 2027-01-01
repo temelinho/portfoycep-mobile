@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/state/view_state.dart';
+import '../../models/account_type.dart';
 import '../../models/permission.dart';
 import '../../models/user_role.dart';
 import '../../providers/permission_provider.dart';
@@ -19,6 +20,7 @@ import 'found_office_card.dart';
 import 'invitation_band.dart';
 import 'office_card.dart';
 import 'office_summary_section.dart';
+import 'waiting_for_invitation_card.dart';
 
 /// SCR-05.
 class HomeScreen extends StatefulWidget {
@@ -69,11 +71,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
     // Only finished modules have a section here (K25).
     final sections = switch (user.role) {
+      UserRole.customer when user.accountType == AccountType.officeOwner => [
+        if (permissions.can(Permission.officeCreate)) const FoundOfficeCard(),
+      ],
       UserRole.customer => [
         // Invitations need a verified address.
         if (!account.emailVerified) EmailVerificationSection(account: account),
-        if (invitations > 0) InvitationBand(count: invitations),
-        if (permissions.can(Permission.officeCreate)) const FoundOfficeCard(),
+        if (invitations > 0)
+          InvitationBand(count: invitations)
+        else if (user.accountType == AccountType.agent)
+          const WaitingForInvitationCard(),
       ],
       UserRole.propertyOwner => [
         if (invitations > 0) InvitationBand(count: invitations),
@@ -105,7 +112,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: ListTile(
             leading: UserAvatar(fullName: user.fullName, image: user.avatar),
             title: Text(user.fullName),
-            subtitle: Text(user.role.label),
+            subtitle: Text(user.roleLabel),
             trailing: const Icon(Icons.chevron_right),
             onTap: _openProfile,
           ),
