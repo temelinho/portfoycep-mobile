@@ -155,4 +155,10 @@ Sonraki modüller yetkiyi `role` ve izinlerden okumaya devam eder; `accountType`
 - **Değişen testler:** Onaylanan kararlarla değişen yazılar ve hesap türleri eski testlerde güncellendi.
 - **Canlıda kalan fark:** `roles/office_owner` belgesindeki ad hâlâ "Ofis sahibi". Uygulama bu adı okumuyor; başlangıç verisi bir daha yüklenince düzelir.
 - **Test:** `dart analyze` uyarısız, 278 uygulama testinin hepsi geçti.
-- **Kalan:** Kuralların gerçek projeye gönderilmesi, gerçek kayıtla deneme.
+
+**Adım 5: Kuralların gerçek projeye gönderilmesi (2027-01-01)**
+
+- **Öğrenci isteği:** "Yeni güvenlik kurallarını gerçek portfoycep Firebase projesine gönder"
+- **Yapılan:** `firestore.rules`, GitHub Actions testlerinden geçen `e6969c7` commit'indeki hâliyle gönderildi.
+- **Denetim:** Oturum açmadan yapılan sekiz okuma ve bir yazma isteğinin hepsi reddedildi (403).
+- **Kalan:** Danışman hesabıyla gerçek kayıt ve davet kabulü.
