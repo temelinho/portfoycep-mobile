@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman ve kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Prompt onaylandı, kod sürüyor |
+| **Durum** | Bitti |
 | **Çıktı** | `docs/`, `tool/mailer/`, `lib/`, `test/`, `.github/workflows/` |
 
 ## Öğrenci isteği
@@ -109,3 +109,9 @@ Davet alan kişi bu Gmail adresini gönderen olarak görür.
 - **Üretilen:** `MailService`, `MailResult`, davet panelinde ve "Yeniden davet et"te e-posta sonucu. Sunucu adresi verilen sürümde panel "Kendisine e-posta gönderilir." yazar.
 - **Test:** `dart analyze` uyarısız, 287 uygulama testinin hepsi geçti.
 - **Denenmeyen:** Gerçek e-posta. Gmail ayarını öğrenci yapacak.
+
+**Adım 4: Gerçek davetle deneme (2027-01-01)**
+
+- **Öğrenci bildirimi:** "E-posta geldi"
+- **Denenen:** Gmail ayarı öğrenci tarafından yapıldı. Ofis hesabıyla Chrome'dan gönderilen davet sunucuya ulaştı, e-posta gerçek bir adrese geldi.
+- **Denenmeyen:** "Yeniden davet et" ile gerçek gönderim ve mal sahibi daveti; ikisi de yalnızca testlerle doğrulandı.
