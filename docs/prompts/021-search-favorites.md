@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman, Kod, Test |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Uygulanıyor |
+| **Durum** | Tamamlandı |
 | **Çıktı** | `docs/modules/04-search-favorites.md`, arama ve favori kodu, kuralları ve testleri |
 
 ## Öğrenci isteği
@@ -64,7 +64,7 @@ TS-57 – TS-61.
 
 ## Sonuç ve inceleme
 
-- **Üretilen:**
-- **İncelemede bulunan:**
-- **Elle yapılan değişiklik:**
-- **Test:**
+- **Üretilen:** SCR-06 ve SCR-10, süzme sayfası, ilan numarasıyla arama, ayrıntıda kalp düğmesi, ana sayfada son eklenen ilanlar; favori kuralları ve arama dizinleri.
+- **İncelemede bulunan:** Yok.
+- **Elle yapılan değişiklik:** Yok.
+- **Test:** TS-57 ve TS-58 GitHub Actions'ta, TS-59 – TS-61 yerelde geçti. 33 filtre ve sıralama birleşimi gerçek projede hatasız çalıştı. Gerçek hesapla denenmedi.

@@ -73,12 +73,12 @@ Teklif ve talep bildirimleri kendi modüllerinde eklenir.
 | Ekran | Rol | İçerik |
 |---|---|---|
 | SCR-11 Randevular | Herkes | Yaklaşan ve Geçmiş sekmeleri; tarih, ilan başlığı, durum |
-| SCR-12 Randevu ayrıntısı | Herkes | Tarih, durum, gerekçe, ilan, danışman; ofise müşterinin adı ve telefonu; duruma göre düğmeler |
+| SCR-12 Randevu ayrıntısı | Herkes | Tarih, durum, gerekçe, ilan, danışman; yalnızca ofise müşterinin adı ve telefonu; duruma göre düğmeler |
 | SCR-13 Randevu oluşturma | MÜ | Gün, saat, özet |
 | SCR-23 Bildirimler | Herkes | En yeni önce; dokununca okunur ve kaydı açılır, tek tek silinir, tümü okundu yapılır |
 | SCR-05 | Herkes | Zil ve okunmamış sayısı, en yakın 3 randevu |
 
-Alt menüye MÜ, ED ve MS için "Randevular" eklenir. Ofis yöneticisi ana sayfadan açar (K18).
+Alt menüye MÜ, ED ve MS için "Randevu" eklenir. Ofis yöneticisi ana sayfadan açar (K18).
 
 ## 5. Yetkilendirme
 

@@ -15,7 +15,7 @@ enum AppTab {
   search('Ara', Icons.search),
   favorites('Favoriler', Icons.favorite_border),
   portfolio('Portföy', Icons.home_work_outlined),
-  appointments('Randevular', Icons.event_outlined),
+  appointments('Randevu', Icons.event_outlined),
   agents('Danışmanlar', Icons.people_outline),
   profile('Profil', Icons.person_outline);
 

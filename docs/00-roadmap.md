@@ -19,9 +19,9 @@ Kalan aşamaların günlük planı: [`07`](07-implementation-plan.md)
 | 4A. [Hesap ve oturum](modules/01-account-session.md) | Kayıt, giriş, çıkış, e-posta doğrulama, profil | Kullanıcı kaydolup giriyor, oturumu korunuyor | Sürüyor |
 | 4B. [Ofis ve davetler](modules/02-office-invitations.md) | Roller ve izinler, ofis kurma, davetler | Her rol kendi ana sayfasını görüyor | Sürüyor |
 | 5. [Portföy](modules/03-portfolio.md) | İlan ekleme, düzenleme, fotoğraf, ayrıntı | Danışman ilan giriyor, müşteri görüyor | Denenecek |
-| 6. Arama ve favoriler | Filtreleme, sayfalama, favoriler | Müşteri aradığı ilanı buluyor | Sürüyor |
-| 7. Randevular ve bildirimler | Talep, onay, iptal, çakışma kontrolü, bildirim ekranı | Randevu iki tarafta da görünüyor, karşı taraf bildirim alıyor | Bekliyor |
-| 8. Teklifler | Teklif, karşı teklif, kabul, ret | Kabul edilince ilanın durumu değişiyor | Bekliyor |
+| 6. [Arama ve favoriler](modules/04-search-favorites.md) | Filtreleme, sayfalama, favoriler | Müşteri aradığı ilanı buluyor | Denenecek |
+| 7. [Randevular ve bildirimler](modules/05-appointments-notifications.md) | Talep, onay, iptal, çakışma kontrolü, bildirim ekranı | Randevu iki tarafta da görünüyor, karşı taraf bildirim alıyor | Denenecek |
+| 8. Teklifler | Teklif, karşı teklif, kabul, ret | Kabul edilince ilanın durumu değişiyor | Sürüyor |
 | 9. Müşteriler ve talepler | Müşteri defteri, müşteri talebi, eşleştirme | Uygun ilan çıkınca müşteri haber alıyor | Bekliyor |
 | 10. Raporlar | Ofis ve danışman istatistikleri | Ofis sahibi gerçek verileri görüyor | Bekliyor |
 | 11. Teslim | Genel test, demo verisi, APK, README | Temiz kurulumda sorunsuz çalışıyor | Bekliyor |

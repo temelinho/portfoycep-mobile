@@ -98,9 +98,8 @@ class _Choices extends StatelessWidget {
             for (final option in options.days)
               ChoiceChip(
                 label: Text(
-                  '${Formatters.shortDay(option).$1}\n'
+                  '${Formatters.shortDay(option).$1}, '
                   '${Formatters.shortDay(option).$2}',
-                  textAlign: TextAlign.center,
                 ),
                 showCheckmark: false,
                 selected: option == day,

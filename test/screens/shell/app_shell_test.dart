@@ -44,7 +44,7 @@ void main() {
         if (role == UserRole.customer) ...['Ara', 'Favoriler'],
         if (role == UserRole.officeOwner || role == UserRole.agent) 'Portföy',
         if (role == UserRole.propertyOwner) 'Mülklerim',
-        if (role == UserRole.officeOwner) 'Danışmanlar' else 'Randevular',
+        if (role == UserRole.officeOwner) 'Danışmanlar' else 'Randevu',
         'Profil',
       ]);
     });

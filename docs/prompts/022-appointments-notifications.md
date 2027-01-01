@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman, Kod, Test |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Uygulanıyor |
+| **Durum** | Tamamlandı |
 | **Çıktı** | `docs/modules/05-appointments-notifications.md`, randevu ve bildirim kodu, kuralları ve testleri |
 
 ## Öğrenci isteği
@@ -64,7 +64,11 @@ TS-62 – TS-70.
 
 ## Sonuç ve inceleme
 
-- **Üretilen:**
+- **Üretilen:** Randevu, saat kilidi ve bildirim modelleri, kuralları ve dizinleri; SCR-11, 12, 13 ve 23; ana sayfada zil ve yaklaşan randevular; ilan kapanınca iptal, devirde taşıma (K52); açık işlem denetiminin randevu bölümü (BR-18).
 - **İncelemede bulunan:**
-- **Elle yapılan değişiklik:**
-- **Test:**
+  - Davet belgesinde ofis yöneticisinin hesabı yoktu; bildirim ofise yazılıyor (K56).
+  - Danışmanın ve ilanın randevu sorguları gerçek projede dizin hatası verdi: Firestore, durum listesiyle süzülen sorguda dizinleri birleştirmiyor. Üç dizin eklendi.
+  - Bildirimden davet sayfası geri dönülemeyecek şekilde açılıyordu; sekmesine geçiliyor.
+  - Dar ekranda logo ve menü adı taşıyordu, gün düğmesinde tarih görünmüyordu; düzeltildi.
+- **Elle yapılan değişiklik:** Yok.
+- **Test:** TS-62 – TS-66 GitHub Actions'ta, TS-67 – TS-70 yerelde geçti. Kurallar gerçek projeye gönderildi. Gerçek hesapla denenmedi.

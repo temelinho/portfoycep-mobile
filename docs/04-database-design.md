@@ -373,7 +373,8 @@ Firestore tek alanlı dizinleri kendisi oluşturur. Aşağıdakiler `firestore.i
 | Danışmanın, ofisin ve mal sahibinin ilanları | `agentId`, `officeId`, `ownerId` ve `status` alanlarının her biri `updatedAt` ↓ ile; Firestore birleştirir |
 | Mal sahipleri | `officeId`, `fullName` ve `createdBy`, `fullName` |
 | İlan geçmişi | `targetId`, `createdAt` ↓ |
-| Randevular (danışman, müşteri, ofis, mal sahibi) | *taraf alanı*, `startAt` |
+| Randevular (danışman, müşteri, ofis, mal sahibi) | *taraf alanı*, `startAt` ↓ ve *taraf alanı*, `status`, `startAt`. `status` bir listeyle süzüldüğünde Firestore dizinleri birleştirmez; ofis, danışman ve ilan birleşimleri ayrıca tanımlanır |
+| Danışmanın dolu saatleri | `agentId`, `startAt` |
 | Teklifler (danışman, müşteri, ofis, mal sahibi) | *taraf alanı*, `updatedAt` ↓ |
 | İlanın açık teklifleri | `propertyId`, `agentId`, `status` |
 | Eşleşen talepler | `status`, `transactionType`, `propertyType`, `cityId`, `minPrice` |

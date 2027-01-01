@@ -73,7 +73,7 @@ void main() {
       );
       await tap(tester, find.text('Randevu iste'));
       final (weekday, date) = Formatters.shortDay(day);
-      await tap(tester, find.text('$weekday\n$date'));
+      await tap(tester, find.text('$weekday, $date'));
     }
 
     testWidgets('müşteri ilandan randevu ister', (tester) async {
@@ -254,7 +254,7 @@ void main() {
         () => harness.appointments.upcoming(any(), after: any(named: 'after')),
       ).thenAnswer((_) async => ResultPage([appointmentOf('r1')]));
       await pumpSignedIn(tester, harness, role: UserRole.customer);
-      await tester.tap(find.text('Randevular'));
+      await tester.tap(find.text('Randevu'));
       await tester.pumpAndSettle();
       expect(find.text('Beklemede'), findsOneWidget);
 
@@ -262,14 +262,15 @@ void main() {
       expect(find.text('Geçmiş randevu yok.'), findsOneWidget);
       await tap(tester, find.text('Yaklaşan'));
       await tap(tester, find.text('Beklemede'));
-      expect(find.text('Randevu'), findsOneWidget);
+      expect(find.text('Randevu'), findsWidgets);
+      expect(find.text('Ali Demir'), findsOneWidget);
     });
 
     testWidgets('K54: yanıtlanmayan talep', (tester) async {
       when(() => harness.appointments.past(any(), after: any(named: 'after')))
           .thenAnswer((_) async => ResultPage([appointmentOf('r1', days: -1)]));
       await pumpSignedIn(tester, harness, role: UserRole.customer);
-      await tester.tap(find.text('Randevular'));
+      await tester.tap(find.text('Randevu'));
       await tester.pumpAndSettle();
       expect(find.text('Yaklaşan randevunuz yok.'), findsOneWidget);
       await tap(tester, find.text('Geçmiş'));

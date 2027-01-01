@@ -71,10 +71,10 @@ Uygulamada 31 ekran vardır. Alt panel ve pencereler bu sayıya dahil değildir.
 
 | Rol | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| MÜ | Ana sayfa | Ara | Favoriler | Randevular | Profil |
-| ED | Ana sayfa | Portföy | Randevular | Teklifler | Profil |
+| MÜ | Ana sayfa | Ara | Favoriler | Randevu | Profil |
+| ED | Ana sayfa | Portföy | Randevu | Teklifler | Profil |
 | OS | Ana sayfa | Portföy | Danışmanlar | Profil | – |
-| MS | Ana sayfa | Mülklerim | Randevular | Teklifler | Profil |
+| MS | Ana sayfa | Mülklerim | Randevu | Teklifler | Profil |
 
 Menüde olmayan bölümler (MÜ: Teklifler; ED: Müşteriler; OS: Müşteriler ve Raporlar) ana sayfadan açılır (K42). Üst çubukta her rolde bildirim zili (okunmamış sayısıyla) bulunur. MÜ dışındaki rollerde arama simgesi de vardır; ilan arama bütün rollere açıktır (FR-SRC-01).
 

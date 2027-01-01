@@ -28,7 +28,7 @@ class AppointmentPage {
   final Appointment appointment;
   final Agent agent;
 
-  /// Not for the property owner (FR-APT-07).
+  /// Only for the office; the property owner may not see it (FR-APT-07).
   final CustomerContact? contact;
 
   /// Only for the office.
@@ -77,9 +77,7 @@ class AppointmentDetailProvider extends ChangeNotifier with SingleOperation {
       final appointment = await _appointments.read(_id);
       final isOffice = appointment.officeId == _user.officeId;
       final agent = _agents.read(appointment.agentId);
-      final contact = isOffice || isCustomerOf(appointment)
-          ? _appointments.readContact(_id)
-          : null;
+      final contact = isOffice ? _appointments.readContact(_id) : null;
       final note = isOffice && appointment.status == AppointmentStatus.completed
           ? _appointments.readNote(_id)
           : null;

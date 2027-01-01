@@ -115,7 +115,8 @@ class _NotificationRow extends StatelessWidget {
       subtitle: Text(
         [
           notification.subject,
-          if (startAt != null) Formatters.shortDateTime(startAt),
+          if (startAt != null)
+            'Randevu saati: ${Formatters.shortDateTime(startAt)}',
           Formatters.shortDateTime(notification.createdAt),
         ].join('\n'),
       ),
