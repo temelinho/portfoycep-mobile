@@ -4,9 +4,9 @@ import 'package:provider/provider.dart';
 
 import '../../core/router/app_routes.dart';
 import '../../core/state/view_state.dart';
-import '../../core/theme/app_dimens.dart';
 import '../../providers/office_summary_provider.dart';
 import '../../widgets/error_card.dart';
+import '../../widgets/number_card.dart';
 
 /// Numbers of the office with shortcuts to their pages.
 class OfficeSummarySection extends StatelessWidget {
@@ -23,69 +23,19 @@ class OfficeSummarySection extends StatelessWidget {
       _ => null,
     };
 
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.md,
-        children: [
-          _NumberCard(
-            number: numbers?.agents,
-            label: 'Danışman',
-            onTap: () => context.go(AppRoutes.agents),
-          ),
-          _NumberCard(
-            number: numbers?.pendingInvitations,
-            label: 'Bekleyen davet',
-            onTap: () => context.go(AppRoutes.invitations),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _NumberCard extends StatelessWidget {
-  const _NumberCard({
-    required this.number,
-    required this.label,
-    required this.onTap,
-  });
-
-  /// Null while loading.
-  final int? number;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Expanded(
-      child: Card(
-        color: theme.colorScheme.surfaceContainer,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.card),
+    return NumberRow(
+      cards: [
+        NumberCard(
+          number: numbers?.agents,
+          label: 'Danışman',
+          onTap: () => context.go(AppRoutes.agents),
         ),
-        // Read as one button, such as "4 Danışman".
-        child: MergeSemantics(
-          child: InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${number ?? '…'}',
-                    style: theme.textTheme.headlineSmall,
-                  ),
-                  Text(label, style: theme.textTheme.bodySmall),
-                ],
-              ),
-            ),
-          ),
+        NumberCard(
+          number: numbers?.pendingInvitations,
+          label: 'Bekleyen davet',
+          onTap: () => context.go(AppRoutes.invitations),
         ),
-      ),
+      ],
     );
   }
 }

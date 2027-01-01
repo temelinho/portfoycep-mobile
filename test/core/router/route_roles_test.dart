@@ -14,7 +14,16 @@ const _pages = {
   AppRoutes.myInvitations: {UserRole.customer, UserRole.propertyOwner},
   AppRoutes.agents: {UserRole.officeOwner},
   '/agents/a1': {UserRole.officeOwner},
+  '/agents/a1/properties': {UserRole.officeOwner},
   AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
+  AppRoutes.portfolio: {
+    UserRole.officeOwner,
+    UserRole.agent,
+    UserRole.propertyOwner,
+  },
+  AppRoutes.newProperty: {UserRole.agent},
+  '/properties/10000001/edit': {UserRole.officeOwner, UserRole.agent},
+  '/properties/10000001': {...UserRole.values},
 };
 
 void main() {

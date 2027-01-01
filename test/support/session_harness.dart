@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:mocktail/mocktail.dart';
@@ -11,6 +12,8 @@ import 'package:portfoycep/models/auth_account.dart';
 import 'package:portfoycep/models/mail_result.dart';
 import 'package:portfoycep/models/permission.dart';
 import 'package:portfoycep/models/portfolio_scope.dart';
+import 'package:portfoycep/models/property.dart';
+import 'package:portfoycep/models/property_photo.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/session_provider.dart';
 import 'package:portfoycep/providers/theme_provider.dart';
@@ -33,6 +36,7 @@ import 'package:portfoycep/services/mail_service.dart';
 import 'package:portfoycep/services/settings_service.dart';
 
 import 'sample_data.dart';
+import 'sample_data.dart' as sample show features;
 
 class MockAuthService extends Mock implements AuthService {}
 
@@ -83,6 +87,7 @@ AppUser userOf(
   UserRole role = UserRole.customer,
   AccountType? accountType,
   String? officeId,
+  List<String> ownerIds = const [],
 }) => AppUser(
   id: account.uid,
   fullName: 'Ayşe Yılmaz',
@@ -91,6 +96,7 @@ AppUser userOf(
   role: role,
   accountType: accountType ?? AccountType.ofRole(role),
   officeId: officeId,
+  ownerIds: ownerIds,
 );
 
 /// The permissions that are written to the real project.
@@ -189,6 +195,72 @@ class SessionHarness {
         .thenAnswer((_) async {});
     when(() => owners.list(any(), after: any(named: 'after')))
         .thenAnswer((_) async => const ResultPage([]));
+    registerFallbackValue(Uint8List(0));
+    registerFallbackValue(<PropertyStatus>{});
+    registerFallbackValue(PropertyStatus.draft);
+    registerFallbackValue(contentOf());
+    registerFallbackValue(detailsOfProperty);
+    registerFallbackValue(propertyOf('1'));
+    registerFallbackValue(agentOf('a1'));
+    registerFallbackValue(PropertyPhoto(id: '0', data: Uint8List(0)));
+    when(features.all).thenAnswer((_) async => sample.features);
+    when(properties.newId).thenReturn('10000001');
+    when(() => properties.count(any(), any())).thenAnswer((_) async => 0);
+    when(() => properties.ofOwner(any())).thenAnswer((_) async => []);
+    when(() => properties.read(any())).thenAnswer(
+      (call) async => propertyOf('${call.positionalArguments.single}'),
+    );
+    when(() => properties.readDetails(any()))
+        .thenAnswer((_) async => detailsOfProperty);
+    when(() => properties.history(any())).thenAnswer((_) async => []);
+    when(
+      () => properties.portfolio(
+        any(),
+        statuses: any(named: 'statuses'),
+        after: any(named: 'after'),
+      ),
+    ).thenAnswer((_) async => const ResultPage([]));
+    when(
+      () => properties.create(
+        id: any(named: 'id'),
+        agent: any(named: 'agent'),
+        content: any(named: 'content'),
+        details: any(named: 'details'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
+      () => properties.update(
+        any(),
+        actor: any(named: 'actor'),
+        content: any(named: 'content'),
+        details: any(named: 'details'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
+      () => properties.changeStatus(
+        any(),
+        any(),
+        actor: any(named: 'actor'),
+        note: any(named: 'note'),
+      ),
+    ).thenAnswer((_) async {});
+    when(() => photos.all(any())).thenAnswer((_) async => []);
+    when(
+      () => photos.add(
+        any(),
+        any(),
+        others: any(named: 'others'),
+        coverThumb: any(named: 'coverThumb'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
+      () => photos.arrange(
+        any(),
+        any(),
+        removed: any(named: 'removed'),
+        coverThumb: any(named: 'coverThumb'),
+      ),
+    ).thenAnswer((_) async {});
     when(connectivity.ensureOnline).thenAnswer((_) async {});
     when(connectivity.isOnline).thenAnswer((_) async => true);
     when(() => connectivity.onlineChanges).thenAnswer((_) => online.stream);

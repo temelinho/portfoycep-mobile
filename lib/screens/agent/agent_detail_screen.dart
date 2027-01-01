@@ -16,6 +16,7 @@ import '../../providers/session_provider.dart';
 import '../../widgets/busy_button.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/icon_box.dart';
+import '../../widgets/link_row.dart';
 import '../../widgets/state_view.dart';
 import '../../widgets/user_avatar.dart';
 import '../shared/signed_in_page.dart';
@@ -132,6 +133,13 @@ class _AgentDetail extends StatelessWidget {
           ),
           const Divider(),
         ],
+        if (isOwnAgent)
+          LinkRow(
+            icon: Icons.home_work_outlined,
+            label: 'İlanları',
+            description: 'Devretmek için ilanı açın',
+            onTap: () => context.push(AppRoutes.agentPropertiesPath(agent.id)),
+          ),
         const SizedBox(height: AppSpacing.xl),
         if (!isOwnAgent)
           const Text('Bu danışman ofisinizde değil.')

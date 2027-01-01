@@ -65,13 +65,20 @@ Future<GoRouter> pumpSignedIn(
   UserRole role = UserRole.customer,
   AccountType? accountType,
   String? officeId,
+  List<String> ownerIds = const [],
 }) async {
   final router = await pumpRoutedApp(tester, harness);
   harness.accounts.add(account);
   await tester.pumpAndSettle();
   harness.emit(
     UserFound(
-      userOf(account, role: role, accountType: accountType, officeId: officeId),
+      userOf(
+        account,
+        role: role,
+        accountType: accountType,
+        officeId: officeId,
+        ownerIds: ownerIds,
+      ),
     ),
   );
   await tester.pumpAndSettle();

@@ -43,6 +43,8 @@ void main() {
       role: UserRole.officeOwner,
       officeId: 'o1',
     );
+    await tester.scrollUntilVisible(find.text('Bekleyen davet'), 100);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Bekleyen davet'));
     await tester.pumpAndSettle();
   }

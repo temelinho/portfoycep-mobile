@@ -4,6 +4,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
+import 'package:portfoycep/widgets/number_card.dart';
 
 import '../../support/app_tester.dart';
 import '../../support/session_harness.dart';
@@ -40,6 +41,8 @@ void main() {
       await openHome(tester, role: role);
       expect(tabs(tester), [
         'Ana sayfa',
+        if (role == UserRole.officeOwner || role == UserRole.agent) 'Portföy',
+        if (role == UserRole.propertyOwner) 'Mülklerim',
         if (role == UserRole.officeOwner) 'Danışmanlar',
         'Profil',
       ]);
@@ -60,12 +63,19 @@ void main() {
   testWidgets('ana sayfaya dönünce sayılar yenilenir', (tester) async {
     when(() => harness.agents.countActive('o1')).thenAnswer((_) async => 4);
     await openHome(tester);
-    expect(find.text('4'), findsOneWidget);
-    expect(find.text('0'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('4'), 100);
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.widgetWithText(NumberCard, 'Bekleyen davet'),
+        matching: find.text('0'),
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('4'));
     await tester.pumpAndSettle();
-    expect(selectedTab(tester), 1);
+    expect(selectedTab(tester), 2);
 
     when(() => harness.agents.countActive('o1')).thenAnswer((_) async => 3);
     await tester.tap(find.text('Ana sayfa'));
@@ -78,6 +88,8 @@ void main() {
     when(() => harness.agents.countActive('o1'))
         .thenAnswer((_) async => throw AppException(AppErrorKind.network));
     await openHome(tester);
+    await tester.scrollUntilVisible(find.text('Tekrar dene'), 100);
+    await tester.pumpAndSettle();
     expect(find.text('İnternet bağlantısı kurulamadı.'), findsOneWidget);
     when(() => harness.agents.countActive('o1')).thenAnswer((_) async => 1);
     await tester.tap(find.text('Tekrar dene'));
@@ -89,7 +101,7 @@ void main() {
     await openHome(tester);
     await tester.tap(find.text('Danışmanlar'));
     await tester.pumpAndSettle();
-    expect(selectedTab(tester), 1);
+    expect(selectedTab(tester), 2);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(selectedTab(tester), 0);

@@ -8,6 +8,7 @@ import '../models/agent.dart';
 import '../repositories/agent_repository.dart';
 import '../repositories/invitation_repository.dart';
 import '../services/connectivity_service.dart';
+import 'record_changes.dart';
 import 'single_operation.dart';
 
 /// One agent, and their removal from the office (SCR-25).
@@ -16,10 +17,15 @@ class AgentDetailProvider extends ChangeNotifier with SingleOperation {
     required this._agents,
     required this._invitations,
     required this._connectivity,
+    required RecordChanges changes,
     required this._officeId,
     required this._id,
   }) {
     unawaited(reload());
+    // The number of open properties.
+    _subscription = changes
+        .of({RecordKind.property})
+        .listen((_) => unawaited(reload()));
   }
 
   final AgentRepository _agents;
@@ -29,6 +35,7 @@ class AgentDetailProvider extends ChangeNotifier with SingleOperation {
   /// The office of the signed-in user.
   final String _officeId;
   final String _id;
+  late final StreamSubscription<void> _subscription;
 
   ViewState<Agent> _state = const ViewLoading();
   ViewState<Agent> get state => _state;
@@ -61,5 +68,11 @@ class AgentDetailProvider extends ChangeNotifier with SingleOperation {
   void _set(ViewState<Agent> state) {
     _state = state;
     notify();
+  }
+
+  @override
+  void dispose() {
+    unawaited(_subscription.cancel());
+    super.dispose();
   }
 }

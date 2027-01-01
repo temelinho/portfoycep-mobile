@@ -2,12 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../models/app_user.dart';
+import '../../models/portfolio_scope.dart';
 import '../../models/user_role.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/agent_detail_provider.dart';
 import '../../providers/agents_provider.dart';
 import '../../providers/location_provider.dart';
 import '../../providers/owners_provider.dart';
+import '../../providers/portfolio_provider.dart';
+import '../../providers/property_detail_provider.dart';
+import '../../providers/property_form_provider.dart';
 import '../../providers/sent_invitations_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
@@ -21,6 +26,9 @@ import '../../screens/invitation/my_invitations_screen.dart';
 import '../../screens/office/office_form_screen.dart';
 import '../../screens/owner/owner_list_screen.dart';
 import '../../screens/profile/profile_screen.dart';
+import '../../screens/property/portfolio_screen.dart';
+import '../../screens/property/property_detail_screen.dart';
+import '../../screens/property/property_form_screen.dart';
 import '../../screens/settings/settings_screen.dart';
 import '../../screens/shell/app_shell.dart';
 import '../../screens/splash/session_splash_screen.dart';
@@ -41,7 +49,16 @@ final _allowedRoles = {
   AppRoutes.myInvitations: {UserRole.customer, UserRole.propertyOwner},
   AppRoutes.agents: {UserRole.officeOwner},
   AppRoutes.agentDetail: {UserRole.officeOwner},
+  AppRoutes.agentProperties: {UserRole.officeOwner},
   AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
+  AppRoutes.portfolio: {
+    UserRole.officeOwner,
+    UserRole.agent,
+    UserRole.propertyOwner,
+  },
+  AppRoutes.newProperty: {UserRole.agent},
+  AppRoutes.editProperty: {UserRole.officeOwner, UserRole.agent},
+  AppRoutes.property: _everyRole,
 };
 
 /// The pages of each tab. Pages opened from them cover the menu.
@@ -54,6 +71,33 @@ List<GoRoute> _tabRoutes(AppTab tab) => switch (tab) {
           AppRoutes.accessDenied,
         ),
       ),
+    ),
+  ],
+  AppTab.portfolio => [
+    GoRoute(
+      path: AppRoutes.portfolio,
+      builder: (context, state) {
+        final user = context.read<SessionProvider>().user;
+        if (user?.role == UserRole.propertyOwner) {
+          return ChangeNotifierProvider(
+            create: (context) => OwnedPropertiesProvider(
+              properties: context.read(),
+              ownerIds: user!.ownerIds,
+            ),
+            child: const OwnedPropertiesScreen(),
+          );
+        }
+        final group = PortfolioGroup.parse(state.uri.queryParameters['durum']);
+        return ChangeNotifierProvider(
+          create: (context) => PortfolioProvider(
+            properties: context.read(),
+            changes: context.read(),
+            scope: context.read<SessionProvider>().scope,
+            group: group,
+          ),
+          child: PortfolioScreen(group: group),
+        );
+      },
     ),
   ],
   AppTab.agents => [
@@ -104,6 +148,13 @@ List<GoRoute> _tabRoutes(AppTab tab) => switch (tab) {
     ),
   ],
 };
+
+/// For a moment while the session ends, before the router reacts, there is no
+/// user.
+Widget _withUser(BuildContext context, Widget Function(AppUser user) build) {
+  final user = context.read<SessionProvider>().user;
+  return user == null ? const Scaffold() : build(user);
+}
 
 GoRouter createRouter(
   SessionProvider session, {
@@ -157,10 +208,70 @@ GoRouter createRouter(
             agents: context.read(),
             invitations: context.read(),
             connectivity: context.read(),
+            changes: context.read(),
             officeId: context.read<SessionProvider>().user?.officeId ?? '',
             id: state.pathParameters['id']!,
           ),
           child: const AgentDetailScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.agentProperties,
+        builder: (context, state) {
+          final id = state.pathParameters['id']!;
+          return ChangeNotifierProvider(
+            create: (context) => PortfolioProvider(
+              properties: context.read(),
+              changes: context.read(),
+              scope: PortfolioScope(
+                officeId: context.read<SessionProvider>().scope.officeId,
+                agentId: id,
+              ),
+            ),
+            child: const PortfolioScreen(
+              group: PortfolioGroup.published,
+              isOfAgent: true,
+            ),
+          );
+        },
+      ),
+      for (final path in const [AppRoutes.newProperty, AppRoutes.editProperty])
+        GoRoute(
+          path: path,
+          builder: (context, state) => _withUser(
+            context,
+            (user) => ChangeNotifierProvider(
+              create: (context) => PropertyFormProvider(
+                properties: context.read(),
+                features: context.read(),
+                locations: context.read(),
+                connectivity: context.read(),
+                changes: context.read(),
+                user: user,
+                savedId: state.pathParameters['id'],
+              ),
+              child: const PropertyFormScreen(),
+            ),
+          ),
+        ),
+      GoRoute(
+        path: AppRoutes.property,
+        builder: (context, state) => _withUser(
+          context,
+          (user) => ChangeNotifierProvider(
+            key: ValueKey(state.pathParameters['id']),
+            create: (context) => PropertyDetailProvider(
+              properties: context.read(),
+              photos: context.read(),
+              features: context.read(),
+              agents: context.read(),
+              connectivity: context.read(),
+              changes: context.read(),
+              user: user,
+              id: state.pathParameters['id']!,
+            ),
+            child: const PropertyDetailScreen(),
+          ),
         ),
       ),
       GoRoute(

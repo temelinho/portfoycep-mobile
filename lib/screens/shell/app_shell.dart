@@ -5,12 +5,14 @@ import 'package:provider/provider.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../models/user_role.dart';
 import '../../providers/office_summary_provider.dart';
+import '../../providers/record_changes.dart';
 import '../../providers/session_provider.dart';
 
 /// Every tab of the app. The order is the order of the branches in the
 /// router.
 enum AppTab {
   home('Ana sayfa', Icons.home_outlined),
+  portfolio('Portföy', Icons.home_work_outlined),
   agents('Danışmanlar', Icons.people_outline),
   profile('Profil', Icons.person_outline);
 
@@ -18,14 +20,23 @@ enum AppTab {
 
   final String label;
   final IconData icon;
+
+  /// A property owner has no portfolio but their own properties.
+  String labelFor(UserRole? role) =>
+      this == portfolio && role == UserRole.propertyOwner ? 'Mülklerim' : label;
 }
 
 /// AR-13: The menu of each role. Every module adds its own tabs.
 const _tabsOf = {
   UserRole.customer: [AppTab.home, AppTab.profile],
-  UserRole.agent: [AppTab.home, AppTab.profile],
-  UserRole.propertyOwner: [AppTab.home, AppTab.profile],
-  UserRole.officeOwner: [AppTab.home, AppTab.agents, AppTab.profile],
+  UserRole.agent: [AppTab.home, AppTab.portfolio, AppTab.profile],
+  UserRole.propertyOwner: [AppTab.home, AppTab.portfolio, AppTab.profile],
+  UserRole.officeOwner: [
+    AppTab.home,
+    AppTab.portfolio,
+    AppTab.agents,
+    AppTab.profile,
+  ],
 };
 
 /// Shows the menu of the role below or beside its pages.
@@ -35,8 +46,11 @@ class AppShell extends StatelessWidget {
   final StatefulNavigationShell shell;
 
   void _open(BuildContext context, AppTab tab) {
-    // Invitations or agents may have changed on another tab.
-    if (tab == AppTab.home) context.read<OfficeSummaryProvider>().reload();
+    // The records may have changed on another tab or by others.
+    if (tab == AppTab.home) {
+      context.read<OfficeSummaryProvider>().reload();
+      context.read<RecordChanges>().report(RecordKind.home);
+    }
     // Pressing the open tab goes back to its first page.
     shell.goBranch(tab.index, initialLocation: tab.index == shell.currentIndex);
   }
@@ -70,7 +84,7 @@ class AppShell extends StatelessWidget {
                     for (final tab in tabs)
                       NavigationRailDestination(
                         icon: Icon(tab.icon),
-                        label: Text(tab.label),
+                        label: Text(tab.labelFor(role)),
                       ),
                   ],
                 ),
@@ -98,7 +112,7 @@ class AppShell extends StatelessWidget {
                     for (final tab in tabs)
                       NavigationDestination(
                         icon: Icon(tab.icon),
-                        label: tab.label,
+                        label: tab.labelFor(role),
                       ),
                   ],
                 ),
