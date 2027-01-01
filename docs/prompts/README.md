@@ -55,4 +55,5 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-022](022-appointments-notifications.md) | 2027-01-01 | Randevular ve bildirimler modülü | `docs/modules/05-appointments-notifications.md`, randevu ve bildirim kodu | Tamamlandı |
 | [P-023](023-offers.md) | 2027-01-01 | Teklifler modülü | `docs/modules/06-offers.md`, teklif kodu | Tamamlandı |
 | [P-024](024-customers-requests.md) | 2027-01-01 | Müşteriler ve talepler modülü | `docs/modules/07-customers-requests.md`, müşteri ve talep kodu | Tamamlandı |
-| [P-025](025-reports.md) | 2027-01-01 | Raporlar modülü | `docs/modules/08-reports.md`, rapor kodu | Uygulanıyor |
+| [P-025](025-reports.md) | 2027-01-01 | Raporlar modülü | `docs/modules/08-reports.md`, rapor kodu | Tamamlandı |
+| [P-026](026-delivery.md) | 2027-01-01 | Teslim hazırlığı | Örnek veri, kabul kontrolü, APK | Uygulanıyor |

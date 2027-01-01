@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman, Kod, Test |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Uygulanıyor |
+| **Durum** | Tamamlandı |
 | **Çıktı** | `docs/modules/08-reports.md`, rapor kodu, dizinleri ve testleri |
 
 ## Öğrenci isteği
@@ -64,7 +64,7 @@ TS-88 – TS-90.
 
 ## Sonuç ve inceleme
 
-- **Üretilen:**
-- **İncelemede bulunan:**
-- **Elle yapılan değişiklik:**
-- **Test:**
+- **Üretilen:** SCR-29, dönem sayıları, `fl_chart` ile ilan grafiği, danışman karşılaştırması, son işlemler, dört dizin.
+- **İncelemede bulunan:** Karşılaştırma tablosunun son sütunu telefonda kesiliyordu; başlıklar kısaltıldı, uzun adlarda tablo yana kayar.
+- **Elle yapılan değişiklik:** Yok.
+- **Test:** TS-88 GitHub Actions'ta, TS-89 ve TS-90 yerelde geçti. Ana sayfa uzadığı için TS-17 kapsamındaki bir testin kaydırma adımı değişti, beklenen sonucu değişmedi.

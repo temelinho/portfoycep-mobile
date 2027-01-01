@@ -130,7 +130,7 @@ flutter run
 
 ## 📌 Durum
 
-🚧 Hesap, ofis, davet, portföy, arama, randevu, teklif, müşteri ve talep modülleri tamamlandı; raporlar sürüyor. Güncel durum: [docs/00-roadmap.md](docs/00-roadmap.md)
+🚧 Hesap, ofis, davet, portföy, arama, randevu, teklif, müşteri, talep ve rapor modülleri tamamlandı; teslim hazırlığı sürüyor. Güncel durum: [docs/00-roadmap.md](docs/00-roadmap.md)
 
 ## 👤 Geliştirici
 
