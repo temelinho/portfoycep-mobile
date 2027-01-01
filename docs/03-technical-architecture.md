@@ -166,7 +166,7 @@ Rolün Firebase custom claim olarak tutulması Admin SDK ve dolayısıyla sunucu
 ### Okuma
 
 - **AR-16** Listeler 20 kayıtlık sayfalarla, `orderBy → startAfterDocument → limit` sırasıyla okunur (NFR-04).
-- **AR-17** Gerçek zamanlı dinleme yalnızca kullanıcı belgesi, okunmamış bildirimler ve açık olan ayrıntı ekranı için kullanılır. Listeler tek seferlik okunur ve aşağı çekilerek yenilenir. Bu, okuma kotasını korur (NFR-09).
+- **AR-17** Gerçek zamanlı dinleme yalnızca kullanıcı belgesi ve okunmamış bildirimler için kullanılır (K55). Listeler tek seferlik okunur ve aşağı çekilerek yenilenir. Bu, okuma kotasını korur (NFR-09).
 - **AR-18** Raporlardaki sayılar kayıtlar indirilmeden `count()` sorgusuyla alınır.
 
 ### Yazma

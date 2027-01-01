@@ -322,23 +322,22 @@ Mal sahibi bildirimi `owners` kimliğine yazılır, çünkü teklif veren müşt
 | Randevu onayı | `appointments`, `appointment_slots` (oluşturma) |
 | Onaylı randevunun iptali | `appointments`, `appointment_slots` (silme) |
 | Teklif hareketi | `offers` (`eventCount` +1), `offer_events`; ilk teklifte `offer_private` |
-| Teklif kabulü ve ilan kapatma | `properties`, `activity_logs`, `agents`, kabul edilen `offers` ve `offer_events`, diğer açık `offers`, saati gelmemiş `appointments` ve `appointment_slots` |
-| İlan devri | `properties`, iki `agents` sayacı, açık `offers`, saati gelmemiş `appointments`, `appointment_slots`, `activity_logs` |
+| Teklif kabulü ve ilan kapatma | `properties`, `activity_logs`, `agents`, kabul edilen `offers` ve `offer_events`; hemen ardından tek tek diğer açık `offers`, saati gelmemiş `appointments` ve `appointment_slots` (K52) |
+| İlan devri | `properties`, iki `agents` sayacı, `activity_logs`; hemen ardından tek tek açık `offers`, saati gelmemiş `appointments` ve `appointment_slots` (K52) |
 
 Bildirimler asıl işlem başarılı olduktan sonra ayrı yazılır. Bildirim yazılamazsa işlem geri alınmaz.
 
 ### Teklif kabulünün ayrıntısı (BR-12)
 
-Security Rules bir toplu yazmada en fazla 20 belge okuma çağrısı yapabilir; önbellekten dönen tekrar okumalar sayılmaz. Kapatılan her teklif için ayrı bir belge okunsaydı, çok teklif alan ilan kapatılamazdı. Bu yüzden:
+Security Rules bir toplu yazmada en fazla 20 belge okuma çağrısı yapabilir; önbellekten dönen tekrar okumalar sayılmaz. Kapatılan her teklif için ayrı bir belge okunsaydı, çok teklif alan ilan kapatılamazdı. Bu yüzden (K52):
 
-1. Uygulama açık teklifleri ve saati gelmemiş randevuları sorgular.
-2. Transaction içinde hepsi yeniden okunur; ilan yayında değilse işlem durur.
-3. İlan kapanır, teklif kabul edilir. Diğer teklifler `closeReason: property_closed` ile reddedilir. Kural bunların hepsi için aynı ilan belgesine bakar; bu yüzden bu redler `offer_events` kaydı oluşturmaz.
-4. Transaction bitince sorgu bir kez daha çalıştırılır. Sorgu ile transaction arasında gelmiş teklif veya randevu varsa o da kapatılır.
+1. Transaction ilanı kapatır ve teklifi kabul eder; ilan yayında değilse işlem durur.
+2. Uygulama ilanın açık tekliflerini ve saati gelmemiş randevularını sorgular ve her birini ayrı transaction ile kapatır. Teklifler `closeReason: property_closed` ile reddedilir; bu redler `offer_events` kaydı oluşturmaz.
+3. Yöneten kişi kapanmış ilanın sayfasını açtığında 2. adım yeniden çalışır; yarım kalan iş tamamlanır.
 
-Dördüncü adımdan önce bağlantı koparsa bir teklif kısa süre açık görünebilir. İkinci bir satış yine olamaz: teklif ancak ilan yayındayken kabul edilebilir.
+İkinci adımda bağlantı koparsa bir teklif bir süre açık görünebilir. İkinci bir satış yine olamaz: teklif ancak ilan yayındayken kabul edilebilir.
 
-**Doğrulanacak nokta:** Emülatör 20 çağrı sınırını uygulamıyor. Aynı ilan belgesinin toplu yazma boyunca önbellekten sayıldığı, teklif modülünde gerçek Firebase projesinde 20'den fazla teklifle denenecek. Sınır aşılırsa 3. adımda yalnızca ilan ve kabul edilen teklif yazılır, diğer teklifler hemen ardından küçük gruplar hâlinde kapatılır; kurallar buna zaten izin verir.
+Her kapatma ayrı bir yazma olduğu için 20 çağrı sınırı, ilanın kaç teklifi olursa olsun aşılmaz.
 
 ## 8. İş kurallarının garanti edilmesi
 

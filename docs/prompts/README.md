@@ -52,3 +52,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-019](019-implementation-plan.md) | 2027-01-01 | Kalan işler için uygulama planı | `docs/07-implementation-plan.md` | Onaylandı |
 | [P-020](020-portfolio.md) | 2027-01-01 | Portföy modülü | `docs/modules/03-portfolio.md`, ilan kodu ve kuralları | Tamamlandı |
 | [P-021](021-search-favorites.md) | 2027-01-01 | Arama ve favoriler modülü | `docs/modules/04-search-favorites.md`, arama ve favori kodu | Uygulanıyor |
+| [P-022](022-appointments-notifications.md) | 2027-01-01 | Randevular ve bildirimler modülü | `docs/modules/05-appointments-notifications.md`, randevu ve bildirim kodu | Uygulanıyor |
