@@ -23,9 +23,6 @@ const rulesFile = new URL('../firestore.rules', import.meta.url);
 const closedPaths = [
   'customers/c1',
   'customers/c1/customer_notes/n1',
-  'offers/t1',
-  'offers/t1/offer_events/1',
-  'offers/t1/offer_private/contact',
   'customer_requests/r1',
   'unknown_collection/x1',
 ];

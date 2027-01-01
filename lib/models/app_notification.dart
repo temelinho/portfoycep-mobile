@@ -7,6 +7,7 @@ import 'user_role.dart';
 
 enum NotificationSource {
   appointment('appointment'),
+  offer('offer'),
   property('property'),
   invitation('invitation');
 
@@ -37,6 +38,27 @@ enum NotificationType {
     'appointment_cancelled',
     NotificationSource.appointment,
     'Randevu iptal edildi',
+  ),
+  offerReceived('offer_received', NotificationSource.offer, 'Yeni teklif'),
+  offerApproved(
+    'offer_approved',
+    NotificationSource.offer,
+    'Karşı teklif onaylandı',
+  ),
+  offerCountered(
+    'offer_countered',
+    NotificationSource.offer,
+    'Karşı teklif verildi',
+  ),
+  offerAccepted(
+    'offer_accepted',
+    NotificationSource.offer,
+    'Teklif kabul edildi',
+  ),
+  offerRejected(
+    'offer_rejected',
+    NotificationSource.offer,
+    'Teklif reddedildi',
   ),
   invitationAccepted(
     'invitation_accepted',
@@ -74,6 +96,7 @@ class NewNotification {
     required this.actorId,
     required this.subject,
     this.startAt,
+    this.amount,
     this.event = '',
   });
 
@@ -87,6 +110,9 @@ class NewNotification {
   /// Title of the property or name of the person.
   final String subject;
   final DateTime? startAt;
+
+  /// The latest amount of an offer.
+  final int? amount;
 
   /// Tells apart events of the same type on the same record.
   final String event;
@@ -106,6 +132,7 @@ class AppNotification {
     required this.isRead,
     required this.createdAt,
     this.startAt,
+    this.amount,
   });
 
   factory AppNotification.fromMap(String id, Map<String, dynamic> data) {
@@ -113,7 +140,11 @@ class AppNotification {
     if (data
         case {
           'sourceId': final String sourceId,
-          'params': {'subject': final String subject, 'startAt': final startAt},
+          'params': {
+            'subject': final String subject,
+            'startAt': final Timestamp? startAt,
+            'amount': final int? amount,
+          },
           'isRead': final bool isRead,
           'createdAt': final Timestamp createdAt,
         }
@@ -123,7 +154,8 @@ class AppNotification {
         type: type,
         sourceId: sourceId,
         subject: subject,
-        startAt: startAt is Timestamp ? startAt.toDate() : null,
+        startAt: startAt?.toDate(),
+        amount: amount,
         isRead: isRead,
         createdAt: createdAt.toDate(),
       );
@@ -139,6 +171,7 @@ class AppNotification {
   final String sourceId;
   final String subject;
   final DateTime? startAt;
+  final int? amount;
   final bool isRead;
   final DateTime createdAt;
 }

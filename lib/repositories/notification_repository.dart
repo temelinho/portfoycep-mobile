@@ -35,6 +35,7 @@ class NotificationRepository {
               final time? => Timestamp.fromDate(time),
               null => null,
             },
+            'amount': notification.amount,
           },
           'actorId': notification.actorId,
           'isRead': false,

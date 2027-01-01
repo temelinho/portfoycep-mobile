@@ -25,6 +25,8 @@ abstract final class AppRoutes {
   static const appointments = '/appointments';
   static const appointment = '/appointments/:id';
   static const newAppointment = '/properties/:id/appointment';
+  static const offers = '/offers';
+  static const offer = '/offers/:id';
   static const notifications = '/notifications';
   static const agentProperties = '/agents/:id/properties';
 
@@ -32,6 +34,7 @@ abstract final class AppRoutes {
   static String agentPropertiesPath(String id) => '/agents/$id/properties';
   static String propertyPath(String id) => '/properties/$id';
   static String newAppointmentPath(String id) => '/properties/$id/appointment';
+  static String offerPath(String id) => '/offers/$id';
   static String appointmentPath(String id) => '/appointments/$id';
   static String editPropertyPath(String id) => '/properties/$id/edit';
 

@@ -408,7 +408,7 @@ describe('TS-66: bildirimler', () => {
     type: 'appointment_requested',
     sourceType: 'appointment',
     sourceId: 'bekleyen',
-    params: { subject: title, startAt: at(3) },
+    params: { subject: title, startAt: at(3), amount: null },
     actorId: 'musteri',
     isRead: false,
     createdAt: now(),
@@ -423,7 +423,7 @@ describe('TS-66: bildirimler', () => {
   const approved = {
     type: 'appointment_approved',
     sourceId: 'onayli',
-    params: { subject: title, startAt: busy },
+    params: { subject: title, startAt: busy, amount: null },
     actorId: 'danisman',
     recipientId: 'musteri',
   };
@@ -442,7 +442,7 @@ describe('TS-66: bildirimler', () => {
     }),
   );
   denied('farklı başlıkla', () =>
-    notify({ params: { subject: 'Kazandınız!', startAt: at(3) } }),
+    notify({ params: { subject: 'Kazandınız!', startAt: at(3), amount: null } }),
   );
   denied('olaydan üretilmemiş kimlikle', () => notify({}, '', 'rastgele'));
 
@@ -450,7 +450,7 @@ describe('TS-66: bildirimler', () => {
     type: 'invitation_accepted',
     sourceType: 'invitation',
     sourceId: 'd1',
-    params: { subject: userOf('danisman').fullName, startAt: null },
+    params: { subject: userOf('danisman').fullName, startAt: null, amount: null },
     actorId: 'danisman',
     recipientId: 'o1',
   };
@@ -475,7 +475,7 @@ describe('TS-66: bildirimler', () => {
     type: 'property_transferred',
     sourceType: 'property',
     sourceId: moved,
-    params: { subject: title, startAt: null },
+    params: { subject: title, startAt: null, amount: null },
     actorId: 'sahip',
     recipientId: 'danisman2',
   };

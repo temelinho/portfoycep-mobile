@@ -38,6 +38,10 @@ service cloud.firestore {
       return /databases/$(database)/documents/appointment_slots/$(slotId);
     }
 
+    function offerPath(offerId) {
+      return /databases/$(database)/documents/offers/$(offerId);
+    }
+
     function logPath(logId) {
       return /databases/$(database)/documents/activity_logs/$(logId);
     }
@@ -548,9 +552,17 @@ service cloud.firestore {
           && property.status
             == (property.transactionType == 'for_sale' ? 'sold' : 'rented')
           && property.closedAt == request.time
-          && property.acceptedOfferId == null
+          && (property.acceptedOfferId == null
+            || sellsTo(property.acceptedOfferId))
           && keepsPublishDate(property)
           && movesCounter(property.agentId, -1);
+      }
+
+      // BR-12: The offer is accepted in the same request.
+      function sellsTo(offerId) {
+        return get(offerPath(offerId)).data.status == 'pending'
+          && getAfter(offerPath(offerId)).data.status == 'accepted'
+          && getAfter(offerPath(offerId)).data.propertyId == propertyId;
       }
 
       // The reason is kept in the log.
@@ -942,6 +954,193 @@ service cloud.firestore {
         && isParty(appointmentAfter(resource.data));
     }
 
+    match /offers/{offerId} {
+      function eventAfter(number) {
+        return getAfter(/databases/$(database)/documents/offers/$(offerId)/offer_events/$(string(number))).data;
+      }
+
+      // FR-OFR-04: The status and the amount change only with an event.
+      function adds(action, number) {
+        return request.resource.data.eventCount == number
+          && eventAfter(number).type == action
+          && validWhole(request.resource.data.amount, 1, 1000000000)
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      function keepsAmount() {
+        return request.resource.data.amount == resource.data.amount;
+      }
+
+      function isOpen() {
+        return resource.data.status in ['pending', 'countered'];
+      }
+
+      function opensAs(status) {
+        return request.resource.data.status == status
+          && request.resource.data.closeReason == null
+          && request.resource.data.closedAt == null;
+      }
+
+      function closesAs(status, reason) {
+        return request.resource.data.status == status
+          && request.resource.data.closeReason == reason
+          && request.resource.data.closedAt == request.time;
+      }
+
+      function changesBargain() {
+        return changesOnly(['status', 'amount', 'eventCount', 'closeReason',
+          'closedAt', 'updatedAt']);
+      }
+
+      function isPublished(offer) {
+        let property = get(propertyPath(offer.propertyId)).data;
+        return property.status == 'published'
+          && offer.propertyTitle == property.title
+          && offer.listPrice == property.price
+          && offer.officeId == property.officeId
+          && offer.agentId == property.agentId
+          && offer.ownerId == property.ownerId;
+      }
+
+      function isCustomer() {
+        return resource.data.customerId == request.auth.uid;
+      }
+
+      function isAgent() {
+        return resource.data.agentId == request.auth.uid
+          && resource.data.officeId == me().officeId;
+      }
+
+      function hasExactFields(offer) {
+        let fields = ['propertyId', 'propertyTitle', 'listPrice', 'officeId',
+          'agentId', 'ownerId', 'customerId', 'status', 'amount',
+          'eventCount', 'closeReason', 'closedAt', 'createdAt', 'updatedAt'];
+        return offer.keys().hasOnly(fields) && offer.keys().hasAll(fields);
+      }
+
+      // A customer learns only about their own missing offer.
+      allow get: if request.auth != null
+        && (resource == null
+          ? offerId.matches('^[0-9]{8}_' + request.auth.uid + '$')
+          : canReadOffer(resource.data));
+      allow list: if request.auth != null && canReadOffer(resource.data);
+
+      // BR-10: One document for each customer and property.
+      allow create: if can('offer.create')
+        && hasExactFields(request.resource.data)
+        && request.resource.data.customerId == request.auth.uid
+        && offerId
+          == request.resource.data.propertyId + '_' + request.auth.uid
+        && isPublished(request.resource.data)
+        && opensAs('pending') && adds('offer', 1)
+        && request.resource.data.createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/offers/$(offerId)/offer_private/contact);
+
+      // K59: Again after a closed bargain.
+      allow update: if can('offer.create') && isCustomer()
+        && !isOpen()
+        && changesOnly(['propertyTitle', 'listPrice', 'agentId', 'status',
+          'amount', 'eventCount', 'closeReason', 'closedAt', 'updatedAt'])
+        && isPublished(request.resource.data)
+        && opensAs('pending') && adds('offer', resource.data.eventCount + 1);
+
+      // BR-11: The customer answers a counter offer, or withdraws.
+      allow update: if can('offer.create') && isCustomer()
+        && changesBargain() && isOpen()
+        && ((resource.data.status == 'countered' && opensAs('pending')
+            && (adds('offer', resource.data.eventCount + 1)
+              || (keepsAmount()
+                && adds('approve_counter', resource.data.eventCount + 1))))
+          || (closesAs('withdrawn', null) && keepsAmount()
+            && adds('withdraw', resource.data.eventCount + 1)));
+
+      allow update: if can('offer.decide') && isAgent()
+        && changesBargain() && isOpen()
+        && ((resource.data.status == 'pending' && opensAs('countered')
+            && adds('counter', resource.data.eventCount + 1))
+          || (closesAs('rejected', 'agent') && keepsAmount()
+            && adds('reject', resource.data.eventCount + 1)));
+
+      // BR-12, BR-14: Only together with closing the published property.
+      allow update: if can('offer.decide') && isAgent()
+        && changesBargain() && resource.data.status == 'pending'
+        && closesAs('accepted', null) && keepsAmount()
+        && adds('accept', resource.data.eventCount + 1)
+        && get(propertyPath(resource.data.propertyId)).data.status
+          == 'published'
+        && getAfter(propertyPath(resource.data.propertyId)).data
+          .acceptedOfferId == offerId;
+
+      // BR-13: After the property was sold or rented.
+      allow update: if can('property.update')
+        && managesProperty(resource.data) && isOpen()
+        && changesOnly(['status', 'closeReason', 'closedAt', 'updatedAt'])
+        && closesAs('rejected', 'property_closed')
+        && request.resource.data.updatedAt == request.time
+        && get(propertyPath(resource.data.propertyId)).data.status
+          in ['sold', 'rented'];
+
+      // BR-15
+      allow update: if can('property.transfer')
+        && ownsOffice(resource.data.officeId) && isOpen()
+        && changesOnly(['agentId', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.agentId
+          == get(propertyPath(resource.data.propertyId)).data.agentId;
+
+      function saved() {
+        return get(offerPath(offerId)).data;
+      }
+
+      match /offer_events/{number} {
+        function validEvent(event) {
+          let fields = ['type', 'amount', 'actorId', 'actorRole', 'note',
+            'createdAt'];
+          return event.keys().hasOnly(fields) && event.keys().hasAll(fields)
+            && event.actorId == request.auth.uid
+            && event.actorRole == me().role
+            && event.createdAt == request.time
+            && (event.type == 'reject'
+              ? validText(event.note, 5, 500)
+              : validOptionalText(event.note, 1, 500));
+        }
+
+        // The rule of the offer checks who may do it and when.
+        function belongsTo(offer) {
+          return number == string(offer.eventCount)
+            && offer.updatedAt == request.time
+            && offer.amount == request.resource.data.amount
+            && (offer.customerId == request.auth.uid
+              || offer.agentId == request.auth.uid);
+        }
+
+        allow read: if request.auth != null && canReadOffer(saved());
+        allow create: if request.auth != null
+          && validEvent(request.resource.data)
+          && belongsTo(getAfter(offerPath(offerId)).data);
+      }
+
+      match /offer_private/contact {
+        allow read: if request.auth != null
+          && (saved().customerId == request.auth.uid
+            || managesProperty(saved()));
+        allow create: if can('offer.create')
+          && !exists(offerPath(offerId))
+          && request.resource.data == {
+            'customerName': me().fullName,
+            'customerPhone': me().phone
+          }
+          && getAfter(offerPath(offerId)).data.customerId
+            == request.auth.uid;
+      }
+    }
+
+    function canReadOffer(offer) {
+      return offer.customerId == request.auth.uid
+        || managesProperty(offer)
+        || offer.ownerId in me().ownerIds;
+    }
+
     match /notifications/{notificationId} {
       // K56: A user, or the owner record or office of the user.
       function isRecipient(id) {
@@ -954,8 +1153,8 @@ service cloud.firestore {
           'params', 'actorId', 'isRead', 'createdAt'];
         return notification.keys().hasOnly(fields)
           && notification.keys().hasAll(fields)
-          && notification.params.keys().hasOnly(['subject', 'startAt'])
-          && notification.params.keys().hasAll(['subject', 'startAt'])
+          && notification.params.keys().hasOnly(['subject', 'startAt', 'amount'])
+          && notification.params.keys().hasAll(['subject', 'startAt', 'amount'])
           && notification.actorId == request.auth.uid
           && notification.isRead == false
           && notification.createdAt == request.time;
@@ -975,6 +1174,7 @@ service cloud.firestore {
           && hasId(notification, '')
           && notification.params.subject == appointment.propertyTitle
           && notification.params.startAt == appointment.startAt
+          && notification.params.amount == null
           && (appointment.status == 'pending'
             ? (appointment.customerId == request.auth.uid
               && notification.recipientId == appointment.agentId)
@@ -982,6 +1182,29 @@ service cloud.firestore {
                 && notification.recipientId == appointment.agentId)
               || (managesProperty(appointment)
                 && notification.recipientId == appointment.customerId));
+      }
+
+      function offerTypeOf(offer) {
+        return offer.status == 'pending'
+          ? (get(/databases/$(database)/documents/offers/$(offer.propertyId + '_' + offer.customerId)/offer_events/$(string(offer.eventCount))).data.type
+              == 'offer' ? 'offer_received' : 'offer_approved')
+          : 'offer_' + offer.status;
+      }
+
+      function tellsOffer(notification) {
+        let offer = get(offerPath(notification.sourceId)).data;
+        return offer.status != 'withdrawn'
+          && notification.type == offerTypeOf(offer)
+          && hasId(notification, string(offer.eventCount))
+          && notification.params.subject == offer.propertyTitle
+          && notification.params.startAt == null
+          && notification.params.amount == offer.amount
+          && (offer.status == 'pending'
+            ? (offer.customerId == request.auth.uid
+              && notification.recipientId in [offer.agentId, offer.ownerId])
+            : (managesProperty(offer)
+              && notification.recipientId
+                in [offer.customerId, offer.ownerId]));
       }
 
       function tellsInvitation(notification) {
@@ -992,7 +1215,8 @@ service cloud.firestore {
           && hasId(notification, '')
           && notification.recipientId == invitation.officeId
           && notification.params.subject == me().fullName
-          && notification.params.startAt == null;
+          && notification.params.startAt == null
+          && notification.params.amount == null;
       }
 
       function tellsTransfer(notification) {
@@ -1002,7 +1226,8 @@ service cloud.firestore {
           && hasId(notification, string(property.revision))
           && notification.recipientId == property.agentId
           && notification.params.subject == property.title
-          && notification.params.startAt == null;
+          && notification.params.startAt == null
+          && notification.params.amount == null;
       }
 
       allow read: if request.auth != null
@@ -1011,6 +1236,8 @@ service cloud.firestore {
         && validNotification(request.resource.data)
         && ((request.resource.data.sourceType == 'appointment'
             && tellsAppointment(request.resource.data))
+          || (request.resource.data.sourceType == 'offer'
+            && tellsOffer(request.resource.data))
           || (request.resource.data.sourceType == 'invitation'
             && tellsInvitation(request.resource.data))
           || (request.resource.data.sourceType == 'property'

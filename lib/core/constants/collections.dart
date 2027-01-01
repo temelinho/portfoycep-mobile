@@ -17,5 +17,8 @@ abstract final class Collections {
   static const appointments = 'appointments';
   static const appointmentPrivate = 'appointment_private';
   static const appointmentSlots = 'appointment_slots';
+  static const offers = 'offers';
+  static const offerPrivate = 'offer_private';
+  static const offerEvents = 'offer_events';
   static const notifications = 'notifications';
 }

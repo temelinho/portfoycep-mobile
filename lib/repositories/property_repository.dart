@@ -231,15 +231,18 @@ class PropertyRepository {
   });
 
   /// Publishes, pauses, closes or reopens (FR-PRP-05). [note] is the reason
-  /// for reopening.
+  /// for reopening. [alongside] belongs to the same transaction: it reads its
+  /// documents first and returns its writes.
   Future<void> changeStatus(
     Property property,
     PropertyStatus status, {
     required AppUser actor,
     String? note,
+    String? acceptedOfferId,
+    Future<void Function()> Function(Transaction transaction)? alongside,
   }) => _firestore.guardedTransaction((transaction) async {
     final current = await _read(transaction, property.id);
-    if (current.status == status) return;
+    if (current.status == status && alongside == null) return;
     if (current.status != property.status) throw _changedMeanwhile();
     if (status == PropertyStatus.published && current.imageCount == 0) {
       throw AppException.rule('Yayına almak için en az bir fotoğraf ekleyin.');
@@ -254,13 +257,14 @@ class PropertyRepository {
         );
       }
     }
+    (await alongside?.call(transaction))?.call();
     transaction.update(_properties.doc(property.id), {
       'status': status.id,
       'revision': current.revision + 1,
       if (current.publishedAt == null)
         'publishedAt': FieldValue.serverTimestamp(),
       'closedAt': status.isOpen ? null : FieldValue.serverTimestamp(),
-      'acceptedOfferId': null,
+      'acceptedOfferId': acceptedOfferId,
       'updatedAt': FieldValue.serverTimestamp(),
     });
     if (current.status.isOpen != status.isOpen) {

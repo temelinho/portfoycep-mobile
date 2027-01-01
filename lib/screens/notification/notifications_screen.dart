@@ -24,6 +24,8 @@ class NotificationsScreen extends StatelessWidget {
     switch (notification.type.source) {
       case NotificationSource.appointment:
         context.push(AppRoutes.appointmentPath(id));
+      case NotificationSource.offer:
+        context.push(AppRoutes.offerPath(id));
       case NotificationSource.property:
         context.push(AppRoutes.propertyPath(id));
       // A tab of the bottom menu, which cannot open on top of a page.
@@ -90,10 +92,12 @@ class _NotificationRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final startAt = notification.startAt;
+    final amount = notification.amount;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: IconBox(switch (notification.type.source) {
         NotificationSource.appointment => Icons.event_outlined,
+        NotificationSource.offer => Icons.handshake_outlined,
         NotificationSource.property => Icons.home_work_outlined,
         NotificationSource.invitation => Icons.mail_outline,
       }),
@@ -117,6 +121,7 @@ class _NotificationRow extends StatelessWidget {
           notification.subject,
           if (startAt != null)
             'Randevu saati: ${Formatters.shortDateTime(startAt)}',
+          if (amount != null) Formatters.money(amount),
           Formatters.shortDateTime(notification.createdAt),
         ].join('\n'),
       ),
