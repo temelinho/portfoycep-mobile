@@ -7,17 +7,20 @@ import 'package:provider/provider.dart';
 
 import '../../core/errors/app_exception.dart';
 import '../../core/router/app_routes.dart';
+import '../../core/state/view_state.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/app_user.dart';
 import '../../models/user_role.dart';
 import '../../providers/connectivity_provider.dart';
+import '../../providers/office_provider.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
 import '../../widgets/busy_button.dart';
 import '../../widgets/form_page.dart';
 import '../../widgets/full_name_field.dart';
+import '../../widgets/link_row.dart';
 import '../../widgets/offline_banner.dart';
 import '../../widgets/phone_field.dart';
 import '../../widgets/read_only_field.dart';
@@ -130,6 +133,11 @@ class _ProfileFormState extends State<_ProfileForm> with FormSubmitter {
     final account = widget.session.account;
     final isOnline = context.watch<ConnectivityProvider>().isOnline;
     final profile = context.watch<ProfileProvider>();
+    final text = Theme.of(context).textTheme;
+    final office = switch (context.watch<OfficeProvider>().state) {
+      ViewData(:final value) => value.name,
+      _ => null,
+    };
     const gap = SizedBox(height: AppSpacing.lg);
 
     return FormPage(
@@ -137,13 +145,6 @@ class _ProfileFormState extends State<_ProfileForm> with FormSubmitter {
       formKey: formKey,
       error: error,
       banner: isOnline ? null : const OfflineBanner(),
-      actions: [
-        IconButton(
-          tooltip: 'Ayarlar',
-          icon: const Icon(Icons.settings_outlined),
-          onPressed: () => context.push(AppRoutes.settings),
-        ),
-      ],
       action: BusyButton(
         label: 'Kaydet',
         isBusy: profile.isBusy,
@@ -158,8 +159,20 @@ class _ProfileFormState extends State<_ProfileForm> with FormSubmitter {
           child: UserAvatar(
             fullName: _user.fullName,
             image: _draft.avatar,
-            radius: 48,
+            radius: 44,
           ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        Text(
+          _user.fullName,
+          textAlign: TextAlign.center,
+          style: text.titleLarge,
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          [_user.roleLabel, ?office].join(' · '),
+          textAlign: TextAlign.center,
+          style: text.bodySmall,
         ),
         Center(
           child: TextButton(
@@ -174,53 +187,37 @@ class _ProfileFormState extends State<_ProfileForm> with FormSubmitter {
         gap,
         PhoneField(controller: _phone, textInputAction: TextInputAction.done),
         gap,
-        ReadOnlyField(label: 'E-posta', value: account.email),
+        ReadOnlyField(
+          label: 'E-posta',
+          value: account.email,
+          icon: Icons.mail_outline,
+        ),
         gap,
-        ReadOnlyField(label: 'Rol', value: _user.roleLabel),
         ...switch (_user.role) {
           UserRole.customer || UserRole.propertyOwner => [
-            gap,
-            _PageLink(
+            LinkRow(
               icon: Icons.mail_outline,
               label: 'Gelen davetler',
               onTap: () => context.push(AppRoutes.myInvitations),
             ),
+            const Divider(),
           ],
           UserRole.officeOwner => [
-            gap,
-            _PageLink(
-              icon: Icons.storefront_outlined,
+            LinkRow(
+              icon: Icons.apartment_outlined,
               label: 'Ofis bilgileri',
               onTap: () => context.push(AppRoutes.office),
             ),
+            const Divider(),
           ],
           UserRole.agent => const <Widget>[],
         },
+        LinkRow(
+          icon: Icons.settings_outlined,
+          label: 'Ayarlar',
+          onTap: () => context.push(AppRoutes.settings),
+        ),
       ],
-    );
-  }
-}
-
-class _PageLink extends StatelessWidget {
-  const _PageLink({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        leading: Icon(icon),
-        title: Text(label),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: onTap,
-      ),
     );
   }
 }

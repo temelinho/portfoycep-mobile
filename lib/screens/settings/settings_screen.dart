@@ -11,10 +11,10 @@ import '../shared/signed_in_page.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
-  static const _themeLabels = {
-    ThemeMode.system: 'Sistem',
-    ThemeMode.light: 'Açık',
-    ThemeMode.dark: 'Koyu',
+  static const _themes = {
+    ThemeMode.light: (Icons.light_mode_outlined, 'Açık'),
+    ThemeMode.dark: (Icons.dark_mode_outlined, 'Koyu'),
+    ThemeMode.system: (Icons.settings_suggest_outlined, 'Sistem'),
   };
 
   @override
@@ -26,21 +26,25 @@ class SettingsScreen extends StatelessWidget {
       title: 'Ayarlar',
       children: [
         Text('Tema', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: AppSpacing.sm),
         RadioGroup<ThemeMode>(
           groupValue: themes.mode,
           onChanged: (mode) {
             if (mode != null) themes.select(mode);
           },
-          child: Column(
-            children: [
-              for (final MapEntry(key: mode, value: label)
-                  in _themeLabels.entries)
-                RadioListTile(
-                  value: mode,
-                  title: Text(label),
-                  contentPadding: EdgeInsets.zero,
-                ),
-            ],
+          child: Card(
+            child: Column(
+              children: [
+                for (final MapEntry(key: mode, value: (icon, label))
+                    in _themes.entries)
+                  RadioListTile(
+                    value: mode,
+                    secondary: Icon(icon),
+                    title: Text(label),
+                    controlAffinity: ListTileControlAffinity.trailing,
+                  ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: AppSpacing.xl),

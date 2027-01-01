@@ -192,6 +192,7 @@ class _OfficeFormState extends State<_OfficeForm> with FormSubmitter {
           textInputAction: TextInputAction.next,
           decoration: const InputDecoration(
             labelText: 'Ofis adı',
+            prefixIcon: Icon(Icons.apartment_outlined),
             errorMaxLines: 3,
           ),
         ),
@@ -217,6 +218,7 @@ class _OfficeFormState extends State<_OfficeForm> with FormSubmitter {
           maxLines: 4,
           decoration: const InputDecoration(
             labelText: 'Adres',
+            prefixIcon: Icon(Icons.place_outlined),
             errorMaxLines: 3,
           ),
         ),

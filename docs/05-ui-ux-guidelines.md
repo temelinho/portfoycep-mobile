@@ -46,7 +46,7 @@ Uygulamada 31 ekran vardır. Alt panel ve pencereler bu sayıya dahil değildir.
 | SCR-23 | Bildirimler | `/notifications` | Herkes | FR-NTF-01, FR-NTF-02, FR-NTF-04, FR-NTF-05 |
 | SCR-24 | Danışmanlar | `/agents` | OS | FR-OFF-06 |
 | SCR-25 | Danışman ayrıntısı | `/agents/:id` | OS | FR-OFF-06, FR-OFF-07, FR-PRP-09 |
-| SCR-26 | Gönderilen davetler | `/invitations` | OS | FR-OFF-03, FR-OFF-05 |
+| SCR-26 | Davetler (Danışmanlar sayfasının ikinci sekmesi) | `/invitations` | OS | FR-OFF-03, FR-OFF-05 |
 | SCR-27 | Gelen davetler | `/my-invitations` | MÜ, MS | FR-OFF-04, FR-AUTH-06 |
 | SCR-28 | Ofis bilgileri | `/office/new`, `/office` | MÜ (kurma), OS (düzenleme) | FR-OFF-01, FR-OFF-02 |
 | SCR-29 | Raporlar | `/reports` | OS, ED | FR-RPT-01 – FR-RPT-05 |

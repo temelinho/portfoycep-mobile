@@ -6,11 +6,13 @@ class ReadOnlyField extends StatelessWidget {
     super.key,
     required this.label,
     required this.value,
+    this.icon,
     this.helperText = 'Değiştirilemez',
   });
 
   final String label;
   final String value;
+  final IconData? icon;
   final String helperText;
 
   @override
@@ -18,6 +20,7 @@ class ReadOnlyField extends StatelessWidget {
     return InputDecorator(
       decoration: InputDecoration(
         labelText: label,
+        prefixIcon: icon == null ? null : Icon(icon),
         helperText: helperText,
         filled: false,
       ),

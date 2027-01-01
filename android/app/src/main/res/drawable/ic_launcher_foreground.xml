@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark of BrandMark inside the safe zone of the icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="1.3"
+        android:scaleY="1.3"
+        android:translateX="28"
+        android:translateY="27.5">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M4,17.5 L20,4 L36,17.5 V32 Q36,36 32,36 H8 Q4,36 4,32 Z" />
+        <path
+            android:fillColor="#7040CC"
+            android:pathData="M12,19.5 H28 V23.5 A8,8 0 0 1 12,23.5 Z" />
+    </group>
+</vector>

@@ -11,7 +11,8 @@ void main() {
     await pumpSignedIn(tester, harness);
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Ayarlar'));
+    await tester.ensureVisible(find.text('Ayarlar'));
+    await tester.tap(find.text('Ayarlar'));
     await tester.pumpAndSettle();
     expect(harness.themes.mode, ThemeMode.light);
 

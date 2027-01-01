@@ -134,3 +134,9 @@ Her adım ayrı commit olur.
 - **Üretilen:** Sayılı iki sekme (K40), başlığın yanında "Davet et", danışmanlar ve davetler alt alta satır; yeni ayrıntı sayfası. Sekme değişince listeler yeniden okunmaz. Davet veya çıkarma sonrası sayılar yenilenir.
 - **Değişen testler:** Listede artık yalnızca ilan sayısı yazıyor, telefon ayrıntıda denetleniyor. Davetler sayfasından geri düğmesi yerine menüyle çıkılıyor. Sekmeler için yeni test eklendi.
 - **Kontrol:** Analiz temiz, 288 test geçti.
+
+**Adım 5: Ofis formu, profil, ayarlar ve uygulama simgesi (2027-01-01)**
+
+- **Üretilen:** Profilde büyük resim, ad ve ofis; "Ofis bilgileri", "Gelen davetler" ve "Ayarlar" satırları; ayarlarda simgeli tema seçimi; Android ve tarayıcı için yeni uygulama simgesi.
+- **Değişen test:** Ayarlar, üst çubuk yerine profildeki satırdan açılıyor.
+- **Kontrol:** Analiz temiz, 288 test geçti.

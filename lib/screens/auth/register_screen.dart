@@ -103,7 +103,11 @@ class _RegisterScreenState extends State<RegisterScreen> with FormSubmitter {
         FullNameField(key: const ValueKey('fullName'), controller: _fullName),
         gap,
         if (missing != null)
-          ReadOnlyField(label: 'E-posta', value: missing.account.email)
+          ReadOnlyField(
+            label: 'E-posta',
+            value: missing.account.email,
+            icon: Icons.mail_outline,
+          )
         else
           EmailField(controller: _email),
         gap,

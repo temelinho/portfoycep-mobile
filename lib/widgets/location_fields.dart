@@ -32,7 +32,10 @@ class LocationFields extends StatelessWidget {
           isExpanded: true,
           style: Theme.of(context).textTheme.bodyLarge,
           menuMaxHeight: _menuMaxHeight,
-          decoration: const InputDecoration(labelText: 'İl'),
+          decoration: const InputDecoration(
+            labelText: 'İl',
+            prefixIcon: Icon(Icons.location_city_outlined),
+          ),
           items: [
             for (final city in cities)
               DropdownMenuItem(value: city.id, child: Text(city.name)),
@@ -50,7 +53,10 @@ class LocationFields extends StatelessWidget {
           isExpanded: true,
           style: Theme.of(context).textTheme.bodyLarge,
           menuMaxHeight: _menuMaxHeight,
-          decoration: const InputDecoration(labelText: 'İlçe'),
+          decoration: const InputDecoration(
+            labelText: 'İlçe',
+            prefixIcon: Icon(Icons.map_outlined),
+          ),
           disabledHint: const Text('Önce il seçin'),
           items: [
             for (final district in districts)
