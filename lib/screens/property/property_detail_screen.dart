@@ -10,7 +10,6 @@ import '../../models/offer.dart';
 import '../../models/permission.dart';
 import '../../models/property.dart';
 import '../../models/property_details.dart';
-import '../../models/user_role.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../providers/permission_provider.dart';
 import '../../providers/property_detail_provider.dart';
@@ -58,7 +57,7 @@ class PropertyDetailScreen extends StatelessWidget {
     };
     final isManaged = page != null && detail.manages(page.property);
     final isCustomer =
-        context.watch<SessionProvider>().user?.role == UserRole.customer;
+        context.watch<SessionProvider>().user?.isCustomer ?? false;
 
     return DetailPage(
       title: 'İlan',

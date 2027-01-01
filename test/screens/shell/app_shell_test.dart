@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
 import 'package:portfoycep/widgets/number_card.dart';
@@ -49,6 +50,15 @@ void main() {
           'Teklifler',
         'Profil',
       ]);
+    });
+  }
+
+  for (final type in [AccountType.agent, AccountType.officeOwner]) {
+    testWidgets('TS-93: ofisi olmayan ${type.label} yalnızca ilanlara bakar', (
+      tester,
+    ) async {
+      await pumpSignedIn(tester, harness, accountType: type);
+      expect(tabs(tester), ['Ana sayfa', 'Ara', 'Profil']);
     });
   }
 

@@ -27,6 +27,14 @@ enum Permission {
 
   final String id;
 
+  /// Need a customer account as well (BR-20).
+  static const ofCustomers = {
+    favoriteManage,
+    appointmentCreate,
+    offerCreate,
+    requestManage,
+  };
+
   static Permission? tryParse(Object? id) {
     for (final permission in values) {
       if (permission.id == id) return permission;

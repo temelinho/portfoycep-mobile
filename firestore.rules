@@ -68,6 +68,12 @@ service cloud.firestore {
         get(/databases/$(database)/documents/roles/$(me().role)).data.permissions;
     }
 
+    // BR-20: The account of an agent or office owner has the customer role too
+    // while it has no office. Accounts before K32 have no type (K35).
+    function isCustomerAccount() {
+      return me().get('accountType', me().role) == 'customer';
+    }
+
     function ownsOffice(officeId) {
       return me().role == 'office_owner' && me().officeId == officeId;
     }
@@ -755,7 +761,7 @@ service cloud.firestore {
       allow get, delete: if isMine();
       allow list: if request.auth != null
         && resource.data.userId == request.auth.uid;
-      allow create: if can('favorite.manage')
+      allow create: if can('favorite.manage') && isCustomerAccount()
         && validFavorite(request.resource.data);
     }
 
@@ -842,7 +848,7 @@ service cloud.firestore {
         && (isCustomer() || managesProperty(resource.data)
           || resource.data.ownerId in me().ownerIds);
 
-      allow create: if can('appointment.create')
+      allow create: if can('appointment.create') && isCustomerAccount()
         && validRequest(request.resource.data)
         && existsAfter(/databases/$(database)/documents/appointments/$(appointmentId)/appointment_private/contact);
 
@@ -1026,7 +1032,7 @@ service cloud.firestore {
       allow list: if request.auth != null && canReadOffer(resource.data);
 
       // BR-10: One document for each customer and property.
-      allow create: if can('offer.create')
+      allow create: if can('offer.create') && isCustomerAccount()
         && hasExactFields(request.resource.data)
         && request.resource.data.customerId == request.auth.uid
         && offerId
@@ -1037,8 +1043,8 @@ service cloud.firestore {
         && existsAfter(/databases/$(database)/documents/offers/$(offerId)/offer_private/contact);
 
       // K59: Again after a closed bargain.
-      allow update: if can('offer.create') && isCustomer()
-        && !isOpen()
+      allow update: if can('offer.create') && isCustomerAccount()
+        && isCustomer() && !isOpen()
         && changesOnly(['propertyTitle', 'listPrice', 'agentId', 'status',
           'amount', 'eventCount', 'closeReason', 'closedAt', 'updatedAt'])
         && isPublished(request.resource.data)
@@ -1250,12 +1256,14 @@ service cloud.firestore {
             && (can('request.match') || can('property.update')));
       }
 
-      allow create: if can('request.manage') && isMyPlace()
+      allow create: if can('request.manage') && isCustomerAccount()
+        && isMyPlace()
         && validRequest(request.resource.data)
         && isNew(request.resource.data);
 
       // K64: The place of a closed request is used again.
-      allow update: if can('request.manage') && isMyPlace()
+      allow update: if can('request.manage') && isCustomerAccount()
+        && isMyPlace()
         && resource.data.status == 'closed'
         && validRequest(request.resource.data)
         && isNew(request.resource.data);

@@ -72,6 +72,29 @@ void main() {
     }
   }
 
+  for (final path in [
+    AppRoutes.favorites,
+    '/properties/10000001/appointment',
+    AppRoutes.requests,
+    AppRoutes.newRequest,
+    '/requests/u1_1/edit',
+    '/requests/u1_1/matches',
+  ]) {
+    testWidgets('TS-92: $path, davet bekleyen emlakçı: açılmaz', (
+      tester,
+    ) async {
+      final router = await pumpSignedIn(
+        tester,
+        SessionHarness(),
+        accountType: AccountType.agent,
+      );
+      router.go(path);
+      await tester.pumpAndSettle();
+      expect(router.state.uri.path, AppRoutes.home);
+      expect(find.text('Bu sayfaya erişiminiz yok.'), findsOneWidget);
+    });
+  }
+
   for (final type in [AccountType.agent, AccountType.customer]) {
     testWidgets('K32: ${type.label} hesabı ofis kurma sayfasını açamaz', (
       tester,

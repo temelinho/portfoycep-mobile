@@ -63,9 +63,12 @@ class AppUser {
   /// What the account is called on screen. Until an office owner or agent has
   /// an office, [role] is still customer.
   String get roleLabel =>
-      role == UserRole.customer && accountType != AccountType.customer
-      ? accountType.label
-      : role.label;
+      role == UserRole.customer && !isCustomer ? accountType.label : role.label;
+
+  /// BR-20: May look for a property for themselves. The account of an agent or
+  /// office owner without an office has the customer role, but may not.
+  bool get isCustomer =>
+      role == UserRole.customer && accountType == AccountType.customer;
 
   /// Set only for office owners and agents.
   final String? officeId;

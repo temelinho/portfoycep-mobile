@@ -4,6 +4,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
 import 'package:portfoycep/core/router/app_routes.dart';
 import 'package:portfoycep/core/state/result_page.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/activity_log.dart';
 import 'package:portfoycep/models/property.dart';
 import 'package:portfoycep/models/user_role.dart';
@@ -78,6 +79,26 @@ void main() {
     (propertyOf(id, status: PropertyStatus.passive), ['Düzenle', 'Yayına al']),
     (propertyOf(id, status: PropertyStatus.sold), ['Yeniden yayına al']),
   ]) {
+    for (final type in [AccountType.customer, AccountType.agent]) {
+      final isCustomer = type == AccountType.customer;
+      testWidgets('TS-93: ofisi olmayan ${type.label} hesabının düğmeleri', (
+        tester,
+      ) async {
+        when(() => harness.properties.read(id))
+            .thenAnswer((_) async => propertyOf(id));
+        final router = await pumpSignedIn(tester, harness, accountType: type);
+        router.push(AppRoutes.propertyPath(id)).ignore();
+        await tester.pumpAndSettle();
+
+        final shown = isCustomer ? findsOneWidget : findsNothing;
+        expect(find.text(propertyOf(id).content.title), findsWidgets);
+        expect(find.text('Teklif ver'), shown);
+        expect(find.text('Randevu iste'), shown);
+        expect(find.byTooltip('Favorilere ekle'), shown);
+        if (!isCustomer) verifyNever(() => harness.offers.find(any(), any()));
+      });
+    }
+
     testWidgets('${property.content.transactionType.label}, '
         '${property.status.label}: $buttons', (tester) async {
       await open(tester, property: property);

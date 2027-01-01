@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/theme/app_dimens.dart';
+import '../../models/app_user.dart';
 import '../../models/user_role.dart';
 import '../../providers/office_summary_provider.dart';
 import '../../providers/record_changes.dart';
@@ -61,6 +62,15 @@ const _tabsOf = {
   ],
 };
 
+/// An agent or office owner without an office only looks at listings (BR-20).
+const _tabsWithoutOffice = [AppTab.home, AppTab.search, AppTab.profile];
+
+List<AppTab> _tabsFor(AppUser? user) => switch (user) {
+  null => const [AppTab.home],
+  AppUser(role: UserRole.customer, isCustomer: false) => _tabsWithoutOffice,
+  AppUser(:final role) => _tabsOf[role]!,
+};
+
 /// Shows the menu of the role below or beside its pages.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.shell});
@@ -79,8 +89,9 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final role = context.watch<SessionProvider>().user?.role;
-    final tabs = _tabsOf[role] ?? const [AppTab.home];
+    final user = context.watch<SessionProvider>().user;
+    final role = user?.role;
+    final tabs = _tabsFor(user);
     final tab = tabs.indexOf(AppTab.values[shell.currentIndex]);
     // Pages without a tab, such as the search of an agent, are opened from the
     // home page (K50).

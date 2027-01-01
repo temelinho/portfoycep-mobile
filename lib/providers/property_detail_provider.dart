@@ -135,9 +135,7 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
     final history = isManaged && _user.role == UserRole.officeOwner
         ? _properties.history(property)
         : null;
-    final offer = _user.role == UserRole.customer
-        ? _offers.find(_id, _user.id)
-        : null;
+    final offer = _user.isCustomer ? _offers.find(_id, _user.id) : null;
     await Future.wait([photos, agent, features, ?details, ?history, ?offer]);
     return PropertyPage(
       property: property,

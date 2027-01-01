@@ -5,6 +5,9 @@ import 'package:portfoycep/core/errors/app_exception.dart';
 
 import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/user_role.dart';
+import 'package:portfoycep/screens/home/latest_properties_section.dart';
+import 'package:portfoycep/screens/home/next_appointments_section.dart';
+import 'package:portfoycep/screens/home/open_offers_section.dart';
 import 'package:portfoycep/widgets/offline_banner.dart';
 
 import '../../support/app_tester.dart';
@@ -175,6 +178,11 @@ void main() {
       expect(waiting, findsOneWidget);
       expect(find.text('Emlakçı'), findsOneWidget);
       expect(found, findsNothing);
+      // TS-93
+      expect(find.byType(NextAppointmentsSection), findsNothing);
+      expect(find.byType(OpenOffersSection), findsNothing);
+      expect(find.text('Taleplerim'), findsNothing);
+      expect(find.byType(LatestPropertiesSection), findsOneWidget);
     });
 
     testWidgets('müşteri ikisini de görmez', (tester) async {
@@ -182,6 +190,8 @@ void main() {
       expect(find.text('Müşteri'), findsOneWidget);
       expect(found, findsNothing);
       expect(waiting, findsNothing);
+      expect(find.byType(NextAppointmentsSection), findsOneWidget);
+      expect(find.text('Taleplerim'), findsOneWidget);
     });
   });
 

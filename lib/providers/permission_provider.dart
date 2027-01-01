@@ -17,6 +17,7 @@ class PermissionProvider extends ChangeNotifier {
   final RoleRepository _roles;
 
   UserRole? _role;
+  bool _isCustomer = false;
   bool _isDisposed = false;
 
   ViewState<Set<Permission>> _state = const ViewLoading();
@@ -24,13 +25,17 @@ class PermissionProvider extends ChangeNotifier {
 
   /// False until the permissions are known.
   bool can(Permission permission) => switch (_state) {
-    ViewData(:final value) => value.contains(permission),
+    ViewData(:final value) =>
+      value.contains(permission) &&
+          (_isCustomer || !Permission.ofCustomers.contains(permission)),
     _ => false,
   };
 
   /// Reads the permissions again when the role changes.
   void follow(SessionState session) {
-    final role = session is SessionSignedIn ? session.user.role : null;
+    final user = session is SessionSignedIn ? session.user : null;
+    final role = user?.role;
+    _isCustomer = user?.isCustomer ?? false;
     if (role == _role) return;
     _role = role;
     unawaited(retry());

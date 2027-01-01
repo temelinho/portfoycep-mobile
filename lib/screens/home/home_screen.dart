@@ -86,14 +86,16 @@ class _HomeScreenState extends State<HomeScreen> {
           InvitationBand(count: invitations)
         else if (user.accountType == AccountType.agent)
           const WaitingForInvitationCard(),
-        const NextAppointmentsSection(),
-        const OpenOffersSection(),
-        LinkRow(
-          icon: Icons.manage_search,
-          label: 'Taleplerim',
-          description: 'Aradığınızı yazın, uyan ilan çıkınca bildirelim',
-          onTap: () => context.push(AppRoutes.requests),
-        ),
+        if (user.isCustomer) ...[
+          const NextAppointmentsSection(),
+          const OpenOffersSection(),
+          LinkRow(
+            icon: Icons.manage_search,
+            label: 'Taleplerim',
+            description: 'Aradığınızı yazın, uyan ilan çıkınca bildirelim',
+            onTap: () => context.push(AppRoutes.requests),
+          ),
+        ],
         const LatestPropertiesSection(),
       ],
       UserRole.propertyOwner => [

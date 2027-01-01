@@ -9,6 +9,16 @@ const _signedOutPaths = {
   AppRoutes.forgotPassword,
 };
 
+/// Pages of customer accounts only (BR-20).
+const _customerPaths = {
+  AppRoutes.favorites,
+  AppRoutes.newAppointment,
+  AppRoutes.requests,
+  AppRoutes.newRequest,
+  AppRoutes.editRequest,
+  AppRoutes.requestMatches,
+};
+
 /// Decides which page a session may open (AR-12). Returns null to stay on
 /// [path]. [allowedRoles] has the roles of each protected page.
 /// [hasRoleChanged] is true when the role changed while [path] was open: the
@@ -38,7 +48,8 @@ String? sessionRedirect({
       // Accounts of every type start as customers (K33).
       final mayFoundOffice = user.accountType == AccountType.officeOwner;
       if ((roles == null || roles.contains(user.role)) &&
-          (path != AppRoutes.newOffice || mayFoundOffice)) {
+          (path != AppRoutes.newOffice || mayFoundOffice) &&
+          (user.isCustomer || !_customerPaths.contains(path))) {
         return null;
       }
       return hasRoleChanged

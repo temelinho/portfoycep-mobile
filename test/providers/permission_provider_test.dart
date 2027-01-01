@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
 import 'package:portfoycep/core/state/view_state.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/permission.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/permission_provider.dart';
@@ -45,6 +46,31 @@ void main() {
 
     permissions.follow(const SessionSignedOut());
     expect(permissions.can(Permission.officeUpdate), isFalse);
+  });
+
+  test('TS-92: müşteri izinleri müşteri hesabı ister (BR-20)', () async {
+    when(() => roles.permissionsOf(UserRole.customer)).thenAnswer(
+      (_) async => {
+        ...Permission.ofCustomers,
+        Permission.officeCreate,
+        Permission.appointmentCancel,
+      },
+    );
+    for (final type in AccountType.values) {
+      permissions
+        ..follow(const SessionSignedOut())
+        ..follow(SessionSignedIn(ayse, userOf(ayse, accountType: type)));
+      await pumpEventQueue();
+      for (final permission in Permission.ofCustomers) {
+        expect(
+          permissions.can(permission),
+          type == AccountType.customer,
+          reason: '${type.id}, ${permission.id}',
+        );
+      }
+      expect(permissions.can(Permission.officeCreate), isTrue);
+      expect(permissions.can(Permission.appointmentCancel), isTrue);
+    }
   });
 
   test('eski rolün geç gelen cevabı kullanılmaz', () async {
