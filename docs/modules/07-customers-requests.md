@@ -30,7 +30,7 @@ Danışman müşterilerinin defterini tutar. Müşteri aradığı mülkü talep 
 | K62 | Talepte en yüksek fiyat zorunlu, en düşük fiyat ve ilçe isteğe bağlıdır; oda sayısı "en az" olarak seçilir | Az alanla talep açılır, eşleştirme sorgusu yine çalışır |
 | K63 | Talepte il ve ilçe adı da saklanır | Liste, il belgelerini okumadan gösterilir; ad sabit veridir |
 | K64 | Kapatılan talep listede görünmez, yeri sonraki taleple kullanılır | BR-16 sınırı belge kimliğiyle sağlanır (`{uid}_{1-5}`) |
-| K65 | Uyan ilan bildirimi, bir ilan için bir müşteriye bir kez gider; ilan pasiften dönünce yinelenmez. Bir yayında en fazla 50 talebe bakılır | Aynı ilan için tekrar tekrar bildirim gelmez, yazma kotası korunur |
+| K65 | Uyan ilan bildirimi, bir ilan için bir müşteriye tek bildirim olarak gider; ilan pasiften dönünce aynı talep için yinelenmez. Bir yayında en fazla 50 talebe bakılır | Aynı ilan için tekrar tekrar bildirim gelmez, yazma kotası korunur |
 | K66 | Etkin talepleri ofis yöneticisi de okuyabilir, ama SCR-22 yalnızca danışmandadır | Yönetici de ilanı yayına alabilir; bildirimi onun uygulaması yazar |
 
 ## 3. Akışlar

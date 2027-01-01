@@ -24,6 +24,13 @@ const _pages = {
   AppRoutes.notifications: {...UserRole.values},
   AppRoutes.favorites: {UserRole.customer},
   AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
+  AppRoutes.customers: {UserRole.officeOwner, UserRole.agent},
+  '/customers/c1': {UserRole.officeOwner, UserRole.agent},
+  AppRoutes.requests: {UserRole.customer},
+  AppRoutes.newRequest: {UserRole.customer},
+  '/requests/u1_1/edit': {UserRole.customer},
+  '/requests/u1_1/matches': {UserRole.customer},
+  '/properties/10000001/requests': {UserRole.agent},
   AppRoutes.portfolio: {
     UserRole.officeOwner,
     UserRole.agent,

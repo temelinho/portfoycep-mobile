@@ -30,6 +30,9 @@ abstract final class Validators {
   static String? optionalNote(String? value) =>
       _length(value, 'Not', 0, Limits.noteMax);
 
+  static String? note(String? value) =>
+      _length(value, 'Not', 1, Limits.noteMax);
+
   static String? email(String? value) => _email.hasMatch(_clean(value))
       ? null
       : 'Geçerli bir e-posta adresi yazın.';

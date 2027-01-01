@@ -20,6 +20,7 @@ import '../repositories/offer_repository.dart';
 import '../repositories/photo_repository.dart';
 import '../repositories/property_repository.dart';
 import '../services/connectivity_service.dart';
+import 'match_notifier.dart';
 import 'offer_messages.dart';
 import 'property_deals.dart';
 import 'record_changes.dart';
@@ -62,6 +63,7 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
     required this._offers,
     required this._deals,
     required this._notifications,
+    required this._matches,
     required this._connectivity,
     required this._changes,
     required this._user,
@@ -80,6 +82,7 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
   final OfferRepository _offers;
   final PropertyDeals _deals;
   final NotificationRepository _notifications;
+  final MatchNotifier _matches;
   final ConnectivityService _connectivity;
   final RecordChanges _changes;
   final AppUser _user;
@@ -171,6 +174,9 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
   }) => _write(() async {
     await _properties.changeStatus(property, status, actor: _user, note: note);
     if (!status.isOpen) await _settle();
+    if (status == PropertyStatus.published) {
+      unawaited(_matches.tell(property, _user));
+    }
   });
 
   /// What closing the property ends (BR-13).

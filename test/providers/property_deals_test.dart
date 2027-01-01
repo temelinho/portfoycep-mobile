@@ -81,19 +81,22 @@ void main() {
     final checker = OpenDealsChecker(
       appointments: harness.appointments,
       offers: harness.offers,
+      requests: harness.requests,
     );
     await checker.ensureNone('u1');
     when(() => harness.offers.list(any(), isOpen: true))
         .thenAnswer((_) async => ResultPage([offerOf()]));
     when(() => harness.appointments.upcoming(any()))
         .thenAnswer((_) async => ResultPage([appointmentOf('r1')]));
+    when(() => harness.requests.mine('u1'))
+        .thenAnswer((_) async => [requestOf('u1_1')]);
     await expectLater(
       checker.ensureNone('u1'),
       throwsA(
         isA<AppException>().having(
           (e) => e.message,
           'message',
-          contains('1 yaklaşan randevu, 1 açık teklif'),
+          contains('1 yaklaşan randevu, 1 açık teklif, 1 açık talep'),
         ),
       ),
     );

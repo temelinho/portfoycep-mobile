@@ -21,6 +21,7 @@ import '../../widgets/reason_dialog.dart';
 import '../../widgets/section_heading.dart';
 import '../../widgets/state_view.dart';
 import '../../widgets/user_avatar.dart';
+import '../customer/customer_link.dart';
 import '../shared/run_action.dart';
 import '../shared/signed_in_page.dart';
 import 'closing_text.dart';
@@ -134,6 +135,8 @@ class _OfferView extends StatelessWidget {
             name: contact.name,
             phone: contact.phone,
           ),
+          if (detail.isAgentOf(offer))
+            CustomerLink(userId: offer.customerId, contact: contact),
         ],
       ],
     );

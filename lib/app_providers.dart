@@ -4,6 +4,7 @@ import 'package:provider/single_child_widget.dart';
 import 'providers/connectivity_provider.dart';
 import 'providers/email_verification_provider.dart';
 import 'providers/notifications_provider.dart';
+import 'providers/match_notifier.dart';
 import 'providers/office_provider.dart';
 import 'providers/office_summary_provider.dart';
 import 'providers/open_deals_checker.dart';
@@ -14,6 +15,7 @@ import 'providers/record_changes.dart';
 import 'providers/session_provider.dart';
 import 'repositories/agent_repository.dart';
 import 'repositories/appointment_repository.dart';
+import 'repositories/customer_repository.dart';
 import 'repositories/favorite_repository.dart';
 import 'repositories/feature_repository.dart';
 import 'repositories/invitation_repository.dart';
@@ -25,6 +27,7 @@ import 'repositories/office_repository.dart';
 import 'repositories/owner_repository.dart';
 import 'repositories/photo_repository.dart';
 import 'repositories/property_repository.dart';
+import 'repositories/request_repository.dart';
 import 'repositories/role_repository.dart';
 import 'repositories/user_repository.dart';
 import 'services/auth_service.dart';
@@ -52,6 +55,8 @@ class AppDependencies {
     required this.favorites,
     required this.appointments,
     required this.offers,
+    required this.customers,
+    required this.requests,
     required this.notifications,
     required this.cache,
   });
@@ -73,6 +78,8 @@ class AppDependencies {
   final FavoriteRepository favorites;
   final AppointmentRepository appointments;
   final OfferRepository offers;
+  final CustomerRepository customers;
+  final RequestRepository requests;
   final NotificationRepository notifications;
   final LocalCacheRepository cache;
 }
@@ -100,7 +107,15 @@ List<SingleChildWidget> appProviders(
   Provider.value(value: dependencies.favorites),
   Provider.value(value: dependencies.appointments),
   Provider.value(value: dependencies.offers),
+  Provider.value(value: dependencies.customers),
+  Provider.value(value: dependencies.requests),
   Provider.value(value: dependencies.notifications),
+  Provider.value(
+    value: MatchNotifier(
+      requests: dependencies.requests,
+      notifications: dependencies.notifications,
+    ),
+  ),
   Provider.value(
     value: PropertyDeals(
       appointments: dependencies.appointments,
@@ -136,6 +151,7 @@ List<SingleChildWidget> appProviders(
       openDeals: OpenDealsChecker(
         appointments: dependencies.appointments,
         offers: dependencies.offers,
+        requests: dependencies.requests,
       ),
     ),
     update: (_, session, office) => office!..follow(session.state),
@@ -147,6 +163,7 @@ List<SingleChildWidget> appProviders(
       openDeals: OpenDealsChecker(
         appointments: dependencies.appointments,
         offers: dependencies.offers,
+        requests: dependencies.requests,
       ),
       notifications: dependencies.notifications,
     ),

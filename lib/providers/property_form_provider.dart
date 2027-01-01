@@ -13,6 +13,7 @@ import '../repositories/feature_repository.dart';
 import '../repositories/location_repository.dart';
 import '../repositories/property_repository.dart';
 import '../services/connectivity_service.dart';
+import 'match_notifier.dart';
 import 'record_changes.dart';
 import 'single_operation.dart';
 
@@ -40,6 +41,7 @@ class PropertyFormProvider extends ChangeNotifier with SingleOperation {
     required this._properties,
     required this._features,
     required this._locations,
+    required this._matches,
     required this._connectivity,
     required this._changes,
     required this._user,
@@ -51,6 +53,7 @@ class PropertyFormProvider extends ChangeNotifier with SingleOperation {
   final PropertyRepository _properties;
   final FeatureRepository _features;
   final LocationRepository _locations;
+  final MatchNotifier _matches;
   final ConnectivityService _connectivity;
   final RecordChanges _changes;
   final AppUser _user;
@@ -124,11 +127,13 @@ class PropertyFormProvider extends ChangeNotifier with SingleOperation {
 
   Future<void> publish() => runOnce(() async {
     await _connectivity.ensureOnline();
+    final property = await _properties.read(_savedId!);
     await _properties.changeStatus(
-      await _properties.read(_savedId!),
+      property,
       PropertyStatus.published,
       actor: _user,
     );
+    unawaited(_matches.tell(property, _user));
     _changes.report(RecordKind.property);
   });
 }

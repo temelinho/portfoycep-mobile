@@ -25,7 +25,10 @@ import 'package:portfoycep/providers/theme_provider.dart';
 import 'package:portfoycep/core/state/result_page.dart';
 import 'package:portfoycep/repositories/agent_repository.dart';
 import 'package:portfoycep/repositories/appointment_repository.dart';
+import 'package:portfoycep/models/customer_request.dart';
+import 'package:portfoycep/repositories/customer_repository.dart';
 import 'package:portfoycep/repositories/invitation_repository.dart';
+import 'package:portfoycep/repositories/request_repository.dart';
 import 'package:portfoycep/repositories/local_cache_repository.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
 import 'package:portfoycep/repositories/notification_repository.dart';
@@ -76,6 +79,10 @@ class MockFavoriteRepository extends Mock implements FavoriteRepository {}
 class MockAppointmentRepository extends Mock implements AppointmentRepository {}
 
 class MockOfferRepository extends Mock implements OfferRepository {}
+
+class MockCustomerRepository extends Mock implements CustomerRepository {}
+
+class MockRequestRepository extends Mock implements RequestRepository {}
 
 class MockNotificationRepository extends Mock
     implements NotificationRepository {}
@@ -268,6 +275,30 @@ class SessionHarness {
     when(() => properties.readIfVisible(any())).thenAnswer(
       (call) async => propertyOf('${call.positionalArguments.single}'),
     );
+    registerFallbackValue(customerOf('c1'));
+    registerFallbackValue(requestContentOf());
+    registerFallbackValue(RequestStatus.active);
+    when(customers.newId).thenReturn('yeni');
+    when(() => customers.newNoteId(any())).thenReturn('n9');
+    when(() => customers.list(any(), after: any(named: 'after')))
+        .thenAnswer((_) async => const ResultPage([]));
+    when(() => customers.read(any())).thenAnswer(
+      (call) async => customerOf('${call.positionalArguments.single}'),
+    );
+    when(() => customers.find(any())).thenAnswer((_) async => null);
+    when(() => customers.notes(any())).thenAnswer((_) async => []);
+    when(() => customers.add(any())).thenAnswer((_) async {});
+    when(() => customers.update(any())).thenAnswer((_) async {});
+    when(() => appointments.ofCustomer(any())).thenAnswer((_) async => []);
+    when(() => offers.ofCustomer(any())).thenAnswer((_) async => []);
+    when(() => requests.mine(any())).thenAnswer((_) async => []);
+    when(() => requests.read(any())).thenAnswer(
+      (call) async => requestOf('${call.positionalArguments.single}'),
+    );
+    when(() => requests.matching(any())).thenAnswer((_) async => []);
+    when(() => requests.add(any(), any())).thenAnswer((_) async {});
+    when(() => requests.update(any(), any())).thenAnswer((_) async {});
+    when(() => requests.changeStatus(any(), any())).thenAnswer((_) async {});
     when(() => notifications.send(any())).thenAnswer((_) async {});
     when(() => notifications.unreadCount(any()))
         .thenAnswer((_) => unread.stream);
@@ -365,6 +396,8 @@ class SessionHarness {
   final favorites = MockFavoriteRepository();
   final appointments = MockAppointmentRepository();
   final offers = MockOfferRepository();
+  final customers = MockCustomerRepository();
+  final requests = MockRequestRepository();
   final notifications = MockNotificationRepository();
 
   /// Number of unread notifications.
@@ -394,6 +427,8 @@ class SessionHarness {
     favorites: favorites,
     appointments: appointments,
     offers: offers,
+    customers: customers,
+    requests: requests,
     notifications: notifications,
     cache: cache,
   );

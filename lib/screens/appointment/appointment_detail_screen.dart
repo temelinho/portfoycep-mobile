@@ -20,6 +20,7 @@ import '../../widgets/reason_dialog.dart';
 import '../../widgets/section_heading.dart';
 import '../../widgets/state_view.dart';
 import '../../widgets/user_avatar.dart';
+import '../customer/customer_link.dart';
 import '../shared/run_action.dart';
 import '../shared/signed_in_page.dart';
 
@@ -120,6 +121,11 @@ class _AppointmentView extends StatelessWidget {
             name: contact.name,
             phone: contact.phone,
           ),
+          if (appointment.customerId case final userId?
+              when context.read<AppointmentDetailProvider>().isAgentOf(
+                appointment,
+              ))
+            CustomerLink(userId: userId, contact: contact),
         ],
         if (page.note case final note?) ...[
           gap,

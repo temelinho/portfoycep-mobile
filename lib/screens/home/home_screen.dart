@@ -13,6 +13,7 @@ import '../../providers/received_invitations_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
 import '../../widgets/error_card.dart';
+import '../../widgets/link_row.dart';
 import '../notification/notification_bell.dart';
 import '../shared/email_verification_section.dart';
 import '../shared/signed_in_page.dart';
@@ -87,6 +88,12 @@ class _HomeScreenState extends State<HomeScreen> {
           const WaitingForInvitationCard(),
         const NextAppointmentsSection(),
         const OpenOffersSection(),
+        LinkRow(
+          icon: Icons.manage_search,
+          label: 'Taleplerim',
+          description: 'Aradığınızı yazın, uyan ilan çıkınca bildirelim',
+          onTap: () => context.push(AppRoutes.requests),
+        ),
         const LatestPropertiesSection(),
       ],
       UserRole.propertyOwner => [

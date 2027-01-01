@@ -27,6 +27,13 @@ abstract final class AppRoutes {
   static const newAppointment = '/properties/:id/appointment';
   static const offers = '/offers';
   static const offer = '/offers/:id';
+  static const customers = '/customers';
+  static const customer = '/customers/:id';
+  static const requests = '/requests';
+  static const newRequest = '/requests/new';
+  static const editRequest = '/requests/:id/edit';
+  static const requestMatches = '/requests/:id/matches';
+  static const propertyRequests = '/properties/:id/requests';
   static const notifications = '/notifications';
   static const agentProperties = '/agents/:id/properties';
 
@@ -36,6 +43,10 @@ abstract final class AppRoutes {
   static String newAppointmentPath(String id) => '/properties/$id/appointment';
   static String offerPath(String id) => '/offers/$id';
   static String appointmentPath(String id) => '/appointments/$id';
+  static String customerPath(String id) => '/customers/$id';
+  static String editRequestPath(String id) => '/requests/$id/edit';
+  static String requestMatchesPath(String id) => '/requests/$id/matches';
+  static String propertyRequestsPath(String id) => '/properties/$id/requests';
   static String editPropertyPath(String id) => '/properties/$id/edit';
 
   /// Added to [home] when somebody opens a page that their role may not see.

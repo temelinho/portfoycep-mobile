@@ -15,21 +15,30 @@ class PortfolioLinksSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final permissions = context.watch<PermissionProvider>();
-    if (!permissions.can(Permission.ownerManage)) {
-      return const SizedBox.shrink();
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text('Kayıtlar', style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: AppSpacing.xs),
+    final links = [
+      if (permissions.can(Permission.customerRead))
+        LinkRow(
+          icon: Icons.people_outline,
+          label: 'Müşteriler',
+          description: 'Kayıtlar, notlar ve geçmiş',
+          onTap: () => context.push(AppRoutes.customers),
+        ),
+      if (permissions.can(Permission.ownerManage))
         LinkRow(
           icon: Icons.key_outlined,
           label: 'Mal sahipleri',
           description: 'İlanlarınızın sahipleri',
           onTap: () => context.push(AppRoutes.owners),
         ),
+    ];
+    if (links.isEmpty) return const SizedBox.shrink();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Kayıtlar', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: AppSpacing.xs),
+        ...links,
       ],
     );
   }

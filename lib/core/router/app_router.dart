@@ -7,6 +7,10 @@ import '../../models/app_user.dart';
 import '../../models/portfolio_scope.dart';
 import '../../models/record_scope.dart';
 import '../../models/user_role.dart';
+import '../../providers/customer_detail_provider.dart';
+import '../../providers/customers_provider.dart';
+import '../../providers/request_form_provider.dart';
+import '../../providers/requests_provider.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/agent_detail_provider.dart';
 import '../../providers/agents_provider.dart';
@@ -34,6 +38,8 @@ import '../../screens/appointment/appointments_screen.dart';
 import '../../screens/auth/forgot_password_screen.dart';
 import '../../screens/auth/login_screen.dart';
 import '../../screens/auth/register_screen.dart';
+import '../../screens/customer/customer_detail_screen.dart';
+import '../../screens/customer/customers_screen.dart';
 import '../../screens/home/home_screen.dart';
 import '../../screens/invitation/my_invitations_screen.dart';
 import '../../screens/notification/notifications_screen.dart';
@@ -45,6 +51,9 @@ import '../../screens/profile/profile_screen.dart';
 import '../../screens/property/portfolio_screen.dart';
 import '../../screens/property/property_detail_screen.dart';
 import '../../screens/property/property_form_screen.dart';
+import '../../screens/request/request_form_screen.dart';
+import '../../screens/request/request_matches_screen.dart';
+import '../../screens/request/requests_screen.dart';
 import '../../screens/search/favorites_screen.dart';
 import '../../screens/search/search_screen.dart';
 import '../../screens/settings/settings_screen.dart';
@@ -77,6 +86,13 @@ final _allowedRoles = {
   AppRoutes.notifications: _everyRole,
   AppRoutes.favorites: {UserRole.customer},
   AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
+  AppRoutes.customers: {UserRole.officeOwner, UserRole.agent},
+  AppRoutes.customer: {UserRole.officeOwner, UserRole.agent},
+  AppRoutes.requests: {UserRole.customer},
+  AppRoutes.newRequest: {UserRole.customer},
+  AppRoutes.editRequest: {UserRole.customer},
+  AppRoutes.requestMatches: {UserRole.customer},
+  AppRoutes.propertyRequests: {UserRole.agent},
   AppRoutes.portfolio: {
     UserRole.officeOwner,
     UserRole.agent,
@@ -330,6 +346,7 @@ GoRouter createRouter(
                 properties: context.read(),
                 features: context.read(),
                 locations: context.read(),
+                matches: context.read(),
                 connectivity: context.read(),
                 changes: context.read(),
                 user: user,
@@ -353,6 +370,7 @@ GoRouter createRouter(
               offers: context.read(),
               deals: context.read(),
               notifications: context.read(),
+              matches: context.read(),
               connectivity: context.read(),
               changes: context.read(),
               user: user,
@@ -419,6 +437,94 @@ GoRouter createRouter(
             ),
             child: const OfferDetailScreen(),
           ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.customers,
+        builder: (context, state) => ChangeNotifierProvider(
+          create: (context) => CustomersProvider(
+            customers: context.read(),
+            changes: context.read(),
+            scope: context.read<SessionProvider>().scope,
+          ),
+          child: const CustomersScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.customer,
+        builder: (context, state) => _withUser(
+          context,
+          (user) => ChangeNotifierProvider(
+            key: ValueKey(state.pathParameters['id']),
+            create: (context) => CustomerDetailProvider(
+              customers: context.read(),
+              appointments: context.read(),
+              offers: context.read(),
+              connectivity: context.read(),
+              changes: context.read(),
+              user: user,
+              id: state.pathParameters['id']!,
+            ),
+            child: const CustomerDetailScreen(),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.requests,
+        builder: (context, state) => _withUser(
+          context,
+          (user) => ChangeNotifierProvider(
+            create: (context) => RequestsProvider(
+              requests: context.read(),
+              connectivity: context.read(),
+              changes: context.read(),
+              customerId: user.id,
+            ),
+            child: const RequestsScreen(),
+          ),
+        ),
+      ),
+      for (final path in [AppRoutes.newRequest, AppRoutes.editRequest])
+        GoRoute(
+          path: path,
+          builder: (context, state) => _withUser(
+            context,
+            (user) => ChangeNotifierProvider(
+              key: ValueKey(state.pathParameters['id']),
+              create: (context) => RequestFormProvider(
+                requests: context.read(),
+                locations: context.read(),
+                connectivity: context.read(),
+                changes: context.read(),
+                customerId: user.id,
+                requestId: state.pathParameters['id'],
+              ),
+              child: const RequestFormScreen(),
+            ),
+          ),
+        ),
+      GoRoute(
+        path: AppRoutes.requestMatches,
+        builder: (context, state) => ChangeNotifierProvider(
+          key: ValueKey(state.pathParameters['id']),
+          create: (context) => RequestMatchesProvider(
+            requests: context.read(),
+            properties: context.read(),
+            requestId: state.pathParameters['id']!,
+          ),
+          child: const RequestMatchesScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.propertyRequests,
+        builder: (context, state) => ChangeNotifierProvider(
+          key: ValueKey(state.pathParameters['id']),
+          create: (context) => PropertyRequestsProvider(
+            requests: context.read(),
+            properties: context.read(),
+            propertyId: state.pathParameters['id']!,
+          ),
+          child: const PropertyRequestsScreen(),
         ),
       ),
       GoRoute(

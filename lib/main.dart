@@ -14,6 +14,7 @@ import 'firebase_options.dart';
 import 'providers/theme_provider.dart';
 import 'repositories/agent_repository.dart';
 import 'repositories/appointment_repository.dart';
+import 'repositories/customer_repository.dart';
 import 'repositories/favorite_repository.dart';
 import 'repositories/feature_repository.dart';
 import 'repositories/invitation_repository.dart';
@@ -25,6 +26,7 @@ import 'repositories/office_repository.dart';
 import 'repositories/owner_repository.dart';
 import 'repositories/photo_repository.dart';
 import 'repositories/property_repository.dart';
+import 'repositories/request_repository.dart';
 import 'repositories/role_repository.dart';
 import 'repositories/user_repository.dart';
 import 'services/auth_service.dart';
@@ -85,6 +87,8 @@ Future<AppDependencies> _initialize() async {
     favorites: FavoriteRepository(firestore),
     appointments: AppointmentRepository(firestore),
     offers: OfferRepository(firestore, properties),
+    customers: CustomerRepository(firestore),
+    requests: RequestRepository(firestore),
     notifications: NotificationRepository(firestore),
     cache: LocalCacheRepository(firestore),
   );

@@ -21,6 +21,7 @@ import '../../widgets/action_bar.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/contact_row.dart';
 import '../../widgets/icon_box.dart';
+import '../../widgets/link_row.dart';
 import '../../widgets/property_status_chip.dart';
 import '../../widgets/reason_dialog.dart';
 import '../../widgets/section_heading.dart';
@@ -404,6 +405,18 @@ class _PropertyView extends StatelessWidget {
                     gap,
                     const SectionHeading('Ofis bilgileri'),
                     _PrivateRows(details: details),
+                    if (property.status.isOpen &&
+                        context.watch<PermissionProvider>().can(
+                          Permission.requestMatch,
+                        ))
+                      LinkRow(
+                        icon: Icons.manage_search,
+                        label: 'Uyan talepler',
+                        description: 'Bu ilanı arayan müşterilerin ölçütleri',
+                        onTap: () => context.push(
+                          AppRoutes.propertyRequestsPath(property.id),
+                        ),
+                      ),
                   ],
                   if (page.history.isNotEmpty) ...[
                     gap,
