@@ -36,11 +36,7 @@ class OfficeSummarySection extends StatelessWidget {
           _NumberCard(
             number: numbers?.pendingInvitations,
             label: 'Bekleyen davet',
-            onTap: () async {
-              await context.push(AppRoutes.invitations);
-              // Invitations may have been sent or cancelled there.
-              await summary.reload();
-            },
+            onTap: () => context.go(AppRoutes.invitations),
           ),
         ],
       ),

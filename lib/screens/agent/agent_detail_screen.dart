@@ -8,13 +8,14 @@ import '../../core/theme/app_dimens.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/agent.dart';
 import '../../models/permission.dart';
+import '../../models/user_role.dart';
 import '../../providers/agent_detail_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../providers/permission_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../widgets/busy_button.dart';
 import '../../widgets/confirm_dialog.dart';
-
+import '../../widgets/icon_box.dart';
 import '../../widgets/state_view.dart';
 import '../../widgets/user_avatar.dart';
 import '../shared/signed_in_page.dart';
@@ -28,7 +29,8 @@ class AgentDetailScreen extends StatelessWidget {
     final detail = context.watch<AgentDetailProvider>();
 
     return SignedInPage(
-      title: 'Danışman',
+      // The name on the page is its title.
+      title: '',
       children: [
         StateView(
           state: detail.state,
@@ -94,46 +96,43 @@ class _AgentDetail extends StatelessWidget {
           child: UserAvatar(
             fullName: agent.fullName,
             image: agent.avatar,
-            radius: 48,
+            radius: 44,
           ),
         ),
-        gap,
+        const SizedBox(height: AppSpacing.md),
+        Semantics(
+          header: true,
+          child: Text(
+            agent.fullName,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleLarge,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
         Text(
-          agent.fullName,
+          '${UserRole.agent.label} · ${agent.openPropertyCount} açık ilan',
           textAlign: TextAlign.center,
-          style: theme.textTheme.titleLarge,
+          style: theme.textTheme.bodySmall,
         ),
         gap,
-        Card(
-          child: Column(
-            children: [
-              for (final (icon, label, value) in [
-                if (email != null) (Icons.mail_outlined, 'E-posta', email),
-                (
-                  Icons.phone_outlined,
-                  'Telefon',
-                  Formatters.phone(agent.phone),
-                ),
-                (
-                  Icons.event_outlined,
-                  'Ofise katılma',
-                  Formatters.longDate(agent.joinedAt),
-                ),
-                (
-                  Icons.home_work_outlined,
-                  'Açık ilan',
-                  '${agent.openPropertyCount}',
-                ),
-              ])
-                ListTile(
-                  leading: Icon(icon),
-                  title: Text(label),
-                  subtitle: Text(value),
-                ),
-            ],
+        for (final (icon, label, value) in [
+          (Icons.phone_outlined, 'Telefon', Formatters.phone(agent.phone)),
+          if (email != null) (Icons.mail_outlined, 'E-posta', email),
+          (
+            Icons.event_outlined,
+            'Ofise katılma',
+            Formatters.longDate(agent.joinedAt),
           ),
-        ),
-        gap,
+        ]) ...[
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: IconBox(icon),
+            title: Text(value),
+            subtitle: Text(label),
+          ),
+          const Divider(),
+        ],
+        const SizedBox(height: AppSpacing.xl),
         if (!isOwnAgent)
           const Text('Bu danışman ofisinizde değil.')
         else if (canRemove) ...[

@@ -14,7 +14,6 @@ class PagedListView<T> extends StatelessWidget {
     required this.hasMore,
     required this.onLoadMore,
     this.moreError,
-    this.bottomSpace = 0,
   });
 
   final List<T> items;
@@ -25,9 +24,6 @@ class PagedListView<T> extends StatelessWidget {
 
   /// Why the next page could not be read.
   final AppException? moreError;
-
-  /// Keeps the last item clear of a floating button.
-  final double bottomSpace;
 
   @override
   Widget build(BuildContext context) {
@@ -43,12 +39,12 @@ class PagedListView<T> extends StatelessWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: EdgeInsets.fromLTRB(
               AppSpacing.lg + (side > 0 ? side : 0),
-              AppSpacing.lg,
+              AppSpacing.sm,
               AppSpacing.lg + (side > 0 ? side : 0),
-              AppSpacing.lg + bottomSpace,
+              AppSpacing.lg,
             ),
             itemCount: items.length + (hasMore ? 1 : 0),
-            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+            separatorBuilder: (_, _) => const Divider(),
             itemBuilder: (context, index) {
               if (index < items.length) {
                 return itemBuilder(context, items[index]);

@@ -30,6 +30,7 @@ class LocationFields extends StatelessWidget {
           key: const ValueKey('city'),
           initialValue: cityId,
           isExpanded: true,
+          style: Theme.of(context).textTheme.bodyLarge,
           menuMaxHeight: _menuMaxHeight,
           decoration: const InputDecoration(labelText: 'İl'),
           items: [
@@ -47,6 +48,7 @@ class LocationFields extends StatelessWidget {
           key: ValueKey('district-$cityId'),
           initialValue: districtId,
           isExpanded: true,
+          style: Theme.of(context).textTheme.bodyLarge,
           menuMaxHeight: _menuMaxHeight,
           decoration: const InputDecoration(labelText: 'İlçe'),
           disabledHint: const Text('Önce il seçin'),

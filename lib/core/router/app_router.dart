@@ -11,13 +11,12 @@ import '../../providers/sent_invitations_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
 import '../../screens/agent/agent_detail_screen.dart';
-import '../../screens/agent/agent_list_screen.dart';
+import '../../screens/agent/team_screen.dart';
 import '../../screens/auth/forgot_password_screen.dart';
 import '../../screens/auth/login_screen.dart';
 import '../../screens/auth/register_screen.dart';
 import '../../screens/home/home_screen.dart';
 import '../../screens/invitation/my_invitations_screen.dart';
-import '../../screens/invitation/sent_invitations_screen.dart';
 import '../../screens/office/office_form_screen.dart';
 import '../../screens/profile/profile_screen.dart';
 import '../../screens/settings/settings_screen.dart';
@@ -42,37 +41,65 @@ final _allowedRoles = {
   AppRoutes.agentDetail: {UserRole.officeOwner},
 };
 
-/// The first page of each tab. Pages opened from it cover the menu.
-GoRoute _tabRoute(AppTab tab) => switch (tab) {
-  AppTab.home => GoRoute(
-    path: AppRoutes.home,
-    builder: (context, state) => HomeScreen(
-      isAccessDenied: state.uri.queryParameters.containsKey(
-        AppRoutes.accessDenied,
+/// The pages of each tab. Pages opened from them cover the menu.
+List<GoRoute> _tabRoutes(AppTab tab) => switch (tab) {
+  AppTab.home => [
+    GoRoute(
+      path: AppRoutes.home,
+      builder: (context, state) => HomeScreen(
+        isAccessDenied: state.uri.queryParameters.containsKey(
+          AppRoutes.accessDenied,
+        ),
       ),
     ),
-  ),
-  AppTab.agents => GoRoute(
-    path: AppRoutes.agents,
-    builder: (context, state) => ChangeNotifierProvider(
-      create: (context) => AgentsProvider(
-        agents: context.read(),
-        officeId: context.read<SessionProvider>().user?.officeId ?? '',
+  ],
+  AppTab.agents => [
+    for (final (path, showsInvitations) in const [
+      (AppRoutes.agents, false),
+      (AppRoutes.invitations, true),
+    ])
+      GoRoute(
+        path: path,
+        pageBuilder: (context, state) => NoTransitionPage(
+          // The same page for both tabs, so that their lists stay loaded.
+          key: const ValueKey('team'),
+          child: MultiProvider(
+            providers: [
+              ChangeNotifierProvider(
+                create: (context) => AgentsProvider(
+                  agents: context.read(),
+                  officeId:
+                      context.read<SessionProvider>().user?.officeId ?? '',
+                ),
+              ),
+              ChangeNotifierProvider(
+                create: (context) => SentInvitationsProvider(
+                  connectivity: context.read(),
+                  invitations: context.read(),
+                  mail: context.read(),
+                  officeId:
+                      context.read<SessionProvider>().user?.officeId ?? '',
+                ),
+              ),
+            ],
+            child: TeamScreen(showsInvitations: showsInvitations),
+          ),
+        ),
       ),
-      child: const AgentListScreen(),
-    ),
-  ),
-  AppTab.profile => GoRoute(
-    path: AppRoutes.profile,
-    builder: (context, state) => ChangeNotifierProvider(
-      create: (context) => ProfileProvider(
-        connectivity: context.read(),
-        images: context.read(),
-        users: context.read(),
+  ],
+  AppTab.profile => [
+    GoRoute(
+      path: AppRoutes.profile,
+      builder: (context, state) => ChangeNotifierProvider(
+        create: (context) => ProfileProvider(
+          connectivity: context.read(),
+          images: context.read(),
+          users: context.read(),
+        ),
+        child: const ProfileScreen(),
       ),
-      child: const ProfileScreen(),
     ),
-  ),
+  ],
 };
 
 GoRouter createRouter(
@@ -117,7 +144,7 @@ GoRouter createRouter(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
           for (final tab in AppTab.values)
-            StatefulShellBranch(routes: [_tabRoute(tab)]),
+            StatefulShellBranch(routes: _tabRoutes(tab)),
         ],
       ),
       GoRoute(
@@ -148,18 +175,6 @@ GoRouter createRouter(
             child: OfficeFormScreen(isNew: isNew),
           ),
         ),
-      GoRoute(
-        path: AppRoutes.invitations,
-        builder: (context, state) => ChangeNotifierProvider(
-          create: (context) => SentInvitationsProvider(
-            connectivity: context.read(),
-            invitations: context.read(),
-            mail: context.read(),
-            officeId: context.read<SessionProvider>().user?.officeId ?? '',
-          ),
-          child: const SentInvitationsScreen(),
-        ),
-      ),
       GoRoute(
         path: AppRoutes.myInvitations,
         builder: (context, state) => const MyInvitationsScreen(),

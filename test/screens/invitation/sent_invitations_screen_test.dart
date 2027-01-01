@@ -63,7 +63,7 @@ void main() {
     await open(tester);
     when(() => harness.invitations.countPending('o1'))
         .thenAnswer((_) async => 3);
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(find.text('Ana sayfa'));
     await tester.pumpAndSettle();
     expect(find.text('3'), findsOneWidget);
   });

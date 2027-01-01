@@ -14,6 +14,9 @@ class BusyButton extends StatelessWidget {
   final String label;
   final bool isBusy;
   final VoidCallback? onPressed;
+
+  /// Outlined, so that it does not look like the main button. The question
+  /// that follows has a filled one.
   final bool isDestructive;
 
   @override
@@ -23,8 +26,14 @@ class BusyButton extends StatelessWidget {
     return FilledButton(
       style: isDestructive
           ? FilledButton.styleFrom(
-              backgroundColor: colors.error,
-              foregroundColor: colors.onError,
+              backgroundColor: Colors.transparent,
+              foregroundColor: colors.error,
+              disabledBackgroundColor: Colors.transparent,
+              side: BorderSide(
+                color: isBusy || onPressed == null
+                    ? colors.outlineVariant
+                    : colors.error,
+              ),
             )
           : null,
       onPressed: isBusy ? null : onPressed,

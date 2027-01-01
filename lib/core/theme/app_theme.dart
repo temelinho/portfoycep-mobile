@@ -63,10 +63,13 @@ abstract final class AppTheme {
     final controlShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.control),
     );
-    const buttonText = TextStyle(fontSize: 15, fontWeight: FontWeight.w600);
     const buttonSize = Size(AppSizes.minTouchTarget, AppSizes.button);
     final base = ThemeData(colorScheme: scheme);
     final text = base.textTheme;
+    final buttonText = text.labelLarge?.copyWith(
+      fontSize: 15,
+      fontWeight: FontWeight.w600,
+    );
 
     OutlineInputBorder inputBorder(Color color, [double width = 1]) =>
         OutlineInputBorder(
@@ -211,7 +214,7 @@ abstract final class AppTheme {
         style: TextButton.styleFrom(
           minimumSize: const Size.square(AppSizes.minTouchTarget),
           shape: controlShape,
-          textStyle: buttonText.copyWith(fontSize: 14),
+          textStyle: buttonText?.copyWith(fontSize: 14),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(

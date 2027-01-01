@@ -53,10 +53,11 @@ void main() {
         .thenAnswer((_) async => 'ali@example.com');
     await openList(tester);
     expect(find.text('Ali Demir'), findsOneWidget);
-    expect(find.text('0532 123 45 67\n2 açık ilan'), findsOneWidget);
+    expect(find.text('2 açık ilan'), findsOneWidget);
 
     await tester.tap(find.text('Ali Demir'));
     await tester.pumpAndSettle();
+    expect(find.text('0532 123 45 67'), findsOneWidget);
     expect(find.text('22 Aralık 2026 Salı'), findsOneWidget);
     expect(find.text('ali@example.com'), findsOneWidget);
   });
@@ -82,6 +83,28 @@ void main() {
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
     expect(find.text('Ali Demir'), findsOneWidget);
+  });
+
+  testWidgets('K40: davetler ikinci sekmededir, liste yeniden okunmaz', (
+    tester,
+  ) async {
+    whenAgents([agentOf('a1')]);
+    when(() => harness.agents.countActive('o1')).thenAnswer((_) async => 7);
+    when(() => harness.invitations.countPending('o1'))
+        .thenAnswer((_) async => 5);
+    await openList(tester);
+    await tester.tap(find.text('Davetler 5'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bekleyen davet yok.'), findsOneWidget);
+    expect(find.text('Ali Demir'), findsNothing);
+
+    await tester.ensureVisible(find.text('Aktif 7'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Aktif 7'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ali Demir'), findsOneWidget);
+    verify(() => harness.agents.active('o1', after: any(named: 'after')))
+        .called(1);
   });
 
   testWidgets('FR-OFF-07: danışman onayla çıkarılır, liste yenilenir', (

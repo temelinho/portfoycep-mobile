@@ -3,14 +3,16 @@ import 'package:provider/provider.dart';
 
 import '../../core/errors/app_exception.dart';
 import '../../core/state/view_state.dart';
+import '../../core/theme/app_dimens.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../providers/paged_list.dart';
 import '../../widgets/offline_banner.dart';
+import '../../widgets/page_bar.dart';
 import '../../widgets/paged_list_view.dart';
 import '../../widgets/state_view.dart';
 
-/// Page with a list that is read page by page. Refreshed by pulling down, or
-/// with the button on devices that use a mouse.
+/// Page with a list that is read page by page, below its tabs. Refreshed by
+/// pulling down, or with the button on devices that use a mouse.
 class ListPage<T> extends StatelessWidget {
   const ListPage({
     super.key,
@@ -21,9 +23,10 @@ class ListPage<T> extends StatelessWidget {
     this.emptyIcon = Icons.inbox_outlined,
     this.emptyActionLabel,
     this.onEmptyAction,
-    this.actions = const [],
-    this.header,
-    this.floatingAction,
+    required this.tabs,
+    this.action,
+    this.filter,
+    this.onRefreshed,
   });
 
   final String title;
@@ -33,14 +36,21 @@ class ListPage<T> extends StatelessWidget {
   final IconData emptyIcon;
   final String? emptyActionLabel;
   final VoidCallback? onEmptyAction;
-  final List<Widget> actions;
+  final Widget tabs;
 
-  /// Stays above the list, such as a filter.
-  final Widget? header;
-  final Widget? floatingAction;
+  /// Button beside the title.
+  final Widget? action;
+
+  /// Stays above the list.
+  final Widget? filter;
+
+  /// Called together with a refresh, to read what the page shows besides the
+  /// list.
+  final VoidCallback? onRefreshed;
 
   Future<void> _refresh(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
+    onRefreshed?.call();
     // Without items there is nothing to keep on the screen.
     if (list.state is! ViewData<List<T>>) return list.reload();
     try {
@@ -55,23 +65,50 @@ class ListPage<T> extends StatelessWidget {
     final isOnline = context.watch<ConnectivityProvider>().isOnline;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(title),
+      appBar: PageBar(
+        // Stays complete beside the button when the text is enlarged.
+        title: FittedBox(fit: BoxFit.scaleDown, child: Text(title)),
         actions: [
-          ...actions,
-          IconButton(
-            tooltip: 'Yenile',
-            icon: const Icon(Icons.refresh),
-            onPressed: () => _refresh(context),
-          ),
+          if (action case final action?)
+            Padding(
+              padding: const EdgeInsets.only(right: AppSpacing.lg),
+              child: action,
+            ),
         ],
       ),
-      floatingActionButton: floatingAction,
       body: SafeArea(
         child: Column(
           children: [
             if (!isOnline) const OfflineBanner(),
-            ?header,
+            ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppSizes.contentMaxWidth,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(child: tabs),
+                        IconButton(
+                          tooltip: 'Yenile',
+                          icon: const Icon(Icons.refresh),
+                          onPressed: () => _refresh(context),
+                        ),
+                      ],
+                    ),
+                    const Divider(),
+                    if (filter case final filter?)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.sm),
+                        child: filter,
+                      ),
+                  ],
+                ),
+              ),
+            ),
             Expanded(
               child: ListenableBuilder(
                 listenable: list,
@@ -89,7 +126,6 @@ class ListPage<T> extends StatelessWidget {
                     hasMore: list.hasMore,
                     onLoadMore: list.loadMore,
                     moreError: list.moreError,
-                    bottomSpace: floatingAction == null ? 0 : 72,
                   ),
                 ),
               ),

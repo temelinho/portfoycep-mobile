@@ -8,11 +8,14 @@ import '../../core/utils/formatters.dart';
 import '../../models/invitation.dart';
 import '../../models/permission.dart';
 import '../../providers/connectivity_provider.dart';
+import '../../providers/office_summary_provider.dart';
 import '../../providers/permission_provider.dart';
 import '../../providers/sent_invitations_provider.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/status_chip.dart';
+import '../shared/invite_button.dart';
 import '../shared/list_page.dart';
+import '../shared/team_tabs.dart';
 import 'invite_sheet.dart';
 import 'mail_result_message.dart';
 
@@ -27,14 +30,16 @@ class SentInvitationsScreen extends StatelessWidget {
         context.watch<PermissionProvider>().can(Permission.invitationManage) &&
         context.watch<ConnectivityProvider>().isOnline;
 
+    final summary = context.read<OfficeSummaryProvider>();
+
     Future<void> invite() async {
       if (!await InviteSheet.show(context)) return;
       sent.show(isPending: true);
-      await sent.list.reload();
+      await (sent.list.reload(), summary.reload()).wait;
     }
 
     return ListPage(
-      title: 'Gönderilen davetler',
+      title: 'Danışmanlar',
       list: sent.list,
       emptyMessage: sent.isPending
           ? 'Bekleyen davet yok.'
@@ -42,33 +47,27 @@ class SentInvitationsScreen extends StatelessWidget {
       emptyIcon: Icons.mail_outline,
       emptyActionLabel: sent.isPending && canInvite ? 'Davet oluştur' : null,
       onEmptyAction: sent.isPending && canInvite ? invite : null,
-      header: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.md,
-          AppSpacing.lg,
-          0,
-        ),
-        child: SegmentedButton<bool>(
-          showSelectedIcon: false,
-          segments: const [
-            ButtonSegment(value: true, label: Text('Bekleyen')),
-            ButtonSegment(value: false, label: Text('Sonuçlanan')),
-          ],
-          selected: {sent.isPending},
-          onSelectionChanged: sent.isBusy
-              ? null
-              : (selected) => sent.show(isPending: selected.single),
-        ),
+      tabs: const TeamTabs(showsInvitations: true),
+      action: canInvite ? InviteButton(onPressed: invite) : null,
+      onRefreshed: summary.reload,
+      filter: Wrap(
+        spacing: AppSpacing.sm,
+        children: [
+          for (final (isPending, label) in const [
+            (true, 'Bekleyen'),
+            (false, 'Sonuçlanan'),
+          ])
+            ChoiceChip(
+              label: Text(label),
+              showCheckmark: false,
+              selected: isPending == sent.isPending,
+              onSelected: sent.isBusy
+                  ? null
+                  : (_) => sent.show(isPending: isPending),
+            ),
+        ],
       ),
-      floatingAction: canInvite
-          ? FloatingActionButton.extended(
-              onPressed: invite,
-              icon: const Icon(Icons.person_add_alt),
-              label: const Text('Davet et'),
-            )
-          : null,
-      itemBuilder: (context, invitation) => _InvitationCard(
+      itemBuilder: (context, invitation) => _InvitationRow(
         invitation: invitation,
         canChange: canInvite && !sent.isBusy,
       ),
@@ -76,8 +75,8 @@ class SentInvitationsScreen extends StatelessWidget {
   }
 }
 
-class _InvitationCard extends StatelessWidget {
-  const _InvitationCard({required this.invitation, required this.canChange});
+class _InvitationRow extends StatelessWidget {
+  const _InvitationRow({required this.invitation, required this.canChange});
 
   final Invitation invitation;
   final bool canChange;
@@ -117,6 +116,7 @@ class _InvitationCard extends StatelessWidget {
     bool isDestructive = false,
   }) async {
     final sent = context.read<SentInvitationsProvider>();
+    final summary = context.read<OfficeSummaryProvider>();
     final messenger = ScaffoldMessenger.of(context);
     final isConfirmed = await ConfirmDialog.show(
       context,
@@ -133,6 +133,7 @@ class _InvitationCard extends StatelessWidget {
       result = error.message;
     }
     messenger.showSnackBar(SnackBar(content: Text(result)));
+    await summary.reload();
   }
 
   @override
@@ -140,48 +141,46 @@ class _InvitationCard extends StatelessWidget {
     final theme = Theme.of(context);
     final status = invitation.status;
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(invitation.email, style: theme.textTheme.titleMedium),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              '${invitation.role.label} · '
-              '${Formatters.shortDateTime(invitation.createdAt)}',
-              style: theme.textTheme.bodySmall,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: AppSpacing.sm,
-              children: [
-                StatusChip(
-                  label: status.label,
-                  tone: switch (status) {
-                    InvitationStatus.pending => StatusTone.pending,
-                    InvitationStatus.accepted => StatusTone.positive,
-                    InvitationStatus.rejected ||
-                    InvitationStatus.cancelled => StatusTone.negative,
-                  },
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(invitation.email, style: theme.textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            '${invitation.role.label} · '
+            '${Formatters.shortDateTime(invitation.createdAt)}',
+            style: theme.textTheme.bodySmall,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            children: [
+              StatusChip(
+                label: status.label,
+                tone: switch (status) {
+                  InvitationStatus.pending => StatusTone.pending,
+                  InvitationStatus.accepted => StatusTone.positive,
+                  InvitationStatus.rejected ||
+                  InvitationStatus.cancelled => StatusTone.negative,
+                },
+              ),
+              if (status == InvitationStatus.pending)
+                TextButton(
+                  onPressed: canChange ? () => _cancel(context) : null,
+                  child: const Text('İptal et'),
+                )
+              else if (status != InvitationStatus.accepted)
+                TextButton(
+                  onPressed: canChange ? () => _sendAgain(context) : null,
+                  child: const Text('Yeniden davet et'),
                 ),
-                if (status == InvitationStatus.pending)
-                  TextButton(
-                    onPressed: canChange ? () => _cancel(context) : null,
-                    child: const Text('İptal et'),
-                  )
-                else if (status != InvitationStatus.accepted)
-                  TextButton(
-                    onPressed: canChange ? () => _sendAgain(context) : null,
-                    child: const Text('Yeniden davet et'),
-                  ),
-              ],
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -128,3 +128,9 @@ Her adım ayrı commit olur.
 - **Üretilen:** Çizimli ofis kartı, iki sayı kutusu, "Davet gönder" ve "Ofis bilgileri" satırları. Profil her rolde alt menünün son sekmesi (K42).
 - **Değişen testler:** Menü artık her rolde olduğu için sekmelerin adı denetleniyor. Profil, üst çubuktaki resim yerine menüden açılıyor.
 - **Kontrol:** Analiz temiz, 287 test geçti.
+
+**Adım 4: Danışmanlar ve davetler (2027-01-01)**
+
+- **Üretilen:** Sayılı iki sekme (K40), başlığın yanında "Davet et", danışmanlar ve davetler alt alta satır; yeni ayrıntı sayfası. Sekme değişince listeler yeniden okunmaz. Davet veya çıkarma sonrası sayılar yenilenir.
+- **Değişen testler:** Listede artık yalnızca ilan sayısı yazıyor, telefon ayrıntıda denetleniyor. Davetler sayfasından geri düğmesi yerine menüyle çıkılıyor. Sekmeler için yeni test eklendi.
+- **Kontrol:** Analiz temiz, 288 test geçti.

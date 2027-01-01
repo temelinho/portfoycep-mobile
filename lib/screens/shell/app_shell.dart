@@ -82,16 +82,26 @@ class AppShell extends StatelessWidget {
           ],
         ),
         bottomNavigationBar: hasMenu && !isWide
-            ? NavigationBar(
-                selectedIndex: selected,
-                onDestinationSelected: (index) => _open(context, tabs[index]),
-                destinations: [
-                  for (final tab in tabs)
-                    NavigationDestination(
-                      icon: Icon(tab.icon),
-                      label: tab.label,
+            ? DecoratedBox(
+                position: DecorationPosition.foreground,
+                decoration: BoxDecoration(
+                  border: Border(
+                    top: BorderSide(
+                      color: Theme.of(context).colorScheme.outlineVariant,
                     ),
-                ],
+                  ),
+                ),
+                child: NavigationBar(
+                  selectedIndex: selected,
+                  onDestinationSelected: (index) => _open(context, tabs[index]),
+                  destinations: [
+                    for (final tab in tabs)
+                      NavigationDestination(
+                        icon: Icon(tab.icon),
+                        label: tab.label,
+                      ),
+                  ],
+                ),
               )
             : null,
       ),
