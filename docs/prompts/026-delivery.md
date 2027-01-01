@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman, Kod, Test |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Uygulanıyor |
+| **Durum** | Tamamlandı; gerçek hesap ve Android denemesi bekliyor |
 | **Çıktı** | `tool/seed/demo*.js`, kabul kontrolü, README ve APK |
 
 ## Öğrenci isteği
@@ -65,7 +65,10 @@ Yeni uygulama davranışı yoktur. Örnek belgeler uygulamanın modelleriyle oku
 
 ## Sonuç ve inceleme
 
-- **Üretilen:**
-- **İncelemede bulunan:**
-- **Elle yapılan değişiklik:**
-- **Test:**
+- **Üretilen:** `tool/seed/demo_portfolio.js` ve 24 çizim; `docs/08-acceptance-check.md`; README'nin yeni dosya ağacı, kurulum ve durum bölümleri; release APK.
+- **Gerçek proje:** Rapor dizinleri CI'dan geçen `1349990` commit'inden gönderildi. `demo.js` öğrencinin ofisine 201 belge ekledi, var olan 38 belgeye dokunmadı. Danışman sayaçları, fotoğraf sayıları, saat kilitleri ve kabul edilen teklifler geri okunup denetlendi; tutarsızlık yok. Uygulamanın 72 sorgusunun hepsi yeni dizinlerle cevap verdi.
+- **APK:** 59,8 MB, Android 7.0 ve üstü, deneme anahtarıyla imzalı. Telefonda denenmedi.
+- **İncelemede bulunan:** README'deki modül dosya adları repodakilerle aynı değildi; kurulumda gereksiz `flutterfire configure` adımı vardı. İkisi de düzeltildi.
+- **Elle yapılan değişiklik:** Yok.
+- **Test:** 539 uygulama testi ve kural testleri geçti. Örnek belgeler, geçici bir testle uygulamanın kendi modellerinden okundu. `--remove` komutu gerçek projede çalıştırılmadı.
+- **Denenmeyen:** [`08`](../08-acceptance-check.md), 2. bölüm.
