@@ -22,6 +22,7 @@ import 'package:portfoycep/repositories/location_repository.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
 import 'package:portfoycep/services/connectivity_service.dart';
 import 'package:portfoycep/services/image_service.dart';
+import 'package:portfoycep/services/mail_service.dart';
 import 'package:provider/provider.dart';
 
 import 'session_harness.dart';
@@ -53,6 +54,7 @@ Future<GoRouter> pumpRoutedApp(
         Provider<UserRepository>.value(value: harness.users),
         Provider<ConnectivityService>.value(value: harness.connectivity),
         Provider<ImageService>.value(value: harness.images),
+        Provider<MailService>.value(value: harness.mail),
         Provider<LocationRepository>.value(value: harness.locations),
         Provider<InvitationRepository>.value(value: harness.invitations),
         Provider<AgentRepository>.value(value: harness.agents),

@@ -7,6 +7,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/app_user.dart';
 import 'package:portfoycep/models/auth_account.dart';
+import 'package:portfoycep/models/mail_result.dart';
 import 'package:portfoycep/models/permission.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/session_provider.dart';
@@ -22,6 +23,7 @@ import 'package:portfoycep/repositories/user_repository.dart';
 import 'package:portfoycep/services/auth_service.dart';
 import 'package:portfoycep/services/connectivity_service.dart';
 import 'package:portfoycep/services/image_service.dart';
+import 'package:portfoycep/services/mail_service.dart';
 import 'package:portfoycep/services/settings_service.dart';
 
 import 'sample_data.dart';
@@ -43,6 +45,8 @@ class MockInvitationRepository extends Mock implements InvitationRepository {}
 class MockAgentRepository extends Mock implements AgentRepository {}
 
 class MockImageService extends Mock implements ImageService {}
+
+class MockMailService extends Mock implements MailService {}
 
 class MockSettingsService extends Mock implements SettingsService {}
 
@@ -130,6 +134,7 @@ class SessionHarness {
         after: any(named: 'after'),
       ),
     ).thenAnswer((_) async => const ResultPage([]));
+    whenMailed(MailResult.disabled);
     when(() => images.hasCamera).thenReturn(true);
     when(
       () => images.recoverLost(
@@ -183,9 +188,16 @@ class SessionHarness {
   final agents = MockAgentRepository();
   final cache = MockLocalCacheRepository();
   final images = MockImageService();
+  final mail = MockMailService();
   final settings = MockSettingsService();
 
   late final themes = ThemeProvider(settings);
+
+  /// Like a build without a mail server, unless [result] says otherwise.
+  void whenMailed(MailResult result) {
+    when(() => mail.isEnabled).thenReturn(result != MailResult.disabled);
+    when(() => mail.sendInvitation(any())).thenAnswer((_) async => result);
+  }
 
   final accounts = StreamController<AuthAccount?>();
   final online = StreamController<bool>();

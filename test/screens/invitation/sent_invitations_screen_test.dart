@@ -4,6 +4,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
 import 'package:portfoycep/core/state/result_page.dart';
 import 'package:portfoycep/models/invitation.dart';
+import 'package:portfoycep/models/mail_result.dart';
 import 'package:portfoycep/models/owner.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/widgets/offline_banner.dart';
@@ -94,6 +95,49 @@ void main() {
     expect(find.text('ali@example.com'), findsOneWidget);
     expect(find.text('Emlak danışmanı · 22 Ara 14.00'), findsOneWidget);
     expect(find.text('Beklemede'), findsOneWidget);
+  });
+
+  for (final (result, message) in [
+    (MailResult.sent, 'Davet gönderildi, e-posta iletildi.'),
+    (
+      MailResult.failed,
+      'Davet oluşturuldu ama e-posta gönderilemedi. Kendisine haber verin.',
+    ),
+  ]) {
+    testWidgets('TS-44: e-posta ${result.name}: davet oluşur, sonuç yazar', (
+      tester,
+    ) async {
+      harness.whenMailed(result);
+      whenInviteAgent().thenAnswer((_) async {});
+      await open(tester);
+      await tester.tap(find.text('Davet et'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Kendisine e-posta gönderilir.'),
+        findsOneWidget,
+      );
+      await tester.enterText(field('E-posta'), 'ali@example.com');
+      whenSent(pending: [invitationOf('i1')]);
+      await tester.tap(sendButton);
+      await tester.pumpAndSettle();
+
+      verify(() => harness.mail.sendInvitation('yeni')).called(1);
+      expect(find.text(message), findsOneWidget);
+      expect(find.text('Beklemede'), findsOneWidget);
+    });
+  }
+
+  testWidgets('davet oluşmazsa e-posta istenmez', (tester) async {
+    harness.whenMailed(MailResult.sent);
+    whenInviteAgent().thenThrow(AppException(AppErrorKind.network));
+    await open(tester);
+    await tester.tap(find.text('Davet et'));
+    await tester.pumpAndSettle();
+    await tester.enterText(field('E-posta'), 'ali@example.com');
+    await tester.tap(sendButton);
+    await tester.pumpAndSettle();
+    expect(find.text('İnternet bağlantısı kurulamadı.'), findsOneWidget);
+    verifyNever(() => harness.mail.sendInvitation(any()));
   });
 
   testWidgets('mal sahibinde ad ve telefon da istenir (K26)', (tester) async {
@@ -192,6 +236,7 @@ void main() {
   testWidgets('sonuçlanan davetlerde yalnızca olumsuz olan yinelenir', (
     tester,
   ) async {
+    harness.whenMailed(MailResult.sent);
     final rejected = invitationOf('i1', status: InvitationStatus.rejected);
     registerFallbackValue(rejected);
     when(
@@ -223,6 +268,8 @@ void main() {
     verify(
       () => harness.invitations.sendAgain(id: 'yeni', invitation: rejected),
     ).called(1);
+    verify(() => harness.mail.sendInvitation('yeni')).called(1);
+    expect(find.text('Davet gönderildi, e-posta iletildi.'), findsOneWidget);
   });
 
   testWidgets('TS-36: hata yeniden denenir, çevrimdışı düğmeler kapanır', (

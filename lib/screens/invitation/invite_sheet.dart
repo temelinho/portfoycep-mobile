@@ -5,6 +5,7 @@ import '../../core/theme/app_dimens.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/utils/validators.dart';
 import '../../models/app_user.dart';
+import '../../models/mail_result.dart';
 import '../../models/user_role.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../providers/invite_provider.dart';
@@ -14,11 +15,12 @@ import '../../widgets/email_field.dart';
 import '../../widgets/form_page.dart';
 import '../../widgets/full_name_field.dart';
 import '../../widgets/phone_field.dart';
+import 'mail_result_message.dart';
 
-/// K30: The app cannot send e-mails, so the sender tells the person.
 const _howItArrives =
     'Davet, kişi bu e-postayla kaydolup adresini doğrulayınca uygulamada '
-    'görünür. Kendisine haber verin.';
+    'görünür.';
+const _tellThem = '$_howItArrives Kendisine haber verin.';
 
 /// Invites an agent or a property owner (FR-OFF-03).
 class InviteSheet extends StatefulWidget {
@@ -31,7 +33,7 @@ class InviteSheet extends StatefulWidget {
     final sender = context.read<SessionProvider>().user;
     if (sender == null) return false;
     final messenger = ScaffoldMessenger.of(context);
-    final isSent = await showModalBottomSheet<bool>(
+    final result = await showModalBottomSheet<MailResult>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
@@ -40,14 +42,16 @@ class InviteSheet extends StatefulWidget {
         create: (context) => InviteProvider(
           connectivity: context.read(),
           invitations: context.read(),
+          mail: context.read(),
         ),
         child: InviteSheet._(sender: sender),
       ),
     );
-    if (isSent ?? false) {
-      messenger.showSnackBar(const SnackBar(content: Text(_howItArrives)));
-    }
-    return isSent ?? false;
+    if (result == null) return false;
+    messenger.showSnackBar(
+      SnackBar(content: Text(result.message(fallback: _tellThem))),
+    );
+    return true;
   }
 
   @override
@@ -88,14 +92,15 @@ class _InviteSheetState extends State<InviteSheet> with FormSubmitter {
               phone: Formatters.digitsOf(_phone.text),
             ),
     );
-    if (isSent && mounted) navigator.pop(true);
+    if (isSent && mounted) navigator.pop(invite.mailResult);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isOnline = context.watch<ConnectivityProvider>().isOnline;
-    final isBusy = context.watch<InviteProvider>().isBusy;
+    final invite = context.watch<InviteProvider>();
+    final isBusy = invite.isBusy;
     final error = this.error;
     const gap = SizedBox(height: AppSpacing.lg);
 
@@ -148,7 +153,12 @@ class _InviteSheetState extends State<InviteSheet> with FormSubmitter {
               ),
             ],
             gap,
-            Text(_howItArrives, style: theme.textTheme.bodySmall),
+            Text(
+              invite.sendsEmail
+                  ? '$_howItArrives Kendisine e-posta gönderilir.'
+                  : _tellThem,
+              style: theme.textTheme.bodySmall,
+            ),
             gap,
             if (error != null) ...[FormErrorMessage(error.message), gap],
             BusyButton(

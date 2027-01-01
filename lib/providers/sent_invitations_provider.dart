@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
 
 import '../models/invitation.dart';
+import '../models/mail_result.dart';
 import '../repositories/invitation_repository.dart';
 import '../services/connectivity_service.dart';
+import '../services/mail_service.dart';
 import 'paged_list.dart';
 import 'single_operation.dart';
 
@@ -11,6 +13,7 @@ class SentInvitationsProvider extends ChangeNotifier with SingleOperation {
   SentInvitationsProvider({
     required this._connectivity,
     required this._invitations,
+    required this._mail,
     required this._officeId,
   }) {
     _list = _open();
@@ -18,6 +21,7 @@ class SentInvitationsProvider extends ChangeNotifier with SingleOperation {
 
   final ConnectivityService _connectivity;
   final InvitationRepository _invitations;
+  final MailService _mail;
   final String _officeId;
 
   bool _isPending = true;
@@ -47,11 +51,15 @@ class SentInvitationsProvider extends ChangeNotifier with SingleOperation {
   Future<void> cancel(Invitation invitation) =>
       _change(() => _invitations.cancel(invitation.id));
 
-  Future<void> sendAgain(Invitation invitation) {
+  /// Also writes to the invited person once more (K36).
+  Future<MailResult> sendAgain(Invitation invitation) async {
     final id = _invitations.newId();
-    return _change(
-      () => _invitations.sendAgain(id: id, invitation: invitation),
-    );
+    var result = MailResult.disabled;
+    await _change(() async {
+      await _invitations.sendAgain(id: id, invitation: invitation);
+      result = await _mail.sendInvitation(id);
+    });
+    return result;
   }
 
   Future<void> _change(Future<void> Function() action) => runOnce(() async {

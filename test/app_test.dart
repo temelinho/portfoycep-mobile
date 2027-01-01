@@ -29,6 +29,7 @@ void main() {
         auth: harness.auth,
         connectivity: harness.connectivity,
         images: harness.images,
+        mail: harness.mail,
         users: harness.users,
         roles: harness.roles,
         locations: harness.locations,

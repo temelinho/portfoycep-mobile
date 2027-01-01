@@ -14,6 +14,7 @@ import '../../widgets/confirm_dialog.dart';
 import '../../widgets/status_chip.dart';
 import '../shared/list_page.dart';
 import 'invite_sheet.dart';
+import 'mail_result_message.dart';
 
 /// SCR-26.
 class SentInvitationsScreen extends StatelessWidget {
@@ -87,8 +88,10 @@ class _InvitationCard extends StatelessWidget {
     message: '${invitation.email} bu daveti artık göremeyecek.',
     confirmLabel: 'Daveti iptal et',
     isDestructive: true,
-    done: 'Davet iptal edildi.',
-    action: (sent) => sent.cancel(invitation),
+    action: (sent) async {
+      await sent.cancel(invitation);
+      return 'Davet iptal edildi.';
+    },
   );
 
   Future<void> _sendAgain(BuildContext context) => _run(
@@ -98,17 +101,19 @@ class _InvitationCard extends StatelessWidget {
         '${invitation.email} adresine aynı rolle yeni bir davet '
         'oluşturulacak.',
     confirmLabel: 'Yeniden davet et',
-    done: 'Davet yeniden oluşturuldu.',
-    action: (sent) => sent.sendAgain(invitation),
+    action: (sent) async {
+      final result = await sent.sendAgain(invitation);
+      return result.message(fallback: 'Davet yeniden oluşturuldu.');
+    },
   );
 
+  /// [action] returns the message to show.
   Future<void> _run(
     BuildContext context, {
     required String title,
     required String message,
     required String confirmLabel,
-    required String done,
-    required Future<void> Function(SentInvitationsProvider sent) action,
+    required Future<String> Function(SentInvitationsProvider sent) action,
     bool isDestructive = false,
   }) async {
     final sent = context.read<SentInvitationsProvider>();
@@ -121,9 +126,9 @@ class _InvitationCard extends StatelessWidget {
       isDestructive: isDestructive,
     );
     if (!isConfirmed) return;
-    var result = done;
+    String result;
     try {
-      await action(sent);
+      result = await action(sent);
     } on AppException catch (error) {
       result = error.message;
     }

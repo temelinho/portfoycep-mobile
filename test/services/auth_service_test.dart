@@ -32,6 +32,13 @@ void main() {
     when(() => auth.currentUser).thenReturn(user);
   });
 
+  test('oturum anahtarı verilir, yoksa hata olur', () async {
+    when(() => user.getIdToken()).thenAnswer((_) async => 'token');
+    expect(await service.idToken(), 'token');
+    when(() => user.getIdToken()).thenAnswer((_) async => null);
+    await expectLater(service.idToken(), _fails(AppErrorKind.unknown));
+  });
+
   const account = AuthAccount(
     uid: 'u1',
     email: 'ayse@example.com',

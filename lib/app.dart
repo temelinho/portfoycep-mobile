@@ -25,6 +25,7 @@ import 'screens/splash/startup_gate.dart';
 import 'services/auth_service.dart';
 import 'services/connectivity_service.dart';
 import 'services/image_service.dart';
+import 'services/mail_service.dart';
 
 /// Services and repositories that need a started Firebase (AR-02, AR-05).
 class AppDependencies {
@@ -32,6 +33,7 @@ class AppDependencies {
     required this.auth,
     required this.connectivity,
     required this.images,
+    required this.mail,
     required this.users,
     required this.roles,
     required this.locations,
@@ -44,6 +46,7 @@ class AppDependencies {
   final AuthService auth;
   final ConnectivityService connectivity;
   final ImageService images;
+  final MailService mail;
   final UserRepository users;
   final RoleRepository roles;
   final LocationRepository locations;
@@ -89,6 +92,7 @@ class PortfoyCepApp extends StatelessWidget {
           providers: [
             Provider.value(value: dependencies.connectivity),
             Provider.value(value: dependencies.images),
+            Provider.value(value: dependencies.mail),
             Provider.value(value: dependencies.users),
             Provider.value(value: dependencies.locations),
             Provider.value(value: dependencies.invitations),

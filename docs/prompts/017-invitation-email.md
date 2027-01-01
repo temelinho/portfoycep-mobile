@@ -103,3 +103,9 @@ Davet alan kişi bu Gmail adresini gönderen olarak görür.
 - **Sınırı:** "Bir kez gönderilir" bilgisi bellektedir, sunucu yeniden başlayınca silinir.
 - **Test:** 13 sunucu testinin hepsi geçti. Testlerde Gmail ve Firestore'un yerine sahteleri kullanıldı, gerçek gönderim henüz denenmedi.
 - **Hata ve düzeltme:** Paket kurulumu başarısız olduğu hâlde `bcb1215` gönderildi; `package-lock.json` eksik olduğu için GitHub'daki `mailer` işi geçemez. Kurulum klasörün içinde yinelendi, kilit dosyası ayrı commit'le eklendi.
+
+**Adım 3: Uygulama (2027-01-01)**
+
+- **Üretilen:** `MailService`, `MailResult`, davet panelinde ve "Yeniden davet et"te e-posta sonucu. Sunucu adresi verilen sürümde panel "Kendisine e-posta gönderilir." yazar.
+- **Test:** `dart analyze` uyarısız, 287 uygulama testinin hepsi geçti.
+- **Denenmeyen:** Gerçek e-posta. Gmail ayarını öğrenci yapacak.

@@ -3,6 +3,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,10 +21,14 @@ import 'repositories/user_repository.dart';
 import 'services/auth_service.dart';
 import 'services/connectivity_service.dart';
 import 'services/image_service.dart';
+import 'services/mail_service.dart';
 import 'services/settings_service.dart';
 
 /// AR-30: `--dart-define=USE_EMULATOR=true` selects the local emulators.
 const _useEmulator = bool.fromEnvironment('USE_EMULATOR');
+
+/// K36: The address of `tool/mailer`. Without it no e-mail is sent.
+const _mailServer = String.fromEnvironment('MAIL_SERVER_URL');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -47,8 +52,14 @@ Future<AppDependencies> _initialize() async {
   }
 
   final firestore = FirebaseFirestore.instance;
+  final auth = AuthService(FirebaseAuth.instance);
   return AppDependencies(
-    auth: AuthService(FirebaseAuth.instance),
+    auth: auth,
+    mail: MailService(
+      http.Client(),
+      server: _mailServer.isEmpty ? null : Uri.parse(_mailServer),
+      readToken: auth.idToken,
+    ),
     connectivity: ConnectivityService(Connectivity()),
     images: ImageService(ImagePicker()),
     users: UserRepository(firestore),

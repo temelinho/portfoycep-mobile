@@ -154,6 +154,7 @@ GoRouter createRouter(
           create: (context) => SentInvitationsProvider(
             connectivity: context.read(),
             invitations: context.read(),
+            mail: context.read(),
             officeId: context.read<SessionProvider>().user?.officeId ?? '',
           ),
           child: const SentInvitationsScreen(),

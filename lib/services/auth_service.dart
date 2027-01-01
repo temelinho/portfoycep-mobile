@@ -60,6 +60,13 @@ class AuthService {
     return _account(user)!;
   });
 
+  /// Proves to the local mail server who is signed in.
+  Future<String> idToken() => guard(
+    () async =>
+        await _currentUser.getIdToken() ??
+        (throw AppException(AppErrorKind.unknown, code: 'no-id-token')),
+  );
+
   /// Works without a connection.
   Future<void> signOut() => guard(() async {
     await _auth.signOut();

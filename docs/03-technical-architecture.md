@@ -43,7 +43,7 @@ Tek sunucu, davet e-postasını gönderen `tool/mailer` betiğidir (K36). Firest
 | `connectivity_plus` | ^7.3.2 | Bağlantı durumu |
 | `shared_preferences` | ^2.5.6 | Tema tercihi |
 | `fl_chart` | ^1.3.2 | Rapor grafikleri |
-| `http` | ^1.6.0 | Yerel e-posta sunucusuna istek |
+| `http` | ^1.7.0 | Yerel e-posta sunucusuna istek |
 
 Geliştirme paketleri: `flutter_lints` ^6.0.0, `mocktail` ^1.0.5, `fake_cloud_firestore` ^4.5.0, `firebase_auth_mocks` ^0.16.0.
 
