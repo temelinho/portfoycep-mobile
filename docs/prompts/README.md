@@ -59,3 +59,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-026](026-delivery.md) | 2027-01-01 | Teslim hazırlığı | Örnek veri, kabul kontrolü, APK | Tamamlandı, deneme bekliyor |
 | [P-027](027-agent-name.md) | 2027-01-01 | "Danışman" yerine "Emlakçı" | Metinler, e-posta, testler, dokümanlar | Tamamlandı |
 | [P-028](028-waiting-accounts.md) | 2027-01-01 | Ofise katılmamış hesapların yetkisi | Kurallar, ekranlar, testler | Tamamlandı |
+| [P-029](029-real-images.md) | 2027-01-01 | Gerçekçi görseller ve yeni logo | Örnek fotoğraflar, kapaklar, logo, simgeler | Uygulanıyor |

@@ -372,7 +372,7 @@ Simge düğmelerinin ekran okuyucu etiketi, fotoğrafların "İlan fotoğrafı 1
 
 ## 11. Bu dokümanda alınan yeni kararlar
 
-K16–K18 2026-12-22, K38–K42 ve K72 2027-01-01 tarihinde kabul edildi.
+K16–K18 2026-12-22, K38–K42, K72 ve K74 2027-01-01 tarihinde kabul edildi.
 
 | No | Karar | Gerekçe |
 |---|---|---|
@@ -385,3 +385,4 @@ K16–K18 2026-12-22, K38–K42 ve K72 2027-01-01 tarihinde kabul edildi.
 | K41 | Yazı tipi Roboto kalır, yeni paket eklenmez; logo ve çizimler projeye aittir | Lisans sorunu olmaz, uygulama büyümez |
 | K42 | Profil her rolde alt menünün son sekmesidir; menü yine en fazla beş sekmedir | Seçilen tasarım böyle; menüden çıkan ekranlar ana sayfadan açılır |
 | K72 | Ofiste çalışan kişinin adı ekranlarda "Emlakçı"dır; veritabanındaki değeri `agent` kalır | Kelime herkes için açık; "danışman" kimin kime danıştığı sorusunu doğuruyordu |
+| K74 | Örnek ilan fotoğrafları, kapaklar ve logo Gemini ile üretilir; K41'in çizimlerle ilgili kısmının yerini alır | Öğrenci gerçekçi görsel istedi; var olmayan evler gösterildiği için telif ve kişisel veri sorunu olmaz |
