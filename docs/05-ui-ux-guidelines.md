@@ -236,8 +236,7 @@ Ofis sahibi ve mal sahibi yalnızca görüntüler. Müşterinin adı ve telefonu
 |---|---|---|
 | Beklemede | Geri çek | Kabul et, Karşı teklif, Reddet |
 | Karşı teklif | Onayla, Yeni tutar öner, Geri çek | Reddet |
-| Reddedildi, Geri çekildi | Yeniden teklif ver (ilan yayındaysa) | – |
-| Kabul edildi | – | – |
+| Reddedildi, Geri çekildi, Kabul edildi | – (ilan yayındaysa SCR-07'de Teklif ver, K59) | – |
 
 - Müşteri karşı teklifi onayladığında "Danışmanın son onayı bekleniyor" yazar. Böylece kesin kabul sanılmaz.
 - İlan pasifse "Kabul et" devre dışıdır ve "İlan yayında değil" yazar (BR-14).

@@ -21,7 +21,7 @@ Kalan aşamaların günlük planı: [`07`](07-implementation-plan.md)
 | 5. [Portföy](modules/03-portfolio.md) | İlan ekleme, düzenleme, fotoğraf, ayrıntı | Danışman ilan giriyor, müşteri görüyor | Denenecek |
 | 6. [Arama ve favoriler](modules/04-search-favorites.md) | Filtreleme, sayfalama, favoriler | Müşteri aradığı ilanı buluyor | Denenecek |
 | 7. [Randevular ve bildirimler](modules/05-appointments-notifications.md) | Talep, onay, iptal, çakışma kontrolü, bildirim ekranı | Randevu iki tarafta da görünüyor, karşı taraf bildirim alıyor | Denenecek |
-| 8. Teklifler | Teklif, karşı teklif, kabul, ret | Kabul edilince ilanın durumu değişiyor | Sürüyor |
+| 8. [Teklifler](modules/06-offers.md) | Teklif, karşı teklif, kabul, ret | Kabul edilince ilanın durumu değişiyor | Sürüyor |
 | 9. Müşteriler ve talepler | Müşteri defteri, müşteri talebi, eşleştirme | Uygun ilan çıkınca müşteri haber alıyor | Bekliyor |
 | 10. Raporlar | Ofis ve danışman istatistikleri | Ofis sahibi gerçek verileri görüyor | Bekliyor |
 | 11. Teslim | Genel test, demo verisi, APK, README | Temiz kurulumda sorunsuz çalışıyor | Bekliyor |

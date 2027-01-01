@@ -53,3 +53,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-020](020-portfolio.md) | 2027-01-01 | Portföy modülü | `docs/modules/03-portfolio.md`, ilan kodu ve kuralları | Tamamlandı |
 | [P-021](021-search-favorites.md) | 2027-01-01 | Arama ve favoriler modülü | `docs/modules/04-search-favorites.md`, arama ve favori kodu | Tamamlandı |
 | [P-022](022-appointments-notifications.md) | 2027-01-01 | Randevular ve bildirimler modülü | `docs/modules/05-appointments-notifications.md`, randevu ve bildirim kodu | Tamamlandı |
+| [P-023](023-offers.md) | 2027-01-01 | Teklifler modülü | `docs/modules/06-offers.md`, teklif kodu | Uygulanıyor |

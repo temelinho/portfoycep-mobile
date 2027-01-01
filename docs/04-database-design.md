@@ -235,14 +235,14 @@ Kim olduğu bilgisini içermediği için giriş yapmış kullanıcılar okuyabil
 | `status` | string | `pending`, `countered`, `accepted`, `rejected`, `withdrawn` |
 | `amount` | int | Geçerli son tutar |
 | `eventCount` | int | Son hareketin sıra numarası |
-| `closeReason` | string? | `agent`, `property_closed` |
+| `closeReason` | string? | Ret nedeni: `agent` veya `property_closed` |
 | `closedAt` | timestamp? | |
 
 `offer_events/{sıra}`: `type` (`offer`, `counter`, `approve_counter`, `accept`, `reject`, `withdraw`), `amount`, `actorId`, `actorRole`, `note?`, `createdAt`.
 
 `offer_private/contact`: `customerName`, `customerPhone`.
 
-Bir müşterinin bir ilandaki bütün pazarlığı tek belgedir. Reddedilen veya geri çekilen tekliften sonra yeniden teklif verilirse aynı belge `pending` olur ve geçmiş `offer_events` içinde sürer. Raporlarda bu, tek teklif sayılır.
+Bir müşterinin bir ilandaki bütün pazarlığı tek belgedir. Sonuçlanan tekliften sonra yeniden teklif verilirse (K59) aynı belge `pending` olur, ilan fiyatı ve danışman güncellenir, geçmiş `offer_events` içinde sürer. Raporlarda bu, tek teklif sayılır.
 
 ### customer_requests
 
@@ -267,7 +267,7 @@ Ad ve telefon bulunmaz (FR-REQ-04). Kapatılan talebin yeri, müşteri yeni tale
 | `recipientId` | string | `uid`, mal sahibi için `owners`, davet yanıtında `offices` kimliği (K56) |
 | `type` | string | `appointment_requested`, `offer_countered` gibi |
 | `sourceType`, `sourceId` | string | Dokununca açılacak kayıt |
-| `params` | map | `subject` (ilan başlığı veya kişi adı) ve `startAt`; teklif modülüyle `amount` |
+| `params` | map | `subject` (ilan başlığı veya kişi adı) ve `startAt`, teklifte `amount` |
 | `actorId` | string | Bildirimi oluşturan |
 | `isRead` | bool | |
 
@@ -375,8 +375,7 @@ Firestore tek alanlı dizinleri kendisi oluşturur. Aşağıdakiler `firestore.i
 | İlan geçmişi | `targetId`, `createdAt` ↓ |
 | Randevular (danışman, müşteri, ofis, mal sahibi) | *taraf alanı*, `startAt` ↓ ve *taraf alanı*, `status`, `startAt`. `status` bir listeyle süzüldüğünde Firestore dizinleri birleştirmez; ofis, danışman ve ilan birleşimleri ayrıca tanımlanır |
 | Danışmanın dolu saatleri | `agentId`, `startAt` |
-| Teklifler (danışman, müşteri, ofis, mal sahibi) | *taraf alanı*, `updatedAt` ↓ |
-| İlanın açık teklifleri | `propertyId`, `agentId`, `status` |
+| Teklifler (danışman, müşteri, ofis, mal sahibi) | *taraf alanları*, `status`, `updatedAt` ↓ |
 | Eşleşen talepler | `status`, `transactionType`, `propertyType`, `cityId`, `minPrice` |
 | Bildirimler | `recipientId`, `createdAt` ↓ |
 | Ofis işlem kaydı | `officeId`, `createdAt` ↓ |
