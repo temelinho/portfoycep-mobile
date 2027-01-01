@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Tasarım ve kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Tasarım seçildi, uygulama onayı bekleniyor |
+| **Durum** | Onaylandı, kod sürüyor |
 | **Çıktı** | `docs/design/`, `docs/05-ui-ux-guidelines.md`, `lib/`, `assets/`, `test/` |
 
 ## Öğrenci isteği
@@ -42,13 +42,11 @@ Uygulamanın bugünkü eksikleri: logo ve marka yok, görsel yok, bütün öğel
 
 > c1, c2, b3, c3 bunları begendim
 
-| Ekran | Kaynak |
-|---|---|
-| Giriş | C |
-| Ana sayfa | C |
-| Danışmanlar | B3 ve C3 aynı ekrandır, birleştirildi: üstte B'nin lacivert alanı, altta C'nin kişi kartları |
+Bu seçime göre Danışmanlar ekranı için B ve C birleştirildi (`70ec19c`). Öğrenci bunu değiştirdi:
 
-Kalan ekranlar aynı dille çizildi: `docs/design/design-selected.html`.
+> tasarım bu olacak ama danısmanlar kısmı kutu kutu değil alt alta liste olarak duracak
+
+Mesajla birlikte C. Vitrin önerisinin dört ekranının görüntüsü gönderildi. Son tasarım bütünüyle C'dir, lacivert alan yoktur, danışmanlar alt alta listedir. Kalan ekranlar aynı dille çizildi: `docs/design/design-selected.html`.
 
 ## Uygulama promptu
 
@@ -62,10 +60,11 @@ Kapsam dışı: ilan, teklif ve randevu ekranları; bildirim zili; arama. Bunlar
 
 | No | Karar | Gerekçe |
 |---|---|---|
-| K38 | Ana renk `#7040CC`, lacivert yüzey `#0A0E27`; eski petrol yeşili kalkar | Öğrencinin kendi markasının dili |
-| K39 | Uygulama ilk açılışta açık temayla gelir; koyu tema ve "Sistem" Ayarlar'da kalır | Tasarım açık tema üzerine kuruldu; bugün sistemi koyu olan kullanıcı uygulamayı koyu görüyor |
+| K38 | Ana renk `#7040CC`; eski petrol yeşili kalkar | Öğrencinin kendi markasının dili |
+| K39 | Uygulama ilk açılışta açık temayla gelir; koyu tema ve "Sistem" Ayarlar'da kalır | Tasarım açık tema üzerine kuruldu |
 | K40 | Davetler, Danışmanlar sayfasının ikinci sekmesidir; `/invitations` adresi korunur | Ekip ve davet tek yerden yönetilir |
 | K41 | Yazı tipi Roboto kalır, yeni paket eklenmez; logo ve çizimler projeye aittir | Lisans sorunu olmaz, uygulama büyümez |
+| K42 | Profil her rolde alt menünün son sekmesidir; menü yine en fazla beş sekmedir | Seçilen tasarım böyle; menüden çıkan ekranlar ana sayfadan açılır |
 
 ### Görsel dil
 
@@ -77,6 +76,8 @@ Kapsam dışı: ilan, teklif ve randevu ekranları; bildirim zili; arama. Bunlar
 | Yazı | Karşılama 32, sayfa başlığı 26, sayı 28; hepsi kalın ve sıkı aralıklı |
 | Koyu tema | Zemin `#0A0E27`, kart `#151A38`, vurgu `#D6BDFF` |
 
+Kesin değerler `05`'in 7. bölümündedir.
+
 Bütün metin ve zemin çiftleri en az 4,5:1 kontrast sağlar; bir test bunu hesaplar.
 
 ### Ekranlar
@@ -86,10 +87,10 @@ Bütün metin ve zemin çiftleri en az 4,5:1 kontrast sağlar; bir test bunu hes
 | Açılış | Logo ve uygulama adı |
 | Giriş | Üstte ev çizimi, logo, "Doğru ev, doğru kişi."; alanlar simgeli |
 | Kayıt, parola sıfırlama | Hesap türleri simgeli kartlar olur |
-| Ana sayfa | Logo ve profil resmi, selamlama, çizimli ofis kartı, danışman ve davet sayıları. İlan modülü gelince C2'deki ilan kartları eklenir. |
+| Ana sayfa | Logo, selamlama, çizimli ofis kartı, danışman ve davet sayıları. İlan modülü gelince C2'deki ilan kartları eklenir. |
 | Ana sayfa, diğer roller | Aynı düzen; davet, doğrulama ve bekleme kartları yeni biçimde |
-| Danışmanlar, gönderilen davetler | Lacivert üst alan, sayılı iki sekme, iki sütun kişi kartı, davet satırları |
-| Danışman ayrıntısı | Lacivert üst alan, büyük resim, iletişim satırları |
+| Danışmanlar, gönderilen davetler | Sayılı iki sekme, üstte "Davet et", alt alta kişi ve davet satırları |
+| Danışman ayrıntısı | Büyük resim, iletişim satırları |
 | Gelen davetler, ofis formu, profil, ayarlar | Yeni alan, kart ve düğme biçimi |
 | Simge | Android ve tarayıcı simgesi yeni logo olur |
 
@@ -105,10 +106,14 @@ Her adım ayrı commit olur.
 
 1. `05` dokümanı, tema, ölçüler, logo ve çizimler
 2. Açılış, giriş, kayıt, parola sıfırlama
-3. Ana sayfalar ve alt menü
+3. Ana sayfalar ve alt menü (Profil sekmesi)
 4. Danışmanlar, danışman ayrıntısı, davetler
 5. Ofis formu, profil, ayarlar, uygulama simgesi; Chrome'da iki temayla deneme
 
 ## Sonuç
 
-Onay bekleniyor.
+**Adım 1: Renkler, ölçüler, logo ve çizimler (2027-01-01)**
+
+- **Üretilen:** Yeni tema, `BrandMark` ve `BrandLogo`, kişiye göre baş harf renkleri, `assets/images/` içinde iki çizim, `05` dokümanında yeni görsel dil.
+- **Değişen testler:** İlk açılıştaki tema K39 gereği "sistem" yerine "açık" bekleniyor.
+- **Kontrol:** Analiz temiz, 287 test geçti. Kontrast testi artık vurgulu yüzeyleri, sayı kutularını ve baş harf renklerini de ölçüyor.

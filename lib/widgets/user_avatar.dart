@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../core/theme/avatar_colors.dart';
+
 /// Profile photo, or the initials when there is none.
 class UserAvatar extends StatelessWidget {
   const UserAvatar({
@@ -28,18 +30,18 @@ class UserAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final colors = AvatarColors.of(fullName);
     final image = this.image;
 
     return CircleAvatar(
       radius: radius,
-      backgroundColor: colors.primary,
-      foregroundColor: colors.onPrimary,
+      backgroundColor: colors.background,
+      foregroundColor: colors.foreground,
       foregroundImage: image == null ? null : MemoryImage(image),
       child: Text(
         initialsOf(fullName),
         textScaler: TextScaler.noScaling,
-        style: TextStyle(fontSize: radius * 0.8),
+        style: TextStyle(fontSize: radius * 0.66, fontWeight: FontWeight.w700),
       ),
     );
   }

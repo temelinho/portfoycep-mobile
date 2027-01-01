@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portfoycep/core/theme/app_theme.dart';
+import 'package:portfoycep/core/theme/avatar_colors.dart';
 import 'package:portfoycep/core/theme/status_colors.dart';
 
 double contrast(Color a, Color b) {
@@ -27,6 +28,14 @@ void main() {
         'zemin metni': (background, scheme.onSurface),
         'zemin ikincil metni': (background, scheme.onSurfaceVariant),
         'metin düğmesi': (background, scheme.primary),
+        'vurgulu yüzey': (scheme.primaryContainer, scheme.onPrimaryContainer),
+        'sayı kutusu': (scheme.surfaceContainer, scheme.onSurface),
+        'sayı kutusu ikincil metni': (
+          scheme.surfaceContainer,
+          scheme.onSurfaceVariant,
+        ),
+        for (final (index, pair) in AvatarColors.all.indexed)
+          'baş harf rengi $index': (pair.background, pair.foreground),
         for (final tone in StatusTone.values)
           tone.name: (status.of(tone).background, status.of(tone).foreground),
       };

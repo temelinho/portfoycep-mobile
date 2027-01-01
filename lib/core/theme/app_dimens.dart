@@ -8,12 +8,14 @@ abstract final class AppSpacing {
 }
 
 abstract final class AppRadius {
-  static const control = 8.0;
-  static const card = 12.0;
+  static const control = 14.0;
+  static const card = 18.0;
+  static const sheet = 28.0;
 }
 
 abstract final class AppSizes {
   static const minTouchTarget = 48.0;
+  static const button = 50.0;
 
   /// Forms and details do not grow wider than this on large screens.
   static const contentMaxWidth = 600.0;

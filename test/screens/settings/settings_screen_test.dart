@@ -13,7 +13,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Ayarlar'));
     await tester.pumpAndSettle();
-    expect(harness.themes.mode, ThemeMode.system);
+    expect(harness.themes.mode, ThemeMode.light);
 
     await tester.tap(find.text('Koyu'));
     await tester.pumpAndSettle();

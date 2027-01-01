@@ -71,12 +71,12 @@ Uygulamada 31 ekran vardır. Alt panel ve pencereler bu sayıya dahil değildir.
 
 | Rol | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| MÜ | Ana sayfa | Ara | Favoriler | Randevular | Teklifler |
-| ED | Ana sayfa | Portföy | Randevular | Teklifler | Müşteriler |
-| OS | Ana sayfa | Portföy | Danışmanlar | Müşteriler | Raporlar |
-| MS | Ana sayfa | Mülklerim | Randevular | Teklifler | – |
+| MÜ | Ana sayfa | Ara | Favoriler | Randevular | Profil |
+| ED | Ana sayfa | Portföy | Randevular | Teklifler | Profil |
+| OS | Ana sayfa | Portföy | Danışmanlar | Profil | – |
+| MS | Ana sayfa | Mülklerim | Randevular | Teklifler | Profil |
 
-Üst çubukta her rolde bildirim zili (okunmamış sayısıyla) ve profil resmi bulunur. MÜ dışındaki rollerde arama simgesi de vardır; ilan arama bütün rollere açıktır (FR-SRC-01).
+Menüde olmayan bölümler (MÜ: Teklifler; ED: Müşteriler; OS: Müşteriler ve Raporlar) ana sayfadan açılır (K42). Üst çubukta her rolde bildirim zili (okunmamış sayısıyla) bulunur. MÜ dışındaki rollerde arama simgesi de vardır; ilan arama bütün rollere açıktır (FR-SRC-01).
 
 ### Ekran akışı
 
@@ -276,17 +276,20 @@ Ofis sahibi ve mal sahibi yalnızca görüntüler. Müşterinin adı ve telefonu
 
 ## 7. Görsel dil
 
-Material 3 kullanılır. Yazı tipi platformun varsayılanıdır (Roboto).
+Seçilen tasarım `docs/design/design-selected.html` dosyasındadır (P-018). Material 3 bileşenleri bu dille biçimlenir. Yazı tipi platformun varsayılanıdır (Roboto). Uygulama ilk açılışta açık temayla gelir (K39).
 
 ### Renkler
 
 | Kullanım | Açık tema | Koyu tema |
 |---|---|---|
-| Ana renk / üstündeki metin | `#0F5B66` / `#FFFFFF` | `#7FD0DB` / `#00363E` |
-| Zemin | `#F7F9F9` | `#101618` |
-| Kart yüzeyi | `#FFFFFF` | `#1A2225` |
-| Metin | `#172124` | `#E2E8EA` |
-| İkincil metin | `#53646A` | `#A6B5BA` |
+| Ana renk / üstündeki metin | `#7040CC` / `#FFFFFF` | `#D6BDFF` / `#2A1259` |
+| Vurgulu yüzey / metni | `#F1ECFB` / `#5B2EB1` | `#2E2760` / `#D6BDFF` |
+| Zemin | `#FFFFFF` | `#0A0E27` |
+| Kart yüzeyi | `#FFFFFF` | `#151A38` |
+| Sayı kutusu | `#F7F4FC` | `#151A38` |
+| İnce çizgi | `#E6E0EE` | `#2C3360` |
+| Metin | `#1D1D1F` | `#F8F7FF` |
+| İkincil metin | `#65656B` | `#C6CBE2` |
 | Tehlikeli işlem düğmesi / metni | `#B3261E` / `#FFFFFF` | `#F2B8B5` / `#601410` |
 
 ### Durum etiketleri
@@ -299,7 +302,7 @@ Material 3 kullanılır. Yazı tipi platformun varsayılanıdır (Roboto).
 | Olumsuz | Reddedildi, İptal edildi | `cancel` | `#FBE1DF` / `#9B1C1C` | `#5C1A18` / `#FFC9C4` |
 | Nötr | Taslak, Pasif, Duraklatıldı, Kapatıldı, Geri çekildi | `remove_circle` | `#E6EBEC` / `#43525A` | `#2D383C` / `#C3CFD3` |
 
-Tablodaki bütün metin ve zemin çiftleri en az 4,5:1 kontrast sağlar; hesaplanan en düşük değer 5,85:1'dir. Etiket her zaman simge ve metin içerir, durum yalnızca renkle anlatılmaz.
+Tablodaki bütün metin ve zemin çiftleri en az 4,5:1 kontrast sağlar; `test/core/theme_test.dart` bunu hesaplar. Etiket her zaman simge ve metin içerir, durum yalnızca renkle anlatılmaz.
 
 ### Ölçüler
 
@@ -307,14 +310,17 @@ Tablodaki bütün metin ve zemin çiftleri en az 4,5:1 kontrast sağlar; hesapla
 |---|---|
 | Boşluk birimi | 4 dp; sık kullanılan 8, 12, 16, 24 |
 | Ekran kenar boşluğu | 16 dp |
-| Köşe yuvarlaklığı | Kart 12 dp, düğme ve alan 8 dp |
+| Köşe yuvarlaklığı | Kart 18 dp, düğme ve alan 14 dp, alt panel ve pencere 28 dp |
 | En küçük dokunma alanı | 48 × 48 dp |
-| Yazı | Sayfa başlığı 22, bölüm başlığı 16 kalın, gövde 14, yardımcı metin 12, fiyat 20 kalın |
+| Ana düğme yüksekliği | 50 dp |
+| Yazı | Karşılama 32, fiyat ve sayı 26, sayfa başlığı 24, bölüm başlığı 16, gövde 14, yardımcı metin 12; başlıklar kalın |
 
 ### Ortak bileşenler
 
 | Bileşen | Kullanım |
 |---|---|
+| `BrandMark`, `BrandLogo` | Logo; cep biçiminde ev |
+| `UserAvatar` | Fotoğraf veya baş harfler; her kişinin rengi adından seçilir ve değişmez |
 | `StateView` | Yükleniyor, boş, hata ve veri durumları (AR-08) |
 | `StatusChip` | Bütün durum etiketleri |
 | `PropertyCard` | Arama, portföy, favori ve eşleşme listeleri |
@@ -366,10 +372,15 @@ Simge düğmelerinin ekran okuyucu etiketi, fotoğrafların "İlan fotoğrafı 1
 
 ## 11. Bu dokümanda alınan yeni kararlar
 
-Hepsi 2026-12-22 tarihinde kabul edildi.
+K16–K18 2026-12-22, K38–K42 2027-01-01 tarihinde kabul edildi.
 
 | No | Karar | Gerekçe |
 |---|---|---|
-| K16 | Bildirim ve profil alt menüde değil, üst çubukta | Alt menüdeki beş yer günlük işlere kalır |
+| K16 | Bildirim ve profil alt menüde değil, üst çubukta. **Profil K42 ile alt menüye geçti** | Alt menüdeki beş yer günlük işlere kalır |
 | K17 | İlan formu üç adımdır ve ikinci adımın sonunda taslak kaydedilir | Fotoğraflar kayıtlı bir ilana bağlanır, yarım ilan kaybolmaz |
 | K18 | Ofis sahibinin alt menüsünde randevu ve teklif yoktur, ana sayfadan açılır | Ofis sahibi bunları yönetmez, yalnızca izler |
+| K38 | Ana renk `#7040CC`; eski petrol yeşili kalkar | Öğrencinin kendi markasının dili |
+| K39 | Uygulama ilk açılışta açık temayla gelir; koyu tema ve "Sistem" Ayarlar'da kalır | Tasarım açık tema üzerine kuruldu |
+| K40 | Davetler, Danışmanlar sayfasının ikinci sekmesidir; `/invitations` adresi korunur | Ekip ve davet tek yerden yönetilir |
+| K41 | Yazı tipi Roboto kalır, yeni paket eklenmez; logo ve çizimler projeye aittir | Lisans sorunu olmaz, uygulama büyümez |
+| K42 | Profil her rolde alt menünün son sekmesidir; menü yine en fazla beş sekmedir | Seçilen tasarım böyle; menüden çıkan ekranlar ana sayfadan açılır |

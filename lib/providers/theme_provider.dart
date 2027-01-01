@@ -9,13 +9,14 @@ class ThemeProvider extends ChangeNotifier {
 
   final SettingsService _settings;
 
-  ThemeMode _mode = ThemeMode.system;
+  /// Light until the user chooses (K39).
+  ThemeMode _mode = ThemeMode.light;
   ThemeMode get mode => _mode;
 
-  /// Called before the first screen. Keeps the system theme on an error.
+  /// Called before the first screen. Keeps the light theme on an error.
   Future<void> load() async {
     try {
-      _mode = await _settings.readThemeMode() ?? ThemeMode.system;
+      _mode = await _settings.readThemeMode() ?? ThemeMode.light;
       notifyListeners();
     } on AppException {
       // Already written to the debug log.

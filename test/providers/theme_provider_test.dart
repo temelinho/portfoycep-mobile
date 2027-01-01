@@ -28,25 +28,25 @@ void main() {
     expect(themes.mode, ThemeMode.dark);
   });
 
-  test('kayıt yoksa, bilinmiyorsa veya okunamazsa sistem teması', () async {
+  test('kayıt yoksa, bilinmiyorsa veya okunamazsa açık tema (K39)', () async {
     whenSaved(null);
     await themes.load();
-    expect(themes.mode, ThemeMode.system);
+    expect(themes.mode, ThemeMode.light);
     whenSaved('mor');
     await themes.load();
-    expect(themes.mode, ThemeMode.system);
+    expect(themes.mode, ThemeMode.light);
     when(() => preferences.getString(any())).thenThrow(StateError('okunamadı'));
     await themes.load();
-    expect(themes.mode, ThemeMode.system);
+    expect(themes.mode, ThemeMode.light);
   });
 
   test('seçim saklanır, saklanamazsa yine uygulanır', () async {
-    await themes.select(ThemeMode.light);
-    verify(() => preferences.setString('theme_mode', 'light')).called(1);
+    await themes.select(ThemeMode.dark);
+    verify(() => preferences.setString('theme_mode', 'dark')).called(1);
 
     when(() => preferences.setString(any(), any()))
         .thenThrow(AppException(AppErrorKind.unknown));
-    await themes.select(ThemeMode.dark);
-    expect(themes.mode, ThemeMode.dark);
+    await themes.select(ThemeMode.system);
+    expect(themes.mode, ThemeMode.system);
   });
 }
