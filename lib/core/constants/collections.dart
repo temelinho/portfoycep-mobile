@@ -8,4 +8,9 @@ abstract final class Collections {
   static const invitations = 'invitations';
   static const owners = 'owners';
   static const agents = 'agents';
+  static const properties = 'properties';
+  static const propertyImages = 'property_images';
+  static const propertyPrivate = 'property_private';
+  static const propertyFeatures = 'property_features';
+  static const activityLogs = 'activity_logs';
 }

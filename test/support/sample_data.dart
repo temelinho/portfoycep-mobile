@@ -2,6 +2,10 @@ import 'package:portfoycep/models/agent.dart';
 import 'package:portfoycep/models/city.dart';
 import 'package:portfoycep/models/invitation.dart';
 import 'package:portfoycep/models/office.dart';
+import 'package:portfoycep/models/owner.dart';
+import 'package:portfoycep/models/property.dart';
+import 'package:portfoycep/models/property_details.dart';
+import 'package:portfoycep/models/property_feature.dart';
 import 'package:portfoycep/models/user_role.dart';
 
 const cities = [
@@ -64,3 +68,78 @@ Agent agentOf(
   openPropertyCount: openPropertyCount,
   joinedAt: DateTime.utc(2026, 12, 22, 11),
 );
+
+Owner ownerOf(String id, {String fullName = 'Hasan Kaya', String? userId}) =>
+    Owner(
+      id: id,
+      officeId: 'o1',
+      createdBy: 'u1',
+      fullName: fullName,
+      phone: '05331234567',
+      userId: userId,
+    );
+
+PropertyContent contentOf({
+  String title = 'Merkezde 3+1 daire',
+  int price = 4250000,
+  String ownerId = 'w1',
+  TransactionType transactionType = TransactionType.forSale,
+  PropertyType propertyType = PropertyType.apartment,
+}) => PropertyContent(
+  ownerId: ownerId,
+  transactionType: transactionType,
+  propertyType: propertyType,
+  title: title,
+  description: 'Çarşıya yakın, geniş ve aydınlık daire.',
+  price: price,
+  cityId: '44',
+  cityName: 'Malatya',
+  districtId: '44-battalgazi',
+  districtName: 'Battalgazi',
+  areaM2: 145,
+  roomLayout: propertyType.hasRooms ? '3+1' : null,
+  featureIds: const ['elevator'],
+);
+
+/// Of the agent `u1` in the office `o1`.
+Property propertyOf(
+  String id, {
+  PropertyStatus status = PropertyStatus.published,
+  PropertyContent? content,
+  String officeId = 'o1',
+  String agentId = 'u1',
+  int? imageCount,
+  int revision = 1,
+}) => Property(
+  id: id,
+  officeId: officeId,
+  agentId: agentId,
+  status: status,
+  content: content ?? contentOf(),
+  imageCount: imageCount ?? (status == PropertyStatus.draft ? 0 : 1),
+  revision: revision,
+  publishedAt: status == PropertyStatus.draft
+      ? null
+      : DateTime.utc(2026, 12, 22, 11),
+);
+
+const detailsOfProperty = PropertyDetails(
+  address: 'Niyazi Mahallesi No: 5',
+  ownerName: 'Hasan Kaya',
+  ownerPhone: '05331234567',
+);
+
+const features = [
+  PropertyFeature(
+    id: 'balcony',
+    name: 'Balkon',
+    category: FeatureCategory.interior,
+    order: 0,
+  ),
+  PropertyFeature(
+    id: 'elevator',
+    name: 'Asansör',
+    category: FeatureCategory.building,
+    order: 1,
+  ),
+];

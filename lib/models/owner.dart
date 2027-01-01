@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
 
-/// A property owner in the records of an office (`owners`). In this module it
-/// is only created, together with an invitation (K26).
+import '../core/errors/app_exception.dart';
+
+/// A property owner in the records of an office (`owners`).
 @immutable
 class Owner {
   const Owner({
@@ -12,6 +13,26 @@ class Owner {
     required this.phone,
     this.userId,
   });
+
+  factory Owner.fromMap(String id, Map<String, dynamic> data) {
+    if (data case {
+      'officeId': final String officeId,
+      'createdBy': final String createdBy,
+      'fullName': final String fullName,
+      'phone': final String phone,
+      'userId': final String? userId,
+    }) {
+      return Owner(
+        id: id,
+        officeId: officeId,
+        createdBy: createdBy,
+        fullName: fullName,
+        phone: phone,
+        userId: userId,
+      );
+    }
+    throw AppException(AppErrorKind.unknown, code: 'invalid-owner-document');
+  }
 
   final String id;
   final String officeId;

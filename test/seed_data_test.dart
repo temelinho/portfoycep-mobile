@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:portfoycep/core/utils/turkish_order.dart';
 import 'package:portfoycep/models/city.dart';
 import 'package:portfoycep/models/permission.dart';
+import 'package:portfoycep/models/property_feature.dart';
 import 'package:portfoycep/models/user_role.dart';
 
 Map<String, dynamic> _read(String name) =>
@@ -50,6 +51,16 @@ void main() {
       for (final role in UserRole.values) {
         expect((roles[role.id] as Map)['name'], role.label);
       }
+    });
+
+    test('ilan özellikleri okunur, adları ve sıraları tekrar etmez', () {
+      final features = [
+        for (final MapEntry(:key, :value) in _read('property_features').entries)
+          PropertyFeature.fromMap(key, value as Map<String, dynamic>),
+      ];
+      expect(features, hasLength(20));
+      expect({for (final feature in features) feature.name}, hasLength(20));
+      expect({for (final feature in features) feature.order}, hasLength(20));
     });
 
     test('81 il ve 973 ilçe vardır, kimlikler tekrar etmez', () {
