@@ -13,11 +13,13 @@ import 'app_providers.dart';
 import 'firebase_options.dart';
 import 'providers/theme_provider.dart';
 import 'repositories/agent_repository.dart';
+import 'repositories/appointment_repository.dart';
 import 'repositories/favorite_repository.dart';
 import 'repositories/feature_repository.dart';
 import 'repositories/invitation_repository.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/location_repository.dart';
+import 'repositories/notification_repository.dart';
 import 'repositories/office_repository.dart';
 import 'repositories/owner_repository.dart';
 import 'repositories/photo_repository.dart';
@@ -79,6 +81,8 @@ Future<AppDependencies> _initialize() async {
     photos: PhotoRepository(firestore),
     features: FeatureRepository(firestore),
     favorites: FavoriteRepository(firestore),
+    appointments: AppointmentRepository(firestore),
+    notifications: NotificationRepository(firestore),
     cache: LocalCacheRepository(firestore),
   );
 }

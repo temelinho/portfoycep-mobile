@@ -4,6 +4,7 @@ import 'dart:async';
 enum RecordKind {
   property,
   favorite,
+  appointment,
 
   /// The home page was opened again: others may have changed anything.
   home,

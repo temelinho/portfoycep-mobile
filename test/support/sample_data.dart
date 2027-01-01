@@ -1,3 +1,4 @@
+import 'package:portfoycep/models/appointment.dart';
 import 'package:portfoycep/models/agent.dart';
 import 'package:portfoycep/models/city.dart';
 import 'package:portfoycep/models/invitation.dart';
@@ -143,3 +144,27 @@ const features = [
     order: 1,
   ),
 ];
+
+/// A visit of the customer `m1` in three days at 14.00.
+Appointment appointmentOf(
+  String id, {
+  AppointmentStatus status = AppointmentStatus.pending,
+  String agentId = 'u1',
+  String? customerId = 'm1',
+  int days = 3,
+  String? closeReason,
+}) {
+  final now = DateTime.now().toUtc();
+  return Appointment(
+    id: id,
+    propertyId: '10000001',
+    propertyTitle: 'Merkezde 3+1 daire',
+    officeId: 'o1',
+    agentId: agentId,
+    ownerId: 'w1',
+    customerId: customerId,
+    startAt: DateTime.utc(now.year, now.month, now.day + days, 11),
+    status: status,
+    closeReason: closeReason,
+  );
+}

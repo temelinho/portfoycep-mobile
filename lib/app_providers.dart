@@ -3,19 +3,23 @@ import 'package:provider/single_child_widget.dart';
 
 import 'providers/connectivity_provider.dart';
 import 'providers/email_verification_provider.dart';
+import 'providers/notifications_provider.dart';
 import 'providers/office_provider.dart';
 import 'providers/office_summary_provider.dart';
 import 'providers/open_deals_checker.dart';
 import 'providers/permission_provider.dart';
+import 'providers/property_deals.dart';
 import 'providers/received_invitations_provider.dart';
 import 'providers/record_changes.dart';
 import 'providers/session_provider.dart';
 import 'repositories/agent_repository.dart';
+import 'repositories/appointment_repository.dart';
 import 'repositories/favorite_repository.dart';
 import 'repositories/feature_repository.dart';
 import 'repositories/invitation_repository.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/location_repository.dart';
+import 'repositories/notification_repository.dart';
 import 'repositories/office_repository.dart';
 import 'repositories/owner_repository.dart';
 import 'repositories/photo_repository.dart';
@@ -45,6 +49,8 @@ class AppDependencies {
     required this.photos,
     required this.features,
     required this.favorites,
+    required this.appointments,
+    required this.notifications,
     required this.cache,
   });
 
@@ -63,6 +69,8 @@ class AppDependencies {
   final PhotoRepository photos;
   final FeatureRepository features;
   final FavoriteRepository favorites;
+  final AppointmentRepository appointments;
+  final NotificationRepository notifications;
   final LocalCacheRepository cache;
 }
 
@@ -87,6 +95,14 @@ List<SingleChildWidget> appProviders(
   Provider.value(value: dependencies.photos),
   Provider.value(value: dependencies.features),
   Provider.value(value: dependencies.favorites),
+  Provider.value(value: dependencies.appointments),
+  Provider.value(value: dependencies.notifications),
+  Provider.value(
+    value: PropertyDeals(
+      appointments: dependencies.appointments,
+      notifications: dependencies.notifications,
+    ),
+  ),
   ChangeNotifierProvider(
     create: (_) => ConnectivityProvider(dependencies.connectivity),
   ),
@@ -112,7 +128,7 @@ List<SingleChildWidget> appProviders(
       connectivity: dependencies.connectivity,
       locations: dependencies.locations,
       offices: dependencies.offices,
-      openDeals: const OpenDealsChecker(),
+      openDeals: OpenDealsChecker(appointments: dependencies.appointments),
     ),
     update: (_, session, office) => office!..follow(session.state),
   ),
@@ -120,9 +136,14 @@ List<SingleChildWidget> appProviders(
     create: (_) => ReceivedInvitationsProvider(
       connectivity: dependencies.connectivity,
       invitations: dependencies.invitations,
-      openDeals: const OpenDealsChecker(),
+      openDeals: OpenDealsChecker(appointments: dependencies.appointments),
+      notifications: dependencies.notifications,
     ),
     update: (_, session, received) => received!..follow(session.state),
+  ),
+  ChangeNotifierProxyProvider<SessionProvider, UnreadCountProvider>(
+    create: (_) => UnreadCountProvider(dependencies.notifications),
+    update: (_, session, unread) => unread!..follow(session.state),
   ),
   ChangeNotifierProxyProvider<SessionProvider, OfficeSummaryProvider>(
     create: (_) => OfficeSummaryProvider(

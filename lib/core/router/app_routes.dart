@@ -22,11 +22,17 @@ abstract final class AppRoutes {
   static const newProperty = '/properties/new';
   static const property = '/properties/:id';
   static const editProperty = '/properties/:id/edit';
+  static const appointments = '/appointments';
+  static const appointment = '/appointments/:id';
+  static const newAppointment = '/properties/:id/appointment';
+  static const notifications = '/notifications';
   static const agentProperties = '/agents/:id/properties';
 
   static String agentPath(String id) => '/agents/$id';
   static String agentPropertiesPath(String id) => '/agents/$id/properties';
   static String propertyPath(String id) => '/properties/$id';
+  static String newAppointmentPath(String id) => '/properties/$id/appointment';
+  static String appointmentPath(String id) => '/appointments/$id';
   static String editPropertyPath(String id) => '/properties/$id/edit';
 
   /// Added to [home] when somebody opens a page that their role may not see.

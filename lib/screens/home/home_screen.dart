@@ -13,11 +13,13 @@ import '../../providers/received_invitations_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
 import '../../widgets/error_card.dart';
+import '../notification/notification_bell.dart';
 import '../shared/email_verification_section.dart';
 import '../shared/signed_in_page.dart';
 import 'found_office_card.dart';
 import 'invitation_band.dart';
 import 'latest_properties_section.dart';
+import 'next_appointments_section.dart';
 import 'office_actions_section.dart';
 import 'office_card.dart';
 import 'office_summary_section.dart';
@@ -82,20 +84,24 @@ class _HomeScreenState extends State<HomeScreen> {
           InvitationBand(count: invitations)
         else if (user.accountType == AccountType.agent)
           const WaitingForInvitationCard(),
+        const NextAppointmentsSection(),
         const LatestPropertiesSection(),
       ],
       UserRole.propertyOwner => [
         if (invitations > 0) InvitationBand(count: invitations),
+        const NextAppointmentsSection(),
         const LatestPropertiesSection(),
       ],
       UserRole.agent => const [
         OfficeCard(),
         PropertySummarySection(),
+        NextAppointmentsSection(),
         PortfolioLinksSection(),
       ],
       UserRole.officeOwner => const [
         OfficeCard(),
         PropertySummarySection(),
+        NextAppointmentsSection(),
         OfficeSummarySection(),
         PortfolioLinksSection(),
         OfficeActionsSection(),
@@ -116,6 +122,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.search),
             onPressed: () => context.go(AppRoutes.search),
           ),
+        const NotificationBell(),
       ],
       children: [
         Semantics(

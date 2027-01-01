@@ -114,6 +114,11 @@ void main() {
     when(harness.properties.latest)
         .thenAnswer((_) async => [propertyOf('10000001')]);
     await pumpSignedIn(tester, harness);
+    await tester.scrollUntilVisible(
+      find.text('4.250.000 TL'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tap(tester, find.text('4.250.000 TL'));
     expect(find.text('İlan no 10000001'), findsOneWidget);
   });

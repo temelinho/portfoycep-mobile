@@ -12,17 +12,22 @@ import 'package:portfoycep/models/auth_account.dart';
 import 'package:portfoycep/models/mail_result.dart';
 import 'package:portfoycep/models/permission.dart';
 import 'package:portfoycep/models/portfolio_scope.dart';
+import 'package:portfoycep/models/app_notification.dart';
+import 'package:portfoycep/models/appointment.dart';
 import 'package:portfoycep/models/property.dart';
 import 'package:portfoycep/models/property_filter.dart';
 import 'package:portfoycep/models/property_photo.dart';
+import 'package:portfoycep/models/record_scope.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/session_provider.dart';
 import 'package:portfoycep/providers/theme_provider.dart';
 import 'package:portfoycep/core/state/result_page.dart';
 import 'package:portfoycep/repositories/agent_repository.dart';
+import 'package:portfoycep/repositories/appointment_repository.dart';
 import 'package:portfoycep/repositories/invitation_repository.dart';
 import 'package:portfoycep/repositories/local_cache_repository.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
+import 'package:portfoycep/repositories/notification_repository.dart';
 import 'package:portfoycep/repositories/office_repository.dart';
 import 'package:portfoycep/repositories/owner_repository.dart';
 import 'package:portfoycep/repositories/property_repository.dart';
@@ -65,6 +70,11 @@ class MockPhotoRepository extends Mock implements PhotoRepository {}
 class MockFeatureRepository extends Mock implements FeatureRepository {}
 
 class MockFavoriteRepository extends Mock implements FavoriteRepository {}
+
+class MockAppointmentRepository extends Mock implements AppointmentRepository {}
+
+class MockNotificationRepository extends Mock
+    implements NotificationRepository {}
 
 class MockImageService extends Mock implements ImageService {}
 
@@ -208,6 +218,38 @@ class SessionHarness {
     registerFallbackValue(agentOf('a1'));
     registerFallbackValue(PropertyPhoto(id: '0', data: Uint8List(0)));
     when(features.all).thenAnswer((_) async => sample.features);
+    registerFallbackValue(const RecordScope([]));
+    registerFallbackValue(appointmentOf('r1'));
+    registerFallbackValue(userOf(ayse));
+    registerFallbackValue(
+      const NewNotification(
+        type: NotificationType.appointmentRequested,
+        sourceId: '',
+        recipientId: '',
+        actorId: '',
+        subject: '',
+      ),
+    );
+    when(() => appointments.upcoming(any(), after: any(named: 'after')))
+        .thenAnswer((_) async => const ResultPage([]));
+    when(() => appointments.past(any(), after: any(named: 'after')))
+        .thenAnswer((_) async => const ResultPage([]));
+    when(() => appointments.openOf(any(), any())).thenAnswer((_) async => []);
+    when(() => appointments.ensureFree(any(), any())).thenAnswer((_) async {});
+    when(() => appointments.read(any())).thenAnswer(
+      (call) async => appointmentOf('${call.positionalArguments.single}'),
+    );
+    when(() => appointments.readContact(any())).thenAnswer(
+      (_) async => const CustomerContact(name: 'Can Er', phone: '05351234567'),
+    );
+    when(() => appointments.readNote(any())).thenAnswer((_) async => null);
+    when(() => appointments.takenTimes(any(), any()))
+        .thenAnswer((_) async => {});
+    when(() => notifications.send(any())).thenAnswer((_) async {});
+    when(() => notifications.unreadCount(any()))
+        .thenAnswer((_) => unread.stream);
+    when(() => notifications.list(any(), after: any(named: 'after')))
+        .thenAnswer((_) async => const ResultPage([]));
     registerFallbackValue(const PropertyFilter());
     when(() => properties.search(any(), after: any(named: 'after')))
         .thenAnswer((_) async => const ResultPage([]));
@@ -298,6 +340,11 @@ class SessionHarness {
   final photos = MockPhotoRepository();
   final features = MockFeatureRepository();
   final favorites = MockFavoriteRepository();
+  final appointments = MockAppointmentRepository();
+  final notifications = MockNotificationRepository();
+
+  /// Number of unread notifications.
+  final unread = StreamController<int>.broadcast();
   final cache = MockLocalCacheRepository();
   final images = MockImageService();
   final mail = MockMailService();
@@ -321,6 +368,8 @@ class SessionHarness {
     photos: photos,
     features: features,
     favorites: favorites,
+    appointments: appointments,
+    notifications: notifications,
     cache: cache,
   );
 

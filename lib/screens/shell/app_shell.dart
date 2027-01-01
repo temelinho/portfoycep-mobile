@@ -15,6 +15,7 @@ enum AppTab {
   search('Ara', Icons.search),
   favorites('Favoriler', Icons.favorite_border),
   portfolio('Portföy', Icons.home_work_outlined),
+  appointments('Randevular', Icons.event_outlined),
   agents('Danışmanlar', Icons.people_outline),
   profile('Profil', Icons.person_outline);
 
@@ -34,10 +35,21 @@ const _tabsOf = {
     AppTab.home,
     AppTab.search,
     AppTab.favorites,
+    AppTab.appointments,
     AppTab.profile,
   ],
-  UserRole.agent: [AppTab.home, AppTab.portfolio, AppTab.profile],
-  UserRole.propertyOwner: [AppTab.home, AppTab.portfolio, AppTab.profile],
+  UserRole.agent: [
+    AppTab.home,
+    AppTab.portfolio,
+    AppTab.appointments,
+    AppTab.profile,
+  ],
+  UserRole.propertyOwner: [
+    AppTab.home,
+    AppTab.portfolio,
+    AppTab.appointments,
+    AppTab.profile,
+  ],
   UserRole.officeOwner: [
     AppTab.home,
     AppTab.portfolio,

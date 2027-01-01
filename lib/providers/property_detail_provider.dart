@@ -6,6 +6,7 @@ import '../core/errors/app_exception.dart';
 import '../core/state/view_state.dart';
 import '../models/activity_log.dart';
 import '../models/agent.dart';
+import '../models/app_notification.dart';
 import '../models/app_user.dart';
 import '../models/property.dart';
 import '../models/property_details.dart';
@@ -13,9 +14,11 @@ import '../models/property_photo.dart';
 import '../models/user_role.dart';
 import '../repositories/agent_repository.dart';
 import '../repositories/feature_repository.dart';
+import '../repositories/notification_repository.dart';
 import '../repositories/photo_repository.dart';
 import '../repositories/property_repository.dart';
 import '../services/connectivity_service.dart';
+import 'property_deals.dart';
 import 'record_changes.dart';
 import 'single_operation.dart';
 
@@ -49,6 +52,8 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
     required this._photos,
     required this._features,
     required this._agents,
+    required this._deals,
+    required this._notifications,
     required this._connectivity,
     required this._changes,
     required this._user,
@@ -64,6 +69,8 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
   final PhotoRepository _photos;
   final FeatureRepository _features;
   final AgentRepository _agents;
+  final PropertyDeals _deals;
+  final NotificationRepository _notifications;
   final ConnectivityService _connectivity;
   final RecordChanges _changes;
   final AppUser _user;
@@ -83,7 +90,10 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
     _state = const ViewLoading();
     notify();
     try {
-      _state = ViewData(await _read());
+      final page = await _read();
+      _state = ViewData(page);
+      // K52: Goes on with what an interrupted run left.
+      if (page.details != null) unawaited(_deals.settle(page.property, _user));
     } on AppException catch (error) {
       _state = ViewError(error);
     }
@@ -142,12 +152,38 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
     Property property,
     PropertyStatus status, {
     String? note,
-  }) => _write(
-    () => _properties.changeStatus(property, status, actor: _user, note: note),
-  );
+  }) => _write(() async {
+    await _properties.changeStatus(property, status, actor: _user, note: note);
+    if (!status.isOpen) await _settle();
+  });
 
-  Future<void> transfer(Property property, Agent agent) =>
-      _write(() => _properties.transfer(property, agent, actor: _user));
+  Future<void> transfer(Property property, Agent agent) => _write(() async {
+    await _deals.ensureTransferable(property, agentId: agent.id, actor: _user);
+    await _properties.transfer(property, agent, actor: _user);
+    final current = await _settle();
+    if (current == null) return;
+    await _notifications.send(
+      NewNotification(
+        type: NotificationType.propertyTransferred,
+        sourceId: current.id,
+        recipientId: agent.id,
+        actorId: _user.id,
+        subject: current.content.title,
+        event: '${current.revision}',
+      ),
+    );
+  });
+
+  /// The property is already saved, so an error here is not shown.
+  Future<Property?> _settle() async {
+    try {
+      final current = await _properties.read(_id);
+      await _deals.settle(current, _user);
+      return current;
+    } on AppException {
+      return null;
+    }
+  }
 
   Future<void> deleteDraft(Property property) => _write(() async {
     await _properties.deleteDraft(property);

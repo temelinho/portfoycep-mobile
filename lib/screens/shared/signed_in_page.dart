@@ -30,7 +30,10 @@ class SignedInPage extends StatelessWidget {
 
     return Scaffold(
       appBar: PageBar(
-        title: showsLogo ? const BrandLogo() : Text(title),
+        // Smaller next to several buttons on narrow screens.
+        title: showsLogo
+            ? const FittedBox(fit: BoxFit.scaleDown, child: BrandLogo())
+            : Text(title),
         actions: actions,
       ),
       body: SafeArea(
@@ -53,6 +56,57 @@ class SignedInPage extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Page of one record, with the connection warning on top.
+class DetailPage extends StatelessWidget {
+  const DetailPage({
+    super.key,
+    required this.title,
+    required this.child,
+    this.actions,
+    this.bottom,
+    this.isWide = false,
+  });
+
+  final String title;
+  final Widget child;
+  final List<Widget>? actions;
+
+  /// The buttons, which stay visible.
+  final Widget? bottom;
+
+  /// Lets [child] use the whole width, so that it scrolls from the sides too.
+  final bool isWide;
+
+  @override
+  Widget build(BuildContext context) {
+    final isOnline = context.watch<ConnectivityProvider>().isOnline;
+
+    return Scaffold(
+      appBar: PageBar(title: Text(title), actions: actions),
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (!isOnline) const OfflineBanner(),
+            Expanded(
+              child: isWide
+                  ? child
+                  : Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          maxWidth: AppSizes.contentMaxWidth,
+                        ),
+                        child: child,
+                      ),
+                    ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: bottom,
     );
   }
 }

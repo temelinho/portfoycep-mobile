@@ -1,30 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/errors/app_exception.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/state/view_state.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/activity_log.dart';
-import '../../models/agent.dart';
 import '../../models/permission.dart';
 import '../../models/property.dart';
 import '../../models/property_details.dart';
+import '../../models/user_role.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../providers/permission_provider.dart';
 import '../../providers/property_detail_provider.dart';
+import '../../providers/session_provider.dart';
 import '../../widgets/action_bar.dart';
 import '../../widgets/confirm_dialog.dart';
+import '../../widgets/contact_row.dart';
 import '../../widgets/icon_box.dart';
-import '../../widgets/offline_banner.dart';
-import '../../widgets/page_bar.dart';
 import '../../widgets/property_status_chip.dart';
 import '../../widgets/reason_dialog.dart';
+import '../../widgets/section_heading.dart';
 import '../../widgets/state_view.dart';
 import '../../widgets/user_avatar.dart';
+import '../shared/run_action.dart';
+import '../shared/signed_in_page.dart';
 import 'agent_picker.dart';
 import 'favorite_button.dart';
 import 'photo_gallery.dart';
@@ -52,68 +53,57 @@ class PropertyDetailScreen extends StatelessWidget {
       _ => null,
     };
     final isManaged = page != null && detail.manages(page.property);
+    final isCustomer =
+        context.watch<SessionProvider>().user?.role == UserRole.customer;
 
-    return Scaffold(
-      appBar: PageBar(
-        title: const Text('İlan'),
-        actions: [
-          if (page != null &&
-              context.watch<PermissionProvider>().can(
-                Permission.favoriteManage,
-              ))
-            FavoriteButton(property: page.property),
-          if (page != null && isManaged)
-            _ManageMenu(
-              property: page.property,
-              isEnabled: isOnline && !detail.isBusy,
-            ),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (!isOnline) const OfflineBanner(),
-            Expanded(
-              child: StateView(
-                state: detail.state,
-                onRetry: detail.reload,
-                emptyMessage: '',
-                builder: (context, page) => _PropertyView(page: page),
-              ),
-            ),
-          ],
+    return DetailPage(
+      title: 'İlan',
+      isWide: true,
+      actions: [
+        if (page != null &&
+            context.watch<PermissionProvider>().can(Permission.favoriteManage))
+          FavoriteButton(property: page.property),
+        if (page != null && isManaged)
+          _ManageMenu(
+            property: page.property,
+            isEnabled: isOnline && !detail.isBusy,
+          ),
+      ],
+      bottom: switch (page) {
+        PropertyPage(:final property) when isManaged => _ManageBar(
+          property: property,
+          isEnabled: isOnline && !detail.isBusy,
         ),
+        PropertyPage(:final property)
+            when isCustomer && property.status == PropertyStatus.published =>
+          _CustomerBar(property: property),
+        _ => null,
+      },
+      child: StateView(
+        state: detail.state,
+        onRetry: detail.reload,
+        emptyMessage: '',
+        builder: (context, page) => _PropertyView(page: page),
       ),
-      bottomNavigationBar: page != null && isManaged
-          ? _ManageBar(
-              property: page.property,
-              isEnabled: isOnline && !detail.isBusy,
-            )
-          : null,
     );
   }
 }
 
-/// Runs [action] and shows [done] or the error.
-Future<bool> _run(
-  BuildContext context,
-  Future<void> Function() action,
-  String done,
-) async {
-  final messenger = ScaffoldMessenger.of(context);
-  String message;
-  var isDone = false;
-  try {
-    await action();
-    isDone = true;
-    message = done;
-  } on AppException catch (error) {
-    message = error.message;
-  }
-  messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(message)));
-  return isDone;
+class _CustomerBar extends StatelessWidget {
+  const _CustomerBar({required this.property});
+
+  final Property property;
+
+  @override
+  Widget build(BuildContext context) => ActionBar(
+    children: [
+      FilledButton(
+        onPressed: () =>
+            context.push(AppRoutes.newAppointmentPath(property.id)),
+        child: const Text('Randevu iste'),
+      ),
+    ],
+  );
 }
 
 class _ManageMenu extends StatelessWidget {
@@ -133,10 +123,10 @@ class _ManageMenu extends StatelessWidget {
       confirmLabel: 'Pasife al',
     );
     if (!isConfirmed || !context.mounted) return;
-    await _run(
+    await runAction(
       context,
       () => detail.changeStatus(property, PropertyStatus.passive),
-      'İlan pasife alındı.',
+      done: 'İlan pasife alındı.',
     );
   }
 
@@ -157,10 +147,10 @@ class _ManageMenu extends StatelessWidget {
       confirmLabel: 'Devret',
     );
     if (!isConfirmed || !context.mounted) return;
-    await _run(
+    await runAction(
       context,
       () => detail.transfer(property, agent),
-      'İlan ${agent.fullName} adlı danışmana devredildi.',
+      done: 'İlan ${agent.fullName} adlı danışmana devredildi.',
     );
   }
 
@@ -174,10 +164,10 @@ class _ManageMenu extends StatelessWidget {
       isDestructive: true,
     );
     if (!isConfirmed || !context.mounted) return;
-    final isDeleted = await _run(
+    final isDeleted = await runAction(
       context,
       () => detail.deleteDraft(property),
-      'Taslak silindi.',
+      done: 'Taslak silindi.',
     );
     if (!isDeleted || !context.mounted) return;
     context.canPop() ? context.pop() : context.go(AppRoutes.portfolio);
@@ -222,10 +212,10 @@ class _ManageBar extends StatelessWidget {
 
   Future<void> _publish(BuildContext context) {
     final detail = context.read<PropertyDetailProvider>();
-    return _run(
+    return runAction(
       context,
       () => detail.changeStatus(property, PropertyStatus.published),
-      'İlan yayına alındı.',
+      done: 'İlan yayına alındı.',
     );
   }
 
@@ -240,10 +230,10 @@ class _ManageBar extends StatelessWidget {
       confirmLabel: '${status.label} yap',
     );
     if (!isConfirmed || !context.mounted) return;
-    await _run(
+    await runAction(
       context,
       () => detail.changeStatus(property, status),
-      'İlan ${status.label.toLowerCase()} olarak işaretlendi.',
+      done: 'İlan ${status.label.toLowerCase()} olarak işaretlendi.',
     );
   }
 
@@ -256,10 +246,10 @@ class _ManageBar extends StatelessWidget {
       confirmLabel: 'Yayına al',
     );
     if (note == null || !context.mounted) return;
-    await _run(
+    await runAction(
       context,
       () => detail.changeStatus(property, PropertyStatus.published, note: note),
-      'İlan yeniden yayına alındı.',
+      done: 'İlan yeniden yayına alındı.',
     );
   }
 
@@ -345,11 +335,11 @@ class _PropertyView extends StatelessWidget {
                   Text(property.summary, style: text.bodyMedium),
                   Text('İlan no ${property.id}', style: text.bodySmall),
                   gap,
-                  _Heading('Açıklama'),
+                  const SectionHeading('Açıklama'),
                   Text(content.description, style: text.bodyMedium),
                   if (page.featureNames.isNotEmpty) ...[
                     gap,
-                    _Heading('Özellikler'),
+                    const SectionHeading('Özellikler'),
                     Wrap(
                       spacing: AppSpacing.sm,
                       runSpacing: AppSpacing.sm,
@@ -360,16 +350,25 @@ class _PropertyView extends StatelessWidget {
                     ),
                   ],
                   gap,
-                  _Heading('Danışman'),
-                  _AgentRow(agent: page.agent),
+                  const SectionHeading('Danışman'),
+                  ContactRow(
+                    leading: UserAvatar(
+                      fullName: page.agent.fullName,
+                      image: page.agent.avatar,
+                      radius: 21,
+                    ),
+                    name: page.agent.fullName,
+                    phone: page.agent.phone,
+                    description: page.agent.officeName,
+                  ),
                   if (page.details case final details?) ...[
                     gap,
-                    _Heading('Ofis bilgileri'),
+                    const SectionHeading('Ofis bilgileri'),
                     _PrivateRows(details: details),
                   ],
                   if (page.history.isNotEmpty) ...[
                     gap,
-                    _Heading('İlan geçmişi'),
+                    const SectionHeading('İlan geçmişi'),
                     for (final log in page.history) _LogRow(log: log),
                   ],
                 ],
@@ -382,59 +381,6 @@ class _PropertyView extends StatelessWidget {
   }
 }
 
-class _Heading extends StatelessWidget {
-  const _Heading(this.title);
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-    child: Semantics(
-      header: true,
-      child: Text(title, style: Theme.of(context).textTheme.titleMedium),
-    ),
-  );
-}
-
-class _AgentRow extends StatelessWidget {
-  const _AgentRow({required this.agent});
-
-  final Agent agent;
-
-  @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: EdgeInsets.zero,
-    leading: UserAvatar(
-      fullName: agent.fullName,
-      image: agent.avatar,
-      radius: 21,
-    ),
-    title: Text(agent.fullName),
-    subtitle: Text('${agent.officeName}\n${Formatters.phone(agent.phone)}'),
-    trailing: _CopyButton(value: agent.phone),
-  );
-}
-
-class _CopyButton extends StatelessWidget {
-  const _CopyButton({required this.value});
-
-  final String value;
-
-  @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: 'Telefonu kopyala',
-    icon: const Icon(Icons.copy_outlined),
-    onPressed: () async {
-      final messenger = ScaffoldMessenger.of(context);
-      await Clipboard.setData(ClipboardData(text: value));
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Telefon numarası kopyalandı.')),
-      );
-    },
-  );
-}
-
 /// FR-PRP-11
 class _PrivateRows extends StatelessWidget {
   const _PrivateRows({required this.details});
@@ -444,12 +390,11 @@ class _PrivateRows extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      ListTile(
-        contentPadding: EdgeInsets.zero,
+      ContactRow(
         leading: const IconBox(Icons.key_outlined),
-        title: Text(details.ownerName),
-        subtitle: Text('Mal sahibi · ${Formatters.phone(details.ownerPhone)}'),
-        trailing: _CopyButton(value: details.ownerPhone),
+        name: details.ownerName,
+        phone: details.ownerPhone,
+        description: 'Mal sahibi',
       ),
       ListTile(
         contentPadding: EdgeInsets.zero,

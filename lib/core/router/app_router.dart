@@ -2,14 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../models/app_notification.dart';
 import '../../models/app_user.dart';
 import '../../models/portfolio_scope.dart';
+import '../../models/record_scope.dart';
 import '../../models/user_role.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/agent_detail_provider.dart';
 import '../../providers/agents_provider.dart';
+import '../../providers/appointment_detail_provider.dart';
+import '../../providers/appointment_form_provider.dart';
+import '../../providers/appointments_provider.dart';
 import '../../providers/favorites_provider.dart';
 import '../../providers/location_provider.dart';
+import '../../providers/notifications_provider.dart';
 import '../../providers/owners_provider.dart';
 import '../../providers/portfolio_provider.dart';
 import '../../providers/property_detail_provider.dart';
@@ -20,11 +26,15 @@ import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
 import '../../screens/agent/agent_detail_screen.dart';
 import '../../screens/agent/team_screen.dart';
+import '../../screens/appointment/appointment_detail_screen.dart';
+import '../../screens/appointment/appointment_form_screen.dart';
+import '../../screens/appointment/appointments_screen.dart';
 import '../../screens/auth/forgot_password_screen.dart';
 import '../../screens/auth/login_screen.dart';
 import '../../screens/auth/register_screen.dart';
 import '../../screens/home/home_screen.dart';
 import '../../screens/invitation/my_invitations_screen.dart';
+import '../../screens/notification/notifications_screen.dart';
 import '../../screens/office/office_form_screen.dart';
 import '../../screens/owner/owner_list_screen.dart';
 import '../../screens/profile/profile_screen.dart';
@@ -55,6 +65,10 @@ final _allowedRoles = {
   AppRoutes.agentDetail: {UserRole.officeOwner},
   AppRoutes.agentProperties: {UserRole.officeOwner},
   AppRoutes.search: _everyRole,
+  AppRoutes.appointments: _everyRole,
+  AppRoutes.appointment: _everyRole,
+  AppRoutes.newAppointment: {UserRole.customer},
+  AppRoutes.notifications: _everyRole,
   AppRoutes.favorites: {UserRole.customer},
   AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
   AppRoutes.portfolio: {
@@ -131,6 +145,22 @@ List<GoRoute> _tabRoutes(AppTab tab) => switch (tab) {
           child: PortfolioScreen(group: group),
         );
       },
+    ),
+  ],
+  AppTab.appointments => [
+    GoRoute(
+      path: AppRoutes.appointments,
+      builder: (context, state) => _withUser(
+        context,
+        (user) => ChangeNotifierProvider(
+          create: (context) => AppointmentsProvider(
+            appointments: context.read(),
+            changes: context.read(),
+            scope: RecordScope.of(user),
+          ),
+          child: const AppointmentsScreen(),
+        ),
+      ),
     ),
   ],
   AppTab.agents => [
@@ -298,12 +328,65 @@ GoRouter createRouter(
               photos: context.read(),
               features: context.read(),
               agents: context.read(),
+              deals: context.read(),
+              notifications: context.read(),
               connectivity: context.read(),
               changes: context.read(),
               user: user,
               id: state.pathParameters['id']!,
             ),
             child: const PropertyDetailScreen(),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.appointment,
+        builder: (context, state) => _withUser(
+          context,
+          (user) => ChangeNotifierProvider(
+            key: ValueKey(state.pathParameters['id']),
+            create: (context) => AppointmentDetailProvider(
+              appointments: context.read(),
+              agents: context.read(),
+              notifications: context.read(),
+              connectivity: context.read(),
+              changes: context.read(),
+              user: user,
+              id: state.pathParameters['id']!,
+            ),
+            child: const AppointmentDetailScreen(),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.newAppointment,
+        builder: (context, state) => _withUser(
+          context,
+          (user) => ChangeNotifierProvider(
+            create: (context) => AppointmentFormProvider(
+              appointments: context.read(),
+              properties: context.read(),
+              notifications: context.read(),
+              connectivity: context.read(),
+              changes: context.read(),
+              customer: user,
+              propertyId: state.pathParameters['id']!,
+            ),
+            child: const AppointmentFormScreen(),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (context, state) => _withUser(
+          context,
+          (user) => ChangeNotifierProvider(
+            create: (context) => NotificationsProvider(
+              notifications: context.read(),
+              connectivity: context.read(),
+              recipientIds: recipientIdsOf(user),
+            ),
+            child: const NotificationsScreen(),
           ),
         ),
       ),

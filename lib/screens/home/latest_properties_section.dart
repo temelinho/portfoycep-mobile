@@ -1,5 +1,3 @@
-import 'dart:ui' show PointerDeviceKind;
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -9,8 +7,10 @@ import '../../core/state/view_state.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../models/property.dart';
 import '../../providers/search_provider.dart';
+import '../../widgets/drag_strip.dart';
 import '../../widgets/error_card.dart';
 import '../../widgets/property_card.dart';
+import '../../widgets/section_heading.dart';
 
 /// The newest properties beside each other, with large photos.
 class LatestPropertiesSection extends StatelessWidget {
@@ -37,19 +37,12 @@ class _Latest extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text('Son eklenen ilanlar', style: text.titleMedium),
-              ),
-            ),
-            TextButton(
-              onPressed: () => context.go(AppRoutes.search),
-              child: const Text('Tümü'),
-            ),
-          ],
+        SectionHeading(
+          'Son eklenen ilanlar',
+          action: TextButton(
+            onPressed: () => context.go(AppRoutes.search),
+            child: const Text('Tümü'),
+          ),
         ),
         switch (latest.state) {
           ViewLoading() => const SizedBox(
@@ -66,18 +59,9 @@ class _Latest extends StatelessWidget {
             'Henüz yayında ilan yok.',
             style: text.bodyMedium,
           ),
-          ViewData(:final value) => ScrollConfiguration(
-            // A mouse drags the strip as well.
-            behavior: ScrollConfiguration.of(context)
-                .copyWith(dragDevices: PointerDeviceKind.values.toSet()),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppSpacing.md,
-                children: [for (final property in value) _Tile(property)],
-              ),
-            ),
+          ViewData(:final value) => DragStrip(
+            spacing: AppSpacing.md,
+            children: [for (final property in value) _Tile(property)],
           ),
         },
       ],

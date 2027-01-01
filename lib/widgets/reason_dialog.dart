@@ -9,6 +9,8 @@ class ReasonDialog extends StatefulWidget {
     required this.title,
     required this.message,
     required this.confirmLabel,
+    required this.label,
+    required this.validator,
   });
 
   final String title;
@@ -16,6 +18,8 @@ class ReasonDialog extends StatefulWidget {
   /// Explains the result of the action.
   final String message;
   final String confirmLabel;
+  final String label;
+  final FormFieldValidator<String> validator;
 
   /// Returns null when the user gives up.
   static Future<String?> show(
@@ -23,12 +27,16 @@ class ReasonDialog extends StatefulWidget {
     required String title,
     required String message,
     required String confirmLabel,
+    String label = 'Gerekçe',
+    FormFieldValidator<String> validator = Validators.reason,
   }) => showDialog<String>(
     context: context,
     builder: (_) => ReasonDialog._(
       title: title,
       message: message,
       confirmLabel: confirmLabel,
+      label: label,
+      validator: validator,
     ),
   );
 
@@ -67,12 +75,12 @@ class _ReasonDialogState extends State<ReasonDialog> {
             TextFormField(
               controller: _reason,
               autofocus: true,
-              validator: Validators.reason,
+              validator: widget.validator,
               textCapitalization: TextCapitalization.sentences,
               minLines: 2,
               maxLines: 4,
-              decoration: const InputDecoration(
-                labelText: 'Gerekçe',
+              decoration: InputDecoration(
+                labelText: widget.label,
                 errorMaxLines: 3,
               ),
             ),
