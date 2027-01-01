@@ -13,4 +13,5 @@ abstract final class Collections {
   static const propertyPrivate = 'property_private';
   static const propertyFeatures = 'property_features';
   static const activityLogs = 'activity_logs';
+  static const favorites = 'favorites';
 }

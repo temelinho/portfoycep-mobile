@@ -12,6 +12,7 @@ import '../models/app_user.dart';
 import '../models/portfolio_scope.dart';
 import '../models/property.dart';
 import '../models/property_details.dart';
+import '../models/property_filter.dart';
 import 'guarded_transaction.dart';
 import 'paged_query.dart';
 import 'scoped_query.dart';
@@ -53,6 +54,69 @@ class PropertyRepository {
         final query = _withStatus(_properties.scopedTo(scope), {status});
         return (await query.count().get()).count ?? 0;
       });
+
+  /// Published properties of every office. Reads on until a page is full,
+  /// because the app leaves some of them out (K48).
+  Future<ResultPage<Property>> search(
+    PropertyFilter filter, {
+    Object? after,
+  }) async {
+    final query = _searchQuery(filter);
+    final found = <Property>[];
+    Object? next = after;
+    do {
+      final page = await query.page(next, Property.fromMap);
+      found.addAll(
+        page.items.where((property) => filter.fitsNumbers(property.content)),
+      );
+      next = page.next;
+    } while (next != null && found.length < 20);
+    return ResultPage(found, next: next);
+  }
+
+  Query<Map<String, dynamic>> _searchQuery(PropertyFilter filter) {
+    var query = _published;
+    for (final (field, value) in [
+      ('transactionType', filter.transactionType?.id),
+      ('propertyType', filter.propertyType?.id),
+      // The id of a district contains its city.
+      if (filter.districtId case final id?)
+        ('districtId', id)
+      else
+        ('cityId', filter.cityId),
+      ('roomLayout', filter.roomLayout),
+    ]) {
+      if (value != null) query = query.where(field, isEqualTo: value);
+    }
+    if (filter.sort == PropertySort.newest) {
+      return query.orderBy('publishedAt', descending: true);
+    }
+    if (filter.minPrice case final price?) {
+      query = query.where('price', isGreaterThanOrEqualTo: price);
+    }
+    if (filter.maxPrice case final price?) {
+      query = query.where('price', isLessThanOrEqualTo: price);
+    }
+    return query.orderBy(
+      'price',
+      descending: filter.sort == PropertySort.mostExpensive,
+    );
+  }
+
+  Query<Map<String, dynamic>> get _published =>
+      _properties.where('status', isEqualTo: PropertyStatus.published.id);
+
+  /// The five newest properties.
+  Future<List<Property>> latest() => guard(() async {
+    final found = await _published
+        .orderBy('publishedAt', descending: true)
+        .limit(5)
+        .get();
+    return [
+      for (final document in found.docs)
+        Property.fromMap(document.id, document.data()),
+    ];
+  });
 
   /// Every property of the linked records, latest change first. An owner has
   /// a few, so they are read together.

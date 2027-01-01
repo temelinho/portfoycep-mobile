@@ -30,7 +30,6 @@ const closedPaths = [
   'offers/t1/offer_events/1',
   'offers/t1/offer_private/contact',
   'customer_requests/r1',
-  'favorites/v1',
   'notifications/b1',
   'unknown_collection/x1',
 ];

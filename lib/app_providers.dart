@@ -11,6 +11,7 @@ import 'providers/received_invitations_provider.dart';
 import 'providers/record_changes.dart';
 import 'providers/session_provider.dart';
 import 'repositories/agent_repository.dart';
+import 'repositories/favorite_repository.dart';
 import 'repositories/feature_repository.dart';
 import 'repositories/invitation_repository.dart';
 import 'repositories/local_cache_repository.dart';
@@ -43,6 +44,7 @@ class AppDependencies {
     required this.properties,
     required this.photos,
     required this.features,
+    required this.favorites,
     required this.cache,
   });
 
@@ -60,6 +62,7 @@ class AppDependencies {
   final PropertyRepository properties;
   final PhotoRepository photos;
   final FeatureRepository features;
+  final FavoriteRepository favorites;
   final LocalCacheRepository cache;
 }
 
@@ -83,6 +86,7 @@ List<SingleChildWidget> appProviders(
   Provider.value(value: dependencies.properties),
   Provider.value(value: dependencies.photos),
   Provider.value(value: dependencies.features),
+  Provider.value(value: dependencies.favorites),
   ChangeNotifierProvider(
     create: (_) => ConnectivityProvider(dependencies.connectivity),
   ),

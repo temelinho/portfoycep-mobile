@@ -13,6 +13,7 @@ import 'package:portfoycep/models/mail_result.dart';
 import 'package:portfoycep/models/permission.dart';
 import 'package:portfoycep/models/portfolio_scope.dart';
 import 'package:portfoycep/models/property.dart';
+import 'package:portfoycep/models/property_filter.dart';
 import 'package:portfoycep/models/property_photo.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/session_provider.dart';
@@ -26,6 +27,7 @@ import 'package:portfoycep/repositories/office_repository.dart';
 import 'package:portfoycep/repositories/owner_repository.dart';
 import 'package:portfoycep/repositories/property_repository.dart';
 import 'package:portfoycep/repositories/photo_repository.dart';
+import 'package:portfoycep/repositories/favorite_repository.dart';
 import 'package:portfoycep/repositories/feature_repository.dart';
 import 'package:portfoycep/repositories/role_repository.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
@@ -61,6 +63,8 @@ class MockPropertyRepository extends Mock implements PropertyRepository {}
 class MockPhotoRepository extends Mock implements PhotoRepository {}
 
 class MockFeatureRepository extends Mock implements FeatureRepository {}
+
+class MockFavoriteRepository extends Mock implements FavoriteRepository {}
 
 class MockImageService extends Mock implements ImageService {}
 
@@ -204,6 +208,15 @@ class SessionHarness {
     registerFallbackValue(agentOf('a1'));
     registerFallbackValue(PropertyPhoto(id: '0', data: Uint8List(0)));
     when(features.all).thenAnswer((_) async => sample.features);
+    registerFallbackValue(const PropertyFilter());
+    when(() => properties.search(any(), after: any(named: 'after')))
+        .thenAnswer((_) async => const ResultPage([]));
+    when(properties.latest).thenAnswer((_) async => []);
+    when(() => favorites.contains(any(), any())).thenAnswer((_) async => false);
+    when(() => favorites.list(any(), after: any(named: 'after')))
+        .thenAnswer((_) async => const ResultPage([]));
+    when(() => favorites.add(any(), any())).thenAnswer((_) async {});
+    when(() => favorites.remove(any(), any())).thenAnswer((_) async {});
     when(properties.newId).thenReturn('10000001');
     when(() => properties.count(any(), any())).thenAnswer((_) async => 0);
     when(() => properties.ofOwner(any())).thenAnswer((_) async => []);
@@ -284,6 +297,7 @@ class SessionHarness {
   final properties = MockPropertyRepository();
   final photos = MockPhotoRepository();
   final features = MockFeatureRepository();
+  final favorites = MockFavoriteRepository();
   final cache = MockLocalCacheRepository();
   final images = MockImageService();
   final mail = MockMailService();
@@ -306,6 +320,7 @@ class SessionHarness {
     properties: properties,
     photos: photos,
     features: features,
+    favorites: favorites,
     cache: cache,
   );
 

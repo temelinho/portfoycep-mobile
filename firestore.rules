@@ -712,6 +712,33 @@ service cloud.firestore {
         && describesChange(request.resource.data);
     }
 
+    // FR-SRC-07: A missing favorite can be read too, so that the app knows that
+    // there is none.
+    match /favorites/{favoriteId} {
+      function isMine() {
+        return request.auth != null
+          && favoriteId.split('_')[0] == request.auth.uid;
+      }
+
+      function validFavorite(favorite) {
+        let fields = ['userId', 'propertyId', 'propertyTitle', 'createdAt'];
+        let property = get(propertyPath(favorite.propertyId)).data;
+        return favorite.keys().hasOnly(fields)
+          && favorite.keys().hasAll(fields)
+          && favorite.userId == request.auth.uid
+          && favoriteId == favorite.userId + '_' + favorite.propertyId
+          && favorite.createdAt == request.time
+          && property.status == 'published'
+          && favorite.propertyTitle == property.title;
+      }
+
+      allow get, delete: if isMine();
+      allow list: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+      allow create: if can('favorite.manage')
+        && validFavorite(request.resource.data);
+    }
+
     // Reference data, written only by tool/seed (AU-05).
     match /roles/{role} {
       allow read: if request.auth != null;
