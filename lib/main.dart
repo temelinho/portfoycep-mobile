@@ -26,6 +26,7 @@ import 'repositories/office_repository.dart';
 import 'repositories/owner_repository.dart';
 import 'repositories/photo_repository.dart';
 import 'repositories/property_repository.dart';
+import 'repositories/report_repository.dart';
 import 'repositories/request_repository.dart';
 import 'repositories/role_repository.dart';
 import 'repositories/user_repository.dart';
@@ -89,6 +90,7 @@ Future<AppDependencies> _initialize() async {
     offers: OfferRepository(firestore, properties),
     customers: CustomerRepository(firestore),
     requests: RequestRepository(firestore),
+    reports: ReportRepository(firestore),
     notifications: NotificationRepository(firestore),
     cache: LocalCacheRepository(firestore),
   );

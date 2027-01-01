@@ -27,6 +27,7 @@ import 'repositories/office_repository.dart';
 import 'repositories/owner_repository.dart';
 import 'repositories/photo_repository.dart';
 import 'repositories/property_repository.dart';
+import 'repositories/report_repository.dart';
 import 'repositories/request_repository.dart';
 import 'repositories/role_repository.dart';
 import 'repositories/user_repository.dart';
@@ -57,6 +58,7 @@ class AppDependencies {
     required this.offers,
     required this.customers,
     required this.requests,
+    required this.reports,
     required this.notifications,
     required this.cache,
   });
@@ -80,6 +82,7 @@ class AppDependencies {
   final OfferRepository offers;
   final CustomerRepository customers;
   final RequestRepository requests;
+  final ReportRepository reports;
   final NotificationRepository notifications;
   final LocalCacheRepository cache;
 }
@@ -109,6 +112,7 @@ List<SingleChildWidget> appProviders(
   Provider.value(value: dependencies.offers),
   Provider.value(value: dependencies.customers),
   Provider.value(value: dependencies.requests),
+  Provider.value(value: dependencies.reports),
   Provider.value(value: dependencies.notifications),
   Provider.value(
     value: MatchNotifier(

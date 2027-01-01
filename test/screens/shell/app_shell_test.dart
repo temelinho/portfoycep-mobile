@@ -97,6 +97,8 @@ void main() {
     when(() => harness.agents.countActive('o1')).thenAnswer((_) async => 1);
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
+    // The numbers are where the top of the error was.
+    await tester.scrollUntilVisible(find.text('1'), -50);
     expect(find.text('1'), findsOneWidget);
   });
 

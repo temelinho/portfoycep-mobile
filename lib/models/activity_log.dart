@@ -18,6 +18,7 @@ enum LoggedChange {
 @immutable
 class ActivityLog {
   const ActivityLog({
+    required this.propertyId,
     required this.actorName,
     required this.change,
     required this.oldValue,
@@ -32,6 +33,7 @@ class ActivityLog {
         .firstOrNull;
     if (data
         case {
+          'targetId': final String propertyId,
           'actorName': final String actorName,
           'oldValue': final Object oldValue,
           'newValue': final Object newValue,
@@ -40,6 +42,7 @@ class ActivityLog {
         }
         when change != null) {
       return ActivityLog(
+        propertyId: propertyId,
         actorName: actorName,
         change: change,
         oldValue: oldValue,
@@ -51,6 +54,7 @@ class ActivityLog {
     throw AppException(AppErrorKind.unknown, code: 'invalid-log-document');
   }
 
+  final String propertyId;
   final String actorName;
   final LoggedChange change;
   final Object oldValue;

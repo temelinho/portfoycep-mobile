@@ -6,8 +6,6 @@ import '../../core/errors/app_exception.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/state/view_state.dart';
 import '../../core/theme/app_dimens.dart';
-import '../../core/utils/formatters.dart';
-import '../../models/activity_log.dart';
 import '../../models/offer.dart';
 import '../../models/permission.dart';
 import '../../models/property.dart';
@@ -22,6 +20,7 @@ import '../../widgets/confirm_dialog.dart';
 import '../../widgets/contact_row.dart';
 import '../../widgets/icon_box.dart';
 import '../../widgets/link_row.dart';
+import '../../widgets/log_row.dart';
 import '../../widgets/property_status_chip.dart';
 import '../../widgets/reason_dialog.dart';
 import '../../widgets/section_heading.dart';
@@ -421,7 +420,7 @@ class _PropertyView extends StatelessWidget {
                   if (page.history.isNotEmpty) ...[
                     gap,
                     const SectionHeading('İlan geçmişi'),
-                    for (final log in page.history) _LogRow(log: log),
+                    for (final log in page.history) LogRow(log: log),
                   ],
                 ],
               ),
@@ -463,41 +462,4 @@ class _PrivateRows extends StatelessWidget {
         ),
     ],
   );
-}
-
-/// FR-PRP-10: who, when, and the old and new value.
-class _LogRow extends StatelessWidget {
-  const _LogRow({required this.log});
-
-  final ActivityLog log;
-
-  static String _status(Object id) =>
-      PropertyStatus.tryParse(id)?.label ?? '$id';
-
-  @override
-  Widget build(BuildContext context) {
-    final text = switch (log) {
-      ActivityLog(
-        change: LoggedChange.price,
-        oldValue: final int before,
-        newValue: final int after,
-      ) =>
-        'Fiyat: ${Formatters.money(before)} → ${Formatters.money(after)}',
-      ActivityLog(change: LoggedChange.agent) => 'Başka danışmana devredildi',
-      _ => 'Durum: ${_status(log.oldValue)} → ${_status(log.newValue)}',
-    };
-    final note = log.note;
-
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: const IconBox(Icons.history),
-      title: Text(text),
-      subtitle: Text(
-        [
-          '${log.actorName} · ${Formatters.shortDateTime(log.createdAt)}',
-          ?note,
-        ].join('\n'),
-      ),
-    );
-  }
 }

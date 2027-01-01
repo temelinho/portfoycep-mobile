@@ -24,6 +24,7 @@ const _pages = {
   AppRoutes.notifications: {...UserRole.values},
   AppRoutes.favorites: {UserRole.customer},
   AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
+  AppRoutes.reports: {UserRole.officeOwner, UserRole.agent},
   AppRoutes.customers: {UserRole.officeOwner, UserRole.agent},
   '/customers/c1': {UserRole.officeOwner, UserRole.agent},
   AppRoutes.requests: {UserRole.customer},

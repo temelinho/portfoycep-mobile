@@ -30,6 +30,13 @@ class PortfolioLinksSection extends StatelessWidget {
           description: 'İlanlarınızın sahipleri',
           onTap: () => context.push(AppRoutes.owners),
         ),
+      if (permissions.can(Permission.reportView))
+        LinkRow(
+          icon: Icons.bar_chart,
+          label: 'Raporlar',
+          description: 'İlan, randevu, teklif ve satış sayıları',
+          onTap: () => context.push(AppRoutes.reports),
+        ),
     ];
     if (links.isEmpty) return const SizedBox.shrink();
 

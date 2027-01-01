@@ -9,6 +9,7 @@ import '../../models/record_scope.dart';
 import '../../models/user_role.dart';
 import '../../providers/customer_detail_provider.dart';
 import '../../providers/customers_provider.dart';
+import '../../providers/report_provider.dart';
 import '../../providers/request_form_provider.dart';
 import '../../providers/requests_provider.dart';
 import '../../providers/profile_provider.dart';
@@ -51,6 +52,7 @@ import '../../screens/profile/profile_screen.dart';
 import '../../screens/property/portfolio_screen.dart';
 import '../../screens/property/property_detail_screen.dart';
 import '../../screens/property/property_form_screen.dart';
+import '../../screens/report/reports_screen.dart';
 import '../../screens/request/request_form_screen.dart';
 import '../../screens/request/request_matches_screen.dart';
 import '../../screens/request/requests_screen.dart';
@@ -86,6 +88,7 @@ final _allowedRoles = {
   AppRoutes.notifications: _everyRole,
   AppRoutes.favorites: {UserRole.customer},
   AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
+  AppRoutes.reports: {UserRole.officeOwner, UserRole.agent},
   AppRoutes.customers: {UserRole.officeOwner, UserRole.agent},
   AppRoutes.customer: {UserRole.officeOwner, UserRole.agent},
   AppRoutes.requests: {UserRole.customer},
@@ -436,6 +439,21 @@ GoRouter createRouter(
               id: state.pathParameters['id']!,
             ),
             child: const OfferDetailScreen(),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.reports,
+        builder: (context, state) => _withUser(
+          context,
+          (user) => ChangeNotifierProvider(
+            create: (context) => ReportProvider(
+              reports: context.read(),
+              properties: context.read(),
+              agents: context.read(),
+              user: user,
+            ),
+            child: const ReportsScreen(),
           ),
         ),
       ),

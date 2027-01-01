@@ -34,6 +34,7 @@ abstract final class AppRoutes {
   static const editRequest = '/requests/:id/edit';
   static const requestMatches = '/requests/:id/matches';
   static const propertyRequests = '/properties/:id/requests';
+  static const reports = '/reports';
   static const notifications = '/notifications';
   static const agentProperties = '/agents/:id/properties';
 

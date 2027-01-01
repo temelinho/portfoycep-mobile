@@ -28,6 +28,8 @@ import 'package:portfoycep/repositories/appointment_repository.dart';
 import 'package:portfoycep/models/customer_request.dart';
 import 'package:portfoycep/repositories/customer_repository.dart';
 import 'package:portfoycep/repositories/invitation_repository.dart';
+import 'package:portfoycep/models/report.dart';
+import 'package:portfoycep/repositories/report_repository.dart';
 import 'package:portfoycep/repositories/request_repository.dart';
 import 'package:portfoycep/repositories/local_cache_repository.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
@@ -83,6 +85,8 @@ class MockOfferRepository extends Mock implements OfferRepository {}
 class MockCustomerRepository extends Mock implements CustomerRepository {}
 
 class MockRequestRepository extends Mock implements RequestRepository {}
+
+class MockReportRepository extends Mock implements ReportRepository {}
 
 class MockNotificationRepository extends Mock
     implements NotificationRepository {}
@@ -291,6 +295,11 @@ class SessionHarness {
     when(() => customers.update(any())).thenAnswer((_) async {});
     when(() => appointments.ofCustomer(any())).thenAnswer((_) async => []);
     when(() => offers.ofCustomer(any())).thenAnswer((_) async => []);
+    registerFallbackValue(DateTime(2026));
+    when(() => reports.numbers(any(), any())).thenAnswer(
+      (_) async => const PeriodNumbers(appointments: 0, offers: 0, closed: 0),
+    );
+    when(() => reports.lastLogs(any())).thenAnswer((_) async => []);
     when(() => requests.mine(any())).thenAnswer((_) async => []);
     when(() => requests.read(any())).thenAnswer(
       (call) async => requestOf('${call.positionalArguments.single}'),
@@ -398,6 +407,7 @@ class SessionHarness {
   final offers = MockOfferRepository();
   final customers = MockCustomerRepository();
   final requests = MockRequestRepository();
+  final reports = MockReportRepository();
   final notifications = MockNotificationRepository();
 
   /// Number of unread notifications.
@@ -429,6 +439,7 @@ class SessionHarness {
     offers: offers,
     customers: customers,
     requests: requests,
+    reports: reports,
     notifications: notifications,
     cache: cache,
   );

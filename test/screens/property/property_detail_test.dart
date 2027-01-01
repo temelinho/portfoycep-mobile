@@ -172,6 +172,7 @@ void main() {
     when(() => harness.properties.history(any())).thenAnswer(
       (_) async => [
         ActivityLog(
+          propertyId: '10000001',
           actorName: 'Ali Demir',
           change: LoggedChange.price,
           oldValue: 4500000,

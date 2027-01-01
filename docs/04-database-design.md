@@ -380,7 +380,7 @@ Firestore tek alanlı dizinleri kendisi oluşturur. Aşağıdakiler `firestore.i
 | Eşleşen talepler | `status`, `transactionType`, `propertyType`, `cityId`, `minPrice` |
 | Bildirimler | `recipientId`, `createdAt` ↓ |
 | Ofis işlem kaydı | `officeId`, `createdAt` ↓ |
-| Rapor: kapanan ilanlar | `officeId` veya `agentId`, `status`, `closedAt` |
+| Rapor: kapanan ilanlar | `officeId` veya `agentId`, `closedAt` (açık ilanda boştur) |
 | Rapor: tamamlanan randevular | `officeId` veya `agentId`, `status`, `startAt` |
 | Rapor: teklifler | `officeId` veya `agentId`, `createdAt` |
 
