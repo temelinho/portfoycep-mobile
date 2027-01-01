@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Tasarım ve kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Onaylandı, kod sürüyor |
+| **Durum** | Tamamlandı |
 | **Çıktı** | `docs/design/`, `docs/05-ui-ux-guidelines.md`, `lib/`, `assets/`, `test/` |
 
 ## Öğrenci isteği
@@ -140,3 +140,10 @@ Her adım ayrı commit olur.
 - **Üretilen:** Profilde büyük resim, ad ve ofis; "Ofis bilgileri", "Gelen davetler" ve "Ayarlar" satırları; ayarlarda simgeli tema seçimi; Android ve tarayıcı için yeni uygulama simgesi.
 - **Değişen test:** Ayarlar, üst çubuk yerine profildeki satırdan açılıyor.
 - **Kontrol:** Analiz temiz, 288 test geçti.
+
+**Son deneme (2027-01-01)**
+
+- **Giriş gerektirmeyen ekranlar:** Giriş ve kayıt tarayıcıda, açık temada denendi. Alçak ekranda çizim parola alanını kapatıyordu; çizim artık ekran boyuna göre küçülüyor ve bunun testi var.
+- **Giriş gerektiren ekranlar:** Testlerdeki uydurma verilerle iki temada ve geniş ekranda çizdirilip incelendi. İki kusur bulundu ve düzeltildi: düğme yazıları temanın yazı tipini almıyordu, il ve ilçe kalın görünüyordu.
+- **Kontrol:** Analiz temiz, 289 test geçti. Android simge dosyaları `aapt2` ile denetlendi.
+- **Denenmeyenler:** Gerçek hesapla açılan ekranlar ve Android cihazda görünüm.

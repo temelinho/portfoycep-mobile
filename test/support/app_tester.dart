@@ -35,6 +35,7 @@ Future<GoRouter> pumpRoutedApp(
   String initialLocation = AppRoutes.splash,
   Size size = const Size(360, 640),
   ThemeData? theme,
+  double textScale = 1.3,
 }) async {
   await initializeDateFormatting('tr_TR');
   tester.view
@@ -107,7 +108,7 @@ Future<GoRouter> pumpRoutedApp(
         routerConfig: router,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context)
-              .copyWith(textScaler: const TextScaler.linear(1.3)),
+              .copyWith(textScaler: TextScaler.linear(textScale)),
           child: child!,
         ),
       ),

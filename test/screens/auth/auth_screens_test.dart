@@ -47,6 +47,15 @@ void main() {
       expect(button('Giriş yap'), findsOneWidget);
     });
 
+    testWidgets('en küçük telefonda iki alan da kaydırmadan görünür', (
+      tester,
+    ) async {
+      await pumpRoutedApp(tester, harness, textScale: 1);
+      await signedOut(tester);
+      final buttonTop = tester.getTopLeft(button('Giriş yap')).dy;
+      expect(tester.getCenter(field('Parola')).dy, lessThan(buttonTop));
+    });
+
     testWidgets('boş form sunucuya gönderilmez', (tester) async {
       await pumpRoutedApp(tester, harness);
       await signedOut(tester);
