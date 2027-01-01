@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_dimens.dart';
 
-/// Drawing at the top of the sign-in page that fades into the page.
+/// Photo at the top of the sign-in page that fades into the page.
 class LoginCover extends StatelessWidget {
   const LoginCover({super.key});
 
-  /// Height of the logo, the title, both fields and the button. The drawing
+  /// Height of the logo, the title, both fields and the button. The photo
   /// gets smaller on low screens, so that the fields stay visible.
   static const _restOfPage = 470.0;
 

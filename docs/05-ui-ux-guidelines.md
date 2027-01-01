@@ -319,7 +319,7 @@ Tablodaki bütün metin ve zemin çiftleri en az 4,5:1 kontrast sağlar; `test/c
 
 | Bileşen | Kullanım |
 |---|---|
-| `BrandMark`, `BrandLogo` | Logo; cep biçiminde ev |
+| `BrandMark`, `BrandLogo` | Logo; cep telefonunun üstünde çatı |
 | `UserAvatar` | Fotoğraf veya baş harfler; her kişinin rengi adından seçilir ve değişmez |
 | `StateView` | Yükleniyor, boş, hata ve veri durumları (AR-08) |
 | `StatusChip` | Bütün durum etiketleri |

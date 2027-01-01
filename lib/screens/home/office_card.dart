@@ -42,7 +42,7 @@ class OfficeCard extends StatelessWidget {
   }
 }
 
-/// The name stands on a drawing, darkened so that it can be read on it.
+/// The name stands on a photo, darkened so that it can be read on it.
 class _OfficeCover extends StatelessWidget {
   const _OfficeCover({
     required this.name,
@@ -63,7 +63,7 @@ class _OfficeCover extends StatelessWidget {
       child: Ink(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/apartment.webp'),
+            image: AssetImage('assets/images/office.webp'),
             fit: BoxFit.cover,
           ),
         ),
@@ -77,7 +77,7 @@ class _OfficeCover extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                stops: [0.2, 0.75],
+                stops: [0.3, 0.95],
                 colors: [Color(0x000A0E27), Color(0xD90A0E27)],
               ),
             ),
