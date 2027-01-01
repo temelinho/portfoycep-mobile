@@ -24,15 +24,15 @@ Veritabanı Cloud Firestore'dur. 17 ana koleksiyon ve 6 alt koleksiyon vardır. 
 | `users` | `uid` | Hesap, rol ve ofis bağlantısı | FR-AUTH |
 | `roles` | Rol adı | Rollerin ve izinlerin merkezi tanımı | FR-AUTH-07 |
 | `offices` | Rastgele | Ofis bilgileri | FR-OFF-01, FR-OFF-02 |
-| `invitations` | Rastgele | Danışman ve mal sahibi davetleri | FR-OFF-03 – 05 |
-| `agents` | `uid` | Danışmanın herkese açık kartı ve ilan sayacı | FR-OFF-06, BR-04 |
+| `invitations` | Rastgele | Emlakçı ve mal sahibi davetleri | FR-OFF-03 – 05 |
+| `agents` | `uid` | Emlakçının herkese açık kartı ve ilan sayacı | FR-OFF-06, BR-04 |
 | `owners` | Rastgele | Mal sahibi kayıtları | FR-PRP-07, FR-PRP-08 |
-| `customers` | Aşağıda | Danışmanın müşteri defteri | FR-CRM |
+| `customers` | Aşağıda | Emlakçının müşteri defteri | FR-CRM |
 | `properties` | İlan numarası (8 hane) | İlanlar | FR-PRP, FR-SRC |
 | `property_features` | Kısa ad (`elevator`) | Seçilebilir ilan özellikleri | FR-PRP-02 |
 | `locations` | İl plaka kodu | İl ve ilçe listesi | FR-PRP-02, FR-SRC-02 |
 | `appointments` | Rastgele | Yer gösterme randevuları | FR-APT |
-| `appointment_slots` | `{agentId}_{saat}` | Danışmanın dolu saatleri, çakışma kilidi | BR-09 |
+| `appointment_slots` | `{agentId}_{saat}` | Emlakçının dolu saatleri, çakışma kilidi | BR-09 |
 | `offers` | `{propertyId}_{uid}` | Teklifler | FR-OFR, BR-10 |
 | `customer_requests` | `{uid}_{1-5}` | Müşterinin aradığı mülk | FR-REQ, BR-16 |
 | `favorites` | `{uid}_{propertyId}` | Favori ilanlar | FR-SRC-07 |
@@ -44,11 +44,11 @@ Veritabanı Cloud Firestore'dur. 17 ana koleksiyon ve 6 alt koleksiyon vardır. 
 | Yol | Amaç | Kim okur |
 |---|---|---|
 | `properties/{id}/property_images` | Fotoğraflar, belge başına bir tane | İlanı görebilen herkes |
-| `properties/{id}/property_private` | Açık adres, mal sahibi iletişimi | İlanın danışmanı, ofis sahibi |
-| `appointments/{id}/appointment_private` | `contact`: müşteri iletişimi, `result`: danışman notu | Mal sahibi dışındaki taraflar; `result` yalnızca ofis |
-| `offers/{id}/offer_private` | `contact`: müşteri iletişimi | Müşteri, danışman, ofis sahibi |
+| `properties/{id}/property_private` | Açık adres, mal sahibi iletişimi | İlanın emlakçısı, ofis sahibi |
+| `appointments/{id}/appointment_private` | `contact`: müşteri iletişimi, `result`: emlakçı notu | Mal sahibi dışındaki taraflar; `result` yalnızca ofis |
+| `offers/{id}/offer_private` | `contact`: müşteri iletişimi | Müşteri, emlakçı, ofis sahibi |
 | `offers/{id}/offer_events` | Teklifteki her hareket | Teklifin tarafları |
-| `customers/{id}/customer_notes` | Görüşme notları | Danışman, ofis sahibi |
+| `customers/{id}/customer_notes` | Görüşme notları | Emlakçı, ofis sahibi |
 
 README'deki planlanan 16 koleksiyonun tamamı korunmuştur. `property_images` alt koleksiyon olmuştur, çünkü okuma izni bağlı olduğu ilandan gelir. `invitations` ve `appointment_slots` sırasıyla FR-OFF-03 ve BR-09 için eklenmiştir.
 
@@ -58,7 +58,7 @@ README'deki planlanan 16 koleksiyonun tamamı korunmuştur. `property_images` al
 erDiagram
     roles ||--o{ users : "rolü"
     offices ||--o{ users : "çalışanı"
-    offices ||--o{ agents : "danışmanı"
+    offices ||--o{ agents : "emlakçısı"
     offices ||--o{ invitations : "gönderir"
     offices ||--o{ owners : "kaydeder"
     users ||--o| agents : "kartı"
@@ -97,7 +97,7 @@ erDiagram
 | `fullName`, `email`, `phone` | string | `email` küçük harfle |
 | `role` | string | `roles` belge kimliği; kayıtta `customer` |
 | `accountType` | string | `office_owner`, `agent` veya `customer`; kayıtta seçilir, değişmez. Yalnızca geçilebilecek rolü sınırlar (K32 – K34). Alanı olmayan eski belgede tür, roldür (K35) |
-| `officeId` | string? | Ofis sahibi ve danışmanda dolu |
+| `officeId` | string? | Ofis sahibi ve emlakçıda dolu |
 | `ownerIds` | string[] | Bağlı mal sahibi kayıtları; birden fazla ofiste olabilir (BR-02) |
 | `invitationId` | string? | Son kabul edilen davet; kurallar rol değişimini bununla doğrular |
 | `avatar` | bytes? | En fazla 20 KB |
@@ -139,7 +139,7 @@ Uygulama menüleri ve Security Rules izinleri aynı belgeden okur. İstemciden y
 |---|---|---|
 | `officeId`, `officeName`, `fullName`, `phone` | string | İlan ayrıntısında müşteriye gösterilir |
 | `avatar` | bytes? | En fazla 20 KB |
-| `status` | string | `active`, `left`; ayrılan danışmanın kartı geçmiş kayıtlar için kalır |
+| `status` | string | `active`, `left`; ayrılan emlakçının kartı geçmiş kayıtlar için kalır |
 | `openPropertyCount` | int | Taslak, yayında ve pasif ilan sayısı (BR-04) |
 | `joinedAt` | timestamp | Şu anki ofise katılma zamanı; kart yeniden etkinleşince yenilenir (K27) |
 
@@ -153,7 +153,7 @@ Uygulama menüleri ve Security Rules izinleri aynı belgeden okur. İstemciden y
 
 ### customers
 
-Kimlik, uygulama kullanıcısı için `{agentId}_{uid}`, uygulamayı kullanmayan müşteri için rastgeledir. Böylece aynı kullanıcı aynı danışmanın listesine iki kez eklenmez.
+Kimlik, uygulama kullanıcısı için `{agentId}_{uid}`, uygulamayı kullanmayan müşteri için rastgeledir. Böylece aynı kullanıcı aynı emlakçının listesine iki kez eklenmez.
 
 | Alan | Tip | Açıklama |
 |---|---|---|
@@ -181,7 +181,7 @@ Kimlik, uygulama kullanıcısı için `{agentId}_{uid}`, uygulamayı kullanmayan
 | `featureIds` | string[] | `property_features` kimlikleri |
 | `coverThumb` | bytes? | Kapak küçük resmi, en fazla 20 KB (AR-26) |
 | `imageCount` | int | 0–10 |
-| `revision` | int | Fiyat, durum veya danışman değişince bir artar; işlem kaydının kimliğinde kullanılır |
+| `revision` | int | Fiyat, durum veya emlakçı değişince bir artar; işlem kaydının kimliğinde kullanılır |
 | `acceptedOfferId` | string? | Teklifle kapandıysa |
 | `publishedAt`, `closedAt` | timestamp? | |
 
@@ -242,7 +242,7 @@ Kim olduğu bilgisini içermediği için giriş yapmış kullanıcılar okuyabil
 
 `offer_private/contact`: `customerName`, `customerPhone`.
 
-Bir müşterinin bir ilandaki bütün pazarlığı tek belgedir. Sonuçlanan tekliften sonra yeniden teklif verilirse (K59) aynı belge `pending` olur, ilan fiyatı ve danışman güncellenir, geçmiş `offer_events` içinde sürer. Raporlarda bu, tek teklif sayılır.
+Bir müşterinin bir ilandaki bütün pazarlığı tek belgedir. Sonuçlanan tekliften sonra yeniden teklif verilirse (K59) aynı belge `pending` olur, ilan fiyatı ve emlakçı güncellenir, geçmiş `offer_events` içinde sürer. Raporlarda bu, tek teklif sayılır.
 
 ### customer_requests
 
@@ -282,7 +282,7 @@ Mal sahibi bildirimi `owners` kimliğine yazılır, çünkü teklif veren müşt
 
 | Alan | Değerler |
 |---|---|
-| `role` | `office_owner` Ofis sahibi · `agent` Emlak danışmanı · `property_owner` Mal sahibi · `customer` Müşteri |
+| `role` | `office_owner` Ofis sahibi · `agent` Emlakçı · `property_owner` Mal sahibi · `customer` Müşteri |
 | `properties.status` | `draft` Taslak · `published` Yayında · `passive` Pasif · `sold` Satıldı · `rented` Kiralandı |
 | `transactionType` | `for_sale` Satılık · `for_rent` Kiralık |
 | `propertyType` | `apartment` Daire · `villa` Villa · `detached` Müstakil ev · `office` Ofis · `shop` Dükkân · `land` Arsa |
@@ -295,12 +295,12 @@ Mal sahibi bildirimi `owners` kimliğine yazılır, çünkü teklif veren müşt
 
 | Alan | Kaynağı | Güncellenmesi |
 |---|---|---|
-| `appointments` ve `offers` içinde `agentId` | `properties` | İlan devrinde açık kayıtlarda güncellenir, kapanmışlarda eski danışman kalır |
+| `appointments` ve `offers` içinde `agentId` | `properties` | İlan devrinde açık kayıtlarda güncellenir, kapanmışlarda eski emlakçı kalır |
 | `officeId`, `ownerId` | `properties` | Değişmez; ilanın mal sahibi yalnızca taslakken değiştirilebilir |
 | `propertyTitle`, `listPrice` | `properties` | Güncellenmez; işlemin yapıldığı andaki değerdir |
 | `cityName`, `districtName` | `locations` | Sabit veri |
 | `agents.fullName`, `phone`, `avatar` | `users` | Profil güncellenince aynı toplu yazmada |
-| `agents.officeName`, bekleyen `invitations.officeName` | `offices` | Ofis adı değişince ofis sahibi, etkin danışman kartlarını ve bekleyen davetleri aynı toplu yazmada günceller (K29) |
+| `agents.officeName`, bekleyen `invitations.officeName` | `offices` | Ofis adı değişince ofis sahibi, etkin emlakçı kartlarını ve bekleyen davetleri aynı toplu yazmada günceller (K29) |
 | `ownerName`, `ownerPhone` | `owners` | Mal sahibi kaydı düzenlenince açık ilanlarında |
 | `customerName`, `customerPhone` | `users` | Güncellenmez; randevu veya teklif anındaki değerdir |
 
@@ -312,10 +312,10 @@ Mal sahibi bildirimi `owners` kimliğine yazılır, çünkü teklif veren müşt
 | Ofis kurma | `offices`, `users` (rol, ofis) |
 | Ofis adı değişikliği | `offices`, etkin `agents`, bekleyen `invitations` |
 | Mal sahibi daveti | `owners` (ilk davette), `invitations` (K26) |
-| Danışman daveti kabulü | `invitations`, `users`, `agents` (oluşturma; eski kart varsa yeniden etkinleştirme, K27) |
+| Emlakçı daveti kabulü | `invitations`, `users`, `agents` (oluşturma; eski kart varsa yeniden etkinleştirme, K27) |
 | Mal sahibi daveti kabulü | `invitations`, `users` (`ownerIds`), `owners` (`userId`) |
-| Danışman çıkarma | `users`, `agents` (`left`) |
-| Danışmanın profil güncellemesi | `users`, `agents` |
+| Emlakçı çıkarma | `users`, `agents` (`left`) |
+| Emlakçının profil güncellemesi | `users`, `agents` |
 | İlan oluşturma | `properties`, `property_private`, `agents` (sayaç +1) |
 | Taslak silme | `properties`, `property_private`, `property_images`, `agents` (sayaç −1) |
 | Fiyat veya durum değişikliği | `properties` (`revision` +1), `activity_logs`; kapanış ve yeniden açılışta `agents` sayacı |
@@ -347,15 +347,15 @@ Her kapatma ayrı bir yazma olduğu için 20 çağrı sınırı, ilanın kaç te
 | BR-01 Tek rol | `users.role` tek değer | Evet |
 | BR-02 Birden fazla ofiste mal sahibi | `users.ownerIds` listesi | Evet |
 | BR-03 Davet e-postası | Oturumdaki doğrulanmış e-posta ile karşılaştırma | Evet |
-| BR-04 İlanı olan danışman çıkarılamaz | `agents.openPropertyCount == 0` | Evet |
-| BR-05 Yayın koşulları | Zorunlu alanlar, `imageCount`, `ownerId` | Evet; `imageCount` değerini danışmanın uygulaması yazar |
+| BR-04 İlanı olan emlakçı çıkarılamaz | `agents.openPropertyCount == 0` | Evet |
+| BR-05 Yayın koşulları | Zorunlu alanlar, `imageCount`, `ownerId` | Evet; `imageCount` değerini emlakçının uygulaması yazar |
 | BR-06, BR-14 Yalnızca yayındaki ilan | İlan belgesinin durumu okunur | Evet |
 | BR-07, BR-08 Randevu saati | `startAt` ve `request.time` karşılaştırması | Evet |
 | BR-09 Çakışma | `appointment_slots` kimliği | Evet |
 | BR-10 Tek açık teklif | `{propertyId}_{uid}` kimliği | Evet |
 | BR-11 Sıra | `status` değeri | Evet |
 | BR-12, BR-13 Kapanış | Transaction ve ikinci tarama | Kısmen; diğer tekliflerin kapatılması uygulamaya bağlı |
-| BR-15 Devir | Transaction, yeni danışmanın kilitleri | Kısmen; açık kayıtların tamamının taşınması uygulamaya bağlı |
+| BR-15 Devir | Transaction, yeni emlakçının kilitleri | Kısmen; açık kayıtların tamamının taşınması uygulamaya bağlı |
 | BR-16 En fazla 5 talep | `{uid}_{1-5}` kimliği | Evet |
 | BR-17 Değişmez kayıt | Güncelleme ve silme kapalı | Evet |
 | BR-19 Kapanan kayıtlar yeniden açılmaz | Durum geçişi kontrolü; reddedilen teklifi yalnızca müşteri, yeni teklif vererek açar | Evet |
@@ -367,16 +367,16 @@ Firestore tek alanlı dizinleri kendisi oluşturur. Aşağıdakiler `firestore.i
 
 | Sorgu | Dizin |
 |---|---|
-| Ofisin danışmanları | `officeId`, `status`, `fullName` |
+| Ofisin emlakçıları | `officeId`, `status`, `fullName` |
 | Ofisin davetleri | `officeId`, `status`, `createdAt` ↓ |
 | Yayındaki ilanlar, en yeni | `status`, *filtre alanı*, `publishedAt` ↓ |
 | Yayındaki ilanlar, fiyata göre | `status`, *filtre alanı*, `price` ↑ ve ↓ |
-| Danışmanın, ofisin ve mal sahibinin ilanları | `agentId`, `officeId`, `ownerId` ve `status` alanlarının her biri `updatedAt` ↓ ile; Firestore birleştirir |
+| Emlakçının, ofisin ve mal sahibinin ilanları | `agentId`, `officeId`, `ownerId` ve `status` alanlarının her biri `updatedAt` ↓ ile; Firestore birleştirir |
 | Mal sahipleri | `officeId`, `fullName` ve `createdBy`, `fullName` |
 | İlan geçmişi | `targetId`, `createdAt` ↓ |
-| Randevular (danışman, müşteri, ofis, mal sahibi) | *taraf alanı*, `startAt` ↓ ve *taraf alanı*, `status`, `startAt`. `status` bir listeyle süzüldüğünde Firestore dizinleri birleştirmez; ofis, danışman ve ilan birleşimleri ayrıca tanımlanır |
-| Danışmanın dolu saatleri | `agentId`, `startAt` |
-| Teklifler (danışman, müşteri, ofis, mal sahibi) | *taraf alanları*, `status`, `updatedAt` ↓ |
+| Randevular (emlakçı, müşteri, ofis, mal sahibi) | *taraf alanı*, `startAt` ↓ ve *taraf alanı*, `status`, `startAt`. `status` bir listeyle süzüldüğünde Firestore dizinleri birleştirmez; ofis, emlakçı ve ilan birleşimleri ayrıca tanımlanır |
+| Emlakçının dolu saatleri | `agentId`, `startAt` |
+| Teklifler (emlakçı, müşteri, ofis, mal sahibi) | *taraf alanları*, `status`, `updatedAt` ↓ |
 | Eşleşen talepler | `status`, `transactionType`, `propertyType`, `cityId`, `minPrice` |
 | Bildirimler | `recipientId`, `createdAt` ↓ |
 | Ofis işlem kaydı | `officeId`, `createdAt` ↓ |
@@ -397,7 +397,7 @@ Firestore tek alanlı dizinleri kendisi oluşturur. Aşağıdakiler `firestore.i
 | Yayınlanmış ilan | Silinmez, pasife çekilir (FR-PRP-06) |
 | Favori, bildirim | Sahibi kalıcı siler |
 | Randevu, teklif, talep, davet | Silinmez, durumu değişir |
-| Danışman | Kartı `left` olur, kapanmış işlemlerde adı görünür |
+| Emlakçı | Kartı `left` olur, kapanmış işlemlerde adı görünür |
 | İşlem kaydı | Silinemez |
 
 Firestore ana belge silinince alt koleksiyonları silmez; uygulama önce alt belgeleri aynı toplu yazmaya ekler.
@@ -432,5 +432,5 @@ Hepsi 2026-12-22 tarihinde kabul edildi.
 |---|---|---|
 | K12 | İzinler `roles` koleksiyonunda tutulur; uygulama ve Security Rules oradan okur | Rol ve yetki tek merkezden yönetilir; istek başına bir ek okuma yapar |
 | K13 | Müşterinin bir ilandaki pazarlığı tek teklif belgesidir, raporda bir kez sayılır | Tek açık teklif kuralı backend'de garanti edilir, geçmiş bir arada kalır |
-| K14 | Danışmanın dolu saatleri, kimin randevusu olduğu gizlenerek müşterilere gösterilir | Müşteri boşuna talep göndermez |
-| K15 | BR-04 yalnızca taslak, yayında ve pasif ilanları kapsar | Satılmış ilanın devri danışmanın rapordaki geçmişini bozardı |
+| K14 | Emlakçının dolu saatleri, kimin randevusu olduğu gizlenerek müşterilere gösterilir | Müşteri boşuna talep göndermez |
+| K15 | BR-04 yalnızca taslak, yayında ve pasif ilanları kapsar | Satılmış ilanın devri emlakçının rapordaki geçmişini bozardı |

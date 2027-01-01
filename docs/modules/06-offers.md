@@ -7,7 +7,7 @@
 | **Aşama** | 8 ([yol haritası](../00-roadmap.md)) |
 | **Dayandığı dokümanlar** | [02](../02-functional-requirements.md) 5., 7., 9. ve 10. bölüm, [04](../04-database-design.md) 4. ve 7. bölüm, [05](../05-ui-ux-guidelines.md) SCR-07, 14, 15, [06](../06-authentication-authorization.md) |
 
-Müşteri yayındaki ilana teklif verir. Danışman kabul eder, reddeder veya karşı teklif verir. Kabul edilen teklif ilanı kapatır. Her hareket geçmişte kalır.
+Müşteri yayındaki ilana teklif verir. Emlakçı kabul eder, reddeder veya karşı teklif verir. Kabul edilen teklif ilanı kapatır. Her hareket geçmişte kalır.
 
 ## 1. Gereksinimler
 
@@ -27,7 +27,7 @@ Müşteri yayındaki ilana teklif verir. Danışman kabul eder, reddeder veya ka
 | K57 | Not isteğe bağlıdır ve mal sahibi dahil bütün taraflara görünür; formda yazar. Ret gerekçesi zorunludur ve aynı yerde saklanır | Geçmiş tek yerden okunur, müşteri neden reddedildiğini görür |
 | K58 | SCR-14 "Açık" ve "Sonuçlanan" sekmelerinden oluşur | Sırası gelen teklif kapanmışların arasında kaybolmaz |
 | K59 | Satışı bozulup yeniden yayına alınan ilanda, teklifi kabul edilmiş müşteri de yeniden teklif verebilir | Bir ilandaki bütün pazarlık tek belgedir (BR-10); başka yolu kalmaz |
-| K60 | Bir işlem, kullanıcının gördüğü son hareket numarasıyla yapılır; arada yeni hareket olduysa durur | Danışman görmediği bir tutarı kabul edemez |
+| K60 | Bir işlem, kullanıcının gördüğü son hareket numarasıyla yapılır; arada yeni hareket olduysa durur | Emlakçı görmediği bir tutarı kabul edemez |
 
 ## 3. Akış
 
@@ -42,15 +42,15 @@ Müşteri yayındaki ilana teklif verir. Danışman kabul eder, reddeder veya ka
 | Kabul et | ED | Beklemede | Kabul edildi | İlan yayında; ilan birlikte kapanır |
 
 - Her işlem `offers` belgesini ve `offer_events/{sıra}` kaydını birlikte yazar.
-- Kabul; teklifi, hareketi, ilanı, ilan kaydını ve danışman sayacını tek transaction ile yazar. Kalan teklif ve randevular K52'deki gibi kapatılır.
-- İlan devredilince açık teklifler yeni danışmana geçer. Sonuçlananlarda eski danışman kalır; müşteri yeniden teklif verirse güncel danışman yazılır.
+- Kabul; teklifi, hareketi, ilanı, ilan kaydını ve emlakçı sayacını tek transaction ile yazar. Kalan teklif ve randevular K52'deki gibi kapatılır.
+- İlan devredilince açık teklifler yeni emlakçıya geçer. Sonuçlananlarda eski emlakçı kalır; müşteri yeniden teklif verirse güncel emlakçı yazılır.
 - İlan pasifken pazarlık sürer, kabul edilemez (BR-14).
 
 ### Bildirim
 
 | Tür | Alan |
 |---|---|
-| `offer_received` (teklif ve yeni tutar), `offer_approved` (karşı teklif onayı) | Danışman, mal sahibi |
+| `offer_received` (teklif ve yeni tutar), `offer_approved` (karşı teklif onayı) | Emlakçı, mal sahibi |
 | `offer_countered`, `offer_accepted`, `offer_rejected` | Müşteri, mal sahibi |
 
 Mal sahibinin bildirimi `owners` kimliğine yazılır. Aynı teklifte aynı tür yinelenebildiği için kimliğe hareket numarası eklenir.
@@ -72,7 +72,7 @@ Kabul ve "Satıldı yap" penceresi kaç teklifin reddedileceğini ve kaç randev
 
 | İşlem | Kural |
 |---|---|
-| Okuma | Müşterisi, danışmanı, ofis yöneticisi, bağlı mal sahibi; başka müşteri okuyamaz (AC-08) |
+| Okuma | Müşterisi, emlakçısı, ofis yöneticisi, bağlı mal sahibi; başka müşteri okuyamaz (AC-08) |
 | Yazma | 3. bölümdeki her satır ayrı kuraldır; hareket kaydı olmadan durum veya tutar değişmez |
 | Kabul | İlan aynı istekte kapanır ve `acceptedOfferId` bu tekliftir; mal sahibi kabul edemez (AC-09) |
 | Hareket | Yalnızca eklenir, değiştirilemez ve silinemez; tutarı teklifinkiyle aynıdır |
@@ -83,7 +83,7 @@ Kabul ve "Satıldı yap" penceresi kaç teklifin reddedileceğini ve kaç randev
 | No | Senaryo | Tür |
 |---|---|---|
 | TS-71 | Teklif verme ve yeniden verme; yayında olmayan ilan, başkası adına, hareketsiz, geçersiz tutar reddedilir | Kural |
-| TS-72 | Pazarlık; sırası gelmeyen taraf (BR-11), mal sahibi (AC-09), başka danışman reddedilir | Kural |
+| TS-72 | Pazarlık; sırası gelmeyen taraf (BR-11), mal sahibi (AC-09), başka emlakçı reddedilir | Kural |
 | TS-73 | Okuma; başka müşteri (AC-08), başka ofis (AC-11), mal sahibine kapalı iletişim | Kural |
 | TS-74 | Kabul ve ilanın kapanması (AC-07), ilansız kabul, pasif ilan, kapanışta ret, devir | Kural |
 | TS-75 | Teklif bildirimleri | Kural |

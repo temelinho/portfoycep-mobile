@@ -8,7 +8,7 @@
 
 Uygulamada 31 ekran vardır. Alt panel ve pencereler bu sayıya dahil değildir.
 
-**Roller:** OS = ofis sahibi, ED = emlak danışmanı, MS = mal sahibi, MÜ = müşteri
+**Roller:** OS = ofis sahibi, ED = emlakçı, MS = mal sahibi, MÜ = müşteri
 
 ## 1. Tasarım ilkeleri
 
@@ -44,9 +44,9 @@ Uygulamada 31 ekran vardır. Alt panel ve pencereler bu sayıya dahil değildir.
 | SCR-21 | Talebe uyan ilanlar | `/requests/:id/matches` | MÜ | FR-REQ-03 |
 | SCR-22 | İlana uyan talepler | `/properties/:id/requests` | ED | FR-REQ-04 |
 | SCR-23 | Bildirimler | `/notifications` | Herkes | FR-NTF-01, FR-NTF-02, FR-NTF-04, FR-NTF-05 |
-| SCR-24 | Danışmanlar | `/agents` | OS | FR-OFF-06 |
-| SCR-25 | Danışman ayrıntısı | `/agents/:id` | OS | FR-OFF-06, FR-OFF-07, FR-PRP-09 |
-| SCR-26 | Davetler (Danışmanlar sayfasının ikinci sekmesi) | `/invitations` | OS | FR-OFF-03, FR-OFF-05 |
+| SCR-24 | Emlakçılar | `/agents` | OS | FR-OFF-06 |
+| SCR-25 | Emlakçı ayrıntısı | `/agents/:id` | OS | FR-OFF-06, FR-OFF-07, FR-PRP-09 |
+| SCR-26 | Davetler (Emlakçılar sayfasının ikinci sekmesi) | `/invitations` | OS | FR-OFF-03, FR-OFF-05 |
 | SCR-27 | Gelen davetler | `/my-invitations` | MÜ, MS | FR-OFF-04, FR-AUTH-06 |
 | SCR-28 | Ofis bilgileri | `/office/new`, `/office` | MÜ (kurma), OS (düzenleme) | FR-OFF-01, FR-OFF-02 |
 | SCR-29 | Raporlar | `/reports` | OS, ED | FR-RPT-01 – FR-RPT-05 |
@@ -60,7 +60,7 @@ Uygulamada 31 ekran vardır. Alt panel ve pencereler bu sayıya dahil değildir.
 | Filtre paneli | SCR-06 |
 | Teklif verme, karşı teklif, yeni tutar paneli | SCR-07, SCR-15 |
 | Gerekçe penceresi (ret, iptal, yeniden yayına alma) | SCR-07, SCR-12, SCR-15 |
-| Danışman seçme paneli (devir) | SCR-07, SCR-25 |
+| Emlakçı seçme paneli (devir) | SCR-07, SCR-25 |
 | Müşteri, müşteri notu ve mal sahibi formu | SCR-08, SCR-16, SCR-17, SCR-18 |
 | Davet oluşturma paneli | SCR-18, SCR-24, SCR-26 |
 | Fotoğraf görüntüleyici | SCR-07 |
@@ -73,7 +73,7 @@ Uygulamada 31 ekran vardır. Alt panel ve pencereler bu sayıya dahil değildir.
 |---|---|---|---|---|---|
 | MÜ | Ana sayfa | Ara | Favoriler | Randevu | Profil |
 | ED | Ana sayfa | Portföy | Randevu | Teklifler | Profil |
-| OS | Ana sayfa | Portföy | Danışmanlar | Profil | – |
+| OS | Ana sayfa | Portföy | Emlakçılar | Profil | – |
 | MS | Ana sayfa | Mülklerim | Randevu | Teklifler | Profil |
 
 Menüde olmayan bölümler (MÜ: Teklifler; ED: Müşteriler; OS: Müşteriler ve Raporlar) ana sayfadan açılır (K42). Üst çubukta her rolde bildirim zili (okunmamış sayısıyla) bulunur. MÜ dışındaki rollerde arama simgesi de vardır; ilan arama bütün rollere açıktır (FR-SRC-01).
@@ -119,14 +119,14 @@ flowchart LR
 |---|---|
 | MÜ | E-posta doğrulanmamışsa doğrulama bandı, bekleyen davet varsa davet bandı · sırası müşteride olan teklifler · yaklaşan randevu · etkin talepler ve uyan ilanlara kısayol · yeni ilanlar |
 | ED | Onay bekleyen randevular · yanıt bekleyen teklifler · bugünün randevuları · ilan sayıları · "İlan ekle" düğmesi |
-| OS | İlan sayıları (duruma göre) · bugünkü randevu ve açık teklif sayısı · Randevular ve Teklifler kısayolu · danışman özeti · bekleyen davetler |
+| OS | İlan sayıları (duruma göre) · bugünkü randevu ve açık teklif sayısı · Randevular ve Teklifler kısayolu · emlakçı özeti · bekleyen davetler |
 | MS | Bekleyen davet varsa davet bandı · mülkleri ve durumları · açık teklifler · yaklaşan randevular |
 
 Yeni kaydolan müşterinin ana sayfasında liste yerine üç başlangıç adımı görünür: ilan ara, talep oluştur, ofis kur.
 
 ## 5. Önemli ekranlar
 
-### SCR-05 Ana sayfa (danışman)
+### SCR-05 Ana sayfa (emlakçı)
 
 ```
 ┌──────────────────────────────┐
@@ -161,7 +161,7 @@ Yeni kaydolan müşterinin ana sayfasında liste yerine üç başlangıç adım�
 │ İlan no 48213907             │
 │ Açıklama ...                 │
 │ [Asansör] [Balkon] [Otopark] │
-│ Danışman: Ayşe Yılmaz        │
+│ Emlakçı: Ayşe Yılmaz        │
 │ 0532 123 45 67      Kopyala  │
 ├──────────────────────────────┤
 │ [Randevu iste] [Teklif ver]  │
@@ -178,10 +178,10 @@ Alttaki işlemler role ve ilanın durumuna göre değişir:
 | Satıldı, Kiralandı | Göremez | Yeniden yayına al (gerekçeyle) |
 
 - Müşterinin bu ilanda açık teklifi varsa "Teklif ver" yerine "Teklifimi gör" çıkar (BR-10).
-- "Uyan talepler" yalnızca ilanın danışmanına, "Danışmana devret" yalnızca ofis sahibine görünür.
-- Açık adres ve mal sahibi bölümü yalnızca ilanın danışmanına ve ofis sahibine gösterilir.
+- "Uyan talepler" yalnızca ilanın emlakçısına, "Emlakçıya devret" yalnızca ofis sahibine görünür.
+- Açık adres ve mal sahibi bölümü yalnızca ilanın emlakçısına ve ofis sahibine gösterilir.
 - Mal sahibi kendi mülkünü bütün durumlarda görür, işlem yapamaz.
-- Başka bir danışmanın veya ofisin yayındaki ilanı yalnızca görüntülenir, işlem düğmesi çıkmaz.
+- Başka bir emlakçının veya ofisin yayındaki ilanı yalnızca görüntülenir, işlem düğmesi çıkmaz.
 
 ### SCR-08 İlan formu
 
@@ -209,7 +209,7 @@ Ofis sahibi ve mal sahibi yalnızca görüntüler. Müşterinin adı ve telefonu
 
 ### SCR-13 Randevu oluşturma
 
-30 günlük yatay gün seçici ve altında 09.00–18.00 arası saat düğmeleri bulunur. Danışmanın dolu saatleri ve 2 saatten yakın saatler devre dışıdır (BR-07 – BR-09). Seçim yapılınca altta özet ve "Randevu iste" düğmesi çıkar.
+30 günlük yatay gün seçici ve altında 09.00–18.00 arası saat düğmeleri bulunur. Emlakçının dolu saatleri ve 2 saatten yakın saatler devre dışıdır (BR-07 – BR-09). Seçim yapılınca altta özet ve "Randevu iste" düğmesi çıkar.
 
 ### SCR-15 Teklif ayrıntısı
 
@@ -224,7 +224,7 @@ Ofis sahibi ve mal sahibi yalnızca görüntüler. Müşterinin adı ve telefonu
 │ Geçmiş                       │
 │ ○ Müşteri teklif verdi       │
 │   3.900.000 TL · 20 Ara 14.10│
-│ ○ Danışman karşı teklif verdi│
+│ ○ Emlakçı karşı teklif verdi│
 │   4.050.000 TL · 20 Ara 16.32│
 ├──────────────────────────────┤
 │ [Yeni tutar öner]  [Onayla]  │
@@ -238,7 +238,7 @@ Ofis sahibi ve mal sahibi yalnızca görüntüler. Müşterinin adı ve telefonu
 | Reddedildi, Geri çekildi, Kabul edildi | – (ilan yayındaysa SCR-07'de Teklif ver, K59) | – |
 
 - "Teklifi geri çek" ve "Teklifi reddet" üst çubuktaki menüdedir; altta en fazla iki düğme kalır.
-- Müşteri karşı teklifi onayladığında "Danışmanın son onayı bekleniyor" yazar. Böylece kesin kabul sanılmaz.
+- Müşteri karşı teklifi onayladığında "Emlakçının son onayı bekleniyor" yazar. Böylece kesin kabul sanılmaz.
 - İlan pasifse "Kabul et" devre dışıdır ve "İlan yayında değil" yazar (BR-14).
 - Kabul penceresi sonuçları açıkça söyler: "İlan satıldı olacak, diğer 3 teklif reddedilecek ve 2 randevu iptal edilecek."
 - Ofis sahibi ve mal sahibi yalnızca görüntüler.
@@ -246,7 +246,7 @@ Ofis sahibi ve mal sahibi yalnızca görüntüler. Müşterinin adı ve telefonu
 
 ### SCR-29 Raporlar
 
-Üstte dönem seçimi (Bu ay, Son 3 ay, Bu yıl), altında dört sayı kartı, ilanların duruma göre grafiği ve danışman karşılaştırma tablosu bulunur. Danışman yalnızca kendi sayılarını görür, karşılaştırma tablosu görünmez. Grafikteki her değer sayıyla da yazılır.
+Üstte dönem seçimi (Bu ay, Son 3 ay, Bu yıl), altında dört sayı kartı, ilanların duruma göre grafiği ve emlakçı karşılaştırma tablosu bulunur. Emlakçı yalnızca kendi sayılarını görür, karşılaştırma tablosu görünmez. Grafikteki her değer sayıyla da yazılır.
 
 ## 6. Yükleniyor, boş ve hata durumları
 
@@ -268,7 +268,7 @@ Ofis sahibi ve mal sahibi yalnızca görüntüler. Müşterinin adı ve telefonu
 | Talebe uyan ilanlar | Şu anda uyan ilan yok. Yeni ilan çıkınca bildirim alırsınız. | Talebi düzenle |
 | İlana uyan talepler | Bu ilana uyan etkin talep yok. | – |
 | Bildirimler | Yeni bildiriminiz yok. | – |
-| Danışmanlar | Ofisinizde henüz danışman yok. | Danışman davet et |
+| Emlakçılar | Ofisinizde henüz emlakçı yok. | Emlakçı davet et |
 | Gönderilen davetler | Bekleyen davet yok. | Davet oluştur |
 | Gelen davetler | Size gelen davet yok. | – |
 | Raporlar | Bu dönemde kayıt yok. | – |
@@ -345,7 +345,7 @@ Tablodaki bütün metin ve zemin çiftleri en az 4,5:1 kontrast sağlar; `test/c
 - Alan doğrulaması alandan çıkınca yapılır, düğmeye basınca ilk hatalı alana kaydırılır. Hata alanın altında yazar ve nasıl düzeltileceğini söyler: "Başlık en az 10 karakter olmalı."
 - Sunucudan dönen hata formdaki bilgileri silmez.
 - Kullanıcıya "siz" diye hitap edilir. Düğmeler yaptığı işi söyler: "Tamam" yerine "Teklifi reddet".
-- Silme, iptal, ret, kabul, ilan kapatma ve danışman çıkarma onay ister (NFR-08). Pencerenin başlığı işlemi, metni sonucunu söyler.
+- Silme, iptal, ret, kabul, ilan kapatma ve emlakçı çıkarma onay ister (NFR-08). Pencerenin başlığı işlemi, metni sonucunu söyler.
 - Başarılı işlem altta kısa mesajla bildirilir: "Randevu onaylandı."
 
 | Veri | Biçim |
@@ -359,13 +359,13 @@ Simge düğmelerinin ekran okuyucu etiketi, fotoğrafların "İlan fotoğrafı 1
 
 ## 10. Uçtan uca akışlar
 
-**Danışmanın ofise katılması:** Ofis sahibi SCR-24'te davet gönderir → kişi müşteri olarak kaydolur → ana sayfadaki banttan e-postasını doğrular → davet bandı görünür (davetler doğrulamadan önce gösterilmez) → SCR-27'de kabul eder → menü yeniden giriş yapmadan danışman menüsüne döner.
+**Emlakçının ofise katılması:** Ofis sahibi SCR-24'te davet gönderir → kişi müşteri olarak kaydolur → ana sayfadaki banttan e-postasını doğrular → davet bandı görünür (davetler doğrulamadan önce gösterilmez) → SCR-27'de kabul eder → menü yeniden giriş yapmadan emlakçı menüsüne döner.
 
 **İlanın yayına alınması:** SCR-09 → SCR-08'de üç adım → "Yayına al" → uyan taleplerin sahiplerine bildirim gider → SCR-07 açılır.
 
-**Yer gösterme:** Müşteri SCR-07 → SCR-13'te saat seçer → danışman bildirimden SCR-12'yi açar ve onaylar → müşteriye bildirim gider → randevu saatinden sonra danışman tamamlandı yapar.
+**Yer gösterme:** Müşteri SCR-07 → SCR-13'te saat seçer → emlakçı bildirimden SCR-12'yi açar ve onaylar → müşteriye bildirim gider → randevu saatinden sonra emlakçı tamamlandı yapar.
 
-**Teklif ve satış:** Müşteri SCR-07'de teklif verir → danışman SCR-15'te karşı teklif verir → müşteri onaylar → danışman kabul eder → ilan satıldı olur → sonuç SCR-29'daki raporlara yansır.
+**Teklif ve satış:** Müşteri SCR-07'de teklif verir → emlakçı SCR-15'te karşı teklif verir → müşteri onaylar → emlakçı kabul eder → ilan satıldı olur → sonuç SCR-29'daki raporlara yansır.
 
 **Talep ve eşleşme:** Müşteri SCR-20'de talep oluşturur → SCR-21'de uyan ilanları görür → yeni ilan yayına alınınca bildirim alır → SCR-07'den randevu ister.
 
@@ -380,7 +380,7 @@ K16–K18 2026-12-22, K38–K42 ve K72 2027-01-01 tarihinde kabul edildi.
 | K18 | Ofis sahibinin alt menüsünde randevu ve teklif yoktur, ana sayfadan açılır | Ofis sahibi bunları yönetmez, yalnızca izler |
 | K38 | Ana renk `#7040CC`; eski petrol yeşili kalkar | Öğrencinin kendi markasının dili |
 | K39 | Uygulama ilk açılışta açık temayla gelir; koyu tema ve "Sistem" Ayarlar'da kalır | Tasarım açık tema üzerine kuruldu |
-| K40 | Davetler, Danışmanlar sayfasının ikinci sekmesidir; `/invitations` adresi korunur | Ekip ve davet tek yerden yönetilir |
+| K40 | Davetler, Emlakçılar sayfasının ikinci sekmesidir; `/invitations` adresi korunur | Ekip ve davet tek yerden yönetilir |
 | K41 | Yazı tipi Roboto kalır, yeni paket eklenmez; logo ve çizimler projeye aittir | Lisans sorunu olmaz, uygulama büyümez |
 | K42 | Profil her rolde alt menünün son sekmesidir; menü yine en fazla beş sekmedir | Seçilen tasarım böyle; menüden çıkan ekranlar ana sayfadan açılır |
 | K72 | Ofiste çalışan kişinin adı ekranlarda "Emlakçı"dır; veritabanındaki değeri `agent` kalır | Kelime herkes için açık; "danışman" kimin kime danıştığı sorusunu doğuruyordu |

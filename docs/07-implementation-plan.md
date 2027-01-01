@@ -68,8 +68,8 @@ Her modül kısa bir dokümanla (`docs/modules/`) ve numaralı promptla başlar.
 5. Uygun ilan yayınlanınca müşteriye bildirim ve BR-18 denetimi
 
 ### 6. Raporlar (2 adım)
-1. Durum, danışman ve tarih aralığına göre sayılar (FR-RPT-01 – 04)
-2. Ofis yöneticisi ve danışman görünümleri
+1. Durum, emlakçı ve tarih aralığına göre sayılar (FR-RPT-01 – 04)
+2. Ofis yöneticisi ve emlakçı görünümleri
 
 ### 7. Teslim
 - Sunum için örnek ilan, randevu ve teklifler; betikle tek komutta silinebilir
@@ -92,7 +92,7 @@ Hiçbir modül testsiz veya güvenlik kuralı olmadan bitmiş sayılmaz. Ertelen
 | Ne zaman | İş |
 |---|---|
 | Başlamadan | Planı onaylamak |
-| 19.15 civarı | İkinci bir e-posta adresiyle danışman hesabı açmak; doğrulama e-postası ve davet kabulü denenir |
+| 19.15 civarı | İkinci bir e-posta adresiyle emlakçı hesabı açmak; doğrulama e-postası ve davet kabulü denenir |
 | Modül sonlarında | Chrome'da kısa deneme; beğenilmeyen yer düzeltme promptu olur |
 | 23.00 civarı | APK'yı Android telefona kurup denemek |
 | En son | `feature/office` dalının `main` ile birleştirilmesini onaylamak |

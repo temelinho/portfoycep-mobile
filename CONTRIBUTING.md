@@ -58,7 +58,7 @@ Prompt: P-012
 ```
 feat(appointment): randevu oluşturma ekranını ekle
 
-Aynı danışmana çakışan saatte randevu verilmesi engellendi.
+Aynı emlakçıya çakışan saatte randevu verilmesi engellendi.
 
 Prompt: P-012
 ```

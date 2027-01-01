@@ -8,7 +8,7 @@
 
 Kimlik doğrulamayı Firebase Authentication, yetkilendirmeyi Firestore Security Rules yapar. Uygulamanın ekran ve düğme gizlemesi yalnızca kullanım kolaylığıdır, güvenlik önlemi sayılmaz (NFR-01). `firestore.rules` ve kural testleri bu dokümandan üretilir.
 
-**Roller:** OS = ofis sahibi, ED = emlak danışmanı, MS = mal sahibi, MÜ = müşteri
+**Roller:** OS = ofis sahibi, ED = emlakçı, MS = mal sahibi, MÜ = müşteri
 
 ## 1. Kimlik doğrulama
 
@@ -31,10 +31,10 @@ Tek giriş yöntemi e-posta ve paroladır.
 stateDiagram-v2
     [*] --> Müşteri: kayıt
     Müşteri --> OfisSahibi: yönetici hesabı ofis kurar
-    Müşteri --> Danışman: danışman hesabı daveti kabul eder
+    Müşteri --> Emlakçı: emlakçı hesabı daveti kabul eder
     Müşteri --> MalSahibi: müşteri hesabı mal sahibi davetini kabul eder
     MalSahibi --> MalSahibi: başka ofisin davetini kabul eder
-    Danışman --> Müşteri: ofisten çıkarılır
+    Emlakçı --> Müşteri: ofisten çıkarılır
 ```
 
 Diyagramdaki "Müşteri" roldür. Hangi oka gidilebileceğini kayıtta seçilen `accountType` belirler (K32).
@@ -45,12 +45,12 @@ Kullanıcı rol alanını tek başına değiştiremez. Her geçiş başka bir be
 |---|---|
 | Kayıt | Belge kimliği `uid`, rol `customer`, hesap türü üç değerden biri, ofis boş, `ownerIds` boş, e-posta oturumdakiyle aynı |
 | Ofis kurma | Rol müşteri, hesap türü ofis yöneticisi; ofis daha önce yok ve aynı işlemde bu kullanıcının sahipliğiyle oluşuyor |
-| Danışman daveti | Hesap türü danışman; davet bekliyor; e-posta oturumdakiyle aynı ve doğrulanmış; rol ve ofis davettekiyle aynı; davet aynı işlemde kabul ediliyor; danışman kartı oluşuyor veya `left` durumundan yeniden etkinleşiyor |
+| Emlakçı daveti | Hesap türü emlakçı; davet bekliyor; e-posta oturumdakiyle aynı ve doğrulanmış; rol ve ofis davettekiyle aynı; davet aynı işlemde kabul ediliyor; emlakçı kartı oluşuyor veya `left` durumundan yeniden etkinleşiyor |
 | Mal sahibi daveti | Yukarıdaki davet koşulları; `ownerIds` listesine yalnızca davetteki kayıt ekleniyor; hesap türü müşteri, rol müşteri veya mal sahibi |
-| Danışman çıkarma | İşlemi yapan aynı ofisin sahibi; `openPropertyCount` sıfır; kart `left` oluyor; rol `customer`, ofis boş |
+| Emlakçı çıkarma | İşlemi yapan aynı ofisin sahibi; `openPropertyCount` sıfır; kart `left` oluyor; rol `customer`, ofis boş |
 
 - **AU-01** Rol, ofis ve `ownerIds` alanları yalnızca bu geçişlerle değişir. Profil güncellemesi yalnızca ad, telefon ve profil resmini değiştirebilir. `accountType` kayıttan sonra hiç değişmez.
-- **AU-02** Yetki her istekte `users` belgesinden okunduğu için çıkarılan danışmanın erişimi yeniden giriş beklenmeden kesilir.
+- **AU-02** Yetki her istekte `users` belgesinden okunduğu için çıkarılan emlakçının erişimi yeniden giriş beklenmeden kesilir.
 - **AU-03** Ofis sahibinin rolü uygulamadan bırakılamaz ve devredilemez. Bu işlem kapsam dışıdır.
 
 ## 3. İzinler
@@ -90,12 +90,12 @@ Mal sahibinin izin listesi boştur: yalnızca kendi kayıtlarını okur, bu da i
 
 | Terim | Koşul |
 |---|---|
-| Kendi (danışman) | `agentId` kullanıcının kimliği **ve** `officeId` kullanıcının şu anki ofisi |
+| Kendi (emlakçı) | `agentId` kullanıcının kimliği **ve** `officeId` kullanıcının şu anki ofisi |
 | Ofis | Kullanıcı ofis sahibi **ve** `officeId` kullanıcının ofisi |
 | Kendi (müşteri) | `customerId` veya `userId` kullanıcının kimliği |
 | Bağlı mülk (mal sahibi) | `ownerId`, kullanıcının `ownerIds` listesinde |
 
-Danışmanda ofis koşulu bilerek vardır. Yalnızca `agentId` kontrol edilseydi, ofisten çıkarılan danışman satılmış ilanlarının açık adresini ve mal sahibi bilgisini okumaya devam ederdi.
+Emlakçıda ofis koşulu bilerek vardır. Yalnızca `agentId` kontrol edilseydi, ofisten çıkarılan emlakçı satılmış ilanlarının açık adresini ve mal sahibi bilgisini okumaya devam ederdi.
 
 ## 5. Yetki matrisi
 
@@ -167,12 +167,12 @@ Bildirimi, işlemi yapan kullanıcının uygulaması yazar. Kural şunları iste
 
 | Senaryo | Önlem |
 |---|---|
-| Müşteri kendini danışman veya ofis sahibi yapar | Rol geçişleri başka belgeyle doğrulanır (2. bölüm) |
+| Müşteri kendini emlakçı veya ofis sahibi yapar | Rol geçişleri başka belgeyle doğrulanır (2. bölüm) |
 | Başkasının e-postasıyla kaydolup davetini kabul eder | Doğrulanmamış e-posta daveti göremez |
-| Danışman başka ofisin müşteri ve tekliflerini okur | Ofis koşulu |
-| Ayrılan danışman eski bilgilere erişir | AU-02 ve sahiplikte ofis koşulu |
+| Emlakçı başka ofisin müşteri ve tekliflerini okur | Ofis koşulu |
+| Ayrılan emlakçı eski bilgilere erişir | AU-02 ve sahiplikte ofis koşulu |
 | Müşteri rakip teklifleri görür | Teklif yalnızca taraflarına açık; ilanda teklif sayısı gösterilmez |
-| Mal sahibi veya danışman müşterinin telefonunu izinsiz öğrenir | İletişim ayrı belgede; talepler kimliksiz (K8) |
+| Mal sahibi veya emlakçı müşterinin telefonunu izinsiz öğrenir | İletişim ayrı belgede; talepler kimliksiz (K8) |
 | İstemci, tutarı veya durumu sırası gelmeden değiştirir | Durum geçişi kontrolü (BR-11) |
 | İşlem kaydı silinerek iz gizlenir | `activity_logs` güncelleme ve silmeye kapalı |
 | Sahte bildirimle kullanıcı yanıltılır | Taraf kontrolü, serbest metin yok |
@@ -184,13 +184,13 @@ Veriye erişen sunucu kodu olmadığı için (K4) aşağıdakiler uygulamaya ba�
 
 | Kontrol | Değiştirilmiş bir uygulama ne yapabilir | Etkisi |
 |---|---|---|
-| BR-18 açık işlem kontrolü | Açık teklifi olan müşteri daveti kabul eder | Eski teklifi açık kalır, danışman reddedebilir |
-| BR-12, BR-13, BR-15 diğer kayıtlar | Danışman kapanan ilanın diğer tekliflerini açık bırakır | İkinci satış yine olamaz |
-| `imageCount` | Danışman fotoğrafsız ilanı yayına alır | Yalnızca kendi ilanı eksik görünür |
-| `openPropertyCount` | Danışman kendi sayacını yanlış yazar | Çıkarma engellenebilir veya ilanlar devredilmeden çıkarılabilir; ilanlar ofis sahibinde kalır |
+| BR-18 açık işlem kontrolü | Açık teklifi olan müşteri daveti kabul eder | Eski teklifi açık kalır, emlakçı reddedebilir |
+| BR-12, BR-13, BR-15 diğer kayıtlar | Emlakçı kapanan ilanın diğer tekliflerini açık bırakır | İkinci satış yine olamaz |
+| `imageCount` | Emlakçı fotoğrafsız ilanı yayına alır | Yalnızca kendi ilanı eksik görünür |
+| `openPropertyCount` | Emlakçı kendi sayacını yanlış yazar | Çıkarma engellenebilir veya ilanlar devredilmeden çıkarılabilir; ilanlar ofis sahibinde kalır |
 | Aynı adrese ikinci bekleyen davet | Ofis sahibi aynı kişiye iki davet gönderir | Biri kabul edilince diğeri rol koşulunu sağlamaz veya ikinci mal sahibi kaydını bağlar |
 | Ofis adının kart ve davetlere yazılması | Ofis sahibi yalnızca ofis belgesini değiştirir | Kendi kartlarında eski ad görünür |
-| Bildirim yazılması | Danışman bildirim göndermez | Kayıt ilgili ekranda yine görünür |
+| Bildirim yazılması | Emlakçı bildirim göndermez | Kayıt ilgili ekranda yine görünür |
 
 ### E-posta sunucusu (K36)
 
@@ -212,12 +212,12 @@ Kural testleri `rules_test/` klasöründe, Firestore emülatöründe çalışır
 
 | Modül | Mutlaka bulunacak reddetme testleri |
 |---|---|
-| Giriş ve roller | Rol yükseltme, davetsiz ve başkasının davetiyle katılma, doğrulanmamış e-posta, davetin ikinci kez kullanılması, başka ofisin danışmanını çıkarma |
+| Giriş ve roller | Rol yükseltme, davetsiz ve başkasının davetiyle katılma, doğrulanmamış e-posta, davetin ikinci kez kullanılması, başka ofisin emlakçısını çıkarma |
 | Portföy | Başkasının ilanını güncelleme (AC-05), yayınlanmış ilanı silme, müşterinin gizli belgeyi okuması, eksik ilanı yayına alma |
 | Favoriler | Başkasının favorilerini okuma |
 | Randevular | Kilitsiz veya çakışan onay (AC-06), geçersiz saat, mal sahibinin iletişim bilgisini okuması |
 | Teklifler | Başkasının teklifini okuma (AC-08), mal sahibinin kabulü (AC-09), sıra dışı tutar değişikliği, kapalı ilana teklif |
-| Talepler ve bildirimler | Altıncı talep, danışmanın duraklatılmış talebi okuması, ilgisiz kişiye bildirim |
+| Talepler ve bildirimler | Altıncı talep, emlakçının duraklatılmış talebi okuması, ilgisiz kişiye bildirim |
 | Raporlar | Başka ofisin kayıtlarını sorgulama (AC-11), işlem kaydını değiştirme |
 
 ## 10. Bu dokümanda alınan yeni kararlar

@@ -8,7 +8,7 @@
 
 Bu doküman uygulamanın ne yapacağını tanımlar. Modül dokümanları, promptlar ve testler buradaki numaralara atıf yapar. Bir gereksinim kaldırılırsa numarası tekrar kullanılmaz.
 
-**Roller:** OS = ofis sahibi (ekranlarda "Ofis yöneticisi"), ED = emlak danışmanı, MS = mal sahibi, MÜ = müşteri
+**Roller:** OS = ofis sahibi (ekranlarda "Ofis yöneticisi"), ED = emlakçı, MS = mal sahibi, MÜ = müşteri
 
 **Öncelik:** Z = zorunlu, İ = isteğe bağlı (zorunlular bittikten sonra yapılır)
 
@@ -16,7 +16,7 @@ Bu doküman uygulamanın ne yapacağını tanımlar. Modül dokümanları, promp
 
 | No | Gereksinim | Rol | Öncelik |
 |---|---|---|---|
-| FR-AUTH-01 | Kullanıcı ad soyad, e-posta, telefon ve parola ile kaydolur ve hesap türünü seçer: ofis yöneticisi, emlak danışmanı, müşteri veya mal sahibi. Tür yetki vermez; yeni hesabın rolü her zaman müşteridir. | Herkes | Z |
+| FR-AUTH-01 | Kullanıcı ad soyad, e-posta, telefon ve parola ile kaydolur ve hesap türünü seçer: ofis yöneticisi, emlakçı, müşteri veya mal sahibi. Tür yetki vermez; yeni hesabın rolü her zaman müşteridir. | Herkes | Z |
 | FR-AUTH-02 | Kullanıcı e-posta ve parola ile giriş yapar. | Herkes | Z |
 | FR-AUTH-03 | Kullanıcı çıkış yapar. Çıkıştan sonra korumalı ekranlara geri dönülemez. | Herkes | Z |
 | FR-AUTH-04 | Oturum, uygulama kapatılıp açıldığında korunur. | Herkes | Z |
@@ -32,27 +32,27 @@ Bu doküman uygulamanın ne yapacağını tanımlar. Modül dokümanları, promp
 |---|---|---|---|
 | FR-OFF-01 | Ofis yöneticisi hesabı açan ve henüz ofisi olmayan kullanıcı, yeni ofis oluşturur ve o ofisin sahibi olur. | MÜ | Z |
 | FR-OFF-02 | Ofis sahibi ofis adı, telefon ve adres bilgilerini günceller. | OS | Z |
-| FR-OFF-03 | Ofis sahibi, e-posta adresiyle danışman veya mal sahibi daveti oluşturur. | OS | Z |
+| FR-OFF-03 | Ofis sahibi, e-posta adresiyle emlakçı veya mal sahibi daveti oluşturur. | OS | Z |
 | FR-OFF-04 | Davet edilen kullanıcı daveti uygulamada görür, kabul eder veya reddeder. Kabul edince rolü değişir. | MÜ, MS | Z |
 | FR-OFF-05 | Ofis sahibi, yanıtlanmamış daveti iptal eder. | OS | Z |
-| FR-OFF-06 | Ofis sahibi, ofisindeki danışmanları listeler ve ayrıntılarını görür. | OS | Z |
-| FR-OFF-07 | Ofis sahibi danışmanı ofisten çıkarır. Çıkarılan danışman müşteri rolüne döner. | OS | Z |
+| FR-OFF-06 | Ofis sahibi, ofisindeki emlakçıları listeler ve ayrıntılarını görür. | OS | Z |
+| FR-OFF-07 | Ofis sahibi emlakçıyı ofisten çıkarır. Çıkarılan emlakçı müşteri rolüne döner. | OS | Z |
 
 ## 2. Portföy yönetimi
 
 | No | Gereksinim | Rol | Öncelik |
 |---|---|---|---|
-| FR-PRP-01 | Danışman ilanı taslak olarak oluşturur. | ED | Z |
+| FR-PRP-01 | Emlakçı ilanı taslak olarak oluşturur. | ED | Z |
 | FR-PRP-02 | İlanda işlem türü (satılık, kiralık), mülk türü, fiyat, il, ilçe, alan, oda sayısı, açıklama ve özellikler tutulur. | ED | Z |
-| FR-PRP-03 | Danışman ilana fotoğraf ekler, siler, sıralar ve kapak fotoğrafını seçer. | ED | Z |
-| FR-PRP-04 | Danışman kendi ilanını, ofis sahibi ofisindeki tüm ilanları günceller. | OS, ED | Z |
+| FR-PRP-03 | Emlakçı ilana fotoğraf ekler, siler, sıralar ve kapak fotoğrafını seçer. | ED | Z |
+| FR-PRP-04 | Emlakçı kendi ilanını, ofis sahibi ofisindeki tüm ilanları günceller. | OS, ED | Z |
 | FR-PRP-05 | İlan yayına alınır, pasife çekilir veya satıldı/kiralandı olarak işaretlenir. | OS, ED | Z |
 | FR-PRP-06 | Yalnızca taslak ilan silinir. Diğerleri pasife çekilir. | OS, ED | Z |
-| FR-PRP-07 | Danışman mal sahibi kaydı (ad, telefon) oluşturur ve ilana bağlar. Mal sahibinin uygulama hesabı olması gerekmez. | OS, ED | Z |
+| FR-PRP-07 | Emlakçı mal sahibi kaydı (ad, telefon) oluşturur ve ilana bağlar. Mal sahibinin uygulama hesabı olması gerekmez. | OS, ED | Z |
 | FR-PRP-08 | Hesabı bağlı mal sahibi, kendi mülklerini ve ilan durumlarını görüntüler. | MS | Z |
-| FR-PRP-09 | Ofis sahibi bir ilanı ofisindeki başka bir danışmana devreder. | OS | Z |
+| FR-PRP-09 | Ofis sahibi bir ilanı ofisindeki başka bir emlakçıya devreder. | OS | Z |
 | FR-PRP-10 | Fiyat ve durum değişiklikleri kim, ne zaman, eski ve yeni değer bilgisiyle kaydedilir. | OS, ED | Z |
-| FR-PRP-11 | Açık adres ve mal sahibi bilgisi yalnızca ilanın danışmanına ve ofis sahibine görünür. | OS, ED | Z |
+| FR-PRP-11 | Açık adres ve mal sahibi bilgisi yalnızca ilanın emlakçısına ve ofis sahibine görünür. | OS, ED | Z |
 
 ## 3. Arama, filtreleme ve favoriler
 
@@ -73,20 +73,20 @@ Bu doküman uygulamanın ne yapacağını tanımlar. Modül dokümanları, promp
 | No | Gereksinim | Rol | Öncelik |
 |---|---|---|---|
 | FR-APT-01 | Müşteri, yayındaki bir ilan için gün ve saat seçerek yer gösterme randevusu ister. | MÜ | Z |
-| FR-APT-02 | Danışman randevu talebini onaylar veya gerekçe yazarak reddeder. | ED | Z |
-| FR-APT-03 | Müşteri veya danışman, saati gelmemiş randevuyu gerekçe yazarak iptal eder. | ED, MÜ | Z |
-| FR-APT-04 | Danışman, saati geçmiş onaylı randevuyu tamamlandı olarak işaretler ve not ekler. | ED | Z |
-| FR-APT-05 | Müşteri ve danışman kendi randevularını yaklaşan ve geçmiş olarak listeler. | ED, MÜ | Z |
+| FR-APT-02 | Emlakçı randevu talebini onaylar veya gerekçe yazarak reddeder. | ED | Z |
+| FR-APT-03 | Müşteri veya emlakçı, saati gelmemiş randevuyu gerekçe yazarak iptal eder. | ED, MÜ | Z |
+| FR-APT-04 | Emlakçı, saati geçmiş onaylı randevuyu tamamlandı olarak işaretler ve not ekler. | ED | Z |
+| FR-APT-05 | Müşteri ve emlakçı kendi randevularını yaklaşan ve geçmiş olarak listeler. | ED, MÜ | Z |
 | FR-APT-06 | Ofis sahibi ofisindeki tüm randevuları görür. | OS | Z |
 | FR-APT-07 | Mal sahibi kendi mülküne ait randevuların tarihini ve durumunu görür, müşterinin iletişim bilgisini göremez. | MS | Z |
-| FR-APT-08 | Danışman, uygulamayı kullanmayan müşterisi için doğrudan onaylı randevu oluşturur. | ED | İ |
+| FR-APT-08 | Emlakçı, uygulamayı kullanmayan müşterisi için doğrudan onaylı randevu oluşturur. | ED | İ |
 
 ## 5. Teklifler
 
 | No | Gereksinim | Rol | Öncelik |
 |---|---|---|---|
 | FR-OFR-01 | Müşteri, yayındaki bir ilana tutar ve isteğe bağlı not ile teklif verir. | MÜ | Z |
-| FR-OFR-02 | Danışman teklifi kabul eder, reddeder veya karşı teklif verir. | ED | Z |
+| FR-OFR-02 | Emlakçı teklifi kabul eder, reddeder veya karşı teklif verir. | ED | Z |
 | FR-OFR-03 | Müşteri karşı teklifi onaylar, yeni tutar önerir veya teklifini geri çeker. | MÜ | Z |
 | FR-OFR-04 | Teklifteki her tutar değişikliği, kimin yaptığı ve zamanıyla geçmişte görünür. | OS, ED, MS, MÜ | Z |
 | FR-OFR-05 | Müşteri yalnızca kendi tekliflerini görür. Başkasının teklifini veya tutarını göremez. | MÜ | Z |
@@ -97,13 +97,13 @@ Bu doküman uygulamanın ne yapacağını tanımlar. Modül dokümanları, promp
 
 | No | Gereksinim | Rol | Öncelik |
 |---|---|---|---|
-| FR-CRM-01 | Danışman müşteri kaydı oluşturur, günceller, listeler ve not ekler. | ED | Z |
-| FR-CRM-02 | Danışman, kendisine randevu veya teklif gönderen uygulama kullanıcısını müşteri listesine ekler. | ED | Z |
-| FR-CRM-03 | Müşteri ayrıntısında o müşterinin ilgili danışmanla olan randevuları ve teklifleri görünür. | OS, ED | Z |
+| FR-CRM-01 | Emlakçı müşteri kaydı oluşturur, günceller, listeler ve not ekler. | ED | Z |
+| FR-CRM-02 | Emlakçı, kendisine randevu veya teklif gönderen uygulama kullanıcısını müşteri listesine ekler. | ED | Z |
+| FR-CRM-03 | Müşteri ayrıntısında o müşterinin ilgili emlakçıyla olan randevuları ve teklifleri görünür. | OS, ED | Z |
 | FR-REQ-01 | Müşteri aradığı mülk için işlem türü, mülk türü, il, ilçe, fiyat aralığı ve en az oda sayısı içeren talep oluşturur. | MÜ | Z |
 | FR-REQ-02 | Müşteri talebini günceller, duraklatır, yeniden etkinleştirir veya kapatır. | MÜ | Z |
 | FR-REQ-03 | Müşteri, talebine uyan yayındaki ilanları listeler. | MÜ | Z |
-| FR-REQ-04 | Danışman, ilanına uyan etkin talepleri ölçütleriyle görür; talep sahibinin adını ve iletişim bilgisini göremez. | ED | Z |
+| FR-REQ-04 | Emlakçı, ilanına uyan etkin talepleri ölçütleriyle görür; talep sahibinin adını ve iletişim bilgisini göremez. | ED | Z |
 
 ## 7. Bildirimler
 
@@ -117,14 +117,14 @@ Bu doküman uygulamanın ne yapacağını tanımlar. Modül dokümanları, promp
 
 | Olay | Bildirim alan |
 |---|---|
-| Yeni randevu talebi | Danışman |
+| Yeni randevu talebi | Emlakçı |
 | Randevu onaylandı veya reddedildi | Müşteri |
 | Randevu iptal edildi | Karşı taraf |
-| Yeni teklif veya müşteriden yeni tutar | Danışman, mal sahibi |
+| Yeni teklif veya müşteriden yeni tutar | Emlakçı, mal sahibi |
 | Karşı teklif, kabul veya ret | Müşteri, mal sahibi |
 | Etkin talebe uyan ilan yayına alındı | Müşteri |
 | Davet kabul veya reddedildi | Ofis sahibi |
-| İlan devredildi | Yeni danışman |
+| İlan devredildi | Yeni emlakçı |
 
 Mal sahibine bildirim, ancak uygulama hesabı bağlıysa gider. Davet edilen kişi daveti bildirim olarak değil, e-posta adresiyle eşleşen davetler listesinde görür.
 
@@ -133,8 +133,8 @@ Mal sahibine bildirim, ancak uygulama hesabı bağlıysa gider. Davet edilen ki�
 | No | Gereksinim | Rol | Öncelik |
 |---|---|---|---|
 | FR-RPT-01 | Ofis sahibi, ilanların durumlarına göre sayısını görür. | OS | Z |
-| FR-RPT-02 | Ofis sahibi danışman bazında ilan, tamamlanan randevu, teklif ve sonuçlanan işlem sayılarını karşılaştırır. | OS | Z |
-| FR-RPT-03 | Danışman aynı sayıları yalnızca kendisi için görür. | ED | Z |
+| FR-RPT-02 | Ofis sahibi emlakçı bazında ilan, tamamlanan randevu, teklif ve sonuçlanan işlem sayılarını karşılaştırır. | OS | Z |
+| FR-RPT-03 | Emlakçı aynı sayıları yalnızca kendisi için görür. | ED | Z |
 | FR-RPT-04 | Raporlar bu ay, son 3 ay ve bu yıl olarak filtrelenir. | OS, ED | Z |
 | FR-RPT-05 | Ofis sahibi, ofisteki son işlemlerin kaydını görür. | OS | İ |
 
@@ -166,14 +166,14 @@ Ofis sahibi randevuları tek tek yönetmez; yalnızca ilanı kapattığında BR-
 
 | Mevcut durum | Yeni durum | Yapan |
 |---|---|---|
-| – | Beklemede (sıra danışmanda) | MÜ |
+| – | Beklemede (sıra emlakçıda) | MÜ |
 | Beklemede | Karşı teklif (sıra müşteride) | ED |
 | Karşı teklif | Beklemede (müşteri karşı teklifi onayladı veya yeni tutar önerdi) | MÜ |
 | Beklemede | Kabul edildi | ED |
 | Beklemede veya Karşı teklif | Reddedildi | ED |
 | Beklemede veya Karşı teklif | Geri çekildi | MÜ |
 
-Kesin kabulü her zaman danışman verir. Müşteri karşı teklifi onayladığında teklif, karşı teklifin tutarıyla danışmanın son onayına döner. Ofis sahibi teklifleri tek tek yönetmez; yalnızca ilanı kapattığında BR-13 gereği açık teklifler reddedilir.
+Kesin kabulü her zaman emlakçı verir. Müşteri karşı teklifi onayladığında teklif, karşı teklifin tutarıyla emlakçının son onayına döner. Ofis sahibi teklifleri tek tek yönetmez; yalnızca ilanı kapattığında BR-13 gereği açık teklifler reddedilir.
 
 ### Müşteri talebi
 
@@ -188,21 +188,21 @@ Kesin kabulü her zaman danışman verir. Müşteri karşı teklifi onayladığ�
 
 | No | Kural |
 |---|---|
-| BR-01 | Bir kullanıcının aynı anda tek rolü vardır. Danışman ve ofis sahibi tek ofise bağlıdır. Hesap türü kayıtta seçilir ve değişmez: ofis yöneticisi danışman, danışman ofis yöneticisi olamaz (K32, K34). |
+| BR-01 | Bir kullanıcının aynı anda tek rolü vardır. Emlakçı ve ofis sahibi tek ofise bağlıdır. Hesap türü kayıtta seçilir ve değişmez: ofis yöneticisi emlakçı, emlakçı ofis yöneticisi olamaz (K32, K34). |
 | BR-02 | Mal sahibinin birden fazla ofiste kaydı olabilir. |
-| BR-03 | Davet yalnızca davetteki e-posta ile kaydolmuş ve e-postasını doğrulamış kullanıcı tarafından kabul edilir. Danışman davetini yalnızca danışman hesabı, mal sahibi davetini yalnızca müşteri veya mal sahibi hesabı kabul edebilir. |
-| BR-04 | Üzerinde taslak, yayında veya pasif ilan bulunan danışman ofisten çıkarılamaz; ilanları önce başka bir danışmana devredilir. |
+| BR-03 | Davet yalnızca davetteki e-posta ile kaydolmuş ve e-postasını doğrulamış kullanıcı tarafından kabul edilir. Emlakçı davetini yalnızca emlakçı hesabı, mal sahibi davetini yalnızca müşteri veya mal sahibi hesabı kabul edebilir. |
+| BR-04 | Üzerinde taslak, yayında veya pasif ilan bulunan emlakçı ofisten çıkarılamaz; ilanları önce başka bir emlakçıya devredilir. |
 | BR-05 | İlan; zorunlu alanları dolu, en az bir fotoğrafı ve bağlı bir mal sahibi kaydı varsa yayına alınır. |
 | BR-06 | Randevu ve teklif yalnızca yayındaki ilana oluşturulur. |
 | BR-07 | Randevular 60 dakikadır ve 09.00–18.00 arasında tam saatte başlar. |
 | BR-08 | Randevu en erken 2 saat, en geç 30 gün sonrası için istenir. |
-| BR-09 | Bir danışmanın aynı saatte birden fazla onaylı randevusu olamaz. Aynı saate birden fazla talep gelebilir; çakışma onay anında engellenir. |
+| BR-09 | Bir emlakçının aynı saatte birden fazla onaylı randevusu olamaz. Aynı saate birden fazla talep gelebilir; çakışma onay anında engellenir. |
 | BR-10 | Müşterinin bir ilanda aynı anda en fazla bir açık teklifi olur. Reddedilen veya geri çekilen tekliften sonra yeniden teklif verebilir; pazarlık aynı teklif kaydında devam eder. |
 | BR-11 | Sırası gelmeyen taraf teklif tutarını değiştiremez. |
 | BR-12 | Teklif kabul edilince ilan satılıksa satıldı, kiralıksa kiralandı olur; ilandaki diğer açık teklifler reddedilir ve bekleyen veya onaylı, saati gelmemiş randevular iptal edilir. Bu değişikliklerin tamamı birlikte uygulanır. |
-| BR-13 | Danışman ilanı doğrudan satıldı veya kiralandı yaptığında da BR-12'deki kapatma işlemleri uygulanır. |
+| BR-13 | Emlakçı ilanı doğrudan satıldı veya kiralandı yaptığında da BR-12'deki kapatma işlemleri uygulanır. |
 | BR-14 | İlan pasife çekilince mevcut randevu ve teklifler korunur, yenisi oluşturulamaz. Pasif ilandaki teklif, ilan yeniden yayına alınmadan kabul edilemez. |
-| BR-15 | İlan devredilince saati gelmemiş randevular ve açık teklifler de yeni danışmana geçer. Yeni danışmanın onaylı randevusuyla çakışma varsa devir yapılmaz ve çakışan saat gösterilir. |
+| BR-15 | İlan devredilince saati gelmemiş randevular ve açık teklifler de yeni emlakçıya geçer. Yeni emlakçının onaylı randevusuyla çakışma varsa devir yapılmaz ve çakışan saat gösterilir. |
 | BR-16 | Bir müşterinin en fazla 5 etkin veya duraklatılmış talebi olur. |
 | BR-17 | İşlem kayıtları değiştirilemez ve silinemez. |
 | BR-18 | Açık teklifi, saati gelmemiş randevusu veya kapatılmamış talebi olan müşteri ofis kuramaz ve davet kabul edemez; önce bunları sonlandırır. |
@@ -249,16 +249,16 @@ Doğrulama hem formda hem Firestore Security Rules içinde yapılır. Parola kur
 |---|---|---|---|
 | AC-01 | Yeni kullanıcı kaydolur. | Müşteri ana sayfası açılır. | FR-AUTH-01, FR-AUTH-07 |
 | AC-02 | Müşteri kendi kullanıcı belgesindeki rolü uygulama dışından değiştirmeyi dener. | Backend reddeder. | FR-AUTH-08, NFR-01 |
-| AC-03 | Danışman daveti, e-postası doğrulanmış kullanıcı tarafından kabul edilir. | Kullanıcı danışman olur ve ofise bağlanır. | FR-OFF-04, BR-03 |
-| AC-04 | Danışman fotoğrafsız ilanı yayına almayı dener. | Eksik alan gösterilir, ilan taslak kalır. | BR-05 |
-| AC-05 | Danışman, başka bir danışmanın ilanını güncellemeyi dener. | Backend reddeder. | FR-PRP-04, NFR-01 |
-| AC-06 | Danışman, aynı saatteki ikinci randevu talebini onaylamayı dener. | İşlem engellenir, çakışma bildirilir. | BR-09 |
-| AC-07 | Müşteri karşı teklifi onaylar, danışman kabul eder. | İlan satıldı olur, diğer açık teklifler reddedilir. | FR-OFR-03, BR-12 |
+| AC-03 | Emlakçı daveti, e-postası doğrulanmış kullanıcı tarafından kabul edilir. | Kullanıcı emlakçı olur ve ofise bağlanır. | FR-OFF-04, BR-03 |
+| AC-04 | Emlakçı fotoğrafsız ilanı yayına almayı dener. | Eksik alan gösterilir, ilan taslak kalır. | BR-05 |
+| AC-05 | Emlakçı, başka bir emlakçının ilanını güncellemeyi dener. | Backend reddeder. | FR-PRP-04, NFR-01 |
+| AC-06 | Emlakçı, aynı saatteki ikinci randevu talebini onaylamayı dener. | İşlem engellenir, çakışma bildirilir. | BR-09 |
+| AC-07 | Müşteri karşı teklifi onaylar, emlakçı kabul eder. | İlan satıldı olur, diğer açık teklifler reddedilir. | FR-OFR-03, BR-12 |
 | AC-08 | Müşteri, başka bir müşterinin teklifini okumayı dener. | Backend reddeder. | FR-OFR-05 |
 | AC-09 | Mal sahibi teklifi kabul etmeyi dener. | Arayüzde seçenek yoktur, backend isteği reddeder. | FR-OFR-06 |
 | AC-10 | Müşterinin etkin talebine uyan bir ilan yayına alınır. | Müşteri uygulama içi bildirim alır. | FR-NTF-01, FR-REQ-01 |
 | AC-11 | Ofis sahibi, başka bir ofisin teklif ve randevularını okumayı dener. | Backend reddeder. | FR-OFR-07, FR-APT-06 |
-| AC-12 | Ofis sahibi, üzerinde ilan olan danışmanı çıkarmayı dener. | İşlem engellenir, ilanların devri istenir. | BR-04 |
+| AC-12 | Ofis sahibi, üzerinde ilan olan emlakçıyı çıkarmayı dener. | İşlem engellenir, ilanların devri istenir. | BR-04 |
 
 ## 14. Bu dokümanda alınan yeni kararlar
 
@@ -267,9 +267,9 @@ Aşağıdakiler `01` dokümanında yoktu, gereksinimler yazılırken ortaya çı
 | No | Karar | Gerekçe |
 |---|---|---|
 | K5 | Ofis sahibi rolü doğrudan atamaz, e-posta ile davet gönderir ve kullanıcı kabul eder | Kimsenin rolü haberi olmadan değişmez; ofis sahibinin tüm kullanıcıları görmesi gerekmez |
-| K6 | Teklifi mal sahibi değil, onun adına danışman kabul eder | `01` dokümanında mal sahibi yalnızca görüntüler; mal sahibinin hesabı olmayabilir |
+| K6 | Teklifi mal sahibi değil, onun adına emlakçı kabul eder | `01` dokümanında mal sahibi yalnızca görüntüler; mal sahibinin hesabı olmayabilir |
 | K7 | Randevular 60 dakikalık sabit saatlerdir | Sunucu kodu olmadan çakışma, güvenlik kurallarıyla engellenebilir |
-| K8 | Müşteri talepleri danışmanlara kimliksiz gösterilir | Kişisel veri, müşteri kendisi iletişime geçmeden paylaşılmaz |
+| K8 | Müşteri talepleri emlakçılara kimliksiz gösterilir | Kişisel veri, müşteri kendisi iletişime geçmeden paylaşılmaz |
 
 ## 15. Sonraki dokümanlara etkisi
 

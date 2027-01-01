@@ -57,4 +57,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-024](024-customers-requests.md) | 2027-01-01 | Müşteriler ve talepler modülü | `docs/modules/07-customers-requests.md`, müşteri ve talep kodu | Tamamlandı |
 | [P-025](025-reports.md) | 2027-01-01 | Raporlar modülü | `docs/modules/08-reports.md`, rapor kodu | Tamamlandı |
 | [P-026](026-delivery.md) | 2027-01-01 | Teslim hazırlığı | Örnek veri, kabul kontrolü, APK | Tamamlandı, deneme bekliyor |
-| [P-027](027-agent-name.md) | 2027-01-01 | "Danışman" yerine "Emlakçı" | Metinler, e-posta, testler, dokümanlar | Uygulanıyor |
+| [P-027](027-agent-name.md) | 2027-01-01 | "Danışman" yerine "Emlakçı" | Metinler, e-posta, testler, dokümanlar | Tamamlandı |

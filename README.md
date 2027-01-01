@@ -10,14 +10,14 @@ PortföyCep, emlak ofislerinin portföy, müşteri, randevu ve teklif süreçler
 
 ## 🎯 Amaç
 
-Emlak ofisleri işlerini çoğunlukla WhatsApp, defter ve Excel ile yürütür. PortföyCep; ilanları, müşteri taleplerini, yer gösterme randevularını ve teklifleri tek bir yerde toplayarak ofisin, danışmanların ve mal sahiplerinin aynı güncel bilgiyle çalışmasını sağlar.
+Emlak ofisleri işlerini çoğunlukla WhatsApp, defter ve Excel ile yürütür. PortföyCep; ilanları, müşteri taleplerini, yer gösterme randevularını ve teklifleri tek bir yerde toplayarak ofisin, emlakçıların ve mal sahiplerinin aynı güncel bilgiyle çalışmasını sağlar.
 
 ## 👥 Kullanıcı Rolleri
 
 | Rol | Yetkiler |
 |---|---|
-| **Ofis Sahibi (Admin)** | Ofis ayarları, danışman yönetimi, tüm portföy ve raporlar |
-| **Emlak Danışmanı** | Kendi portföyü, müşterileri, randevuları ve teklifleri |
+| **Ofis Sahibi (Admin)** | Ofis ayarları, emlakçı yönetimi, tüm portföy ve raporlar |
+| **Emlakçı** | Kendi portföyü, müşterileri, randevuları ve teklifleri |
 | **Mal Sahibi** | Kendi mülklerini, gelen teklifleri ve randevuları görüntüleme |
 | **Müşteri (Alıcı / Kiracı)** | İlanları inceleme, favorilere ekleme, randevu ve teklif talebi |
 
@@ -32,7 +32,7 @@ Yetkilendirme yalnızca arayüzde değil, **Firestore Security Rules** ile backe
 - 💬 Teklif ve pazarlık takibi
 - 👤 Müşteri talep ve eşleştirme
 - 🔔 Bildirimler
-- 📊 Ofis ve danışman raporları
+- 📊 Ofis ve emlakçı raporları
 
 ## 🛠️ Teknolojiler
 
@@ -64,7 +64,7 @@ Ayrıntılar: [docs/04-database-design.md](docs/04-database-design.md)
 | Teklif | Teklifler · Teklif ayrıntısı |
 | Müşteri | Müşteriler · Müşteri ayrıntısı · Mal sahipleri |
 | Talep | Taleplerim · Talep formu · Talebe uyan ilanlar · İlana uyan talepler |
-| Ofis | Ofis bilgileri · Danışmanlar · Danışman ayrıntısı · Gönderilen davetler · Gelen davetler · Raporlar |
+| Ofis | Ofis bilgileri · Emlakçılar · Emlakçı ayrıntısı · Gönderilen davetler · Gelen davetler · Raporlar |
 
 Ayrıntılar: [docs/05-ui-ux-guidelines.md](docs/05-ui-ux-guidelines.md)
 

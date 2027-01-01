@@ -10,21 +10,21 @@
 
 Emlak ofisleri ilanları, müşterileri ve randevuları çoğunlukla WhatsApp, defter ve Excel üzerinden takip eder. Bunun sonucunda:
 
-- Aynı mülkün fiyatı ve durumu danışmanlar arasında farklı bilinir.
+- Aynı mülkün fiyatı ve durumu emlakçılar arasında farklı bilinir.
 - Randevular çakışır veya unutulur.
 - Mal sahibi, mülküyle ilgili gelişmeleri ancak telefonla sorarak öğrenir.
-- Ofis sahibi, hangi danışmanın ne yaptığını ölçemez.
+- Ofis sahibi, hangi emlakçının ne yaptığını ölçemez.
 
 ## 2. Amaç
 
-Ofis sahibi, danışman, mal sahibi ve müşterinin aynı güncel veriyle çalıştığı, herkesin yalnızca yetkili olduğu bilgiyi gördüğü bir mobil uygulama geliştirmek.
+Ofis sahibi, emlakçı, mal sahibi ve müşterinin aynı güncel veriyle çalıştığı, herkesin yalnızca yetkili olduğu bilgiyi gördüğü bir mobil uygulama geliştirmek.
 
 ## 3. Roller
 
 | Rol | İhtiyacı | Sorumluluğu |
 |---|---|---|
-| **Ofis sahibi** | Ofisin tamamını görmek ve yönetmek | Ofis bilgileri, danışman yönetimi, tüm portföy, raporlar |
-| **Emlak danışmanı** | Kendi işini tek yerden yürütmek | Kendi ilanları, müşterileri, randevuları ve teklifleri |
+| **Ofis sahibi** | Ofisin tamamını görmek ve yönetmek | Ofis bilgileri, emlakçı yönetimi, tüm portföy, raporlar |
+| **Emlakçı** | Kendi işini tek yerden yürütmek | Kendi ilanları, müşterileri, randevuları ve teklifleri |
 | **Mal sahibi** | Mülkünün durumunu izlemek | Kendi mülklerini, randevularını ve gelen teklifleri görüntülemek |
 | **Müşteri** | Uygun mülkü bulmak | İlan arama, favori, talep, randevu ve teklif oluşturma |
 
@@ -41,14 +41,14 @@ Rollerin işlem bazındaki yetkileri `06-authentication-authorization.md` doküm
 | Teklifler | Teklif, karşı teklif, kabul ve ret takibi |
 | Müşteri talepleri ve eşleştirme | Aranan mülk özelliklerini uygun ilanlarla eşleştirme |
 | Bildirimler | Randevu, teklif ve eşleşme gelişmelerini haber verme |
-| Raporlar | Ofis ve danışman bazında ilan, randevu ve teklif istatistikleri |
+| Raporlar | Ofis ve emlakçı bazında ilan, randevu ve teklif istatistikleri |
 
 ## 5. Ana iş akışı
 
-1. Danışman, mal sahibinin mülkünü portföye ekler ve ilanı yayına alır.
+1. Emlakçı, mal sahibinin mülkünü portföye ekler ve ilanı yayına alır.
 2. Müşteri ilanı bulur veya talebiyle eşleştiği için bildirim alır.
-3. Müşteri randevu ister, danışman onaylar.
-4. Müşteri teklif verir. Danışman süreci yürütür, mal sahibi teklifi görür.
+3. Müşteri randevu ister, emlakçı onaylar.
+4. Müşteri teklif verir. Emlakçı süreci yürütür, mal sahibi teklifi görür.
 5. Teklif kabul edilince ilan satıldı veya kiralandı durumuna geçer.
 6. Sonuç, ofis sahibinin raporlarına yansır.
 
@@ -80,8 +80,8 @@ Bu kararlar veri modelini ve güvenlik kurallarını etkiler.
 
 | No | Konu | Karar | Gerekçe | Durum |
 |---|---|---|---|---|
-| K1 | Ofis sayısı | Birden fazla ofis; her danışman tek bir ofise bağlı | `offices` koleksiyonu anlam kazanır ve ofisler arası veri ayrımı güvenlik kurallarında gösterilebilir | Kabul edildi (2026-12-22) |
-| K2 | Rol atama | Herkes müşteri rolüyle kaydolur, hesap türü yalnızca hangi role geçebileceğini belirler (K32, K33). Danışman ve mal sahibi rolünü ofis sahibi atar | Kendine yetki verme açığını önler | Kabul edildi (2026-12-22) |
+| K1 | Ofis sayısı | Birden fazla ofis; her emlakçı tek bir ofise bağlı | `offices` koleksiyonu anlam kazanır ve ofisler arası veri ayrımı güvenlik kurallarında gösterilebilir | Kabul edildi (2026-12-22) |
+| K2 | Rol atama | Herkes müşteri rolüyle kaydolur, hesap türü yalnızca hangi role geçebileceğini belirler (K32, K33). Emlakçı ve mal sahibi rolünü ofis sahibi atar | Kendine yetki verme açığını önler | Kabul edildi (2026-12-22) |
 | K3 | İlk ofis sahibi | Kullanıcı ofis oluşturur ve yalnızca o ofisin sahibi olur | Elle veritabanı müdahalesi gerekmez | Kabul edildi (2026-12-22) |
 | K4 | Altyapı maliyeti | Yalnızca ücretsiz hizmetler kullanılır | Ücretli plan ve kart tanımlama istenmiyor | Kabul edildi (2026-12-22) |
 

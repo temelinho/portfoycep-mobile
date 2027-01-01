@@ -175,7 +175,7 @@ Ad uzunluğu, telefon biçimi ve 20 KB fotoğraf sınırı kuralda da denetlenir
 
 | Modül | İlişki |
 |---|---|
-| 4B Ofis ve davetler | Rolü değiştirir, doğrulanmış e-postayı kullanır, danışman kartını profil güncellemesine bağlar |
+| 4B Ofis ve davetler | Rolü değiştirir, doğrulanmış e-postayı kullanır, emlakçı kartını profil güncellemesine bağlar |
 | Hepsi | `SessionProvider` üzerinden `uid`, rol ve ofis bilgisini alır |
 | Portföy | Fotoğraf seçme ve küçültme servisini yeniden kullanır |
 

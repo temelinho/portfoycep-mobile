@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman ve kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Uygulanıyor |
+| **Durum** | Tamamlandı |
 | **Çıktı** | `lib/`, `tool/mailer/`, `tool/seed/roles.json`, testler, `docs/` |
 
 ## Öğrenci isteği
@@ -73,7 +73,8 @@ Yeni senaryo yoktur. Testlerin beklediği metinler yeni kelimeye çevrilir, dene
 
 ## Sonuç ve inceleme
 
-- **Üretilen:**
-- **İncelemede bulunan:**
-- **Elle yapılan değişiklik:**
-- **Test:**
+- **Üretilen:** 83 dosyada metin değişikliği: ekranlar, hata mesajları, aydınlatma metni, davet e-postası, test adları ve güncel dokümanlar.
+- **İncelemede bulunan:** "danışmanı" kelimesi iki anlama geliyordu; altı yerde "emlakçıyı", ötekilerde "emlakçısı" oldu. Değişen ekran metinleri tek tek okundu.
+- **Elle yapılan değişiklik:** Yok.
+- **Test:** `dart analyze` uyarısız; 539 uygulama testi ve 13 e-posta testi geçti. Kural testlerinin yalnızca adları değişti, GitHub Actions'ta çalışır.
+- **Değişmeyen:** Gerçek projedeki `roles/agent` belgesinin `name` alanı eski adı taşır; uygulama bu alanı göstermez.
