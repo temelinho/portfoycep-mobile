@@ -50,4 +50,4 @@ Yeni kayıt açarken [_template.md](_template.md) kopyalanır.
 | [P-017](017-invitation-email.md) | 2027-01-01 | Davet e-postası | `docs/`, `tool/mailer/`, `lib/`, `test/` | Bitti |
 | [P-018](018-design-refresh.md) | 2027-01-01 | Arayüz yenileme | `docs/design/`, `docs/05-ui-ux-guidelines.md`, `lib/`, `assets/` | Tamamlandı |
 | [P-019](019-implementation-plan.md) | 2027-01-01 | Kalan işler için uygulama planı | `docs/07-implementation-plan.md` | Onaylandı |
-| [P-020](020-portfolio.md) | 2027-01-01 | Portföy modülü | `docs/modules/03-portfolio.md`, ilan kodu ve kuralları | Uygulanıyor |
+| [P-020](020-portfolio.md) | 2027-01-01 | Portföy modülü | `docs/modules/03-portfolio.md`, ilan kodu ve kuralları | Tamamlandı |

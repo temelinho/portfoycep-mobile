@@ -64,7 +64,8 @@ class OwnerField extends StatelessWidget {
               errorText: field.errorText,
               enabled: onChanged != null,
             ),
-            child: owner == null ? null : Text(owner.fullName),
+            // An empty field is as high as a filled one.
+            child: Text(owner?.fullName ?? ''),
           ),
         ),
       ),

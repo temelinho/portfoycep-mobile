@@ -17,7 +17,7 @@ npm ci
 node seed.js
 ```
 
-Bu komut yerel emülatöre yazar. Betik tekrar çalıştırılabilir: aynı belgeleri yeniler, listede olmayanları silmez.
+Bu komut yerel emülatöre yazar. Betik tekrar çalıştırılabilir: aynı belgeleri yeniler, listede olmayanları silmez. Tek koleksiyon için `--only property_features` eklenir.
 
 ## Demo verisi
 

@@ -11,7 +11,6 @@ import '../../core/utils/validators.dart';
 import '../../models/owner.dart';
 import '../../models/property.dart';
 import '../../models/property_details.dart';
-import '../../models/property_feature.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../providers/property_form_provider.dart';
 import '../../providers/property_photos_provider.dart';
@@ -381,7 +380,9 @@ class _PropertyFormState extends State<_PropertyForm> with FormSubmitter {
         errorMaxLines: 3,
       ),
     ),
-    for (final category in FeatureCategory.values) ...[
+    for (final category in {
+      for (final feature in widget.data.features) feature.category,
+    }) ...[
       const SizedBox(height: AppSpacing.sm),
       Text(category.label, style: Theme.of(context).textTheme.titleSmall),
       const SizedBox(height: AppSpacing.sm),

@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman, Kod, Test |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Uygulanıyor |
+| **Durum** | Tamamlandı |
 | **Çıktı** | `docs/modules/03-portfolio.md`, ilan, mal sahibi ve fotoğraf kodu, kuralları ve testleri |
 
 ## Öğrenci isteği
@@ -67,7 +67,11 @@ TS-46 – TS-56.
 
 ## Sonuç ve inceleme
 
-- **Üretilen:**
+- **Üretilen:** İlan, fotoğraf, mal sahibi, özellik ve işlem kaydı modelleri; kuralları ve dizinleri; SCR-07, 08, 09 ve 18; ana sayfada ilan sayıları; danışman sayfasından ilanlarına geçiş.
 - **İncelemede bulunan:**
-- **Elle yapılan değişiklik:**
-- **Test:**
+  - Yayından kalkmış ilanda "yetkiniz yok" yazıyordu; "Bu ilan artık yayında değil" yapıldı.
+  - Danışmanın ilanları sayfasında sekme değişince geri tuşu danışmana dönmüyordu; sekme adresten çıkarıldı.
+  - Özelliği olmayan grubun başlığı boş duruyordu; gösterilmiyor.
+  - `64f60c6` analiz hatasıyla gönderildi, bir sonraki committe düzeltildi. Bundan sonra temiz kontrol olmadan commit atılmıyor.
+- **Elle yapılan değişiklik:** Yok.
+- **Test:** TS-46 – TS-52 GitHub Actions'ta, TS-53 – TS-56 yerelde geçti. Kurallar, dizinler ve 20 özellik gerçek projeye gönderildi. Gerçek hesapla denenmedi.

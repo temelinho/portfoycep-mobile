@@ -2,14 +2,21 @@
 //
 //   node seed.js                        local emulator
 //   node seed.js --project portfoycep   real project, needs a service account
+//   node seed.js --only roles           one collection
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
 import { connect, fail } from './connect.js';
 
-const collections = ['roles', 'locations', 'property_features'];
+const all = ['roles', 'locations', 'property_features'];
 
-const { values } = parseArgs({ options: { project: { type: 'string' } } });
+const { values } = parseArgs({
+  options: { project: { type: 'string' }, only: { type: 'string' } },
+});
+if (values.only && !all.includes(values.only)) {
+  fail(`--only şunlardan biri olmalı: ${all.join(', ')}`);
+}
+const collections = values.only ? [values.only] : all;
 
 const db = connect(values.project);
 
