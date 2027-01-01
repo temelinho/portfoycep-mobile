@@ -2,10 +2,12 @@
 
 | | |
 |---|---|
-| **Son güncelleme** | 2026-12-31 |
+| **Son güncelleme** | 2027-01-01 |
 | **Prompt** | [P-007](prompts/007-roadmap.md) |
 
 Modüller tek tek, uçtan uca bitirilir: her modül veri modeli, güvenlik kuralı, ekran ve testiyle birlikte tamamlanır. Bu dosya her aşama bitince güncellenir.
+
+Kalan aşamaların günlük planı: [`07`](07-implementation-plan.md)
 
 ## Aşamalar
 
@@ -18,9 +20,9 @@ Modüller tek tek, uçtan uca bitirilir: her modül veri modeli, güvenlik kural
 | 4B. [Ofis ve davetler](modules/02-office-invitations.md) | Roller ve izinler, ofis kurma, davetler | Her rol kendi ana sayfasını görüyor | Sürüyor |
 | 5. Portföy | İlan ekleme, düzenleme, fotoğraf, ayrıntı | Danışman ilan giriyor, müşteri görüyor | Bekliyor |
 | 6. Arama ve favoriler | Filtreleme, sayfalama, favoriler | Müşteri aradığı ilanı buluyor | Bekliyor |
-| 7. Randevular | Talep, onay, iptal, çakışma kontrolü | Randevu iki tarafta da görünüyor | Bekliyor |
+| 7. Randevular ve bildirimler | Talep, onay, iptal, çakışma kontrolü, bildirim ekranı | Randevu iki tarafta da görünüyor, karşı taraf bildirim alıyor | Bekliyor |
 | 8. Teklifler | Teklif, karşı teklif, kabul, ret | Kabul edilince ilanın durumu değişiyor | Bekliyor |
-| 9. Talepler ve bildirimler | Müşteri talebi, eşleştirme, bildirim ekranı | Uygun ilan çıkınca müşteri haber alıyor | Bekliyor |
+| 9. Müşteriler ve talepler | Müşteri defteri, müşteri talebi, eşleştirme | Uygun ilan çıkınca müşteri haber alıyor | Bekliyor |
 | 10. Raporlar | Ofis ve danışman istatistikleri | Ofis sahibi gerçek verileri görüyor | Bekliyor |
 | 11. Teslim | Genel test, demo verisi, APK, README | Temiz kurulumda sorunsuz çalışıyor | Bekliyor |
 

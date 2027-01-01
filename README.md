@@ -82,6 +82,7 @@ portfoycep-mobile/
 │   ├── 04-database-design.md              # Koleksiyonlar, alanlar, ilişkiler
 │   ├── 05-ui-ux-guidelines.md             # Ekranlar, navigasyon, tasarım kuralları
 │   ├── 06-authentication-authorization.md # Kimlik doğrulama, rol-yetki matrisi
+│   ├── 07-implementation-plan.md          # Kalan işlerin saatli planı
 │   │
 │   ├── modules/                           # Modül bazında gereksinim dokümanları
 │   │   ├── user-management.md
