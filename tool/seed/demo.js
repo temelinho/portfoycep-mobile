@@ -1,12 +1,17 @@
-// Fills an office with invented people, so that its pages are not empty.
+// Fills an office with invented people, listings, appointments and offers, so
+// that its pages are not empty.
 //
 //   node demo.js --office <id> [--project portfoycep] [--remove]
 //
-// Every id starts with "demo-". The people have no Authentication account, so
+// Ids start with "demo-", numbers of listings with 900000. Documents that exist
+// are left as they are, so running it again only adds what is missing. The
+// people have no Authentication account, so
 // nobody can sign in as them.
+import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
 import { connect, fail } from './connect.js';
+import { isDemoNumber, portfolioDocuments } from './demo_portfolio.js';
 
 const agents = [
   ['Ali Demir', 'ali.demir', 46],
@@ -145,13 +150,74 @@ otherInvitations.forEach(([mail, days, status], index) =>
   }),
 );
 
-const batch = db.batch();
-for (const [path, data] of Object.entries(documents)) {
-  if (values.remove) batch.delete(db.doc(path));
-  else batch.set(db.doc(path), data);
-}
-await batch.commit();
-console.log(
-  `${office.name}: ${Object.keys(documents).length} demo belgesi `
-    + `${values.remove ? 'silindi' : 'yazıldı'}.`,
+const agentsOf = agents.map(([fullName], index) => ({
+  uid: `demo-agent-${index + 1}`, fullName,
+}));
+const ownersOf = owners.map(([fullName], index) => {
+  const ownerId = `demo-owner-${index + 1}`;
+  return { ownerId, fullName, phone: documents[`owners/${ownerId}`].phone };
+});
+const cities = JSON.parse(
+  readFileSync(new URL('./locations.json', import.meta.url), 'utf8'),
 );
+// The listings are written for the districts of Malatya.
+const cityId = '44';
+Object.assign(
+  documents,
+  portfolioDocuments({
+    officeId,
+    cityId,
+    city: cities[cityId],
+    agents: agentsOf,
+    owners: ownersOf,
+    nextPhone,
+    addUser,
+    now: Date.now(),
+  }),
+);
+
+const saved = await db.getAll(...Object.keys(documents).map((path) => db.doc(path)));
+
+// A listing of the app may have got one of these numbers.
+for (const document of saved) {
+  if (document.ref.parent.id !== 'properties' || !document.exists) continue;
+  if (!document.data().ownerId.startsWith('demo-')) {
+    fail(`${document.id} numaralı ilan demo kaydı değil. Hiçbir şey yazılmadı.`);
+  }
+}
+
+if (values.remove) {
+  // With everything below them, such as photos that were added in the app.
+  const records = saved.filter(({ ref }) => ref.path.split('/').length === 2);
+  for (const { ref } of records) await db.recursiveDelete(ref);
+  console.log(`${office.name}: ${records.length} demo kaydı silindi.`);
+} else {
+  for (const { uid } of agentsOf) {
+    const card = saved.find(({ ref }) => ref.path === `agents/${uid}`).data();
+    if (card && (card.status !== 'active' || card.officeId !== officeId)) {
+      fail(`${uid} bu ofiste etkin değil. Önce --remove ile demo verisini silin.`);
+    }
+  }
+  const missing = saved.filter(({ exists }) => !exists);
+  for (let start = 0; start < missing.length; start += 100) {
+    const batch = db.batch();
+    for (const { ref } of missing.slice(start, start + 100)) {
+      batch.set(ref, documents[ref.path]);
+    }
+    await batch.commit();
+  }
+  // BR-04 reads this number, so it is counted from the listings themselves.
+  for (const { uid } of agentsOf) {
+    const open = await db.collection('properties')
+      .where('agentId', '==', uid)
+      .where('status', 'in', ['draft', 'published', 'passive'])
+      .count().get();
+    await db.doc(`agents/${uid}`).update({ openPropertyCount: open.data().count });
+  }
+  const listings = Object.keys(documents).filter((path) =>
+    /^properties\/[^/]+$/.test(path) && isDemoNumber(path.split('/')[1]));
+  console.log(
+    `${office.name}: ${missing.length} demo belgesi yazıldı, `
+      + `${saved.length - missing.length} belge zaten vardı. ${listings.length} demo ilanı var.`,
+  );
+}

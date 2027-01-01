@@ -21,14 +21,17 @@ Bu komut yerel emülatöre yazar. Betik tekrar çalıştırılabilir: aynı belg
 
 ## Demo verisi
 
-`demo.js`, verilen ofise uydurma kişiler ekler: 7 danışman, 5 mal sahibi ve her durumdan 17 davet. Ofisin önce uygulamadan kurulmuş olması gerekir.
+`demo.js`, verilen ofise uydurma kayıtlar ekler: 7 danışman, 5 mal sahibi, 5 müşteri, 17 davet, 19 ilan, 13 randevu, 10 teklif, 6 müşteri kaydı ve 4 talep. Ofisin önce uygulamadan kurulmuş olması gerekir. İlanlar Malatya ilçelerindedir.
 
 ```bash
 node demo.js --office <ofis kimliği>
 node demo.js --office <ofis kimliği> --remove
 ```
 
-- Bütün kimlikler `demo-` ile başlar; `--remove` yalnızca bu betiğin yazdığı belgeleri siler.
+- Kimlikler `demo-` ile, ilan numaraları `900000` ile başlar. Var olan belgeye dokunulmaz; betik yeniden çalıştırılınca yalnızca eksikler yazılır.
+- `--remove` bu betiğin kayıtlarını, altlarındaki belgelerle siler. Gerçek bir kullanıcının demo ilanına verdiği teklif veya istediği randevu silinmez.
+- Randevu saatleri betiğin çalıştığı güne göredir. Sunumdan önce tazelemek için önce `--remove`, sonra yazma komutu çalıştırılır.
+- `demo_photos` içindeki resimler proje için çizilmiştir, gerçek ev fotoğrafı değildir.
 - E-postalar `example.com` adresidir, telefonlar `0500 000 00 01` gibi gerçek olmayan numaralardır.
 - Bu kişilerin Authentication hesabı yoktur, onlarla giriş yapılamaz.
 
