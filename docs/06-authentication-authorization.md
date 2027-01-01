@@ -118,7 +118,7 @@ O = oluşturma, R = okuma, G = güncelleme, S = silme. Boş hücre erişim yok d
 | `appointments` | R ofis; G (ilan kapatma, devir) | O R G kendi | R bağlı mülk | O R kendi; G kendi (iptal) |
 | `appointment_slots` | R; O S (ilan kapatma, devir) | R; O S kendi | R | R; S kendi randevusunun |
 | `offers` | R ofis; G (ilan kapatma, devir) | R G kendi | R bağlı mülk | O R G kendi |
-| `customer_requests` | | R etkin olanlar | | O R G kendi |
+| `customer_requests` | R etkin olanlar (K66) | R etkin olanlar | | O R G kendi |
 | `favorites` | | | | O R S kendi |
 | `notifications` | R G S kendi; O | R G S kendi; O | R G S kendi; O | R G S kendi; O |
 | `activity_logs` | O R ofis | O | | |

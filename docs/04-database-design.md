@@ -251,8 +251,9 @@ Bir müşterinin bir ilandaki bütün pazarlığı tek belgedir. Sonuçlanan tek
 | `customerId` | string | |
 | `status` | string | `active`, `paused`, `closed` |
 | `transactionType`, `propertyType`, `cityId` | string | |
-| `districtId` | string? | Boşsa bütün ilçeler |
-| `minPrice`, `maxPrice`, `minBedrooms` | int | |
+| `cityName` | string | |
+| `districtId`, `districtName` | string? | Boşsa bütün ilçeler |
+| `minPrice`, `maxPrice`, `minBedrooms` | int | En düşük fiyat ve oda yazılmadıysa 0 |
 
 Ad ve telefon bulunmaz (FR-REQ-04). Kapatılan talebin yeri, müşteri yeni talep açınca yeniden kullanılır.
 

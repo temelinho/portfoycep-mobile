@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman, Kod, Test |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Uygulanıyor |
+| **Durum** | Tamamlandı |
 | **Çıktı** | `docs/modules/06-offers.md`, teklif kodu, kuralları ve testleri |
 
 ## Öğrenci isteği
@@ -65,7 +65,9 @@ TS-71 – TS-79.
 
 ## Sonuç ve inceleme
 
-- **Üretilen:**
+- **Üretilen:** Teklif, hareket ve iletişim belgeleri, kuralları ve dizinleri; SCR-14 ve SCR-15; ilan sayfasında teklif verme; ana sayfada açık teklifler; kabulle ilanın, kalan tekliflerin ve randevuların kapanması.
 - **İncelemede bulunan:**
-- **Elle yapılan değişiklik:**
-- **Test:**
+  - "Geri çek" ve "Reddet" altta üçüncü düğme olarak sığmadı, üst çubuktaki menüye alındı.
+  - İlan kapanınca randevu ve teklif sayfasındaki ilan bağlantısı hata sayfasına gidiyordu; kapatılıyor ve "İlan yayında değil" yazıyor.
+- **Elle yapılan değişiklik:** Yok.
+- **Test:** TS-71 – TS-75 GitHub Actions'ta, TS-76 – TS-79 yerelde geçti. Kabuldeki 20 belge okuma sınırı, aynı sınırı uygulayan emülatörde doğrulandı; gerçek hesapla denenmedi.
