@@ -8,11 +8,15 @@ import '../core/state/view_state.dart';
 
 /// A list that is read page by page (AR-16, AR-17).
 class PagedList<T> extends ChangeNotifier {
-  PagedList(this._read) {
+  /// Reads the first page again when [changes] reports something.
+  PagedList(this._read, {Stream<void>? changes}) {
     unawaited(reload());
+    _changes = changes?.listen((_) => unawaited(_follow()));
   }
 
   final Future<ResultPage<T>> Function(Object? after) _read;
+
+  StreamSubscription<void>? _changes;
 
   Object? _next;
   bool _isLoadingMore = false;
@@ -60,6 +64,15 @@ class PagedList<T> extends ChangeNotifier {
     _notify();
   }
 
+  Future<void> _follow() async {
+    if (_state is! ViewData<List<T>>) return reload();
+    try {
+      await refresh();
+    } on AppException {
+      // The old items stay; the refresh button shows the error.
+    }
+  }
+
   Future<void> loadMore() async {
     final next = _next;
     final state = _state;
@@ -88,6 +101,7 @@ class PagedList<T> extends ChangeNotifier {
   @override
   void dispose() {
     _isDisposed = true;
+    unawaited(_changes?.cancel());
     super.dispose();
   }
 }

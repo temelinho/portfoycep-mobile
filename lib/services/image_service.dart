@@ -42,6 +42,33 @@ class ImageService {
     return photo == null ? null : shrink(photo, maxBytes: maxBytes, size: size);
   }
 
+  /// Returns at most [limit] photos as they are, or none.
+  Future<List<Uint8List>> pickMany({
+    required bool fromCamera,
+    required int limit,
+  }) async {
+    if (limit < 1) return const [];
+    try {
+      final files = fromCamera || limit == 1
+          ? [
+              ?await _picker.pickImage(
+                source: fromCamera ? ImageSource.camera : ImageSource.gallery,
+                maxWidth: _maxPickedSide,
+                maxHeight: _maxPickedSide,
+              ),
+            ]
+          : await _picker.pickMultiImage(
+              limit: limit,
+              maxWidth: _maxPickedSide,
+              maxHeight: _maxPickedSide,
+            );
+      return [for (final file in files.take(limit)) await file.readAsBytes()];
+    } catch (error) {
+      debugPrint('Fotoğraf alınamadı: ${error.runtimeType}');
+      throw AppException.rule('Fotoğraf alınamadı, tekrar deneyin.');
+    }
+  }
+
   /// The photo that was picked while Android closed the app, if any.
   Future<Uint8List?> recoverLost({
     required int maxBytes,

@@ -8,6 +8,7 @@ import 'providers/office_summary_provider.dart';
 import 'providers/open_deals_checker.dart';
 import 'providers/permission_provider.dart';
 import 'providers/received_invitations_provider.dart';
+import 'providers/record_changes.dart';
 import 'providers/session_provider.dart';
 import 'repositories/agent_repository.dart';
 import 'repositories/feature_repository.dart';
@@ -67,6 +68,10 @@ List<SingleChildWidget> appProviders(
   AppDependencies dependencies, {
   SessionProvider? session,
 }) => [
+  Provider(
+    create: (_) => RecordChanges(),
+    dispose: (_, changes) => changes.dispose(),
+  ),
   Provider.value(value: dependencies.connectivity),
   Provider.value(value: dependencies.images),
   Provider.value(value: dependencies.mail),

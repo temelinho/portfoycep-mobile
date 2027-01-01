@@ -16,8 +16,16 @@ abstract final class AppRoutes {
   static const agentDetail = '/agents/:id';
 
   static const owners = '/owners';
+  static const portfolio = '/portfolio';
+  static const newProperty = '/properties/new';
+  static const property = '/properties/:id';
+  static const editProperty = '/properties/:id/edit';
+  static const agentProperties = '/agents/:id/properties';
 
   static String agentPath(String id) => '/agents/$id';
+  static String agentPropertiesPath(String id) => '/agents/$id/properties';
+  static String propertyPath(String id) => '/properties/$id';
+  static String editPropertyPath(String id) => '/properties/$id/edit';
 
   /// Added to [home] when somebody opens a page that their role may not see.
   static const accessDenied = 'erisim-yok';

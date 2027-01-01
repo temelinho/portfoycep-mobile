@@ -36,6 +36,9 @@ abstract final class Formatters {
   static DateTime toTurkeyTime(DateTime time) =>
       time.toUtc().add(_turkeyOffset);
 
+  /// The number in a field that groups its digits.
+  static int? numberOf(String value) => int.tryParse(digitsOf(value));
+
   static String grouped(int value) =>
       NumberFormat.decimalPattern(_locale).format(value);
 }
