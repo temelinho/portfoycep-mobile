@@ -26,6 +26,14 @@ service cloud.firestore {
       return /databases/$(database)/documents/agents/$(uid);
     }
 
+    function propertyPath(propertyId) {
+      return /databases/$(database)/documents/properties/$(propertyId);
+    }
+
+    function logPath(logId) {
+      return /databases/$(database)/documents/activity_logs/$(logId);
+    }
+
     // The public card of an agent shows the same person as the user document.
     function samePerson(a, b) {
       return a.fullName == b.fullName && a.phone == b.phone
@@ -52,6 +60,31 @@ service cloud.firestore {
       return me().role == 'office_owner' && me().officeId == officeId;
     }
 
+    // The agent of the property in their current office, or its office owner.
+    function managesProperty(property) {
+      return (property.agentId == request.auth.uid
+          && property.officeId == me().officeId)
+        || ownsOffice(property.officeId);
+    }
+
+    function canReadProperty(property) {
+      return request.auth != null
+        && (property.status == 'published'
+          || managesProperty(property)
+          || property.ownerId in me().ownerIds);
+    }
+
+    function isOpenProperty(property) {
+      return property.status in ['draft', 'published', 'passive'];
+    }
+
+    // BR-04: The number on the card of the agent changes together with the
+    // property.
+    function movesCounter(uid, step) {
+      return getAfter(agentPath(uid)).data.openPropertyCount
+        == get(agentPath(uid)).data.openPropertyCount + step;
+    }
+
     // AU-07: Every update names the fields that it may change.
     function changesOnly(fields) {
       return request.resource.data.diff(resource.data).affectedKeys()
@@ -61,6 +94,14 @@ service cloud.firestore {
     function validText(value, min, max) {
       return value is string && value == value.trim()
         && value.size() >= min && value.size() <= max;
+    }
+
+    function validWhole(value, min, max) {
+      return value is int && value >= min && value <= max;
+    }
+
+    function validOptionalText(value, min, max) {
+      return value == null || validText(value, min, max);
     }
 
     // AU-09: Limits from docs/02-functional-requirements.md, section 11.
@@ -349,6 +390,18 @@ service cloud.firestore {
           == getAfter(officePath(resource.data.officeId)).data.name
         && request.resource.data.updatedAt == request.time;
 
+      // A property is added, closed, reopened, deleted or transferred. The
+      // rule of the property checks the number.
+      allow update: if resource.data.status == 'active'
+        && changesOnly(['openPropertyCount', 'updatedAt'])
+        && validWhole(request.resource.data.openPropertyCount,
+          resource.data.openPropertyCount - 1,
+          resource.data.openPropertyCount + 1)
+        && request.resource.data.openPropertyCount >= 0
+        && request.resource.data.updatedAt == request.time
+        && ((signedInAs(uid) && can('property.create'))
+          || (can('property.update') && ownsOffice(resource.data.officeId)));
+
       // The agent is removed; the user document changes with the card.
       allow update: if can('agent.remove')
         && ownsOffice(resource.data.officeId)
@@ -360,7 +413,6 @@ service cloud.firestore {
         && getAfter(userPath(uid)).data.role == 'customer';
     }
 
-    // Agents get access together with the property module.
     match /owners/{ownerId} {
       function validOwner(owner) {
         let fields = ['officeId', 'createdBy', 'fullName', 'phone', 'userId',
@@ -374,12 +426,24 @@ service cloud.firestore {
           && owner.updatedAt == request.time;
       }
 
+      // An agent manages the records that they added in their current office.
+      function managesOwner(owner) {
+        return ownsOffice(owner.officeId)
+          || (owner.createdBy == request.auth.uid
+            && owner.officeId == me().officeId);
+      }
+
       allow get, list: if request.auth != null
         && (resource.data.userId == request.auth.uid
-          || ownsOffice(resource.data.officeId));
+          || managesOwner(resource.data));
       allow create: if can('owner.manage')
-        && ownsOffice(request.resource.data.officeId)
+        && request.resource.data.officeId == me().officeId
         && validOwner(request.resource.data);
+      allow update: if can('owner.manage') && managesOwner(resource.data)
+        && changesOnly(['fullName', 'phone', 'updatedAt'])
+        && validFullName(request.resource.data.fullName)
+        && validPersonPhone(request.resource.data.phone)
+        && request.resource.data.updatedAt == request.time;
 
       // The invited person links their account. The rule of the user document
       // checks that the invitation names this record.
@@ -392,12 +456,272 @@ service cloud.firestore {
         && ownerId in getAfter(userPath(request.auth.uid)).data.ownerIds;
     }
 
+    match /properties/{propertyId} {
+      function hasExactFields(property) {
+        let fields = ['officeId', 'agentId', 'ownerId', 'status',
+          'transactionType', 'propertyType', 'title', 'description', 'price',
+          'cityId', 'cityName', 'districtId', 'districtName', 'areaM2',
+          'roomLayout', 'bedroomCount', 'featureIds', 'coverThumb',
+          'imageCount', 'revision', 'acceptedOfferId', 'publishedAt',
+          'closedAt', 'createdAt', 'updatedAt'];
+        return property.keys().hasOnly(fields)
+          && property.keys().hasAll(fields);
+      }
+
+      function validRooms(property) {
+        return (property.propertyType in ['office', 'shop', 'land']
+            && property.roomLayout == null && property.bedroomCount == 0)
+          || (property.propertyType in ['apartment', 'villa', 'detached']
+            && property.roomLayout is string
+            && property.roomLayout.matches('^[0-9]{1,2}[+][0-9]$')
+            && validWhole(property.bedroomCount, 0, 20));
+      }
+
+      function validContent(property) {
+        return property.transactionType in ['for_sale', 'for_rent']
+          && validRooms(property)
+          && validText(property.title, 10, 80)
+          && validText(property.description, 20, 2000)
+          && validWhole(property.price, 1, 1000000000)
+          && validWhole(property.areaM2, 1, 100000)
+          && property.cityId is string && property.cityId.matches('^[0-9]{2}$')
+          && validText(property.cityName, 2, 40)
+          && property.districtId is string
+          && property.districtId
+            .matches('^' + property.cityId + '-[a-z0-9-]{1,40}$')
+          && validText(property.districtName, 2, 40)
+          && property.featureIds is list && property.featureIds.size() <= 30
+          && property.updatedAt == request.time;
+      }
+
+      function isOfficeOwnerRecord(property) {
+        return get(ownerPath(property.ownerId)).data.officeId
+          == property.officeId;
+      }
+
+      function manages(permission) {
+        return can(permission) && managesProperty(resource.data);
+      }
+
+      // K45: Price, status and agent change only together with a log.
+      function isLogged(action) {
+        let revision = request.resource.data.revision;
+        return revision == resource.data.revision + 1
+          && getAfter(logPath(propertyId + '_' + string(revision))).data.action
+            == action;
+      }
+
+      function keepsPublishDate(property) {
+        return property.publishedAt == resource.data.publishedAt;
+      }
+
+      // BR-05: The other fields are checked when the draft is saved.
+      function publishes(property) {
+        return resource.data.status in ['draft', 'passive']
+          && property.status == 'published'
+          && property.imageCount > 0
+          && property.closedAt == null
+          && property.acceptedOfferId == null
+          && (resource.data.publishedAt == null
+            ? property.publishedAt == request.time
+            : keepsPublishDate(property));
+      }
+
+      function pauses(property) {
+        return resource.data.status == 'published'
+          && property.status == 'passive'
+          && property.closedAt == null
+          && property.acceptedOfferId == null
+          && keepsPublishDate(property);
+      }
+
+      function closes(property) {
+        return resource.data.status == 'published'
+          && property.status
+            == (property.transactionType == 'for_sale' ? 'sold' : 'rented')
+          && property.closedAt == request.time
+          && property.acceptedOfferId == null
+          && keepsPublishDate(property)
+          && movesCounter(property.agentId, -1);
+      }
+
+      // The reason is kept in the log.
+      function reopens(property) {
+        return resource.data.status in ['sold', 'rented']
+          && property.status == 'published'
+          && property.closedAt == null
+          && property.acceptedOfferId == null
+          && keepsPublishDate(property)
+          && getAfter(logPath(propertyId + '_' + string(property.revision)))
+            .data.note is string
+          && movesCounter(property.agentId, 1);
+      }
+
+      // A missing property is told apart from a hidden one.
+      allow get: if request.auth != null
+        && (resource == null || canReadProperty(resource.data));
+      allow list: if canReadProperty(resource.data);
+
+      allow create: if can('property.create')
+        && propertyId.matches('^[1-9][0-9]{7}$')
+        && hasExactFields(request.resource.data)
+        && validContent(request.resource.data)
+        && request.resource.data.agentId == request.auth.uid
+        && request.resource.data.officeId == me().officeId
+        && isOfficeOwnerRecord(request.resource.data)
+        && request.resource.data.status == 'draft'
+        && request.resource.data.coverThumb == null
+        && request.resource.data.imageCount == 0
+        && request.resource.data.revision == 0
+        && request.resource.data.acceptedOfferId == null
+        && request.resource.data.publishedAt == null
+        && request.resource.data.closedAt == null
+        && request.resource.data.createdAt == request.time
+        && movesCounter(request.auth.uid, 1)
+        && existsAfter(/databases/$(database)/documents/properties/$(propertyId)/property_private/details);
+
+      // The content of the form.
+      allow update: if manages('property.update')
+        && isOpenProperty(resource.data)
+        && changesOnly(['ownerId', 'transactionType', 'propertyType', 'title',
+          'description', 'price', 'cityId', 'cityName', 'districtId',
+          'districtName', 'areaM2', 'roomLayout', 'bedroomCount',
+          'featureIds', 'revision', 'updatedAt'])
+        && validContent(request.resource.data)
+        && (request.resource.data.ownerId == resource.data.ownerId
+          || (resource.data.status == 'draft'
+            && isOfficeOwnerRecord(request.resource.data)))
+        && (request.resource.data.price == resource.data.price
+          ? request.resource.data.revision == resource.data.revision
+          : isLogged('price'));
+
+      // The photos; only a draft can be without one.
+      allow update: if manages('property.update')
+        && isOpenProperty(resource.data)
+        && changesOnly(['imageCount', 'coverThumb', 'updatedAt'])
+        && validWhole(request.resource.data.imageCount,
+          resource.data.status == 'draft' ? 0 : 1, 10)
+        && validThumbnail(request.resource.data.coverThumb)
+        && (request.resource.data.coverThumb == null)
+          == (request.resource.data.imageCount == 0)
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if manages('property.update')
+        && changesOnly(['status', 'revision', 'publishedAt', 'closedAt',
+          'acceptedOfferId', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && isLogged('status')
+        && (publishes(request.resource.data) || pauses(request.resource.data)
+          || closes(request.resource.data) || reopens(request.resource.data));
+
+      // FR-PRP-09: To an active agent of the same office.
+      allow update: if can('property.transfer')
+        && ownsOffice(resource.data.officeId)
+        && isOpenProperty(resource.data)
+        && changesOnly(['agentId', 'revision', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && isLogged('agentId')
+        && get(agentPath(request.resource.data.agentId)).data.officeId
+          == resource.data.officeId
+        && get(agentPath(request.resource.data.agentId)).data.status
+          == 'active'
+        && movesCounter(resource.data.agentId, -1)
+        && movesCounter(request.resource.data.agentId, 1);
+
+      allow delete: if manages('property.delete')
+        && resource.data.status == 'draft'
+        && movesCounter(resource.data.agentId, -1);
+
+      function saved() {
+        return get(propertyPath(propertyId)).data;
+      }
+
+      // K44: Ten possible ids, so at most ten photos.
+      match /property_images/{imageId} {
+        function validImage(image) {
+          return imageId.matches('^[0-9]$')
+            && image.keys().hasOnly(['data', 'order'])
+            && image.data is bytes && image.data.size() <= 200 * 1024
+            && validWhole(image.order, 0, 9);
+        }
+
+        allow read: if canReadProperty(saved());
+        allow create, update: if can('property.update')
+          && managesProperty(saved()) && isOpenProperty(saved())
+          && validImage(request.resource.data);
+        allow delete: if can('property.update') && managesProperty(saved())
+          && isOpenProperty(saved());
+      }
+
+      // FR-PRP-11
+      match /property_private/details {
+        function validDetails(details) {
+          let property = getAfter(propertyPath(propertyId)).data;
+          let owner = getAfter(ownerPath(property.ownerId)).data;
+          let fields = ['address', 'ownerName', 'ownerPhone', 'internalNote',
+            'updatedAt'];
+          return managesProperty(property)
+            && details.keys().hasOnly(fields) && details.keys().hasAll(fields)
+            && validText(details.address, 10, 200)
+            && details.ownerName == owner.fullName
+            && details.ownerPhone == owner.phone
+            && validOptionalText(details.internalNote, 1, 500)
+            && details.updatedAt == request.time;
+        }
+
+        allow read: if request.auth != null && managesProperty(saved());
+        allow create: if can('property.create')
+          && validDetails(request.resource.data);
+        allow update: if can('property.update') && managesProperty(saved())
+          && validDetails(request.resource.data);
+        allow delete: if can('property.delete') && managesProperty(saved())
+          && !existsAfter(propertyPath(propertyId));
+      }
+    }
+
+    // BR-17: Written once, together with the change that it describes.
+    match /activity_logs/{logId} {
+      function describesChange(log) {
+        let before = get(propertyPath(log.targetId)).data;
+        let after = getAfter(propertyPath(log.targetId)).data;
+        return managesProperty(before)
+          && log.officeId == before.officeId
+          && logId == log.targetId + '_' + string(after.revision)
+          && after.revision == before.revision + 1
+          && log.oldValue == before[log.action]
+          && log.newValue == after[log.action]
+          && log.oldValue != log.newValue;
+      }
+
+      function validLog(log) {
+        let fields = ['officeId', 'actorId', 'actorName', 'action',
+          'targetType', 'targetId', 'oldValue', 'newValue', 'note',
+          'createdAt'];
+        return log.keys().hasOnly(fields) && log.keys().hasAll(fields)
+          && log.actorId == request.auth.uid
+          && log.actorName == me().fullName
+          && log.action in ['price', 'status', 'agentId']
+          && log.targetType == 'property'
+          && validOptionalText(log.note, 5, 500)
+          && log.createdAt == request.time;
+      }
+
+      allow read: if can('log.view') && ownsOffice(resource.data.officeId);
+      allow create: if can('property.update')
+        && validLog(request.resource.data)
+        && describesChange(request.resource.data);
+    }
+
     // Reference data, written only by tool/seed (AU-05).
     match /roles/{role} {
       allow read: if request.auth != null;
     }
 
     match /locations/{city} {
+      allow read: if request.auth != null;
+    }
+
+    match /property_features/{feature} {
       allow read: if request.auth != null;
     }
 

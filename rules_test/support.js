@@ -7,7 +7,13 @@ import {
   assertSucceeds,
   initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
-import { doc, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
+import {
+  Bytes,
+  doc,
+  serverTimestamp,
+  setDoc,
+  writeBatch,
+} from 'firebase/firestore';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -80,13 +86,15 @@ export const dbOf = (env, uid, token = {}) =>
     })
     .firestore();
 
-// Sends `{path: data}` in one request. `set` creates, `update` changes.
-export const send = (db, { set = {}, update = {} }) => {
+// Sends `{path: data}` in one request. `set` creates, `update` changes
+// and `remove` is a list of paths.
+export const send = (db, { set = {}, update = {}, remove = [] }) => {
   const batch = writeBatch(db);
   for (const [path, data] of Object.entries(set)) batch.set(doc(db, path), data);
   for (const [path, data] of Object.entries(update)) {
     batch.update(doc(db, path), data);
   }
+  for (const path of remove) batch.delete(doc(db, path));
   return batch.commit();
 };
 
@@ -131,5 +139,70 @@ export const agentOf = (changes = {}) => ({
   joinedAt: now(),
   createdAt: now(),
   updatedAt: now(),
+  ...changes,
+});
+
+export const bytesOf = (size) => Bytes.fromUint8Array(new Uint8Array(size));
+
+export const propertyOf = (changes = {}) => ({
+  officeId: 'o1',
+  agentId: 'danisman',
+  ownerId: 'w1',
+  status: 'draft',
+  transactionType: 'for_sale',
+  propertyType: 'apartment',
+  title: 'Merkezde 3+1 daire',
+  description: 'Çarşıya yakın, geniş ve aydınlık daire.',
+  price: 4250000,
+  cityId: '44',
+  cityName: 'Malatya',
+  districtId: '44-battalgazi',
+  districtName: 'Battalgazi',
+  areaM2: 145,
+  roomLayout: '3+1',
+  bedroomCount: 3,
+  featureIds: ['elevator'],
+  coverThumb: null,
+  imageCount: 0,
+  revision: 0,
+  acceptedOfferId: null,
+  publishedAt: null,
+  closedAt: null,
+  createdAt: now(),
+  updatedAt: now(),
+  ...changes,
+});
+
+// A property that was published before.
+export const publishedOf = (changes = {}) =>
+  propertyOf({
+    status: 'published',
+    coverThumb: bytesOf(100),
+    imageCount: 1,
+    revision: 1,
+    publishedAt: now(),
+    ...changes,
+  });
+
+export const detailsOf = (changes = {}) => ({
+  address: 'Niyazi Mahallesi No: 5',
+  ownerName: 'Hasan Kaya',
+  ownerPhone: '05331234567',
+  internalNote: null,
+  updatedAt: now(),
+  ...changes,
+});
+
+export const logOf = (targetId, changes = {}) => ({
+  officeId: 'o1',
+  actorId: 'danisman',
+  actorName: 'Ayşe Yılmaz',
+  action: 'status',
+  targetType: 'property',
+  targetId,
+  oldValue: 'draft',
+  newValue: 'published',
+  note: null,
+  createdAt: now(),
   ...changes,
 });

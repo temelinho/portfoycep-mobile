@@ -7,7 +7,7 @@ import { parseArgs } from 'node:util';
 
 import { connect, fail } from './connect.js';
 
-const collections = ['roles', 'locations'];
+const collections = ['roles', 'locations', 'property_features'];
 
 const { values } = parseArgs({ options: { project: { type: 'string' } } });
 

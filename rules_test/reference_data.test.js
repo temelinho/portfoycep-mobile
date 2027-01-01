@@ -23,11 +23,16 @@ beforeEach(async () => {
   await seed(env, {
     'roles/customer': { name: 'Müşteri', permissions: ['office.create'] },
     'locations/44': { name: 'Malatya', districts: [] },
+    'property_features/balcony': { name: 'Balkon' },
   });
 });
 
 describe('TS-18: hazır veriyi herkes okur, kimse yazamaz', () => {
-  for (const path of ['roles/customer', 'locations/44']) {
+  for (const path of [
+    'roles/customer',
+    'locations/44',
+    'property_features/balcony',
+  ]) {
     const parent = path.split('/')[0];
 
     test(`${parent}: oturum açan okur ve listeler`, async () => {

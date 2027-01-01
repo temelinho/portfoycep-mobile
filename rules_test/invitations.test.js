@@ -108,7 +108,8 @@ describe('mal sahibi kaydı', () => {
     send(dbOf(env, uid), { set: { 'owners/yeni': ownerOf(uid, changes) } });
 
   allowed('ofis sahibi ekler', () => create('sahip'));
-  denied('danışman portföy modülüne kadar ekleyemez', () => create('danisman'));
+  allowed('danışman ekler', () => create('danisman'));
+  denied('müşterinin eklemesi', () => create('musteri'));
   denied('başka ofise ekleme', () => create('sahip', { officeId: 'o2' }));
   denied('başkasının adıyla ekleme', () =>
     create('sahip', { createdBy: 'diger' }),

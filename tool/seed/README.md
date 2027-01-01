@@ -6,6 +6,7 @@ Uygulamanın yazamadığı hazır verileri Firestore'a yükler (AU-05, K31).
 |---|---|---|
 | `roles.json` | 4 rol ve izinleri | `docs/06-authentication-authorization.md`, 3. bölüm |
 | `locations.json` | 81 il ve 973 ilçe | [Türkiye'nin ilçeleri](https://tr.wikipedia.org/w/index.php?oldid=38784656) (Vikipedi, CC BY-SA 4.0), 2026-12-31 |
+| `property_features.json` | 20 ilan özelliği | Proje için yazıldı |
 
 İlçe listesinde yalnızca il ve ilçe adları alındı. Büyükşehir olmayan illerde il merkezi "Merkez" adıyla, "Karadeniz Ereğli" resmî adıyla "Ereğli" olarak yazıldı.
 

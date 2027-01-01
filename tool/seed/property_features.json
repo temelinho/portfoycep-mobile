@@ -1,0 +1,22 @@
+{
+  "balcony": {"name": "Balkon", "category": "interior", "order": 0},
+  "builtin_kitchen": {"name": "Ankastre mutfak", "category": "interior", "order": 1},
+  "ensuite": {"name": "Ebeveyn banyosu", "category": "interior", "order": 2},
+  "air_conditioning": {"name": "Klima", "category": "interior", "order": 3},
+  "fireplace": {"name": "Şömine", "category": "interior", "order": 4},
+  "furnished": {"name": "Eşyalı", "category": "interior", "order": 5},
+  "parquet": {"name": "Parke zemin", "category": "interior", "order": 6},
+  "steel_door": {"name": "Çelik kapı", "category": "interior", "order": 7},
+  "garden": {"name": "Bahçe", "category": "exterior", "order": 8},
+  "terrace": {"name": "Teras", "category": "exterior", "order": 9},
+  "pool": {"name": "Havuz", "category": "exterior", "order": 10},
+  "open_parking": {"name": "Açık otopark", "category": "exterior", "order": 11},
+  "closed_parking": {"name": "Kapalı otopark", "category": "exterior", "order": 12},
+  "playground": {"name": "Çocuk parkı", "category": "exterior", "order": 13},
+  "sea_view": {"name": "Deniz manzarası", "category": "exterior", "order": 14},
+  "elevator": {"name": "Asansör", "category": "building", "order": 15},
+  "natural_gas": {"name": "Doğal gaz", "category": "building", "order": 16},
+  "security": {"name": "Güvenlik", "category": "building", "order": 17},
+  "generator": {"name": "Jeneratör", "category": "building", "order": 18},
+  "insulation": {"name": "Isı yalıtımı", "category": "building", "order": 19}
+}
