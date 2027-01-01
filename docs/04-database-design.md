@@ -181,13 +181,13 @@ Kimlik, uygulama kullanıcısı için `{agentId}_{uid}`, uygulamayı kullanmayan
 | `featureIds` | string[] | `property_features` kimlikleri |
 | `coverThumb` | bytes? | Kapak küçük resmi, en fazla 20 KB (AR-26) |
 | `imageCount` | int | 0–10 |
-| `revision` | int | Fiyat veya durum değişince bir artar |
+| `revision` | int | Fiyat, durum veya danışman değişince bir artar; işlem kaydının kimliğinde kullanılır |
 | `acceptedOfferId` | string? | Teklifle kapandıysa |
 | `publishedAt`, `closedAt` | timestamp? | |
 
 İlan numarası belge kimliğidir: 8 haneli rastgele sayı, var olan bir belgeyle çakışırsa yenisi üretilir. Ayrı sayaç gerekmez ve numarayla arama tek belge okumasıdır.
 
-`property_images`: `data` (bytes, en fazla 200 KB), `order` (int), `width`, `height`.
+`property_images/{0-9}`: `data` (bytes, en fazla 200 KB), `order` (int, 0 kapak). Kimlik tek hane olduğu için bir ilanda en fazla 10 fotoğraf olabilir (K44).
 
 `property_private/details`: `address`, `ownerName`, `ownerPhone`, `internalNote?`.
 
@@ -275,7 +275,7 @@ Mal sahibi bildirimi `owners` kimliğine yazılır, çünkü teklif veren müşt
 
 ### activity_logs
 
-`officeId`, `actorId`, `action`, `targetType`, `targetId`, `oldValue?`, `newValue?`, `createdAt`.
+`officeId`, `actorId`, `actorName`, `action`, `targetType`, `targetId`, `oldValue`, `newValue`, `note?`, `createdAt`. `action` ilanda değişen alandır: `price`, `status` veya `agentId`. Kimlik `{ilan no}_{revision}` olduğu için her değişikliğin tek kaydı vardır (K45).
 
 ## 5. Enum değerleri
 
@@ -371,9 +371,9 @@ Firestore tek alanlı dizinleri kendisi oluşturur. Aşağıdakiler `firestore.i
 | Ofisin davetleri | `officeId`, `status`, `createdAt` ↓ |
 | Yayındaki ilanlar, en yeni | `status`, *filtre alanı*, `publishedAt` ↓ |
 | Yayındaki ilanlar, fiyata göre | `status`, *filtre alanı*, `price` ↑ ve ↓ |
-| Danışmanın ilanları | `agentId`, `status`, `updatedAt` ↓ |
-| Ofisin ilanları | `officeId`, `status`, `updatedAt` ↓ |
-| Mal sahibinin mülkleri | `ownerId`, `updatedAt` ↓ |
+| Danışmanın, ofisin ve mal sahibinin ilanları | `agentId`, `officeId`, `ownerId` ve `status` alanlarının her biri `updatedAt` ↓ ile; Firestore birleştirir |
+| Mal sahipleri | `officeId`, `fullName` ve `createdBy`, `fullName` |
+| İlan geçmişi | `targetId`, `createdAt` ↓ |
 | Randevular (danışman, müşteri, ofis, mal sahibi) | *taraf alanı*, `startAt` |
 | Teklifler (danışman, müşteri, ofis, mal sahibi) | *taraf alanı*, `updatedAt` ↓ |
 | İlanın açık teklifleri | `propertyId`, `agentId`, `status` |

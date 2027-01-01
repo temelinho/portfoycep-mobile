@@ -335,7 +335,7 @@ Tablodaki bütün metin ve zemin çiftleri en az 4,5:1 kontrast sağlar; `test/c
 | Genişlik | Davranış |
 |---|---|
 | 360–599 dp | Tek sütun, alt menü |
-| 600 dp ve üzeri | İlanlar iki sütun, alt menü yerine yan menü, form ve ayrıntılar en fazla 600 dp genişlikte ortalı |
+| 600 dp ve üzeri | Alt menü yerine yan menü, form ve ayrıntılar en fazla 600 dp genişlikte ortalı |
 
 - Yazı boyutu sistem ayarına uyar. Ekranlar 1,3 kat yazı büyüklüğünde taşmadan çalışır.
 - Klavye açıldığında etkin alan ve kaydet düğmesi görünür kalır.
