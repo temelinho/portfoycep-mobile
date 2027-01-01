@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman ve kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Tamamlandı; kurallar gerçek projeye gönderilmedi |
+| **Durum** | Tamamlandı |
 | **Çıktı** | `firestore.rules`, `rules_test/`, `lib/`, `test/`, `docs/` |
 
 ## Öğrenci isteği
@@ -84,4 +84,6 @@ Koşul tek yerde yazılır: uygulamada `AppUser.isCustomer`, kurallarda `isCusto
 - **İncelemede bulunan:** Ofisteki emlakçının `appointment.create` izni olduğu için, uygulama dışından kendini müşteri yazarak randevu oluşturabiliyordu. Aynı koşul bunu da kapattı.
 - **Elle yapılan değişiklik:** Yok.
 - **Test:** `dart analyze` uyarısız, bütün uygulama testleri geçti. TS-91 dahil bütün kural testleri GitHub Actions'ta geçti (`8eb7fa6`).
-- **Kalan:** `firestore.rules` dosyasının gerçek projeye gönderilmesi öğrencinin onayını bekliyor.
+- **Öğrenci isteği:** "Kuralları gönder"
+- **Gerçek projeye gönderme (2027-01-01):** `8eb7fa6` commit'indeki kurallar `portfoycep` projesine gönderildi. Yürürlükteki metin geri okundu, dosyayla aynı. Oturumsuz altı okuma isteği reddedildi (403).
+- **Denenmeyen:** Davet bekleyen gerçek bir emlakçı hesabı.
