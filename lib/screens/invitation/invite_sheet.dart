@@ -137,7 +137,7 @@ class _InviteSheetState extends State<InviteSheet> with FormSubmitter {
               SegmentedButton<UserRole>(
                 showSelectedIcon: false,
                 segments: const [
-                  ButtonSegment(value: UserRole.agent, label: Text('Danışman')),
+                  ButtonSegment(value: UserRole.agent, label: Text('Emlakçı')),
                   ButtonSegment(
                     value: UserRole.propertyOwner,
                     label: Text('Mal sahibi'),

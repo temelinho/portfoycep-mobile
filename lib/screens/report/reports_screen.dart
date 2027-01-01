@@ -104,9 +104,9 @@ class _ReportView extends StatelessWidget {
         PropertyChart(counts: report.properties),
         if (isOffice) ...[
           gap,
-          const SectionHeading('Danışmanlar'),
+          const SectionHeading('Emlakçılar'),
           if (report.agents.isEmpty)
-            Text('Ofisinizde henüz danışman yok.', style: quiet)
+            Text('Ofisinizde henüz emlakçı yok.', style: quiet)
           else
             _AgentTable(report.agents),
           gap,
@@ -132,7 +132,7 @@ class _AgentTable extends StatelessWidget {
         horizontalMargin: 0,
         columnSpacing: AppSpacing.md,
         columns: [
-          const DataColumn(label: Text('Danışman')),
+          const DataColumn(label: Text('Emlakçı')),
           for (final label in ['İlan', 'Randevu', 'Teklif', 'Kapanan'])
             DataColumn(label: Text(label), numeric: true),
         ],

@@ -164,7 +164,7 @@ void main() {
     expect((await dataOf('activity_logs/${id}_3'))['note'], 'Alıcı vazgeçti');
   });
 
-  test('ayrılan danışmanın ilanı yeniden açılmaz', () async {
+  test('ayrılan emlakçının ilanı yeniden açılmaz', () async {
     await properties.changeStatus(
       await publish(),
       PropertyStatus.sold,
@@ -175,7 +175,7 @@ void main() {
     await expectLater(
       properties.changeStatus(sold, PropertyStatus.published, actor: agent),
       throwsMessage(
-        'Danışmanı ofisten ayrıldığı için bu ilan yeniden açılamaz.',
+        'Emlakçısı ofisten ayrıldığı için bu ilan yeniden açılamaz.',
       ),
     );
   });

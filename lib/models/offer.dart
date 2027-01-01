@@ -26,7 +26,7 @@ enum OfferAction {
   offer('offer', 'Müşteri teklif verdi', OfferStatus.pending, {
     OfferStatus.countered,
   }),
-  counter('counter', 'Danışman karşı teklif verdi', OfferStatus.countered, {
+  counter('counter', 'Emlakçı karşı teklif verdi', OfferStatus.countered, {
     OfferStatus.pending,
   }),
   approveCounter(
@@ -35,10 +35,10 @@ enum OfferAction {
     OfferStatus.pending,
     {OfferStatus.countered},
   ),
-  accept('accept', 'Danışman teklifi kabul etti', OfferStatus.accepted, {
+  accept('accept', 'Emlakçı teklifi kabul etti', OfferStatus.accepted, {
     OfferStatus.pending,
   }),
-  reject('reject', 'Danışman teklifi reddetti', OfferStatus.rejected, {
+  reject('reject', 'Emlakçı teklifi reddetti', OfferStatus.rejected, {
     OfferStatus.pending,
     OfferStatus.countered,
   }),

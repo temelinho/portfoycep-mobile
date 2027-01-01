@@ -98,7 +98,7 @@ test('TS-44: yönetici kendi ofisinin davetini gönderir', async () => {
   const [mail] = mails;
   assert.equal(mail.to, 'ali@ornek.com.tr');
   assert.equal(mail.subject, "Yılmaz Emlak sizi PortföyCep'e davet etti");
-  assert.match(mail.text, /"Emlak danışmanı" seçeneğini/);
+  assert.match(mail.text, /"Emlakçı" seçeneğini/);
 });
 
 test('mal sahibine doğru hesap türü yazılır', async () => {

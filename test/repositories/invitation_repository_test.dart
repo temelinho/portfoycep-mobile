@@ -48,7 +48,7 @@ void main() {
     await pumpEventQueue();
   }
 
-  test('danışman daveti 04 dokümanındaki alanları yazar', () async {
+  test('emlakçı daveti 04 dokümanındaki alanları yazar', () async {
     await inviteAgent('i1');
     final data = (await dataOf('invitations/i1'))!;
     // The rules reject a document with a missing or extra field.

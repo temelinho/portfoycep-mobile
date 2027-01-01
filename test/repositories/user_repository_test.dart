@@ -98,7 +98,7 @@ void main() {
     }
   });
 
-  test('TS-28: danışmanın profiliyle kartı da değişir', () async {
+  test('TS-28: emlakçının profiliyle kartı da değişir', () async {
     await create();
     await firestore.doc('users/u1').update({'role': 'agent'});
     await firestore.doc('agents/u1').set({'fullName': 'Ayşe', 'phone': '0'});

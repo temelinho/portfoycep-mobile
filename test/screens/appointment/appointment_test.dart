@@ -203,7 +203,7 @@ void main() {
       verifyNever(() => harness.appointments.readContact(any()));
     });
 
-    testWidgets('danışman müşteriyi görür ve onaylar', (tester) async {
+    testWidgets('emlakçı müşteriyi görür ve onaylar', (tester) async {
       when(() => harness.appointments.approve(any())).thenAnswer((_) async {});
       await openDetail(tester, UserRole.agent, appointmentOf('r1'));
       await tap(tester, find.text('Onayla'));

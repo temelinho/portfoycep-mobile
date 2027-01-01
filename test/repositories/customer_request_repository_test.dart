@@ -20,7 +20,7 @@ void main() {
     requests = RequestRepository(firestore);
   });
 
-  test('danışman kendi müşterilerini ada göre görür', () async {
+  test('emlakçı kendi müşterilerini ada göre görür', () async {
     await customers.add(customerOf('c1', fullName: 'Zeynep Ak'));
     await customers.add(customerOf('c2', fullName: 'Can Er'));
     await customers.add(customerOf('c3', agentId: 'a2'));

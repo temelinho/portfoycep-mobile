@@ -93,7 +93,7 @@ class _LoginScreenState extends State<LoginScreen> with FormSubmitter {
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          'Ofis yöneticisi, emlak danışmanı ve müşteriler aynı yerden giriş '
+          'Ofis yöneticisi, emlakçı ve müşteriler aynı yerden giriş '
           'yapar. Hesabınızın türüne göre sayfanız açılır.',
           textAlign: TextAlign.center,
           style: text.bodySmall,

@@ -44,7 +44,7 @@ void main() {
         if (role == UserRole.customer) ...['Ara', 'Favoriler'],
         if (role == UserRole.officeOwner || role == UserRole.agent) 'Portföy',
         if (role == UserRole.propertyOwner) 'Mülklerim',
-        if (role == UserRole.officeOwner) 'Danışmanlar' else 'Randevu',
+        if (role == UserRole.officeOwner) 'Emlakçılar' else 'Randevu',
         if (role == UserRole.agent || role == UserRole.propertyOwner)
           'Teklifler',
         'Profil',
@@ -60,7 +60,7 @@ void main() {
       UserFound(userOf(ayse, role: UserRole.officeOwner, officeId: 'o1')),
     );
     await tester.pumpAndSettle();
-    expect(tabs(tester), contains('Danışmanlar'));
+    expect(tabs(tester), contains('Emlakçılar'));
   });
 
   testWidgets('ana sayfaya dönünce sayılar yenilenir', (tester) async {
@@ -104,7 +104,7 @@ void main() {
 
   testWidgets('geri tuşu önce ana sayfaya döner', (tester) async {
     await openHome(tester);
-    await tester.tap(find.text('Danışmanlar'));
+    await tester.tap(find.text('Emlakçılar'));
     await tester.pumpAndSettle();
     expect(selectedTab(tester), 2);
     await tester.binding.handlePopRoute();
@@ -116,13 +116,13 @@ void main() {
     tester,
   ) async {
     await openHome(tester);
-    await tester.tap(find.text('Danışmanlar'));
+    await tester.tap(find.text('Emlakçılar'));
     await tester.pumpAndSettle();
     tester.view.physicalSize = const Size(900, 600);
     await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsNothing);
     expect(find.byType(NavigationRail), findsOneWidget);
-    expect(find.text('Ofisinizde henüz danışman yok.'), findsOneWidget);
+    expect(find.text('Ofisinizde henüz emlakçı yok.'), findsOneWidget);
     verify(() => harness.agents.active('o1', after: any(named: 'after')))
         .called(1);
   });

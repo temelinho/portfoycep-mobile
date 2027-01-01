@@ -96,7 +96,7 @@ void main() {
     expect(find.text('İlan no 12345678'), findsOneWidget);
   });
 
-  testWidgets('K50: danışman aramayı ana sayfadan açar', (tester) async {
+  testWidgets('K50: emlakçı aramayı ana sayfadan açar', (tester) async {
     when(() => harness.properties.search(any(), after: any(named: 'after')))
         .thenAnswer((_) async => ResultPage([propertyOf('10000001')]));
     await pumpSignedIn(tester, harness, role: UserRole.agent, officeId: 'o1');
@@ -134,7 +134,7 @@ void main() {
     expect(find.byTooltip('Favorilere ekle'), findsOneWidget);
   });
 
-  testWidgets('danışman kalp düğmesi görmez', (tester) async {
+  testWidgets('emlakçı kalp düğmesi görmez', (tester) async {
     final router = await pumpSignedIn(
       tester,
       harness,

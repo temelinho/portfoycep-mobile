@@ -102,7 +102,7 @@ class _AppointmentView extends StatelessWidget {
               : null,
         ),
         gap,
-        const SectionHeading('Danışman'),
+        const SectionHeading('Emlakçı'),
         ContactRow(
           leading: UserAvatar(
             fullName: page.agent.fullName,
@@ -129,7 +129,7 @@ class _AppointmentView extends StatelessWidget {
         ],
         if (page.note case final note?) ...[
           gap,
-          const SectionHeading('Danışman notu'),
+          const SectionHeading('Emlakçı notu'),
           Text(note, style: text.bodyMedium),
         ],
       ],

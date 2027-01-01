@@ -127,7 +127,7 @@ class _Choices extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Text(
           'Randevu bir saat sürer. Kapalı saatler dolu veya çok yakın. Talebiniz '
-          'danışman onaylayınca kesinleşir.',
+          'emlakçı onaylayınca kesinleşir.',
           style: text.bodySmall,
         ),
       ],

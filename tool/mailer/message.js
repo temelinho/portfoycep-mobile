@@ -1,11 +1,11 @@
 /** What the invited person chooses at registration (K32). */
 const accountTypes = {
-  agent: 'Emlak danışmanı',
+  agent: 'Emlakçı',
   property_owner: 'Müşteri veya mal sahibi',
 };
 
 const introductions = {
-  agent: 'sizi emlak danışmanı olarak ekibine davet etti.',
+  agent: 'sizi emlakçı olarak ekibine davet etti.',
   property_owner: 'mülklerinizi takip edebilmeniz için sizi davet etti.',
 };
 

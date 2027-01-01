@@ -96,7 +96,7 @@ describe('TS-19: ofis kurma', () => {
   );
   denied('var olan ofisin üstüne yazma', () => found({ id: 'o1' }));
   denied('başkası adına kurma', () => found({ office: { ownerId: 'sahip' } }));
-  denied('danışman rolüyle kurma', () => found({ user: { role: 'agent' } }));
+  denied('emlakçı rolüyle kurma', () => found({ user: { role: 'agent' } }));
   denied('başka alanı da değiştirme', () =>
     found({ user: { ownerIds: ['w1'] } }),
   );
@@ -145,7 +145,7 @@ describe('TS-20: ofis bilgileri', () => {
   denied('başka ofisi güncelleme', () =>
     update('sahip', { name: 'Yeni Emlak' }, 'o2'),
   );
-  denied('danışmanın güncellemesi', () =>
+  denied('emlakçının güncellemesi', () =>
     update('danisman', { name: 'Yeni Emlak' }),
   );
   denied('sahibi değiştirme', () => update('sahip', { ownerId: 'diger' }));
@@ -155,7 +155,7 @@ describe('TS-20: ofis bilgileri', () => {
   denied('sınır dışı ad', () => update('sahip', { name: 'Ab' }));
   denied('silme', () => deleteDoc(doc(dbOf(env, 'sahip'), 'offices/o1')));
 
-  allowed('ofis sahibi ve danışman kendi ofisini okur', async () => {
+  allowed('ofis sahibi ve emlakçı kendi ofisini okur', async () => {
     await getDoc(doc(dbOf(env, 'sahip'), 'offices/o1'));
     await getDoc(doc(dbOf(env, 'danisman'), 'offices/o1'));
   });

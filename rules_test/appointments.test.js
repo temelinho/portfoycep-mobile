@@ -153,7 +153,7 @@ describe('TS-62: randevu isteme', () => {
   denied('taslak ilan', () => request({ propertyId: draft }));
   denied('satılmış ilan', () => request({ propertyId: sold }));
   denied('başkası adına', () => request({ customerId: 'musteri2' }));
-  denied('ilandan farklı danışman', () => request({ agentId: 'danisman2' }));
+  denied('ilandan farklı emlakçı', () => request({ agentId: 'danisman2' }));
   denied('onaylı olarak', () => request({ status: 'approved' }));
   denied('iletişim bilgisi olmadan', () => request({}, { contact: null }));
   denied('başkasının iletişim bilgisiyle', () =>
@@ -189,7 +189,7 @@ describe('TS-63: randevu kararı', () => {
       },
     );
 
-  allowed('danışman onaylar', () => approve('danisman', 'bekleyen', at(3)));
+  allowed('emlakçı onaylar', () => approve('danisman', 'bekleyen', at(3)));
   denied('AC-06: dolu saate ikinci onay', () =>
     approve('danisman', 'cakisan', busy),
   );
@@ -200,7 +200,7 @@ describe('TS-63: randevu kararı', () => {
   denied('ofis yöneticisinin onaylaması', () =>
     approve('sahip', 'bekleyen', at(3)),
   );
-  denied('başka danışmanın onaylaması', () =>
+  denied('başka emlakçının onaylaması', () =>
     approve('danisman2', 'bekleyen', at(3)),
   );
   denied('saati geçmiş talebin onayı', () =>
@@ -226,7 +226,7 @@ describe('TS-63: randevu kararı', () => {
     );
   const lock = `appointment_slots/${slotId('danisman', busy)}`;
 
-  allowed('danışman gerekçeyle reddeder', () =>
+  allowed('emlakçı gerekçeyle reddeder', () =>
     close('danisman', 'bekleyen', 'rejected'),
   );
   denied('gerekçesiz ret', () =>
@@ -241,7 +241,7 @@ describe('TS-63: randevu kararı', () => {
   allowed('müşteri onaylı randevuyu iptal eder, saat açılır', () =>
     close('musteri', 'onayli', 'cancelled', 'Gelemiyorum', [lock]),
   );
-  allowed('danışman onaylı randevuyu iptal eder', () =>
+  allowed('emlakçı onaylı randevuyu iptal eder', () =>
     close('danisman', 'onayli', 'cancelled', 'Gelemiyorum', [lock]),
   );
   denied('saat kilidini bırakan iptal', () =>
@@ -302,7 +302,7 @@ describe('TS-64: randevu okuma', () => {
   for (const uid of ['malsahibi', 'musteri2', 'diger']) {
     denied(`${uid} iletişimi okuyamaz`, () => read(uid, contact));
   }
-  denied('müşteri danışman notunu okuyamaz', () =>
+  denied('müşteri emlakçı notunu okuyamaz', () =>
     read('musteri', 'gecmis/appointment_private/result'),
   );
 
@@ -321,7 +321,7 @@ describe('TS-64: randevu okuma', () => {
   allowed('müşteri kendi randevularını listeler', () =>
     upcoming('musteri', { customerId: 'musteri' }),
   );
-  allowed('danışman kendi randevularını listeler', () =>
+  allowed('emlakçı kendi randevularını listeler', () =>
     upcoming('danisman', { officeId: 'o1', agentId: 'danisman' }),
   );
   allowed('ofis yöneticisi ofisi listeler', () =>
@@ -330,11 +330,11 @@ describe('TS-64: randevu okuma', () => {
   allowed('mal sahibi mülkünün randevularını listeler', () =>
     upcoming('malsahibi', { ownerId: 'w1' }),
   );
-  denied('danışmanın bütün ofisi listelemesi', () =>
+  denied('emlakçının bütün ofisi listelemesi', () =>
     upcoming('danisman', { officeId: 'o1' }),
   );
   denied('başka ofisi listeleme', () => upcoming('diger', { officeId: 'o1' }));
-  allowed('müşteri danışmanın dolu saatlerini görür', () =>
+  allowed('müşteri emlakçının dolu saatlerini görür', () =>
     getDocs(
       query(
         collection(db('musteri'), 'appointment_slots'),
@@ -357,7 +357,7 @@ describe('TS-65: ilan kapanışı ve devri', () => {
         },
       },
     });
-  allowed('danışman satılan ilanın randevusunu kapatır', () =>
+  allowed('emlakçı satılan ilanın randevusunu kapatır', () =>
     closeWith('danisman', 'kapanan'),
   );
   allowed('ofis yöneticisi satılan ilanın randevusunu kapatır', () =>
@@ -386,17 +386,17 @@ describe('TS-65: ilan kapanışı ve devri', () => {
     },
     remove: [`appointment_slots/${slotId('danisman', time)}`],
   };
-  allowed('bekleyen randevu yeni danışmana geçer', () =>
+  allowed('bekleyen randevu yeni emlakçıya geçer', () =>
     move('sahip', 'tasinan', 'danisman2'),
   );
   allowed('onaylı randevu kilidiyle geçer', () =>
     move('sahip', 'tasinanOnayli', 'danisman2', locks),
   );
   denied('kilitsiz geçiş', () => move('sahip', 'tasinanOnayli', 'danisman2'));
-  denied('ilanın danışmanı olmayan birine', () =>
+  denied('ilanın emlakçısı olmayan birine', () =>
     move('sahip', 'bekleyen', 'danisman2'),
   );
-  denied('danışmanın taşıması', () =>
+  denied('emlakçının taşıması', () =>
     move('danisman', 'tasinan', 'danisman2'),
   );
 });
@@ -428,8 +428,8 @@ describe('TS-66: bildirimler', () => {
     recipientId: 'musteri',
   };
 
-  allowed('müşteri talebini danışmana bildirir', () => notify());
-  allowed('danışman onayı müşteriye bildirir', () => notify(approved));
+  allowed('müşteri talebini emlakçıya bildirir', () => notify());
+  allowed('emlakçı onayı müşteriye bildirir', () => notify(approved));
   denied('olmamış olay', () => notify({ ...approved, sourceId: 'bekleyen' }));
   denied('ilgisiz kişiye', () => notify({ recipientId: 'musteri2' }));
   denied('ilgisiz kişiden', () => notify({ actorId: 'musteri2' }));
@@ -479,8 +479,8 @@ describe('TS-66: bildirimler', () => {
     actorId: 'sahip',
     recipientId: 'danisman2',
   };
-  allowed('devir yeni danışmana bildirilir', () => notify(transfer, '1'));
-  denied('devri danışmanın bildirmesi', () =>
+  allowed('devir yeni emlakçıya bildirilir', () => notify(transfer, '1'));
+  denied('devri emlakçının bildirmesi', () =>
     notify({ ...transfer, actorId: 'danisman' }, '1'),
   );
 
@@ -508,7 +508,7 @@ describe('TS-66: bildirimler', () => {
   denied('başkasının bildirimleri', () =>
     own(() => list('musteri', 'danisman')),
   );
-  denied('danışmanın ofis bildirimleri', () =>
+  denied('emlakçının ofis bildirimleri', () =>
     own(() => list('danisman', 'o1')),
   );
 

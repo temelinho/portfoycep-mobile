@@ -117,7 +117,7 @@ describe('TS-46: ilan oluşturma', () => {
       update: count ? { [`agents/${uid}`]: step(count) } : {},
     });
 
-  allowed('danışman taslak oluşturur', () => create());
+  allowed('emlakçı taslak oluşturur', () => create());
   allowed('arsada oda sayısı yoktur', () =>
     create('danisman', {
       propertyType: 'land',
@@ -127,7 +127,7 @@ describe('TS-46: ilan oluşturma', () => {
   );
   denied('ofis yöneticisinin oluşturması', () => create('sahip'));
   denied('müşterinin oluşturması', () => create('musteri'));
-  denied('başka danışman adına', () =>
+  denied('başka emlakçı adına', () =>
     create('danisman', { agentId: 'danisman2' }),
   );
   denied('başka ofise', () => create('danisman', { officeId: 'o2' }));
@@ -187,7 +187,7 @@ describe('TS-47: ilan düzenleme', () => {
   const title = { title: 'Yeni başlıklı daire' };
   const price = { price: 4000000, revision: 2 };
 
-  allowed('danışman kendi ilanını', () => edit('danisman', title));
+  allowed('emlakçı kendi ilanını', () => edit('danisman', title));
   allowed('ofis yöneticisi ofisindeki ilanı', () => edit('sahip', title));
   allowed('fiyat, işlem kaydıyla', () => edit('danisman', price, { log: {} }));
   allowed('adres ve not', () =>
@@ -203,7 +203,7 @@ describe('TS-47: ilan düzenleme', () => {
     ),
   );
 
-  denied('AC-05: başka danışmanın ilanını', () => edit('danisman2', title));
+  denied('AC-05: başka emlakçının ilanını', () => edit('danisman2', title));
   denied('başka ofisin yöneticisi', () => edit('diger', title));
   denied('mal sahibinin düzenlemesi', () => edit('malsahibi', title));
   denied('fiyat, kayıtsız', () => edit('danisman', price));
@@ -218,7 +218,7 @@ describe('TS-47: ilan düzenleme', () => {
   );
   denied('yayındayken mal sahibi', () => edit('danisman', { ownerId: 'w3' }));
   denied('kapanmış ilanı', () => edit('sahip', title, { id: sold }));
-  denied('danışmanı düzenleme yoluyla', () =>
+  denied('emlakçıyı düzenleme yoluyla', () =>
     edit('danisman', { agentId: 'danisman2' }),
   );
 });
@@ -276,7 +276,7 @@ describe('TS-48: ilan durumu', () => {
   denied('yayındaki ilan taslağa dönemez', () =>
     change('danisman', live, 'published', 'draft', 2),
   );
-  denied('başka danışman', () =>
+  denied('başka emlakçı', () =>
     change('danisman2', live, 'published', 'passive', 2),
   );
   denied('işlem kaydı olmadan', () =>
@@ -311,7 +311,7 @@ describe('TS-48: ilan durumu', () => {
     denied('sayaç artmadan', () => reopen('Alıcı vazgeçti', 0));
   });
 
-  denied('ayrılmış danışmanın ilanı yeniden açılamaz', () =>
+  denied('ayrılmış emlakçının ilanı yeniden açılamaz', () =>
     change('sahip', sold, 'sold', 'published', 2, { closedAt: null }, {
       note: 'Alıcı vazgeçti',
       count: 1,
@@ -329,9 +329,9 @@ describe('TS-48: taslak silme', () => {
       ],
       update: count ? { 'agents/danisman': step(count) } : {},
     });
-  allowed('danışman', () => remove('danisman', draft));
+  allowed('emlakçı', () => remove('danisman', draft));
   allowed('ofis yöneticisi', () => remove('sahip', draft));
-  denied('başka danışman', () => remove('danisman2', draft));
+  denied('başka emlakçı', () => remove('danisman2', draft));
   denied('yayınlanmış ilan', () => remove('danisman', live));
   denied('sayaç düşmeden', () => remove('danisman', draft, 0));
 });
@@ -362,7 +362,7 @@ describe('TS-49: okuma', () => {
     await read('danisman', details(live));
     await read('sahip', details(live));
   });
-  allowed('danışmanın listesi', () =>
+  allowed('emlakçının listesi', () =>
     list(
       'danisman',
       where('agentId', '==', 'danisman'),
@@ -383,11 +383,11 @@ describe('TS-49: okuma', () => {
   denied('başka ofisin yöneticisi gizli belgeyi', () =>
     read('diger', details(live)),
   );
-  denied('ayrılan danışman eski ilanının adresini', () =>
+  denied('ayrılan emlakçı eski ilanının adresini', () =>
     read('eski', details(sold)),
   );
   denied('müşteri bütün ilanları', () => list('musteri'));
-  denied('danışman ofisin bütün ilanlarını', () =>
+  denied('emlakçı ofisin bütün ilanlarını', () =>
     list('danisman', where('officeId', '==', 'o1')),
   );
   denied('mal sahibi başkasının mülklerini', () =>
@@ -427,10 +427,10 @@ describe('TS-50: fotoğraflar', () => {
       },
     });
 
-  allowed('danışman ekler', () => add('danisman'));
+  allowed('emlakçı ekler', () => add('danisman'));
   allowed('ofis yöneticisi ekler', () => add('sahip'));
   allowed('taslaktan son fotoğraf silinir', () => clear(ready));
-  denied('başka danışman', () => add('danisman2'));
+  denied('başka emlakçı', () => add('danisman2'));
   denied('200 KB üstü', () => add('danisman', { size: 200 * 1024 + 1 }));
   denied('on birinci kimlik', () => add('danisman', { image: '10' }));
   denied('on birinci fotoğraf sayısı', () => add('danisman', { count: 11 }));
@@ -460,9 +460,9 @@ describe('TS-51: devir ve işlem kaydı', () => {
     });
 
   allowed('ofis yöneticisi devreder', () => transfer('sahip', 'danisman2'));
-  denied('danışmanın devretmesi', () => transfer('danisman', 'danisman2'));
-  denied('başka ofisin danışmanına', () => transfer('sahip', 'yabanci'));
-  denied('ayrılmış danışmana', () => transfer('sahip', 'eski'));
+  denied('emlakçının devretmesi', () => transfer('danisman', 'danisman2'));
+  denied('başka ofisin emlakçısına', () => transfer('sahip', 'yabanci'));
+  denied('ayrılmış emlakçıya', () => transfer('sahip', 'eski'));
   denied('sayaçlar değişmeden', () =>
     transfer('sahip', 'danisman2', { counts: false }),
   );
@@ -478,7 +478,7 @@ describe('TS-51: devir ve işlem kaydı', () => {
       ),
     );
   allowed('ofis yöneticisi kaydı okur', () => logs('sahip', 'o1'));
-  denied('danışmanın okuması', () => logs('danisman', 'o1'));
+  denied('emlakçının okuması', () => logs('danisman', 'o1'));
   denied('başka ofisin yöneticisi', () => logs('diger', 'o1'));
   denied('BR-17: değiştirme', () =>
     send(db('sahip'), { update: { [log]: { note: 'değişti' } } }),
@@ -508,21 +508,21 @@ describe('TS-52: mal sahibi kaydı', () => {
       query(collection(db(uid), 'owners'), ...filters, orderBy('fullName')),
     );
 
-  allowed('danışman kendi eklediğini düzenler', () => edit('danisman'));
+  allowed('emlakçı kendi eklediğini düzenler', () => edit('danisman'));
   allowed('ofis yöneticisi düzenler', () => edit('sahip'));
   denied('başkasının eklediği kayıt', () => edit('danisman2'));
   denied('bağlı hesabın değiştirilmesi', () =>
     edit('danisman', 'w1', { userId: null }),
   );
   denied('hatalı telefon', () => edit('danisman', 'w1', { phone: '0533' }));
-  allowed('danışman kendi kayıtlarını listeler', () =>
+  allowed('emlakçı kendi kayıtlarını listeler', () =>
     list(
       'danisman',
       where('officeId', '==', 'o1'),
       where('createdBy', '==', 'danisman'),
     ),
   );
-  denied('danışman ofisin bütün kayıtlarını listeler', () =>
+  denied('emlakçı ofisin bütün kayıtlarını listeler', () =>
     list('danisman', where('officeId', '==', 'o1')),
   );
 

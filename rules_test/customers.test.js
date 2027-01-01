@@ -99,7 +99,7 @@ describe('TS-80: müşteri kaydı ve notlar', () => {
     send(db(uid), {
       set: { [`customers/${id}`]: customerOf({ agentId: uid, ...changes }) },
     });
-  allowed('danışman müşteri ekler', () => add('danisman'));
+  allowed('emlakçı müşteri ekler', () => add('danisman'));
   allowed('e-postayla', () => add('danisman', { email: 'can@example.com' }));
   allowed('uygulama kullanıcısını kendi kimliğiyle', () =>
     add('danisman', { userId: 'musteri' }, 'danisman_musteri'),
@@ -112,7 +112,7 @@ describe('TS-80: müşteri kaydı ve notlar', () => {
   );
   denied('geçersiz telefon', () => add('danisman', { phone: '123' }));
   denied('geçersiz e-posta', () => add('danisman', { email: 'can' }));
-  denied('başka danışman adına', () =>
+  denied('başka emlakçı adına', () =>
     add('danisman', { agentId: 'danisman2' }),
   );
   denied('başka ofise', () => add('danisman', { officeId: 'o2' }));
@@ -123,13 +123,13 @@ describe('TS-80: müşteri kaydı ve notlar', () => {
     send(db(uid), {
       update: { 'customers/c1': { updatedAt: now(), ...changes } },
     });
-  allowed('danışman günceller', () =>
+  allowed('emlakçı günceller', () =>
     update('danisman', { fullName: 'Can Eren' }),
   );
-  denied('danışmanını değiştirme', () =>
+  denied('emlakçısını değiştirme', () =>
     update('danisman', { agentId: 'danisman2' }),
   );
-  denied('başka danışmanın güncellemesi', () =>
+  denied('başka emlakçının güncellemesi', () =>
     update('danisman2', { fullName: 'Can Eren' }),
   );
   denied('ofis yöneticisinin güncellemesi', () =>
@@ -147,10 +147,10 @@ describe('TS-80: müşteri kaydı ve notlar', () => {
     denied(`${uid} kaydı okuyamaz`, () => read(uid));
     denied(`${uid} notu okuyamaz`, () => read(uid, note));
   }
-  allowed('danışman kaydın olmadığını öğrenir', () =>
+  allowed('emlakçı kaydın olmadığını öğrenir', () =>
     read('danisman', 'customers/danisman_musteri'),
   );
-  denied('başka danışmanın defterini yoklama', () =>
+  denied('başka emlakçının defterini yoklama', () =>
     read('danisman', 'customers/danisman2_musteri'),
   );
 
@@ -164,13 +164,13 @@ describe('TS-80: müşteri kaydı ve notlar', () => {
         orderBy('fullName'),
       ),
     );
-  allowed('danışman kendi defterini listeler', () =>
+  allowed('emlakçı kendi defterini listeler', () =>
     list('danisman', { officeId: 'o1', agentId: 'danisman' }),
   );
   allowed('ofis yöneticisi ofisi listeler', () =>
     list('sahip', { officeId: 'o1' }),
   );
-  denied('danışmanın bütün ofisi listelemesi', () =>
+  denied('emlakçının bütün ofisi listelemesi', () =>
     list('danisman', { officeId: 'o1' }),
   );
 
@@ -183,11 +183,11 @@ describe('TS-80: müşteri kaydı ve notlar', () => {
         }),
       },
     });
-  allowed('danışman not ekler', () => addNote('danisman'));
+  allowed('emlakçı not ekler', () => addNote('danisman'));
   denied('boş not', () => addNote('danisman', { text: '' }));
   denied('ofis yöneticisinin notu', () => addNote('sahip'));
-  denied('başka danışmanın notu', () => addNote('danisman2'));
-  allowed('danışman notunu siler', () =>
+  denied('başka emlakçının notu', () => addNote('danisman2'));
+  allowed('emlakçı notunu siler', () =>
     send(db('danisman'), { remove: [note] }),
   );
   denied('notu değiştirme', () =>
@@ -223,7 +223,7 @@ describe('TS-81: müşteri talepleri', () => {
   denied('ad eklenmiş talep', () =>
     write('musteri', 5, { customerName: 'Can Er' }),
   );
-  denied('danışmanın talebi', () => write('danisman', 1));
+  denied('emlakçının talebi', () => write('danisman', 1));
 
   const change = (uid, number, changes) =>
     send(db(uid), {
@@ -249,9 +249,9 @@ describe('TS-81: müşteri talepleri', () => {
     getDoc(doc(db(uid), `customer_requests/musteri_${number}`));
   allowed('müşteri duraklatılmış talebini okur', () => read('musteri', 2));
   allowed('müşteri boş yerini okur', () => read('musteri', 5));
-  allowed('danışman etkin talebi okur', () => read('danisman', 1));
+  allowed('emlakçı etkin talebi okur', () => read('danisman', 1));
   allowed('ofis yöneticisi etkin talebi okur', () => read('sahip', 1));
-  denied('danışman duraklatılmış talebi okuyamaz', () => read('danisman', 2));
+  denied('emlakçı duraklatılmış talebi okuyamaz', () => read('danisman', 2));
   denied('başka müşteri okuyamaz', () => read('musteri2', 1));
 
   const matching = (uid, status = 'active') =>
@@ -267,8 +267,8 @@ describe('TS-81: müşteri talepleri', () => {
         limit(50),
       ),
     );
-  allowed('danışman uyan talepleri arar', () => matching('danisman'));
-  denied('danışman kapatılmış talepleri arayamaz', () =>
+  allowed('emlakçı uyan talepleri arar', () => matching('danisman'));
+  denied('emlakçı kapatılmış talepleri arayamaz', () =>
     matching('danisman', 'closed'),
   );
   denied('müşteri başkalarının taleplerini arayamaz', () =>
@@ -307,11 +307,11 @@ describe('TS-82: uyan ilan bildirimi', () => {
         },
       },
     });
-  allowed('AC-10: danışman uyan talebin sahibine bildirir', () =>
+  allowed('AC-10: emlakçı uyan talebin sahibine bildirir', () =>
     notify('danisman'),
   );
   allowed('ofis yöneticisi bildirir', () => notify('sahip'));
-  denied('başka danışmanın bildirmesi', () => notify('danisman2'));
+  denied('başka emlakçının bildirmesi', () => notify('danisman2'));
   denied('uymayan fiyat', () => notify('danisman', { number: 4 }));
   denied('duraklatılmış talep', () => notify('danisman', { number: 2 }));
   denied('olmayan talep', () => notify('danisman', { number: 5 }));

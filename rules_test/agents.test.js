@@ -36,7 +36,7 @@ beforeEach(async () => {
   });
 });
 
-describe('danışman kartını okuma', () => {
+describe('emlakçı kartını okuma', () => {
   allowed('oturum açan herkes okur', () =>
     getDoc(doc(dbOf(env, 'musteri'), 'agents/danisman')),
   );
@@ -47,7 +47,7 @@ describe('danışman kartını okuma', () => {
   );
 });
 
-describe('TS-28: danışmanın profili ve kartı birlikte değişir', () => {
+describe('TS-28: emlakçının profili ve kartı birlikte değişir', () => {
   const change = (uid, user, card) =>
     send(dbOf(env, uid), {
       update: {
@@ -93,8 +93,8 @@ describe('TS-20: ofis adı kartlarla birlikte değişir', () => {
 
   allowed('aynı ad', () => rename());
   denied('karta farklı ad yazma', () => rename({ card: 'Başka Emlak' }));
-  denied('ayrılmış danışmanın kartı', () => rename({ id: 'ayrilan' }));
-  denied('başka ofisin danışmanı', () => rename({ uid: 'diger' }));
+  denied('ayrılmış emlakçının kartı', () => rename({ id: 'ayrilan' }));
+  denied('başka ofisin emlakçısı', () => rename({ uid: 'diger' }));
   denied('sayacı da değiştirme', () =>
     rename({ others: { openPropertyCount: 0, phone: '05551112233' } }),
   );

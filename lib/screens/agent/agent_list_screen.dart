@@ -33,11 +33,11 @@ class AgentListScreen extends StatelessWidget {
     }
 
     return ListPage(
-      title: 'Danışmanlar',
+      title: 'Emlakçılar',
       list: agents,
-      emptyMessage: 'Ofisinizde henüz danışman yok.',
+      emptyMessage: 'Ofisinizde henüz emlakçı yok.',
       emptyIcon: Icons.badge_outlined,
-      emptyActionLabel: canInvite ? 'Danışman davet et' : null,
+      emptyActionLabel: canInvite ? 'Emlakçı davet et' : null,
       onEmptyAction: canInvite ? invite : null,
       tabs: const TeamTabs(showsInvitations: false),
       action: canInvite

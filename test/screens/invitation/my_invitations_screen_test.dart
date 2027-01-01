@@ -61,9 +61,7 @@ void main() {
     verifyNever(() => harness.invitations.received(any()));
   });
 
-  testWidgets('TS-32: kabul edince danışman ana sayfası açılır', (
-    tester,
-  ) async {
+  testWidgets('TS-32: kabul edince emlakçı ana sayfası açılır', (tester) async {
     whenReceived([invitationOf('i1')]);
     whenAccepted().thenAnswer((_) async {
       harness.emit(
@@ -71,12 +69,12 @@ void main() {
       );
     });
     await open(tester, accountType: AccountType.agent);
-    expect(find.text('Önerilen rol: Emlak danışmanı'), findsOneWidget);
+    expect(find.text('Önerilen rol: Emlakçı'), findsOneWidget);
 
     await tester.tap(accept);
     await tester.pumpAndSettle();
     expect(
-      find.textContaining('Yılmaz Emlak ofisinde emlak danışmanı olacaksınız.'),
+      find.textContaining('Yılmaz Emlak ofisinde emlakçı olacaksınız.'),
       findsOneWidget,
     );
     await tester.tap(accept.last);
@@ -89,7 +87,7 @@ void main() {
       ),
     ).called(1);
     expect(find.text('Merhaba, Ayşe'), findsOneWidget);
-    expect(find.text('Emlak danışmanı'), findsOneWidget);
+    expect(find.text('Emlakçı'), findsOneWidget);
     expect(find.text('Yılmaz Emlak'), findsOneWidget);
     expect(find.text('Ofis kur'), findsNothing);
     expect(find.text('Bu sayfaya erişiminiz yok.'), findsNothing);
@@ -109,30 +107,29 @@ void main() {
     expect(find.text('Size gelen davet yok.'), findsOneWidget);
   });
 
-  testWidgets('BR-03: mal sahibi danışman davetini kabul edemez', (
+  testWidgets('BR-03: mal sahibi emlakçı davetini kabul edemez', (
     tester,
   ) async {
     whenReceived([invitationOf('i1')]);
     await open(tester, role: UserRole.propertyOwner);
-    expect(find.text('Bu davet danışman hesabı içindir.'), findsOneWidget);
+    expect(find.text('Bu davet emlakçı hesabı içindir.'), findsOneWidget);
     expect(tester.widget<FilledButton>(accept).onPressed, isNull);
   });
 
-  testWidgets(
-    'BR-03: danışman mal sahibi davetini kabul edemez, reddedebilir',
-    (tester) async {
-      whenReceived([invitationOf('i1', role: UserRole.propertyOwner)]);
-      await open(tester, accountType: AccountType.agent);
-      expect(find.text('Bu davet müşteri hesabı içindir.'), findsOneWidget);
-      expect(tester.widget<FilledButton>(accept).onPressed, isNull);
-      expect(
-        tester
-            .widget<TextButton>(find.widgetWithText(TextButton, 'Reddet'))
-            .onPressed,
-        isNotNull,
-      );
-    },
-  );
+  testWidgets('BR-03: emlakçı mal sahibi davetini kabul edemez, reddedebilir', (
+    tester,
+  ) async {
+    whenReceived([invitationOf('i1', role: UserRole.propertyOwner)]);
+    await open(tester, accountType: AccountType.agent);
+    expect(find.text('Bu davet müşteri hesabı içindir.'), findsOneWidget);
+    expect(tester.widget<FilledButton>(accept).onPressed, isNull);
+    expect(
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Reddet'))
+          .onPressed,
+      isNotNull,
+    );
+  });
 
   testWidgets('BR-02: mal sahibi ikinci ofisin davetini kabul eder', (
     tester,

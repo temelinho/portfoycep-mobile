@@ -70,7 +70,7 @@ void main() {
     expect(find.text('3'), findsOneWidget);
   });
 
-  testWidgets('FR-OFF-03: danışman davet edilir, haber vermesi istenir', (
+  testWidgets('FR-OFF-03: emlakçı davet edilir, haber vermesi istenir', (
     tester,
   ) async {
     whenInviteAgent().thenAnswer((_) async {});
@@ -95,7 +95,7 @@ void main() {
     expect(sendButton, findsNothing);
     expect(find.textContaining('Kendisine haber verin.'), findsOneWidget);
     expect(find.text('ali@example.com'), findsOneWidget);
-    expect(find.text('Emlak danışmanı · 22 Ara 14.00'), findsOneWidget);
+    expect(find.text('Emlakçı · 22 Ara 14.00'), findsOneWidget);
     expect(find.text('Beklemede'), findsOneWidget);
   });
 

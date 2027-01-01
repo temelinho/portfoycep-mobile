@@ -13,7 +13,7 @@ class WaitingForInvitationCard extends StatelessWidget {
         leading: IconBox(Icons.hourglass_empty),
         title: Text('Ofisinizden davet bekleniyor'),
         subtitle: Text(
-          'Ofis yöneticinizden, bu hesabın e-posta adresine danışman daveti '
+          'Ofis yöneticinizden, bu hesabın e-posta adresine emlakçı daveti '
           'göndermesini isteyin.',
         ),
       ),

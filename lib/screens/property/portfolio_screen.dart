@@ -53,7 +53,7 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
     final isFirstTab = group == PortfolioGroup.published;
 
     return ListPage(
-      title: widget.isOfAgent ? 'Danışmanın ilanları' : 'Portföy',
+      title: widget.isOfAgent ? 'Emlakçının ilanları' : 'Portföy',
       list: portfolio,
       emptyMessage: switch (group) {
         PortfolioGroup.published => 'Yayında ilan yok.',

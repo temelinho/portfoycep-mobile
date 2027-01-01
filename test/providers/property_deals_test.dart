@@ -54,7 +54,7 @@ void main() {
     },
   );
 
-  test('BR-15: devirden sonra randevular yeni danışmana geçer', () async {
+  test('BR-15: devirden sonra randevular yeni emlakçıya geçer', () async {
     final property = propertyOf('10000001');
     await deals.settle(property, owner);
     verify(() => harness.appointments.moveTo(any(), property.agentId))
@@ -62,7 +62,7 @@ void main() {
     verifyNever(() => harness.appointments.cancel(any(), any(), any()));
   });
 
-  test('açık ilanda danışmanın yapacağı iş yoktur', () async {
+  test('açık ilanda emlakçının yapacağı iş yoktur', () async {
     await deals.settle(propertyOf('10000001'), agent);
     verifyNever(() => harness.appointments.openOf(any(), any()));
   });

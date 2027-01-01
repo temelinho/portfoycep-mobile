@@ -18,7 +18,7 @@ class AccountTypeField extends StatelessWidget {
 
   static String _describe(AccountType type) => switch (type) {
     AccountType.officeOwner =>
-      'Emlak ofisinizi kurar ve danışmanlarınızı yönetirsiniz.',
+      'Emlak ofisinizi kurar ve emlakçılarınızı yönetirsiniz.',
     AccountType.agent => 'Bir ofisin davetiyle o ofiste çalışırsınız.',
     AccountType.customer =>
       'İlanlara bakar veya ofisteki mülklerinizi takip edersiniz.',

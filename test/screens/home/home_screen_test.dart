@@ -29,7 +29,7 @@ void main() {
 
   testWidgets('bant yalnızca müşterinin ana sayfasındadır', (tester) async {
     await pumpSignedIn(tester, harness, role: UserRole.agent, officeId: 'o1');
-    expect(find.text('Emlak danışmanı'), findsOneWidget);
+    expect(find.text('Emlakçı'), findsOneWidget);
     expect(band, findsNothing);
   });
 
@@ -130,7 +130,7 @@ void main() {
       expect(find.text('Yılmaz Emlak'), findsOneWidget);
     });
 
-    testWidgets('danışman ofisini görür, düzenleyemez', (tester) async {
+    testWidgets('emlakçı ofisini görür, düzenleyemez', (tester) async {
       await pumpSignedIn(tester, harness, role: UserRole.agent, officeId: 'o1');
       await tester.tap(find.text('Yılmaz Emlak'));
       await tester.pumpAndSettle();
@@ -165,7 +165,7 @@ void main() {
       expect(band, findsNothing);
     });
 
-    testWidgets('danışman davet bekler, ofis kuramaz', (tester) async {
+    testWidgets('emlakçı davet bekler, ofis kuramaz', (tester) async {
       await pumpSignedIn(
         tester,
         harness,
@@ -173,7 +173,7 @@ void main() {
         accountType: AccountType.agent,
       );
       expect(waiting, findsOneWidget);
-      expect(find.text('Emlak danışmanı'), findsOneWidget);
+      expect(find.text('Emlakçı'), findsOneWidget);
       expect(found, findsNothing);
     });
 

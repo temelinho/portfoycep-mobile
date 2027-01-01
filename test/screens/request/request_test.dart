@@ -113,7 +113,7 @@ void main() {
       expect(filter.minBedrooms, 3);
     });
 
-    testWidgets('FR-REQ-04: danışman ölçütleri görür, kişiyi görmez', (
+    testWidgets('FR-REQ-04: emlakçı ölçütleri görür, kişiyi görmez', (
       tester,
     ) async {
       when(() => harness.requests.matching(any()))

@@ -42,7 +42,7 @@ class AgentRepository {
         if (current == null ||
             current.status != AgentStatus.active ||
             current.officeId != agent.officeId) {
-          throw AppException.rule('Bu danışman artık ofisinizde değil.');
+          throw AppException.rule('Bu emlakçı artık ofisinizde değil.');
         }
         if (current.openPropertyCount > 0) {
           throw AppException.rule(current.handOverFirst);

@@ -97,20 +97,20 @@ void main() {
     });
   }
 
-  testWidgets('başka danışmanın ilanı yalnızca görüntülenir', (tester) async {
+  testWidgets('başka emlakçının ilanı yalnızca görüntülenir', (tester) async {
     await open(tester, property: propertyOf(id, agentId: 'a2'));
     expect(barButtons(tester), isEmpty);
     verifyNever(() => harness.properties.readDetails(any()));
   });
 
-  testWidgets('danışman adresi görür, devir düğmesi yoktur', (tester) async {
+  testWidgets('emlakçı adresi görür, devir düğmesi yoktur', (tester) async {
     await open(tester, property: propertyOf(id));
     await show(tester, find.text('Niyazi Mahallesi No: 5'));
     expect(find.text('Hasan Kaya'), findsOneWidget);
     await tester.tap(find.byTooltip('İlan işlemleri'));
     await tester.pumpAndSettle();
     expect(find.text('Pasife al'), findsOneWidget);
-    expect(find.text('Danışmana devret'), findsNothing);
+    expect(find.text('Emlakçıya devret'), findsNothing);
     expect(find.text('Taslağı sil'), findsNothing);
   });
 
@@ -191,7 +191,7 @@ void main() {
 
     await tester.tap(find.byTooltip('İlan işlemleri'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Danışmana devret'));
+    await tester.tap(find.text('Emlakçıya devret'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Veli Kaya'));
     await tester.pumpAndSettle();

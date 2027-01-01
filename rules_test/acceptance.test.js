@@ -138,7 +138,7 @@ describe('TS-22: davetleri okuma', () => {
   );
 });
 
-describe('TS-23: danışman davetinin kabulü', () => {
+describe('TS-23: emlakçı davetinin kabulü', () => {
   // The three writes of the app. Each part can be changed or left out (null).
   const accept = ({
     uid = 'aday',
@@ -164,7 +164,7 @@ describe('TS-23: danışman davetinin kabulü', () => {
       },
     });
 
-  allowed('danışman hesabı kabul eder (AC-03, TS-40)', () => accept());
+  allowed('emlakçı hesabı kabul eder (AC-03, TS-40)', () => accept());
   denied('müşteri hesabının kabulü (TS-40)', () =>
     accept({ uid: 'musteri', id: 'musteriye' }),
   );
@@ -208,7 +208,7 @@ describe('TS-23: danışman davetinin kabulü', () => {
   );
 });
 
-describe('TS-27: çıkarılan danışmanın dönmesi (K27)', () => {
+describe('TS-27: çıkarılan emlakçının dönmesi (K27)', () => {
   const comeBack = (id) =>
     send(dbOf(env, 'ayrilan'), {
       update: {
@@ -264,7 +264,7 @@ describe('TS-24: mal sahibi davetinin kabulü', () => {
   const second = { uid: 'malsahibi', id: 'ikinci' };
 
   allowed('müşteri hesabı mal sahibi olur (TS-41)', () => accept());
-  denied('danışman hesabının kabulü (TS-41)', () =>
+  denied('emlakçı hesabının kabulü (TS-41)', () =>
     accept({ uid: 'aday', id: 'adayasahiplik' }),
   );
   denied('ofis yöneticisi hesabının kabulü (TS-41)', () =>
@@ -295,7 +295,7 @@ describe('TS-24: mal sahibi davetinin kabulü', () => {
       update: { 'owners/w1': { userId: 'musteri', updatedAt: now() } },
     }),
   );
-  denied('danışman davetiyle mal sahibi olma', () =>
+  denied('emlakçı davetiyle mal sahibi olma', () =>
     accept({ id: 'musteriye' }),
   );
 });
@@ -316,7 +316,7 @@ describe('TS-25: davetin reddi', () => {
   allowed('hesap türüne uymayan davet de reddedilir', () =>
     reject('musteri', 'musteriye'),
   );
-  allowed('mal sahibi danışman davetini reddeder', () =>
+  allowed('mal sahibi emlakçı davetini reddeder', () =>
     reject('malsahibi', 'mscidan'),
   );
   denied('başkasının davetini reddetme', () => reject('musteri', 'baskasi'));
@@ -359,7 +359,7 @@ describe('TS-42: hesap türü olmayan eski hesap (K35)', () => {
       },
     });
   });
-  denied('eski müşteri danışman olamaz', async () => {
+  denied('eski müşteri emlakçı olamaz', async () => {
     await asOld();
     return send(dbOf(env, 'musteri'), {
       set: { 'agents/musteri': agentOf() },

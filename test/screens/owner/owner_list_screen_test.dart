@@ -40,7 +40,7 @@ void main() {
           ).captured.first
           as PortfolioScope;
 
-  testWidgets('danışman kendi kayıtlarını görür, davet düğmesi yoktur', (
+  testWidgets('emlakçı kendi kayıtlarını görür, davet düğmesi yoktur', (
     tester,
   ) async {
     await open(

@@ -142,7 +142,7 @@ class _AgentDetail extends StatelessWidget {
           ),
         const SizedBox(height: AppSpacing.xl),
         if (!isOwnAgent)
-          const Text('Bu danışman ofisinizde değil.')
+          const Text('Bu emlakçı ofisinizde değil.')
         else if (canRemove) ...[
           BusyButton(
             label: 'Ofisten çıkar',

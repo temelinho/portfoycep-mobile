@@ -40,7 +40,7 @@ void main() {
     });
   }
 
-  test('yalnızca ofisin etkin danışmanları ada göre gelir', () async {
+  test('yalnızca ofisin etkin emlakçıları ada göre gelir', () async {
     await seedAgent('a1', fullName: 'Veli Kaya');
     await seedAgent('a2');
     await seedAgent('a3', status: 'left');
@@ -63,7 +63,7 @@ void main() {
     expect(user['fullName'], 'Ali Demir');
   });
 
-  test('ilan eklenmiş veya ayrılmış danışman çıkarılmaz', () async {
+  test('ilan eklenmiş veya ayrılmış emlakçı çıkarılmaz', () async {
     Matcher throwsMessage(String message) => throwsA(
       isA<AppException>().having((e) => e.message, 'message', message),
     );
@@ -73,12 +73,12 @@ void main() {
     await firestore.doc('agents/a1').update({'openPropertyCount': 3});
     await expectLater(
       agents.remove(agent),
-      throwsMessage('Önce 3 ilanını başka bir danışmana devredin.'),
+      throwsMessage('Önce 3 ilanını başka bir emlakçıya devredin.'),
     );
     await firestore.doc('agents/a1').update({'status': 'left'});
     await expectLater(
       agents.remove(agent),
-      throwsMessage('Bu danışman artık ofisinizde değil.'),
+      throwsMessage('Bu emlakçı artık ofisinizde değil.'),
     );
     await pumpEventQueue();
     expect((await dataOf('users/a1'))['role'], 'agent');

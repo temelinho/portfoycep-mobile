@@ -38,7 +38,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('ofis yöneticisi danışmanları ve son işlemleri görür', (
+  testWidgets('ofis yöneticisi emlakçıları ve son işlemleri görür', (
     tester,
   ) async {
     when(() => harness.agents.active('o1', after: any(named: 'after')))
@@ -87,10 +87,10 @@ void main() {
     }
   });
 
-  testWidgets('danışman yalnızca kendi sayılarını görür', (tester) async {
+  testWidgets('emlakçı yalnızca kendi sayılarını görür', (tester) async {
     await open(tester, UserRole.agent);
     expect(find.text('Açık ilan (şu an)'), findsOneWidget);
-    expect(find.text('Danışmanlar'), findsNothing);
+    expect(find.text('Emlakçılar'), findsNothing);
     expect(find.text('Son işlemler'), findsNothing);
     verifyNever(() => harness.reports.lastLogs(any()));
     verifyNever(() => harness.reports.numbers(office, any()));

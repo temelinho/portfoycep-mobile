@@ -59,7 +59,7 @@ describe('TS-21: davet gönderme', () => {
     });
   const owner = { role: 'property_owner', ownerId: 'w1' };
 
-  allowed('danışman daveti', () => invite());
+  allowed('emlakçı daveti', () => invite());
   allowed('mal sahibi daveti, var olan kayıtla', () => invite('sahip', owner));
   allowed('mal sahibi daveti, kaydıyla aynı işlemde (K26)', () =>
     invite(
@@ -69,7 +69,7 @@ describe('TS-21: davet gönderme', () => {
     ),
   );
 
-  denied('danışmanın göndermesi', () => invite('danisman'));
+  denied('emlakçının göndermesi', () => invite('danisman'));
   denied('müşterinin göndermesi', () => invite('musteri'));
   denied('başka ofis adına', () =>
     invite('sahip', { officeId: 'o2', officeName: 'Kaya Emlak' }),
@@ -90,7 +90,7 @@ describe('TS-21: davet gönderme', () => {
   denied('bağlanmış kayıtla', () =>
     invite('sahip', { ...owner, ownerId: 'bagli' }),
   );
-  denied('danışman davetinde mal sahibi kaydıyla', () =>
+  denied('emlakçı davetinde mal sahibi kaydıyla', () =>
     invite('sahip', { ownerId: 'w1' }),
   );
   denied('kabul edilmiş durumda', () =>
@@ -108,7 +108,7 @@ describe('mal sahibi kaydı', () => {
     send(dbOf(env, uid), { set: { 'owners/yeni': ownerOf(uid, changes) } });
 
   allowed('ofis sahibi ekler', () => create('sahip'));
-  allowed('danışman ekler', () => create('danisman'));
+  allowed('emlakçı ekler', () => create('danisman'));
   denied('müşterinin eklemesi', () => create('musteri'));
   denied('başka ofise ekleme', () => create('sahip', { officeId: 'o2' }));
   denied('başkasının adıyla ekleme', () =>
@@ -143,7 +143,7 @@ describe('TS-25: davet iptali', () => {
   denied('başka ofisin daveti', () => change('sahip', cancelled, 'i2'));
   denied('kabul edilmiş davet', () => change('sahip', cancelled, 'kabul'));
   denied('reddedilmiş davet', () => change('sahip', cancelled, 'ret'));
-  denied('danışmanın iptali', () => change('danisman', cancelled));
+  denied('emlakçının iptali', () => change('danisman', cancelled));
   denied('davet edilenin iptali', () => change('musteri', cancelled));
   denied('ofis sahibinin kabul etmesi', () =>
     change('sahip', { status: 'accepted' }),
@@ -183,7 +183,7 @@ describe('gönderilen davetleri listeleme', () => {
     getCountFromServer(sent('sahip')),
   );
   denied('başka ofisin davetleri', () => getDocs(sent('sahip', 'o2')));
-  denied('danışmanın listelemesi', () => getDocs(sent('danisman')));
+  denied('emlakçının listelemesi', () => getDocs(sent('danisman')));
   denied('ofis süzgeci olmadan', () =>
     getDocs(collection(dbOf(env, 'sahip'), 'invitations')),
   );

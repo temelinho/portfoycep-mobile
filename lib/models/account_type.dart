@@ -4,7 +4,7 @@ import 'user_role.dart';
 /// role the account can get later. [id] is the value stored in Firestore.
 enum AccountType {
   officeOwner('office_owner', 'Ofis yöneticisi'),
-  agent('agent', 'Emlak danışmanı'),
+  agent('agent', 'Emlakçı'),
   customer('customer', 'Müşteri veya mal sahibi');
 
   const AccountType(this.id, this.label);

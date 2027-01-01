@@ -81,5 +81,5 @@ class Agent {
 
   /// Why this agent cannot be removed while [openPropertyCount] is not zero.
   String get handOverFirst =>
-      'Önce $openPropertyCount ilanını başka bir danışmana devredin.';
+      'Önce $openPropertyCount ilanını başka bir emlakçıya devredin.';
 }

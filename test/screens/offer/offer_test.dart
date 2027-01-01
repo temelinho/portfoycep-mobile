@@ -245,7 +245,7 @@ void main() {
           ),
         ],
       );
-      expect(find.text('Danışmanın son onayı bekleniyor.'), findsOneWidget);
+      expect(find.text('Emlakçının son onayı bekleniyor.'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('Müşteri karşı teklifi onayladı'),
         100,
@@ -254,7 +254,7 @@ void main() {
       expect(find.textContaining('4.100.000 TL'), findsWidgets);
     });
 
-    testWidgets('danışman karşı teklif verir', (tester) async {
+    testWidgets('emlakçı karşı teklif verir', (tester) async {
       whenMoved().thenAnswer(
         (_) async => offerOf(status: countered, eventCount: 2),
       );
@@ -278,7 +278,7 @@ void main() {
       expect(sent().first.type, NotificationType.offerApproved);
     });
 
-    testWidgets('danışman gerekçeyle reddeder', (tester) async {
+    testWidgets('emlakçı gerekçeyle reddeder', (tester) async {
       whenMoved().thenAnswer(
         (_) async => offerOf(status: OfferStatus.rejected, eventCount: 2),
       );
@@ -336,7 +336,7 @@ void main() {
   });
 
   group('TS-79: liste ve ana sayfa', () {
-    testWidgets('danışman açık teklifini görür, sekme değişir', (tester) async {
+    testWidgets('emlakçı açık teklifini görür, sekme değişir', (tester) async {
       when(
         () => harness.offers.list(
           any(),

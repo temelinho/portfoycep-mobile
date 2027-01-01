@@ -15,7 +15,7 @@
     ]
   },
   "agent": {
-    "name": "Emlak danışmanı",
+    "name": "Emlakçı",
     "permissions": [
       "property.create",
       "property.update",

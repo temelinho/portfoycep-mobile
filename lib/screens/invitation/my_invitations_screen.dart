@@ -69,7 +69,7 @@ class _MyInvitationsScreenState extends State<MyInvitationsScreen> {
   static String _resultOf(Invitation invitation, UserRole role) {
     final office = invitation.officeName;
     if (invitation.role == UserRole.agent) {
-      return '$office ofisinde emlak danışmanı olacaksınız.';
+      return '$office ofisinde emlakçı olacaksınız.';
     }
     if (role == UserRole.propertyOwner) {
       return '$office ofisindeki mülkleriniz de listenize eklenecek.';
@@ -198,7 +198,7 @@ class _InvitationCard extends StatelessWidget {
               const SizedBox(height: AppSpacing.sm),
               Text(
                 invitation.role == UserRole.agent
-                    ? 'Bu davet danışman hesabı içindir.'
+                    ? 'Bu davet emlakçı hesabı içindir.'
                     : 'Bu davet müşteri hesabı içindir.',
               ),
             ],

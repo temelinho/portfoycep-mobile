@@ -26,7 +26,7 @@ class LogRow extends StatelessWidget {
         newValue: final int after,
       ) =>
         'Fiyat: ${Formatters.money(before)} → ${Formatters.money(after)}',
-      ActivityLog(change: LoggedChange.agent) => 'Başka danışmana devredildi',
+      ActivityLog(change: LoggedChange.agent) => 'Başka emlakçıya devredildi',
       _ => 'Durum: ${_status(log.oldValue)} → ${_status(log.newValue)}',
     };
     final note = log.note;

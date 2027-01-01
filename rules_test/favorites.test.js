@@ -89,7 +89,7 @@ describe('TS-58: favoriler', () => {
     send(db(uid), { set: { [`favorites/${id}`]: data } });
 
   allowed('müşteri yayındaki ilanı ekler', () => add('musteri'));
-  denied('danışmanın eklemesi', () => add('danisman'));
+  denied('emlakçının eklemesi', () => add('danisman'));
   denied('başkası adına', () =>
     add('musteri', favoriteOf('musteri2', live), `musteri2_${live}`),
   );

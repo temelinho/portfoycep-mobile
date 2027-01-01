@@ -39,13 +39,13 @@ class AgentPicker extends StatelessWidget {
       heightFactor: 0.75,
       child: Column(
         children: [
-          Text('Yeni danışman', style: Theme.of(context).textTheme.titleLarge),
+          Text('Yeni emlakçı', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: AppSpacing.sm),
           Expanded(
             child: StateView(
               state: agents.state,
               onRetry: agents.reload,
-              emptyMessage: 'Ofisinizde henüz danışman yok.',
+              emptyMessage: 'Ofisinizde henüz emlakçı yok.',
               builder: (context, items) => PagedListView(
                 items: items,
                 hasMore: agents.hasMore,
@@ -63,7 +63,7 @@ class AgentPicker extends StatelessWidget {
                   title: Text(agent.fullName),
                   subtitle: Text(
                     agent.id == currentId
-                        ? 'İlanın şu anki danışmanı'
+                        ? 'İlanın şu anki emlakçısı'
                         : '${agent.openPropertyCount} açık ilan',
                   ),
                   onTap: () => Navigator.of(context).pop(agent),

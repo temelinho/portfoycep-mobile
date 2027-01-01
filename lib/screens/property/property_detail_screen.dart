@@ -36,7 +36,7 @@ import 'photo_gallery.dart';
 
 enum _MenuAction {
   pause('Pasife al'),
-  transfer('Danışmana devret'),
+  transfer('Emlakçıya devret'),
   delete('Taslağı sil');
 
   const _MenuAction(this.label);
@@ -171,9 +171,9 @@ class _ManageMenu extends StatelessWidget {
     if (agent == null || !context.mounted) return;
     final isConfirmed = await ConfirmDialog.show(
       context,
-      title: 'Danışmana devret',
+      title: 'Emlakçıya devret',
       message:
-          'İlan ${agent.fullName} adlı danışmana geçecek. Şu anki danışmanı '
+          'İlan ${agent.fullName} adlı emlakçıya geçecek. Şu anki emlakçısı '
           'bu ilanı artık yönetemeyecek.',
       confirmLabel: 'Devret',
     );
@@ -181,7 +181,7 @@ class _ManageMenu extends StatelessWidget {
     await runAction(
       context,
       () => detail.transfer(property, agent),
-      done: 'İlan ${agent.fullName} adlı danışmana devredildi.',
+      done: 'İlan ${agent.fullName} adlı emlakçıya devredildi.',
     );
   }
 
@@ -389,7 +389,7 @@ class _PropertyView extends StatelessWidget {
                     ),
                   ],
                   gap,
-                  const SectionHeading('Danışman'),
+                  const SectionHeading('Emlakçı'),
                   ContactRow(
                     leading: UserAvatar(
                       fullName: page.agent.fullName,

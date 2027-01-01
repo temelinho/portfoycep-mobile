@@ -2,7 +2,7 @@
 /// document id in the `roles` collection.
 enum UserRole {
   officeOwner('office_owner', 'Ofis yöneticisi'),
-  agent('agent', 'Emlak danışmanı'),
+  agent('agent', 'Emlakçı'),
   propertyOwner('property_owner', 'Mal sahibi'),
   customer('customer', 'Müşteri');
 

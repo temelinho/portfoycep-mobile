@@ -98,7 +98,7 @@ void main() {
         width: 120,
         child: StatusChip(
           tone: StatusTone.pending,
-          label: 'Danışmanın son onayı bekleniyor',
+          label: 'Emlakçının son onayı bekleniyor',
         ),
       ),
     );

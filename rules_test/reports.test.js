@@ -66,13 +66,13 @@ describe('TS-88: rapor sorguları', () => {
     allowed(`${name}: ofis yöneticisi ofisini sayar`, () =>
       count('sahip', name, office, ...conditions()),
     );
-    allowed(`${name}: ofis yöneticisi danışmanını sayar`, () =>
+    allowed(`${name}: ofis yöneticisi emlakçısını sayar`, () =>
       count('sahip', name, own, ...conditions()),
     );
-    allowed(`${name}: danışman kendini sayar`, () =>
+    allowed(`${name}: emlakçı kendini sayar`, () =>
       count('danisman', name, own, ...conditions()),
     );
-    denied(`${name}: danışman bütün ofisi sayamaz`, () =>
+    denied(`${name}: emlakçı bütün ofisi sayamaz`, () =>
       count('danisman', name, office, ...conditions()),
     );
     denied(`AC-11: ${name}: başka ofisin yöneticisi sayamaz`, () =>
@@ -93,6 +93,6 @@ describe('TS-88: rapor sorguları', () => {
       ),
     );
   allowed('ofis yöneticisi son işlemleri okur', () => logs('sahip'));
-  denied('danışman son işlemleri okuyamaz', () => logs('danisman'));
+  denied('emlakçı son işlemleri okuyamaz', () => logs('danisman'));
   denied('başka ofisin yöneticisi okuyamaz', () => logs('diger'));
 });

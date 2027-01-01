@@ -31,7 +31,7 @@ void main() {
       role: UserRole.officeOwner,
       officeId: 'o1',
     );
-    await tester.tap(find.text('Danışmanlar'));
+    await tester.tap(find.text('Emlakçılar'));
     await tester.pumpAndSettle();
   }
 
@@ -45,7 +45,7 @@ void main() {
   VoidCallback? onRemove(WidgetTester tester) =>
       tester.widget<FilledButton>(removeButton).onPressed;
 
-  testWidgets('FR-OFF-06: danışmanlar listelenir, ayrıntısı açılır', (
+  testWidgets('FR-OFF-06: emlakçılar listelenir, ayrıntısı açılır', (
     tester,
   ) async {
     whenAgents([agentOf('a1', openPropertyCount: 2)]);
@@ -66,8 +66,8 @@ void main() {
     tester,
   ) async {
     await openList(tester);
-    expect(find.text('Ofisinizde henüz danışman yok.'), findsOneWidget);
-    await tester.tap(find.text('Danışman davet et'));
+    expect(find.text('Ofisinizde henüz emlakçı yok.'), findsOneWidget);
+    await tester.tap(find.text('Emlakçı davet et'));
     await tester.pumpAndSettle();
     expect(find.text('Davet gönder'), findsWidgets);
     await tester.tapAt(const Offset(180, 20));
@@ -107,7 +107,7 @@ void main() {
         .called(1);
   });
 
-  testWidgets('FR-OFF-07: danışman onayla çıkarılır, liste yenilenir', (
+  testWidgets('FR-OFF-07: emlakçı onayla çıkarılır, liste yenilenir', (
     tester,
   ) async {
     final agent = agentOf('a1');
@@ -128,25 +128,25 @@ void main() {
     await tester.pumpAndSettle();
     verify(() => harness.agents.remove(agent)).called(1);
     expect(find.text('Ali Demir ofisinizden çıkarıldı.'), findsOneWidget);
-    expect(find.text('Ofisinizde henüz danışman yok.'), findsOneWidget);
+    expect(find.text('Ofisinizde henüz emlakçı yok.'), findsOneWidget);
   });
 
-  testWidgets('TS-34: açık ilanı olan danışman çıkarılamaz (AC-12)', (
+  testWidgets('TS-34: açık ilanı olan emlakçı çıkarılamaz (AC-12)', (
     tester,
   ) async {
     await openDetail(tester, agentOf('a1', openPropertyCount: 3));
     expect(onRemove(tester), isNull);
     expect(
-      find.text('Önce 3 ilanını başka bir danışmana devredin.'),
+      find.text('Önce 3 ilanını başka bir emlakçıya devredin.'),
       findsOneWidget,
     );
   });
 
-  testWidgets('bu arada değişen danışman yeniden okunur', (tester) async {
+  testWidgets('bu arada değişen emlakçı yeniden okunur', (tester) async {
     final agent = agentOf('a1');
     when(() => harness.agents.remove(agent)).thenAnswer((_) async {
       whenAgents([agentOf('a1', status: AgentStatus.left)]);
-      throw AppException.rule('Bu danışman artık ofisinizde değil.');
+      throw AppException.rule('Bu emlakçı artık ofisinizde değil.');
     });
     await openDetail(tester, agent);
     await tester.ensureVisible(removeButton);
@@ -154,8 +154,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(removeButton.last);
     await tester.pumpAndSettle();
-    expect(find.text('Bu danışman artık ofisinizde değil.'), findsOneWidget);
-    expect(find.text('Bu danışman ofisinizde değil.'), findsOneWidget);
+    expect(find.text('Bu emlakçı artık ofisinizde değil.'), findsOneWidget);
+    expect(find.text('Bu emlakçı ofisinizde değil.'), findsOneWidget);
     expect(removeButton, findsNothing);
   });
 

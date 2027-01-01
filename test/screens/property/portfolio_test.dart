@@ -91,7 +91,7 @@ void main() {
     expect(find.widgetWithText(FilledButton, 'İlan ekle'), findsWidgets);
   });
 
-  testWidgets('ofis yöneticisi danışmanın ilanlarını açar', (tester) async {
+  testWidgets('ofis yöneticisi emlakçının ilanlarını açar', (tester) async {
     when(() => harness.agents.active('o1', after: any(named: 'after')))
         .thenAnswer((_) async => ResultPage([agentOf('a1')]));
     await pumpSignedIn(
@@ -100,7 +100,7 @@ void main() {
       role: UserRole.officeOwner,
       officeId: 'o1',
     );
-    await tester.tap(find.text('Danışmanlar'));
+    await tester.tap(find.text('Emlakçılar'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ali Demir'));
     await tester.pumpAndSettle();
@@ -108,7 +108,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('İlanları'));
     await tester.pumpAndSettle();
-    expect(find.text('Danışmanın ilanları'), findsOneWidget);
+    expect(find.text('Emlakçının ilanları'), findsOneWidget);
     await openTab(tester, 'Taslak');
     verify(
       () => harness.properties.portfolio(

@@ -116,7 +116,7 @@ void main() {
       await pumpRoutedApp(tester, harness);
       await signedOut(tester);
       expect(
-        find.textContaining('Ofis yöneticisi, emlak danışmanı ve müşteriler'),
+        find.textContaining('Ofis yöneticisi, emlakçı ve müşteriler'),
         findsOneWidget,
       );
     });
@@ -147,7 +147,7 @@ void main() {
     }
 
     Future<void> fillForm(WidgetTester tester) async {
-      await tapVisible(tester, find.text('Emlak danışmanı'));
+      await tapVisible(tester, find.text('Emlakçı'));
       await tester.enterText(field('Ad soyad'), 'Ayşe Yılmaz');
       await tester.enterText(field('E-posta'), 'ayse@example.com');
       await tester.enterText(field('Telefon'), '05321234567');

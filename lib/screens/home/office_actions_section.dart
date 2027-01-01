@@ -37,7 +37,7 @@ class OfficeActionsSection extends StatelessWidget {
           LinkRow(
             icon: Icons.mail_outline,
             label: 'Davet gönder',
-            description: 'Danışman veya mal sahibi ekleyin',
+            description: 'Emlakçı veya mal sahibi ekleyin',
             onTap: isOnline ? () => _invite(context) : null,
           ),
           const Divider(),

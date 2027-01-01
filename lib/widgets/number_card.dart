@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/app_dimens.dart';
 
-/// Number of some records, such as "4 Danışman". Opens their page.
+/// Number of some records, such as "4 Emlakçı". Opens their page.
 class NumberCard extends StatelessWidget {
   const NumberCard({
     super.key,

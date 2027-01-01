@@ -17,7 +17,7 @@ enum AppTab {
   portfolio('Portföy', Icons.home_work_outlined),
   appointments('Randevu', Icons.event_outlined),
   offers('Teklifler', Icons.handshake_outlined),
-  agents('Danışmanlar', Icons.people_outline),
+  agents('Emlakçılar', Icons.people_outline),
   profile('Profil', Icons.person_outline);
 
   const AppTab(this.label, this.icon);

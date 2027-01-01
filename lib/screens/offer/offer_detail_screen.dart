@@ -74,8 +74,8 @@ class _OfferView extends StatelessWidget {
 
     final hint = switch (offer.status) {
       _ when detail.isTurnOf(offer) => 'Sıra sizde.',
-      _ when page.isCounterApproved => 'Danışmanın son onayı bekleniyor.',
-      OfferStatus.pending => 'Danışmanın yanıtı bekleniyor.',
+      _ when page.isCounterApproved => 'Emlakçının son onayı bekleniyor.',
+      OfferStatus.pending => 'Emlakçının yanıtı bekleniyor.',
       OfferStatus.countered => 'Müşterinin yanıtı bekleniyor.',
       OfferStatus.rejected when offer.isClosedWithProperty =>
         'İlan kapandığı için reddedildi.',
@@ -116,7 +116,7 @@ class _OfferView extends StatelessWidget {
         const SectionHeading('Geçmiş'),
         for (final event in page.history) _EventRow(event),
         gap,
-        const SectionHeading('Danışman'),
+        const SectionHeading('Emlakçı'),
         ContactRow(
           leading: UserAvatar(
             fullName: page.agent.fullName,
@@ -326,7 +326,7 @@ class _Buttons extends StatelessWidget {
       title: 'Karşı teklifi onayla',
       message:
           'Teklifiniz ${Formatters.money(offer.amount)} olacak. Satış, '
-          'danışmanın son onayıyla kesinleşir.',
+          'emlakçının son onayıyla kesinleşir.',
       confirmLabel: 'Onayla',
     );
     if (!isConfirmed || !context.mounted) return;

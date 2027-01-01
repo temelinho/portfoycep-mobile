@@ -266,7 +266,7 @@ class PropertyRepository {
       if (card?['status'] != AgentStatus.active.id ||
           card?['officeId'] != current.officeId) {
         throw AppException.rule(
-          'Danışmanı ofisten ayrıldığı için bu ilan yeniden açılamaz.',
+          'Emlakçısı ofisten ayrıldığı için bu ilan yeniden açılamaz.',
         );
       }
     }

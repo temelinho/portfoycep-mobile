@@ -21,7 +21,7 @@ Bu komut yerel emülatöre yazar. Betik tekrar çalıştırılabilir: aynı belg
 
 ## Demo verisi
 
-`demo.js`, verilen ofise uydurma kayıtlar ekler: 7 danışman, 5 mal sahibi, 5 müşteri, 17 davet, 19 ilan, 13 randevu, 10 teklif, 6 müşteri kaydı ve 4 talep. Ofisin önce uygulamadan kurulmuş olması gerekir. İlanlar Malatya ilçelerindedir.
+`demo.js`, verilen ofise uydurma kayıtlar ekler: 7 emlakçı, 5 mal sahibi, 5 müşteri, 17 davet, 19 ilan, 13 randevu, 10 teklif, 6 müşteri kaydı ve 4 talep. Ofisin önce uygulamadan kurulmuş olması gerekir. İlanlar Malatya ilçelerindedir.
 
 ```bash
 node demo.js --office <ofis kimliği>

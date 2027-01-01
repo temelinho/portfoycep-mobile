@@ -64,7 +64,7 @@ void main() {
     expect(found.map((invitation) => invitation.id), ['yeni', 'eski']);
   });
 
-  test('AC-03: danışman kabulü davet, kullanıcı ve kartı yazar', () async {
+  test('AC-03: emlakçı kabulü davet, kullanıcı ve kartı yazar', () async {
     await seedInvitation('i1');
     await accept('i1');
 
@@ -153,7 +153,7 @@ void main() {
     expect(await dataOf('agents/u1'), card);
   });
 
-  test('ofis, danışmanın adresini kabul ettiği davetten bulur', () async {
+  test('ofis, emlakçının adresini kabul ettiği davetten bulur', () async {
     await seedInvitation('i1');
     await seedInvitation('i2', email: 'baska@example.com');
     Future<String?> emailIn(String officeId) =>

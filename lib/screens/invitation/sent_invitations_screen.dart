@@ -39,7 +39,7 @@ class SentInvitationsScreen extends StatelessWidget {
     }
 
     return ListPage(
-      title: 'Danışmanlar',
+      title: 'Emlakçılar',
       list: sent.list,
       emptyMessage: sent.isPending
           ? 'Bekleyen davet yok.'

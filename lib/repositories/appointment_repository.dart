@@ -248,7 +248,7 @@ class AppointmentRepository {
       final slot = await _slot(agentId, appointment.startAt).get();
       if (slot.exists) {
         throw AppException.rule(
-          'Seçilen danışmanın ${Formatters.shortDateTime(appointment.startAt)} '
+          'Seçilen emlakçının ${Formatters.shortDateTime(appointment.startAt)} '
           'saatinde başka bir randevusu var. İlan devredilmedi.',
         );
       }

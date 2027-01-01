@@ -27,7 +27,7 @@ class OfficeSummarySection extends StatelessWidget {
       cards: [
         NumberCard(
           number: numbers?.agents,
-          label: 'Danışman',
+          label: 'Emlakçı',
           onTap: () => context.go(AppRoutes.agents),
         ),
         NumberCard(

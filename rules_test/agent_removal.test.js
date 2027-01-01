@@ -49,7 +49,7 @@ beforeEach(async () => {
   });
 });
 
-describe('TS-26: danışmanı ofisten çıkarma', () => {
+describe('TS-26: emlakçıyı ofisten çıkarma', () => {
   // The two writes of the app. Each can be changed or left out (null).
   const remove = ({
     by = 'sahip',
@@ -76,14 +76,14 @@ describe('TS-26: danışmanı ofisten çıkarma', () => {
   allowed('ofis sahibi çıkarır', () => remove());
 
   denied('başka ofisin sahibi', () => remove({ by: 'diger' }));
-  denied('açık ilanı olan danışman (AC-12)', () => remove({ uid: 'ilanli' }));
+  denied('açık ilanı olan emlakçı (AC-12)', () => remove({ uid: 'ilanli' }));
   denied('açık ilanı olanın sayacını sıfırlayarak', () =>
     remove({ uid: 'ilanli', card: { openPropertyCount: 0 } }),
   );
   denied('kartı değiştirmeden', () => remove({ card: null }));
   denied('kullanıcıyı değiştirmeden', () => remove({ user: null }));
-  denied('danışmanın kendini çıkarması', () => remove({ by: 'danisman' }));
-  denied('danışmanın başkasını çıkarması', () => remove({ by: 'ilanli' }));
+  denied('emlakçının kendini çıkarması', () => remove({ by: 'danisman' }));
+  denied('emlakçının başkasını çıkarması', () => remove({ by: 'ilanli' }));
   denied('başka role geçirme', () =>
     remove({ user: { role: 'property_owner' } }),
   );
@@ -93,7 +93,7 @@ describe('TS-26: danışmanı ofisten çıkarma', () => {
   denied('başka ofise geçirme', () => remove({ user: { officeId: 'o2' } }));
 });
 
-describe('danışmanları listeleme', () => {
+describe('emlakçıları listeleme', () => {
   const active = () =>
     query(
       collection(dbOf(env, 'sahip'), 'agents'),
@@ -107,7 +107,7 @@ describe('danışmanları listeleme', () => {
   allowed('sayı', () => getCountFromServer(active()));
 });
 
-describe('danışmanın e-postasını kabul ettiği davetten bulma', () => {
+describe('emlakçının e-postasını kabul ettiği davetten bulma', () => {
   const emailOf = (reader) =>
     getDocs(
       query(
@@ -121,5 +121,5 @@ describe('danışmanın e-postasını kabul ettiği davetten bulma', () => {
 
   allowed('ofis sahibi bulur', () => emailOf('sahip'));
   denied('başka ofisin sahibi', () => emailOf('diger'));
-  denied('ofisin başka danışmanı', () => emailOf('ilanli'));
+  denied('ofisin başka emlakçısı', () => emailOf('ilanli'));
 });

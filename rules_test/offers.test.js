@@ -171,7 +171,7 @@ describe('TS-71: teklif verme', () => {
   denied('başkası adına', () => make({ customerId: 'musteri' }));
   denied('farklı ilan fiyatıyla', () => make({ listPrice: 1 }));
   denied('kabul edilmiş olarak', () => make({ status: 'accepted' }));
-  denied('danışmanın teklif vermesi', () => make({}, { uid: 'danisman2' }));
+  denied('emlakçının teklif vermesi', () => make({}, { uid: 'danisman2' }));
 
   const again = (uid, id, count, changes = {}) =>
     send(db(uid), {
@@ -199,7 +199,7 @@ describe('TS-71: teklif verme', () => {
   allowed('BR-10: reddedilen tekliften sonra aynı belgede', () =>
     again('musteri3', rejected, 3),
   );
-  denied('eski danışmanla yeniden', () =>
+  denied('eski emlakçıyla yeniden', () =>
     again('musteri3', rejected, 3, { agentId: 'danisman2' }),
   );
   denied('hareket numarasını atlayarak', () =>
@@ -244,12 +244,12 @@ const closed = { closedAt: now() };
 describe('TS-72: pazarlık', () => {
   const counter = (uid, id = pending, count = 2) =>
     move(uid, id, count, 'counter', { status: 'countered', amount: 4100000 });
-  allowed('danışman karşı teklif verir', () => counter('danisman'));
+  allowed('emlakçı karşı teklif verir', () => counter('danisman'));
   denied('BR-11: sırası gelmeden karşı teklif', () =>
     counter('danisman', countered, 3),
   );
   denied('müşterinin karşı teklifi', () => counter('musteri'));
-  denied('başka danışmanın karşı teklifi', () => counter('danisman2'));
+  denied('başka emlakçının karşı teklifi', () => counter('danisman2'));
   denied('ofis yöneticisinin karşı teklifi', () => counter('sahip'));
   denied('AC-09: mal sahibinin karşı teklifi', () => counter('malsahibi'));
 
@@ -257,7 +257,7 @@ describe('TS-72: pazarlık', () => {
     move(uid, countered, 3, 'approve_counter', { status: 'pending', amount });
   allowed('müşteri karşı teklifi onaylar', () => approve('musteri2'));
   denied('onaylarken tutarı değiştirme', () => approve('musteri2', 100));
-  denied('danışmanın kendi teklifini onaylaması', () => approve('danisman'));
+  denied('emlakçının kendi teklifini onaylaması', () => approve('danisman'));
 
   allowed('müşteri yeni tutar önerir', () =>
     move('musteri2', countered, 3, 'offer', {
@@ -290,7 +290,7 @@ describe('TS-72: pazarlık', () => {
       { status: 'rejected', closeReason: 'agent', ...closed },
       { note },
     );
-  allowed('danışman gerekçeyle reddeder', () => reject('danisman'));
+  allowed('emlakçı gerekçeyle reddeder', () => reject('danisman'));
   denied('gerekçesiz ret', () => reject('danisman', null));
   denied('AC-09: mal sahibinin reddi', () => reject('malsahibi'));
   denied('müşterinin reddi', () => reject('musteri'));
@@ -349,7 +349,7 @@ describe('TS-73: teklif okuma', () => {
   allowed('müşteri kendi tekliflerini listeler', () =>
     list('musteri', { customerId: 'musteri' }),
   );
-  allowed('danışman kendi tekliflerini listeler', () =>
+  allowed('emlakçı kendi tekliflerini listeler', () =>
     list('danisman', { officeId: 'o1', agentId: 'danisman' }),
   );
   allowed('ofis yöneticisi ofisi listeler', () =>
@@ -446,7 +446,7 @@ describe('TS-74: kabul, kapanış ve devir', () => {
         },
       },
     });
-  allowed('danışman satılan ilanın teklifini kapatır', () =>
+  allowed('emlakçı satılan ilanın teklifini kapatır', () =>
     closeWith('danisman', inSold),
   );
   allowed('ofis yöneticisi satılan ilanın teklifini kapatır', () =>
@@ -460,13 +460,13 @@ describe('TS-74: kabul, kapanış ve devir', () => {
     send(db(uid), {
       update: { [`offers/${id}`]: { agentId, updatedAt: now() } },
     });
-  allowed('BR-15: teklif yeni danışmana geçer', () =>
+  allowed('BR-15: teklif yeni emlakçıya geçer', () =>
     moveTo('sahip', inMoved, 'danisman2'),
   );
-  denied('ilanın danışmanı olmayan birine', () =>
+  denied('ilanın emlakçısı olmayan birine', () =>
     moveTo('sahip', pending, 'danisman2'),
   );
-  denied('danışmanın devretmesi', () =>
+  denied('emlakçının devretmesi', () =>
     moveTo('danisman', inMoved, 'danisman2'),
   );
 });
@@ -495,7 +495,7 @@ describe('TS-75: teklif bildirimleri', () => {
     );
   }
   for (const recipient of ['musteri2', 'w1']) {
-    allowed(`danışman karşı teklifini bildirir: ${recipient}`, () =>
+    allowed(`emlakçı karşı teklifini bildirir: ${recipient}`, () =>
       notify('danisman', countered, 'offer_countered', recipient, 2, {
         params,
       }),
