@@ -14,4 +14,8 @@ abstract final class Collections {
   static const propertyFeatures = 'property_features';
   static const activityLogs = 'activity_logs';
   static const favorites = 'favorites';
+  static const appointments = 'appointments';
+  static const appointmentPrivate = 'appointment_private';
+  static const appointmentSlots = 'appointment_slots';
+  static const notifications = 'notifications';
 }

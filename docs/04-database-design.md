@@ -264,10 +264,10 @@ Ad ve telefon bulunmaz (FR-REQ-04). Kapatılan talebin yeri, müşteri yeni tale
 
 | Alan | Tip | Açıklama |
 |---|---|---|
-| `recipientId` | string | `uid` veya mal sahibi için `owners` kimliği |
+| `recipientId` | string | `uid`, mal sahibi için `owners`, davet yanıtında `offices` kimliği (K56) |
 | `type` | string | `appointment_requested`, `offer_countered` gibi |
 | `sourceType`, `sourceId` | string | Dokununca açılacak kayıt |
-| `params` | map | Metinde kullanılan ilan başlığı ve tutar |
+| `params` | map | `subject` (ilan başlığı veya kişi adı) ve `startAt`; teklif modülüyle `amount` |
 | `actorId` | string | Bildirimi oluşturan |
 | `isRead` | bool | |
 

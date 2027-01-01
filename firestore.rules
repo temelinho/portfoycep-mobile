@@ -30,6 +30,14 @@ service cloud.firestore {
       return /databases/$(database)/documents/properties/$(propertyId);
     }
 
+    function appointmentPath(appointmentId) {
+      return /databases/$(database)/documents/appointments/$(appointmentId);
+    }
+
+    function slotPath(slotId) {
+      return /databases/$(database)/documents/appointment_slots/$(slotId);
+    }
+
     function logPath(logId) {
       return /databases/$(database)/documents/activity_logs/$(logId);
     }
@@ -737,6 +745,281 @@ service cloud.firestore {
         && resource.data.userId == request.auth.uid;
       allow create: if can('favorite.manage')
         && validFavorite(request.resource.data);
+    }
+
+    match /appointments/{appointmentId} {
+      function validRequest(appointment) {
+        let fields = ['propertyId', 'propertyTitle', 'officeId', 'agentId',
+          'ownerId', 'customerId', 'customerRecordId', 'startAt', 'status',
+          'closeReason', 'closedBy', 'createdAt', 'updatedAt'];
+        let property = get(propertyPath(appointment.propertyId)).data;
+        return appointment.keys().hasOnly(fields)
+          && appointment.keys().hasAll(fields)
+          && property.status == 'published'
+          && appointment.propertyTitle == property.title
+          && appointment.officeId == property.officeId
+          && appointment.agentId == property.agentId
+          && appointment.ownerId == property.ownerId
+          && appointment.customerId == request.auth.uid
+          && appointment.customerRecordId == null
+          && validStart(appointment.startAt)
+          && appointment.status == 'pending'
+          && appointment.closeReason == null
+          && appointment.closedBy == null
+          && appointment.createdAt == request.time
+          && appointment.updatedAt == request.time;
+      }
+
+      // BR-07, BR-08, K51: 09.00 - 17.00 in Turkey is 06.00 - 14.00 UTC.
+      function validStart(time) {
+        return time is timestamp
+          && time.minutes() == 0 && time.seconds() == 0 && time.nanos() == 0
+          && time.hours() >= 6 && time.hours() <= 14
+          && time >= request.time + duration.value(2, 'h')
+          && time <= request.time + duration.value(30, 'd');
+      }
+
+      function isCustomer() {
+        return resource.data.customerId == request.auth.uid;
+      }
+
+      function isAgent() {
+        return resource.data.agentId == request.auth.uid
+          && resource.data.officeId == me().officeId;
+      }
+
+      function isUpcoming() {
+        return resource.data.status in ['pending', 'approved']
+          && resource.data.startAt > request.time;
+      }
+
+      function mySlot(agentId) {
+        return slotPath(slotIdOf(agentId, resource.data.startAt));
+      }
+
+      // The lock of an approved appointment goes away with it.
+      function freesSlot() {
+        return resource.data.status != 'approved'
+          || !existsAfter(mySlot(resource.data.agentId));
+      }
+
+      function takesSlot(agentId) {
+        return !exists(mySlot(agentId))
+          && getAfter(mySlot(agentId)).data.appointmentId == appointmentId;
+      }
+
+      function changesStatus(status) {
+        return changesOnly(['status', 'closeReason', 'closedBy', 'updatedAt'])
+          && request.resource.data.status == status
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      function closesWithReason(status) {
+        return changesStatus(status)
+          && validText(request.resource.data.closeReason, 5, 500)
+          && request.resource.data.closeReason != 'property_closed'
+          && request.resource.data.closedBy == request.auth.uid;
+      }
+
+      function keepsReason() {
+        return request.resource.data.closeReason == null
+          && request.resource.data.closedBy == null;
+      }
+
+      allow get, list: if request.auth != null
+        && (isCustomer() || managesProperty(resource.data)
+          || resource.data.ownerId in me().ownerIds);
+
+      allow create: if can('appointment.create')
+        && validRequest(request.resource.data)
+        && existsAfter(/databases/$(database)/documents/appointments/$(appointmentId)/appointment_private/contact);
+
+      // BR-09: The lock has one possible id for each hour of an agent.
+      allow update: if can('appointment.decide') && isAgent()
+        && resource.data.status == 'pending' && isUpcoming()
+        && changesStatus('approved') && keepsReason()
+        && takesSlot(resource.data.agentId);
+
+      allow update: if can('appointment.decide') && isAgent()
+        && resource.data.status == 'pending'
+        && closesWithReason('rejected');
+
+      allow update: if can('appointment.cancel')
+        && (isCustomer() || isAgent())
+        && isUpcoming() && closesWithReason('cancelled') && freesSlot();
+
+      allow update: if can('appointment.decide') && isAgent()
+        && resource.data.status == 'approved'
+        && resource.data.startAt <= request.time
+        && changesStatus('completed') && keepsReason();
+
+      // BR-13: After the property was sold or rented.
+      allow update: if can('property.update')
+        && managesProperty(resource.data)
+        && isUpcoming() && changesStatus('cancelled')
+        && request.resource.data.closeReason == 'property_closed'
+        && request.resource.data.closedBy == request.auth.uid
+        && get(propertyPath(resource.data.propertyId)).data.status
+          in ['sold', 'rented']
+        && freesSlot();
+
+      // BR-15: To the new agent of the property.
+      allow update: if can('property.transfer')
+        && ownsOffice(resource.data.officeId)
+        && isUpcoming()
+        && changesOnly(['agentId', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.agentId
+          == get(propertyPath(resource.data.propertyId)).data.agentId
+        && freesSlot()
+        && (resource.data.status == 'pending'
+          || takesSlot(request.resource.data.agentId));
+
+      function saved() {
+        return get(appointmentPath(appointmentId)).data;
+      }
+
+      // FR-APT-07: Hidden from the property owner.
+      match /appointment_private/contact {
+        allow read: if request.auth != null
+          && (saved().customerId == request.auth.uid
+            || managesProperty(saved()));
+        allow create: if can('appointment.create')
+          && !exists(appointmentPath(appointmentId))
+          && request.resource.data == {
+            'customerName': me().fullName,
+            'customerPhone': me().phone
+          }
+          && getAfter(appointmentPath(appointmentId)).data.customerId
+            == request.auth.uid;
+      }
+
+      match /appointment_private/result {
+        allow read: if request.auth != null && managesProperty(saved());
+        allow create, update: if can('appointment.decide')
+          && saved().agentId == request.auth.uid
+          && saved().officeId == me().officeId
+          && getAfter(appointmentPath(appointmentId)).data.status
+            == 'completed'
+          && request.resource.data.keys().hasOnly(['note', 'updatedAt'])
+          && validText(request.resource.data.note, 1, 500)
+          && request.resource.data.updatedAt == request.time;
+      }
+    }
+
+    function slotIdOf(agentId, startAt) {
+      return agentId + '_' + string(int(startAt.toMillis() / 3600000));
+    }
+
+    // Holds no names, so every signed-in user may see which hours are taken.
+    match /appointment_slots/{slotId} {
+      function appointmentAfter(slot) {
+        return getAfter(appointmentPath(slot.appointmentId)).data;
+      }
+
+      function belongsTo(slot, appointment) {
+        return appointment.status == 'approved'
+          && appointment.agentId == slot.agentId
+          && appointment.startAt == slot.startAt;
+      }
+
+      function isParty(appointment) {
+        return appointment.customerId == request.auth.uid
+          || managesProperty(appointment);
+      }
+
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys()
+          .hasOnly(['agentId', 'appointmentId', 'startAt'])
+        && slotId == slotIdOf(request.resource.data.agentId,
+          request.resource.data.startAt)
+        && belongsTo(request.resource.data,
+          appointmentAfter(request.resource.data))
+        && managesProperty(appointmentAfter(request.resource.data));
+      allow delete: if request.auth != null
+        && !belongsTo(resource.data, appointmentAfter(resource.data))
+        && isParty(appointmentAfter(resource.data));
+    }
+
+    match /notifications/{notificationId} {
+      // K56: A user, or the owner record or office of the user.
+      function isRecipient(id) {
+        return id == request.auth.uid || id in me().ownerIds
+          || ownsOffice(id);
+      }
+
+      function validNotification(notification) {
+        let fields = ['recipientId', 'type', 'sourceType', 'sourceId',
+          'params', 'actorId', 'isRead', 'createdAt'];
+        return notification.keys().hasOnly(fields)
+          && notification.keys().hasAll(fields)
+          && notification.params.keys().hasOnly(['subject', 'startAt'])
+          && notification.params.keys().hasAll(['subject', 'startAt'])
+          && notification.actorId == request.auth.uid
+          && notification.isRead == false
+          && notification.createdAt == request.time;
+      }
+
+      function hasId(notification, event) {
+        return notificationId == notification.sourceId + '_'
+          + notification.type + event + '_' + notification.recipientId;
+      }
+
+      // The record itself tells what happened and who the parties are.
+      function tellsAppointment(notification) {
+        let appointment = get(appointmentPath(notification.sourceId)).data;
+        return notification.type == (appointment.status == 'pending'
+            ? 'appointment_requested' : 'appointment_' + appointment.status)
+          && appointment.status != 'completed'
+          && hasId(notification, '')
+          && notification.params.subject == appointment.propertyTitle
+          && notification.params.startAt == appointment.startAt
+          && (appointment.status == 'pending'
+            ? (appointment.customerId == request.auth.uid
+              && notification.recipientId == appointment.agentId)
+            : (appointment.customerId == request.auth.uid
+                && notification.recipientId == appointment.agentId)
+              || (managesProperty(appointment)
+                && notification.recipientId == appointment.customerId));
+      }
+
+      function tellsInvitation(notification) {
+        let invitation = get(invitationPath(notification.sourceId)).data;
+        return invitation.status in ['accepted', 'rejected']
+          && invitation.respondedBy == request.auth.uid
+          && notification.type == 'invitation_' + invitation.status
+          && hasId(notification, '')
+          && notification.recipientId == invitation.officeId
+          && notification.params.subject == me().fullName
+          && notification.params.startAt == null;
+      }
+
+      function tellsTransfer(notification) {
+        let property = get(propertyPath(notification.sourceId)).data;
+        return notification.type == 'property_transferred'
+          && ownsOffice(property.officeId)
+          && hasId(notification, string(property.revision))
+          && notification.recipientId == property.agentId
+          && notification.params.subject == property.title
+          && notification.params.startAt == null;
+      }
+
+      allow read: if request.auth != null
+        && isRecipient(resource.data.recipientId);
+      allow create: if request.auth != null
+        && validNotification(request.resource.data)
+        && ((request.resource.data.sourceType == 'appointment'
+            && tellsAppointment(request.resource.data))
+          || (request.resource.data.sourceType == 'invitation'
+            && tellsInvitation(request.resource.data))
+          || (request.resource.data.sourceType == 'property'
+            && tellsTransfer(request.resource.data)));
+      allow update: if request.auth != null
+        && isRecipient(resource.data.recipientId)
+        && changesOnly(['isRead']) && request.resource.data.isRead == true;
+      allow delete: if request.auth != null
+        && isRecipient(resource.data.recipientId);
     }
 
     // Reference data, written only by tool/seed (AU-05).

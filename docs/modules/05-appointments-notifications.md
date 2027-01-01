@@ -31,6 +31,7 @@ FR-APT-08 (uygulamasız müşteriye randevu) isteğe bağlıdır ve bugünkü pl
 | K53 | "Yaklaşan" sekmesinde saati gelmemiş beklemede ve onaylı randevular, "Geçmiş" sekmesinde kalanların hepsi bulunur | Reddedilen randevu yaklaşıyor görünmez |
 | K54 | Saati geçmiş ama yanıtlanmamış talep "Yanıtlanmadı" olarak gösterilir, kayıt değişmez | Sunucuda zamanlanmış iş ücretsiz planda yoktur |
 | K55 | Yalnızca kullanıcı belgesi ve okunmamış bildirimler canlı dinlenir; ayrıntı sayfaları açılışta ve "Yenile" ile okunur | Okuma kotası (NFR-09) |
+| K56 | Davet yanıtının bildirimi `offices` kimliğine yazılır, ofis yöneticisi okur | Davet edilen kişi ofis yöneticisinin hesabını bilmez; mal sahibindeki `owners` yöntemiyle aynı |
 
 ## 3. Akışlar
 

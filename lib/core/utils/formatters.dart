@@ -36,6 +36,23 @@ abstract final class Formatters {
   static DateTime toTurkeyTime(DateTime time) =>
       time.toUtc().add(_turkeyOffset);
 
+  /// The moment when clocks in Turkey show this time.
+  static DateTime fromTurkeyTime(int year, int month, int day) =>
+      DateTime.utc(year, month, day).subtract(_turkeyOffset);
+
+  /// `14.00`
+  static String hour(DateTime time) =>
+      DateFormat('HH.mm', _locale).format(toTurkeyTime(time));
+
+  /// `Sal`, `22 Ara`
+  static (String, String) shortDay(DateTime time) {
+    final day = toTurkeyTime(time);
+    return (
+      DateFormat('EEE', _locale).format(day),
+      DateFormat('d MMM', _locale).format(day),
+    );
+  }
+
   /// The number in a field that groups its digits.
   static int? numberOf(String value) => int.tryParse(digitsOf(value));
 
