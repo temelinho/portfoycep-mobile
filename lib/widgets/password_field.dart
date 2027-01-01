@@ -38,6 +38,7 @@ class _PasswordFieldState extends State<PasswordField> {
       onFieldSubmitted: onSubmitted == null ? null : (_) => onSubmitted(),
       decoration: InputDecoration(
         labelText: 'Parola',
+        prefixIcon: const Icon(Icons.lock_outline),
         helperText: widget.helperText,
         helperMaxLines: 3,
         errorMaxLines: 3,

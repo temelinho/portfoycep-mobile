@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../core/errors/app_exception.dart';
 import '../core/theme/app_dimens.dart';
+import 'page_bar.dart';
 
-/// Layout of a form screen. The main button stays visible above the keyboard,
-/// except on very low screens, where it scrolls with the fields.
+/// Layout of a form screen. On phones the main button stays visible above the
+/// keyboard. On wide or very low screens it follows the fields.
 class FormPage extends StatefulWidget {
   const FormPage({
     super.key,
@@ -16,6 +17,8 @@ class FormPage extends StatefulWidget {
     this.onBack,
     this.actions,
     this.banner,
+    this.cover,
+    this.footer,
   });
 
   final String title;
@@ -37,6 +40,12 @@ class FormPage extends StatefulWidget {
   /// Stays above the fields, such as the connection warning.
   final Widget? banner;
 
+  /// Drawing above the fields. The page has no app bar then.
+  final Widget? cover;
+
+  /// Shown below the button.
+  final Widget? footer;
+
   @override
   State<FormPage> createState() => _FormPageState();
 }
@@ -51,6 +60,8 @@ class _FormPageState extends State<FormPage> {
   Widget build(BuildContext context) {
     final onBack = widget.onBack;
     final error = widget.error;
+    final cover = widget.cover;
+    final isWide = MediaQuery.sizeOf(context).width >= AppSizes.wideLayout;
 
     final fields = KeyedSubtree(
       key: _fieldsKey,
@@ -76,6 +87,7 @@ class _FormPageState extends State<FormPage> {
             const SizedBox(height: AppSpacing.md),
           ],
           widget.action,
+          ?widget.footer,
         ],
       ),
     );
@@ -86,12 +98,16 @@ class _FormPageState extends State<FormPage> {
         if (!didPop) onBack?.call();
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(widget.title),
-          leading: onBack == null ? null : BackButton(onPressed: onBack),
-          actions: widget.actions,
-        ),
+        appBar: cover != null
+            ? null
+            : PageBar(
+                maxWidth: AppSizes.formMaxWidth,
+                title: Text(widget.title),
+                leading: onBack == null ? null : BackButton(onPressed: onBack),
+                actions: widget.actions,
+              ),
         body: SafeArea(
+          top: cover == null,
           child: Column(
             children: [
               ?widget.banner,
@@ -99,27 +115,31 @@ class _FormPageState extends State<FormPage> {
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(
-                      maxWidth: AppSizes.contentMaxWidth,
+                      maxWidth: AppSizes.formMaxWidth,
                     ),
                     child: LayoutBuilder(
                       builder: (context, constraints) {
-                        const padding = EdgeInsets.all(AppSpacing.lg);
-                        if (constraints.maxHeight < _minHeightForFixedAction) {
+                        final content = [
+                          ?cover,
+                          Padding(
+                            padding: const EdgeInsets.all(AppSpacing.lg),
+                            child: fields,
+                          ),
+                        ];
+                        if (isWide ||
+                            constraints.maxHeight < _minHeightForFixedAction) {
                           return SingleChildScrollView(
-                            child: Column(
-                              children: [
-                                Padding(padding: padding, child: fields),
-                                action,
-                              ],
-                            ),
+                            padding: isWide && cover != null
+                                ? const EdgeInsets.only(top: AppSpacing.xl)
+                                : EdgeInsets.zero,
+                            child: Column(children: [...content, action]),
                           );
                         }
                         return Column(
                           children: [
                             Expanded(
                               child: SingleChildScrollView(
-                                padding: padding,
-                                child: fields,
+                                child: Column(children: content),
                               ),
                             ),
                             action,

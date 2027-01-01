@@ -34,7 +34,11 @@ class EmailField extends StatelessWidget {
           : null,
       textInputAction: textInputAction,
       onFieldSubmitted: onSubmitted == null ? null : (_) => onSubmitted(),
-      decoration: const InputDecoration(labelText: 'E-posta', errorMaxLines: 3),
+      decoration: const InputDecoration(
+        labelText: 'E-posta',
+        prefixIcon: Icon(Icons.mail_outline),
+        errorMaxLines: 3,
+      ),
     );
   }
 }

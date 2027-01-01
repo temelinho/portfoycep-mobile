@@ -17,6 +17,7 @@ class FullNameField extends StatelessWidget {
       textInputAction: TextInputAction.next,
       decoration: const InputDecoration(
         labelText: 'Ad soyad',
+        prefixIcon: Icon(Icons.person_outline),
         errorMaxLines: 3,
       ),
     );

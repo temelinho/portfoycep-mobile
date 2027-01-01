@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_dimens.dart';
+import '../../widgets/brand_logo.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -16,11 +17,7 @@ class SplashScreen extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Icons.home_work_outlined,
-                size: 72,
-                color: theme.colorScheme.primary,
-              ),
+              const BrandMark(size: 84),
               const SizedBox(height: AppSpacing.lg),
               Text('PortföyCep', style: theme.textTheme.titleLarge),
               const SizedBox(height: AppSpacing.xs),

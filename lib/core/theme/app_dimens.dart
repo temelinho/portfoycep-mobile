@@ -17,8 +17,11 @@ abstract final class AppSizes {
   static const minTouchTarget = 48.0;
   static const button = 50.0;
 
-  /// Forms and details do not grow wider than this on large screens.
+  /// Lists and details do not grow wider than this on large screens.
   static const contentMaxWidth = 600.0;
+
+  /// Forms are easier to read when they are narrower than lists.
+  static const formMaxWidth = 480.0;
 
   /// From this width on, the menu is beside the page instead of below it.
   static const wideLayout = 600.0;

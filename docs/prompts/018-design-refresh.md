@@ -117,3 +117,8 @@ Her adım ayrı commit olur.
 - **Üretilen:** Yeni tema, `BrandMark` ve `BrandLogo`, kişiye göre baş harf renkleri, `assets/images/` içinde iki çizim, `05` dokümanında yeni görsel dil.
 - **Değişen testler:** İlk açılıştaki tema K39 gereği "sistem" yerine "açık" bekleniyor.
 - **Kontrol:** Analiz temiz, 287 test geçti. Kontrast testi artık vurgulu yüzeyleri, sayı kutularını ve baş harf renklerini de ölçüyor.
+
+**Adım 2: Açılış, giriş, kayıt ve parola sıfırlama (2027-01-01)**
+
+- **Üretilen:** Girişte çizim, logo ve "Doğru ev, doğru kişi." başlığı; kayıtta hesap türü kartları; alanlarda simgeler; açılışta yeni logo. `PageBar` ile geniş ekranda başlık içerikle aynı hizadadır, formlar en fazla 480 dp genişliktedir.
+- **Kontrol:** Analiz temiz, 287 test geçti. Testlerin beklentisi değişmedi.

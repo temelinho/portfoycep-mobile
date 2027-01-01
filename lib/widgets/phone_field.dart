@@ -39,6 +39,7 @@ class PhoneField extends StatelessWidget {
       textInputAction: textInputAction,
       decoration: InputDecoration(
         labelText: 'Telefon',
+        prefixIcon: const Icon(Icons.phone_outlined),
         hintText: _hint,
         errorMaxLines: 3,
       ),
