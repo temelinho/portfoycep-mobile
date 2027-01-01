@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart' show Blob;
 import 'package:flutter/foundation.dart';
 
 import '../core/errors/app_exception.dart';
+import 'account_type.dart';
 import 'user_role.dart';
 
 /// A `users/{uid}` document (docs/04-database-design.md, section 4).
@@ -13,6 +14,7 @@ class AppUser {
     required this.email,
     required this.phone,
     required this.role,
+    required this.accountType,
     this.officeId,
     this.ownerIds = const [],
     this.avatar,
@@ -21,6 +23,9 @@ class AppUser {
   /// Throws an [AppException] when the document is not in the expected form.
   factory AppUser.fromMap(String id, Map<String, dynamic> data) {
     final role = UserRole.tryParse(data['role']);
+    final accountType = role != null && data['accountType'] == null
+        ? AccountType.ofRole(role)
+        : AccountType.tryParse(data['accountType']);
     if (data
         case {
           'fullName': final String fullName,
@@ -30,13 +35,16 @@ class AppUser {
           'ownerIds': final List<dynamic> ownerIds,
           'avatar': final Blob? avatar,
         }
-        when role != null && ownerIds.every((id) => id is String)) {
+        when role != null &&
+            accountType != null &&
+            ownerIds.every((id) => id is String)) {
       return AppUser(
         id: id,
         fullName: fullName,
         email: email,
         phone: phone,
         role: role,
+        accountType: accountType,
         officeId: officeId,
         ownerIds: List.unmodifiable(ownerIds.cast<String>()),
         avatar: avatar?.bytes,
@@ -50,6 +58,7 @@ class AppUser {
   final String email;
   final String phone;
   final UserRole role;
+  final AccountType accountType;
 
   /// Set only for office owners and agents.
   final String? officeId;
@@ -73,6 +82,7 @@ class AppUser {
       email: email,
       phone: phone ?? this.phone,
       role: role,
+      accountType: accountType,
       officeId: officeId,
       ownerIds: ownerIds,
       avatar: avatar == null ? this.avatar : avatar(),
@@ -87,6 +97,7 @@ class AppUser {
       other.email == email &&
       other.phone == phone &&
       other.role == role &&
+      other.accountType == accountType &&
       other.officeId == officeId &&
       listEquals(other.ownerIds, ownerIds) &&
       listEquals(other.avatar, avatar);
@@ -98,6 +109,7 @@ class AppUser {
     email,
     phone,
     role,
+    accountType,
     officeId,
     Object.hashAll(ownerIds),
     avatar?.length,

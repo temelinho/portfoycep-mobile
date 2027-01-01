@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/app_user.dart';
 import 'package:portfoycep/models/auth_account.dart';
 import 'package:portfoycep/models/permission.dart';
@@ -62,6 +63,7 @@ const verifiedAyse = AuthAccount(
 AppUser userOf(
   AuthAccount account, {
   UserRole role = UserRole.customer,
+  AccountType? accountType,
   String? officeId,
 }) => AppUser(
   id: account.uid,
@@ -69,6 +71,7 @@ AppUser userOf(
   email: account.email,
   phone: '05321234567',
   role: role,
+  accountType: accountType ?? AccountType.ofRole(role),
   officeId: officeId,
 );
 

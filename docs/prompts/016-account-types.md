@@ -134,3 +134,10 @@ Sonraki modüller yetkiyi `role` ve izinlerden okumaya devam eder; `accountType`
 
 - **Değişen:** `01` (K2), `02` (FR-AUTH-01, FR-OFF-01, BR-01, BR-03), `04` (`users`), `06` (rol geçişleri, AU-01) ve iki modül dokümanı.
 - **Ad farkı:** Dokümanlarda rolün adı "ofis sahibi" olarak kalıyor, ekranlarda "Ofis yöneticisi" yazacak. `02` dokümanının başında belirtildi.
+
+**Adım 2: Model ve güvenlik kuralları (2026-12-31)**
+
+- **Üretilen:** `AccountType` modeli, `AppUser.accountType`, kayıt kuralında tür denetimi; ofis kurma ve iki davet kabulünde tür koşulu. Alanı hiçbir güncelleme kuralı değiştiremiyor.
+- **Değişen testler:** Eski kural testlerinde aynı müşteri hem ofis kuruyor hem danışman oluyordu. Onaylanan karar bunu yasakladığı için testlere ayrı danışman ve yönetici hesapları eklendi; müşterinin reddedildiği de artık test ediliyor.
+- **Kural okuma sayısı (AU-12):** Değişmedi.
+- **Test:** `dart analyze` uyarısız, 270 uygulama testinin hepsi geçti. Kural testleri (TS-38 – TS-42) GitHub'da çalışacak.

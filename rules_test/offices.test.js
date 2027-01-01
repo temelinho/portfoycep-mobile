@@ -31,7 +31,9 @@ beforeEach(async () => {
   await env.clearFirestore();
   await seed(env, {
     ...roleDocuments(),
+    'users/yonetici': userOf('yonetici', { accountType: 'office_owner' }),
     'users/musteri': userOf('musteri'),
+    'users/aday': userOf('aday', { accountType: 'agent' }),
     'users/sahip': userOf('sahip', { role: 'office_owner', officeId: 'o1' }),
     'users/danisman': userOf('danisman', { role: 'agent', officeId: 'o1' }),
     'users/malsahibi': userOf('malsahibi', { role: 'property_owner' }),
@@ -44,7 +46,7 @@ beforeEach(async () => {
 describe('TS-19: ofis kurma', () => {
   // The two writes of the app; `office` and `user` change some fields.
   const found = ({
-    uid = 'musteri',
+    uid = 'yonetici',
     id = 'yeni',
     office = {},
     user = {},
@@ -62,15 +64,15 @@ describe('TS-19: ofis kurma', () => {
       },
     });
 
-  allowed('müşteri ofis kurar', () => found());
+  allowed('ofis yöneticisi hesabı ofis kurar (TS-39)', () => found());
   allowed('e-posta doğrulanmadan da kurulur', () =>
-    found({ db: dbOf(env, 'musteri', { email_verified: false }) }),
+    found({ db: dbOf(env, 'yonetici', { email_verified: false }) }),
   );
 
   denied('yalnızca rolünü değiştirme', () =>
-    send(dbOf(env, 'musteri'), {
+    send(dbOf(env, 'yonetici'), {
       update: {
-        'users/musteri': {
+        'users/yonetici': {
           role: 'office_owner',
           officeId: 'yeni',
           updatedAt: now(),
@@ -79,12 +81,12 @@ describe('TS-19: ofis kurma', () => {
     }),
   );
   denied('yalnızca ofis yazma', () =>
-    send(dbOf(env, 'musteri'), { set: { 'offices/yeni': officeOf('musteri') } }),
+    send(dbOf(env, 'yonetici'), { set: { 'offices/yeni': officeOf('yonetici') } }),
   );
   denied('var olan ofise sahip olma', () =>
-    send(dbOf(env, 'musteri'), {
+    send(dbOf(env, 'yonetici'), {
       update: {
-        'users/musteri': {
+        'users/yonetici': {
           role: 'office_owner',
           officeId: 'o1',
           updatedAt: now(),
@@ -102,7 +104,7 @@ describe('TS-19: ofis kurma', () => {
     found({ user: { fullName: 'Ayşe Demir' } }),
   );
 
-  for (const uid of ['danisman', 'sahip', 'malsahibi']) {
+  for (const uid of ['danisman', 'sahip', 'malsahibi', 'musteri', 'aday']) {
     denied(`${uid} hesabının kurması`, () => found({ uid }));
   }
 
@@ -161,7 +163,7 @@ describe('TS-20: ofis bilgileri', () => {
     getDoc(doc(dbOf(env, 'sahip'), 'offices/o2')),
   );
   denied('müşterinin okuması', () =>
-    getDoc(doc(dbOf(env, 'musteri'), 'offices/o1')),
+    getDoc(doc(dbOf(env, 'yonetici'), 'offices/o1')),
   );
   denied('ofisleri listeleme', () =>
     getDocs(collection(dbOf(env, 'sahip'), 'offices')),

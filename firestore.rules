@@ -87,13 +87,14 @@ service cloud.firestore {
 
       // A new account is always a customer without an office.
       function validNewUser(user) {
-        let fields = ['fullName', 'email', 'phone', 'role', 'officeId',
-          'ownerIds', 'invitationId', 'avatar', 'consentAt', 'createdAt',
-          'updatedAt'];
+        let fields = ['fullName', 'email', 'phone', 'role', 'accountType',
+          'officeId', 'ownerIds', 'invitationId', 'avatar', 'consentAt',
+          'createdAt', 'updatedAt'];
         return user.keys().hasOnly(fields) && user.keys().hasAll(fields)
           && validProfile(user)
           && user.email == request.auth.token.email.lower()
           && user.role == 'customer'
+          && user.accountType in ['office_owner', 'agent', 'customer']
           && user.officeId == null
           && user.invitationId == null
           && user.ownerIds == []
@@ -102,10 +103,17 @@ service cloud.firestore {
           && user.createdAt == request.time;
       }
 
+      // Chosen at registration and never changed (K34). Older documents have
+      // no such field; their role tells the type (K35).
+      function accountType() {
+        return resource.data.get('accountType', resource.data.role);
+      }
+
       // A customer becomes the owner of an office that this request creates.
       function foundsOffice(user) {
         return changesOnly(['role', 'officeId', 'updatedAt'])
           && resource.data.role == 'customer'
+          && accountType() == 'office_owner'
           && user.role == 'office_owner'
           && user.updatedAt == request.time
           && !exists(officePath(user.officeId))
@@ -131,6 +139,7 @@ service cloud.firestore {
         let card = getAfter(agentPath(uid)).data;
         return changesOnly(['role', 'officeId', 'invitationId', 'updatedAt'])
           && resource.data.role == 'customer'
+          && accountType() == 'agent'
           && user.role == 'agent'
           && acceptsInvitation(user)
           && user.officeId == get(invitationPath(user.invitationId)).data.officeId
@@ -143,6 +152,7 @@ service cloud.firestore {
         let ownerId = get(invitationPath(user.invitationId)).data.ownerId;
         return changesOnly(['role', 'ownerIds', 'invitationId', 'updatedAt'])
           && resource.data.role in ['customer', 'property_owner']
+          && accountType() in ['customer', 'property_owner']
           && user.role == 'property_owner'
           && acceptsInvitation(user)
           && user.ownerIds == resource.data.ownerIds.concat([ownerId])

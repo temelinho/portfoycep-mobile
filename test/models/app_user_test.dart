@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portfoycep/core/errors/app_exception.dart';
+import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/app_user.dart';
 import 'package:portfoycep/models/user_role.dart';
 
@@ -30,6 +31,34 @@ void main() {
     expect(user.officeId, isNull);
     expect(user.ownerIds, isEmpty);
     expect(user.avatar, isNull);
+  });
+
+  test('hesap türü okunur, eski belgede rolden anlaşılır (K35)', () {
+    AccountType typeOf(Map<String, dynamic> changes) =>
+        AppUser.fromMap('u1', _document(changes)).accountType;
+    expect(typeOf({'accountType': 'agent'}), AccountType.agent);
+    expect(typeOf({'accountType': 'office_owner'}), AccountType.officeOwner);
+    expect(typeOf({}), AccountType.customer);
+    expect(typeOf({'role': 'property_owner'}), AccountType.customer);
+    expect(typeOf({'role': 'office_owner'}), AccountType.officeOwner);
+    expect(
+      () => typeOf({'accountType': 'admin'}),
+      throwsA(isA<AppException>()),
+    );
+  });
+
+  test('BR-03: her tür yalnızca kendi davetini kabul edebilir', () {
+    expect(
+      {
+        for (final type in AccountType.values)
+          type: UserRole.values.where(type.canBecome).toSet(),
+      },
+      {
+        AccountType.officeOwner: {UserRole.officeOwner},
+        AccountType.agent: {UserRole.agent},
+        AccountType.customer: {UserRole.propertyOwner, UserRole.customer},
+      },
+    );
   });
 
   test('dolu alanlar okunur', () {

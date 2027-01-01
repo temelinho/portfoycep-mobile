@@ -45,6 +45,9 @@ export const userOf = (uid, changes = {}) => ({
   email: `${uid}@example.com`,
   phone: '05321234567',
   role: 'customer',
+  accountType: ['office_owner', 'agent'].includes(changes.role)
+    ? changes.role
+    : 'customer',
   officeId: null,
   invitationId: null,
   ownerIds: [],

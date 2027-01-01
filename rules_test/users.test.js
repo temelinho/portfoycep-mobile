@@ -32,6 +32,7 @@ const newUser = (changes = {}) => ({
   email: 'u1@example.com',
   phone: '05321234567',
   role: 'customer',
+  accountType: 'customer',
   officeId: null,
   invitationId: null,
   ownerIds: [],
@@ -105,6 +106,31 @@ describe('TS-01: yeni hesap her zaman müşteridir', () => {
   for (const field of Object.keys(newUser())) {
     denied(`${field} alanı eksik`, () => create(without(field)));
   }
+});
+
+describe('TS-38: hesap türü kayıtta seçilir', () => {
+  for (const accountType of ['office_owner', 'agent', 'customer']) {
+    allowed(`${accountType} türü, müşteri rolüyle`, () =>
+      create(newUser({ accountType })),
+    );
+    if (accountType === 'customer') continue;
+    denied(`${accountType} türüne uyan rolle başlama`, () =>
+      create(newUser({ accountType, role: accountType })),
+    );
+  }
+  for (const accountType of ['property_owner', 'admin', '', null, 1]) {
+    denied(`bilinmeyen tür: ${accountType}`, () =>
+      create(newUser({ accountType })),
+    );
+  }
+});
+
+describe('TS-42: hesap türü sonradan değişmez (K34)', () => {
+  beforeEach(() => seed('u1'));
+
+  allowed('ad değiştirme', () => update({ fullName: 'Ayşe Demir' }));
+  denied('türü değiştirme', () => update({ accountType: 'office_owner' }));
+  denied('türü silme', () => update({ accountType: deleteField() }));
 });
 
 describe('TS-02: belge oturumdaki kişiye aittir', () => {

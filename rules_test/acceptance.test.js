@@ -39,19 +39,43 @@ beforeEach(async () => {
   await seed(env, {
     ...roleDocuments(),
     'users/musteri': userOf('musteri'),
+    'users/aday': userOf('aday', { accountType: 'agent' }),
+    'users/yonetici': userOf('yonetici', { accountType: 'office_owner' }),
     'users/sahip': userOf('sahip', { role: 'office_owner', officeId: 'o1' }),
     'users/malsahibi': userOf('malsahibi', { ...ownerRole, ownerIds: ['w2'] }),
     // Removed from the office before; the card is still there.
-    'users/ayrilan': userOf('ayrilan', { invitationId: 'eski' }),
+    'users/ayrilan': userOf('ayrilan', {
+      accountType: 'agent',
+      invitationId: 'eski',
+    }),
     'agents/ayrilan': agentOf({ status: 'left' }),
     'offices/o1': officeOf('sahip'),
     'offices/o2': officeOf('diger', { name: 'Kaya Emlak' }),
     'owners/w1': ownerOf('sahip'),
     'owners/w2': ownerOf('diger', { officeId: 'o2', userId: 'malsahibi' }),
     'owners/bosta': ownerOf('sahip'),
-    'invitations/danisman': invitationOf(),
-    'invitations/iptal': invitationOf({ status: 'cancelled' }),
-    'invitations/kullanilmis': invitationOf({ status: 'accepted' }),
+    'invitations/danisman': invitationOf(mailOf('aday')),
+    'invitations/iptal': invitationOf({
+      ...mailOf('aday'),
+      status: 'cancelled',
+    }),
+    'invitations/kullanilmis': invitationOf({
+      ...mailOf('aday'),
+      status: 'accepted',
+    }),
+    // Invitations that do not fit the type of the account.
+    'invitations/musteriye': invitationOf(),
+    'invitations/yoneticiye': invitationOf(mailOf('yonetici')),
+    'invitations/adayasahiplik': invitationOf({
+      ...ownerRole,
+      ...mailOf('aday'),
+      ownerId: 'w1',
+    }),
+    'invitations/yoneticiyesahiplik': invitationOf({
+      ...ownerRole,
+      ...mailOf('yonetici'),
+      ownerId: 'w1',
+    }),
     'invitations/baskasi': invitationOf(mailOf('baskasi')),
     'invitations/sahibe': invitationOf({ ...ownerRole, ownerId: 'w1' }),
     'invitations/ikinci': invitationOf({
@@ -86,7 +110,7 @@ describe('TS-22: davetleri okuma', () => {
     );
 
   allowed('davet edilen kendi davetini okur', () =>
-    getDoc(doc(dbOf(env, 'musteri'), 'invitations/danisman')),
+    getDoc(doc(dbOf(env, 'musteri'), 'invitations/sahibe')),
   );
   allowed('davet edilen kendi davetlerini listeler', () =>
     waiting(dbOf(env, 'musteri'), 'musteri@example.com'),
@@ -117,7 +141,7 @@ describe('TS-22: davetleri okuma', () => {
 describe('TS-23: danışman davetinin kabulü', () => {
   // The three writes of the app. Each part can be changed or left out (null).
   const accept = ({
-    uid = 'musteri',
+    uid = 'aday',
     id = 'danisman',
     user = {},
     card = {},
@@ -140,7 +164,13 @@ describe('TS-23: danışman davetinin kabulü', () => {
       },
     });
 
-  allowed('müşteri kabul eder (AC-03)', () => accept());
+  allowed('danışman hesabı kabul eder (AC-03, TS-40)', () => accept());
+  denied('müşteri hesabının kabulü (TS-40)', () =>
+    accept({ uid: 'musteri', id: 'musteriye' }),
+  );
+  denied('ofis yöneticisi hesabının kabulü (TS-40)', () =>
+    accept({ uid: 'yonetici', id: 'yoneticiye' }),
+  );
 
   denied('doğrulanmamış e-posta', () =>
     accept({ token: { email_verified: false } }),
@@ -174,7 +204,7 @@ describe('TS-23: danışman davetinin kabulü', () => {
     accept({ uid: 'malsahibi', id: 'mscidan' }),
   );
   denied('davetsiz kart oluşturma', () =>
-    send(dbOf(env, 'musteri'), { set: { 'agents/musteri': agentOf() } }),
+    send(dbOf(env, 'aday'), { set: { 'agents/aday': agentOf() } }),
   );
 });
 
@@ -233,7 +263,13 @@ describe('TS-24: mal sahibi davetinin kabulü', () => {
     });
   const second = { uid: 'malsahibi', id: 'ikinci' };
 
-  allowed('müşteri mal sahibi olur', () => accept());
+  allowed('müşteri hesabı mal sahibi olur (TS-41)', () => accept());
+  denied('danışman hesabının kabulü (TS-41)', () =>
+    accept({ uid: 'aday', id: 'adayasahiplik' }),
+  );
+  denied('ofis yöneticisi hesabının kabulü (TS-41)', () =>
+    accept({ uid: 'yonetici', id: 'yoneticiyesahiplik' }),
+  );
   allowed('mal sahibine ikinci ofisin kaydı eklenir (BR-02)', () =>
     accept({ ...second, ownerIds: ['w2', 'w1'] }),
   );
@@ -260,7 +296,7 @@ describe('TS-24: mal sahibi davetinin kabulü', () => {
     }),
   );
   denied('danışman davetiyle mal sahibi olma', () =>
-    accept({ id: 'danisman' }),
+    accept({ id: 'musteriye' }),
   );
 });
 
@@ -276,24 +312,66 @@ describe('TS-25: davetin reddi', () => {
       },
     });
 
-  allowed('davet edilen reddeder', () => reject('musteri', 'danisman'));
+  allowed('davet edilen reddeder', () => reject('aday', 'danisman'));
+  allowed('hesap türüne uymayan davet de reddedilir', () =>
+    reject('musteri', 'musteriye'),
+  );
   allowed('mal sahibi danışman davetini reddeder', () =>
     reject('malsahibi', 'mscidan'),
   );
   denied('başkasının davetini reddetme', () => reject('musteri', 'baskasi'));
   denied('doğrulanmamış e-posta', () =>
-    reject('musteri', 'danisman', {}, { email_verified: false }),
+    reject('aday', 'danisman', {}, { email_verified: false }),
   );
   denied('başkası adına yanıtlama', () =>
-    reject('musteri', 'danisman', { respondedBy: 'sahip' }),
+    reject('aday', 'danisman', { respondedBy: 'sahip' }),
   );
   denied('yanıtlanmış daveti değiştirme', () =>
-    reject('musteri', 'kullanilmis'),
+    reject('aday', 'kullanilmis'),
   );
   denied('davet edilenin iptal etmesi', () =>
-    reject('musteri', 'danisman', { status: 'cancelled' }),
+    reject('aday', 'danisman', { status: 'cancelled' }),
   );
   denied('rolü değiştirmeden kabul etme', () =>
-    reject('musteri', 'danisman', { status: 'accepted' }),
+    reject('aday', 'danisman', { status: 'accepted' }),
   );
+});
+
+describe('TS-42: hesap türü olmayan eski hesap (K35)', () => {
+  const asOld = async () => {
+    const old = userOf('musteri');
+    delete old.accountType;
+    await seed(env, { 'users/musteri': old });
+  };
+
+  allowed('eski müşteri mal sahibi olur', async () => {
+    await asOld();
+    return send(dbOf(env, 'musteri'), {
+      update: {
+        'users/musteri': {
+          ...ownerRole,
+          ownerIds: ['w1'],
+          invitationId: 'sahibe',
+          updatedAt: now(),
+        },
+        'invitations/sahibe': accepted('musteri'),
+        'owners/w1': { userId: 'musteri', updatedAt: now() },
+      },
+    });
+  });
+  denied('eski müşteri danışman olamaz', async () => {
+    await asOld();
+    return send(dbOf(env, 'musteri'), {
+      set: { 'agents/musteri': agentOf() },
+      update: {
+        'users/musteri': {
+          role: 'agent',
+          officeId: 'o1',
+          invitationId: 'musteriye',
+          updatedAt: now(),
+        },
+        'invitations/musteriye': accepted('musteri'),
+      },
+    });
+  });
 });
