@@ -8,6 +8,7 @@ import '../models/activity_log.dart';
 import '../models/agent.dart';
 import '../models/app_notification.dart';
 import '../models/app_user.dart';
+import '../models/offer.dart';
 import '../models/property.dart';
 import '../models/property_details.dart';
 import '../models/property_photo.dart';
@@ -15,9 +16,11 @@ import '../models/user_role.dart';
 import '../repositories/agent_repository.dart';
 import '../repositories/feature_repository.dart';
 import '../repositories/notification_repository.dart';
+import '../repositories/offer_repository.dart';
 import '../repositories/photo_repository.dart';
 import '../repositories/property_repository.dart';
 import '../services/connectivity_service.dart';
+import 'offer_messages.dart';
 import 'property_deals.dart';
 import 'record_changes.dart';
 import 'single_operation.dart';
@@ -30,6 +33,7 @@ class PropertyPage {
     required this.featureNames,
     required this.photos,
     this.details,
+    this.myOffer,
     this.history = const [],
   });
 
@@ -40,6 +44,9 @@ class PropertyPage {
 
   /// Only for those who manage the property (FR-PRP-11).
   final PropertyDetails? details;
+
+  /// The open offer of the customer who looks at the property (BR-10).
+  final Offer? myOffer;
 
   /// Only for the office owner.
   final List<ActivityLog> history;
@@ -52,6 +59,7 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
     required this._photos,
     required this._features,
     required this._agents,
+    required this._offers,
     required this._deals,
     required this._notifications,
     required this._connectivity,
@@ -61,7 +69,7 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
   }) {
     unawaited(reload());
     _subscription = _changes
-        .of({RecordKind.property})
+        .of({RecordKind.property, RecordKind.offer})
         .listen((_) => unawaited(_follow()));
   }
 
@@ -69,6 +77,7 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
   final PhotoRepository _photos;
   final FeatureRepository _features;
   final AgentRepository _agents;
+  final OfferRepository _offers;
   final PropertyDeals _deals;
   final NotificationRepository _notifications;
   final ConnectivityService _connectivity;
@@ -123,7 +132,10 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
     final history = isManaged && _user.role == UserRole.officeOwner
         ? _properties.history(property)
         : null;
-    await Future.wait([photos, agent, features, ?details, ?history]);
+    final offer = _user.role == UserRole.customer
+        ? _offers.find(_id, _user.id)
+        : null;
+    await Future.wait([photos, agent, features, ?details, ?history, ?offer]);
     return PropertyPage(
       property: property,
       photos: await photos,
@@ -133,6 +145,10 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
           if (property.content.featureIds.contains(feature.id)) feature.name,
       ],
       details: await details,
+      myOffer: switch (await offer) {
+        final found? when found.status.isOpen => found,
+        _ => null,
+      },
       history: await history ?? const [],
     );
   }
@@ -156,6 +172,26 @@ class PropertyDetailProvider extends ChangeNotifier with SingleOperation {
     await _properties.changeStatus(property, status, actor: _user, note: note);
     if (!status.isOpen) await _settle();
   });
+
+  /// What closing the property ends (BR-13).
+  Future<OpenDealCounts> openDealsOf(Property property) =>
+      _deals.countOpen(property, _user);
+
+  /// FR-OFR-01
+  Future<void> makeOffer(Property property, int amount, String? note) =>
+      runOnce(() async {
+        await _connectivity.ensureOnline();
+        final offer = await _offers.make(
+          property,
+          customer: _user,
+          amount: amount,
+          note: note,
+        );
+        _changes.report(RecordKind.offer);
+        unawaited(
+          sendOfferNotifications(_notifications, offer, actorId: _user.id),
+        );
+      });
 
   Future<void> transfer(Property property, Agent agent) => _write(() async {
     await _deals.ensureTransferable(property, agentId: agent.id, actor: _user);

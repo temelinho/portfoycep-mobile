@@ -45,6 +45,8 @@ void main() {
         if (role == UserRole.officeOwner || role == UserRole.agent) 'Portföy',
         if (role == UserRole.propertyOwner) 'Mülklerim',
         if (role == UserRole.officeOwner) 'Danışmanlar' else 'Randevu',
+        if (role == UserRole.agent || role == UserRole.propertyOwner)
+          'Teklifler',
         'Profil',
       ]);
     });

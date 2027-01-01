@@ -20,6 +20,7 @@ import 'repositories/invitation_repository.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/location_repository.dart';
 import 'repositories/notification_repository.dart';
+import 'repositories/offer_repository.dart';
 import 'repositories/office_repository.dart';
 import 'repositories/owner_repository.dart';
 import 'repositories/photo_repository.dart';
@@ -50,6 +51,7 @@ class AppDependencies {
     required this.features,
     required this.favorites,
     required this.appointments,
+    required this.offers,
     required this.notifications,
     required this.cache,
   });
@@ -70,6 +72,7 @@ class AppDependencies {
   final FeatureRepository features;
   final FavoriteRepository favorites;
   final AppointmentRepository appointments;
+  final OfferRepository offers;
   final NotificationRepository notifications;
   final LocalCacheRepository cache;
 }
@@ -96,10 +99,12 @@ List<SingleChildWidget> appProviders(
   Provider.value(value: dependencies.features),
   Provider.value(value: dependencies.favorites),
   Provider.value(value: dependencies.appointments),
+  Provider.value(value: dependencies.offers),
   Provider.value(value: dependencies.notifications),
   Provider.value(
     value: PropertyDeals(
       appointments: dependencies.appointments,
+      offers: dependencies.offers,
       notifications: dependencies.notifications,
     ),
   ),
@@ -128,7 +133,10 @@ List<SingleChildWidget> appProviders(
       connectivity: dependencies.connectivity,
       locations: dependencies.locations,
       offices: dependencies.offices,
-      openDeals: OpenDealsChecker(appointments: dependencies.appointments),
+      openDeals: OpenDealsChecker(
+        appointments: dependencies.appointments,
+        offers: dependencies.offers,
+      ),
     ),
     update: (_, session, office) => office!..follow(session.state),
   ),
@@ -136,7 +144,10 @@ List<SingleChildWidget> appProviders(
     create: (_) => ReceivedInvitationsProvider(
       connectivity: dependencies.connectivity,
       invitations: dependencies.invitations,
-      openDeals: OpenDealsChecker(appointments: dependencies.appointments),
+      openDeals: OpenDealsChecker(
+        appointments: dependencies.appointments,
+        offers: dependencies.offers,
+      ),
       notifications: dependencies.notifications,
     ),
     update: (_, session, received) => received!..follow(session.state),

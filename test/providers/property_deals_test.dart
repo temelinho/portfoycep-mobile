@@ -22,6 +22,7 @@ void main() {
     harness = SessionHarness();
     deals = PropertyDeals(
       appointments: harness.appointments,
+      offers: harness.offers,
       notifications: harness.notifications,
     );
     when(() => harness.appointments.openOf(any(), any()))
@@ -76,9 +77,14 @@ void main() {
     verifyNever(() => harness.notifications.send(any()));
   });
 
-  test('BR-18: yaklaşan randevusu olan müşteri ofis kuramaz', () async {
-    final checker = OpenDealsChecker(appointments: harness.appointments);
+  test('BR-18: açık işlemi olan müşteri ofis kuramaz', () async {
+    final checker = OpenDealsChecker(
+      appointments: harness.appointments,
+      offers: harness.offers,
+    );
     await checker.ensureNone('u1');
+    when(() => harness.offers.list(any(), isOpen: true))
+        .thenAnswer((_) async => ResultPage([offerOf()]));
     when(() => harness.appointments.upcoming(any()))
         .thenAnswer((_) async => ResultPage([appointmentOf('r1')]));
     await expectLater(
@@ -87,7 +93,7 @@ void main() {
         isA<AppException>().having(
           (e) => e.message,
           'message',
-          contains('1 yaklaşan randevu'),
+          contains('1 yaklaşan randevu, 1 açık teklif'),
         ),
       ),
     );

@@ -20,6 +20,7 @@ import 'repositories/invitation_repository.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/location_repository.dart';
 import 'repositories/notification_repository.dart';
+import 'repositories/offer_repository.dart';
 import 'repositories/office_repository.dart';
 import 'repositories/owner_repository.dart';
 import 'repositories/photo_repository.dart';
@@ -61,6 +62,7 @@ Future<AppDependencies> _initialize() async {
 
   final firestore = FirebaseFirestore.instance;
   final auth = AuthService(FirebaseAuth.instance);
+  final properties = PropertyRepository(firestore);
   return AppDependencies(
     auth: auth,
     mail: MailService(
@@ -77,11 +79,12 @@ Future<AppDependencies> _initialize() async {
     invitations: InvitationRepository(firestore),
     agents: AgentRepository(firestore),
     owners: OwnerRepository(firestore),
-    properties: PropertyRepository(firestore),
+    properties: properties,
     photos: PhotoRepository(firestore),
     features: FeatureRepository(firestore),
     favorites: FavoriteRepository(firestore),
     appointments: AppointmentRepository(firestore),
+    offers: OfferRepository(firestore, properties),
     notifications: NotificationRepository(firestore),
     cache: LocalCacheRepository(firestore),
   );

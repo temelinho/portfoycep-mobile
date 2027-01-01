@@ -12,6 +12,7 @@ import '../models/user_role.dart';
 import '../repositories/agent_repository.dart';
 import '../repositories/appointment_repository.dart';
 import '../repositories/notification_repository.dart';
+import '../repositories/property_repository.dart';
 import '../services/connectivity_service.dart';
 import 'record_changes.dart';
 import 'single_operation.dart';
@@ -21,12 +22,16 @@ class AppointmentPage {
   const AppointmentPage({
     required this.appointment,
     required this.agent,
+    required this.isPropertyVisible,
     this.contact,
     this.note,
   });
 
   final Appointment appointment;
   final Agent agent;
+
+  /// False for example for a customer after the property was sold.
+  final bool isPropertyVisible;
 
   /// Only for the office; the property owner may not see it (FR-APT-07).
   final CustomerContact? contact;
@@ -40,6 +45,7 @@ class AppointmentDetailProvider extends ChangeNotifier with SingleOperation {
   AppointmentDetailProvider({
     required this._appointments,
     required this._agents,
+    required this._properties,
     required this._notifications,
     required this._connectivity,
     required this._changes,
@@ -51,6 +57,7 @@ class AppointmentDetailProvider extends ChangeNotifier with SingleOperation {
 
   final AppointmentRepository _appointments;
   final AgentRepository _agents;
+  final PropertyRepository _properties;
   final NotificationRepository _notifications;
   final ConnectivityService _connectivity;
   final RecordChanges _changes;
@@ -77,15 +84,17 @@ class AppointmentDetailProvider extends ChangeNotifier with SingleOperation {
       final appointment = await _appointments.read(_id);
       final isOffice = appointment.officeId == _user.officeId;
       final agent = _agents.read(appointment.agentId);
+      final property = _properties.readIfVisible(appointment.propertyId);
       final contact = isOffice ? _appointments.readContact(_id) : null;
       final note = isOffice && appointment.status == AppointmentStatus.completed
           ? _appointments.readNote(_id)
           : null;
-      await Future.wait([agent, ?contact, ?note]);
+      await Future.wait([agent, property, ?contact, ?note]);
       _state = ViewData(
         AppointmentPage(
           appointment: appointment,
           agent: await agent,
+          isPropertyVisible: await property != null,
           contact: await contact,
           note: await note,
         ),

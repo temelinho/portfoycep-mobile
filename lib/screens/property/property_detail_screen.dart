@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/errors/app_exception.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/state/view_state.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/activity_log.dart';
+import '../../models/offer.dart';
 import '../../models/permission.dart';
 import '../../models/property.dart';
 import '../../models/property_details.dart';
@@ -24,6 +26,8 @@ import '../../widgets/reason_dialog.dart';
 import '../../widgets/section_heading.dart';
 import '../../widgets/state_view.dart';
 import '../../widgets/user_avatar.dart';
+import '../offer/closing_text.dart';
+import '../offer/offer_sheet.dart';
 import '../shared/run_action.dart';
 import '../shared/signed_in_page.dart';
 import 'agent_picker.dart';
@@ -74,9 +78,9 @@ class PropertyDetailScreen extends StatelessWidget {
           property: property,
           isEnabled: isOnline && !detail.isBusy,
         ),
-        PropertyPage(:final property)
+        PropertyPage(:final property, :final myOffer)
             when isCustomer && property.status == PropertyStatus.published =>
-          _CustomerBar(property: property),
+          _CustomerBar(property: property, myOffer: myOffer),
         _ => null,
       },
       child: StateView(
@@ -90,13 +94,40 @@ class PropertyDetailScreen extends StatelessWidget {
 }
 
 class _CustomerBar extends StatelessWidget {
-  const _CustomerBar({required this.property});
+  const _CustomerBar({required this.property, required this.myOffer});
 
   final Property property;
+  final Offer? myOffer;
+
+  Future<void> _offer(BuildContext context) async {
+    final detail = context.read<PropertyDetailProvider>();
+    final messenger = ScaffoldMessenger.of(context);
+    final isSent = await OfferSheet.show(
+      context,
+      title: 'Teklif ver',
+      listPrice: property.content.price,
+      onSubmit: (amount, note) => detail.makeOffer(property, amount, note),
+    );
+    if (isSent) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Teklifiniz gönderildi.')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) => ActionBar(
     children: [
+      if (myOffer case final offer?)
+        OutlinedButton(
+          onPressed: () => context.push(AppRoutes.offerPath(offer.id)),
+          child: const Text('Teklifimi gör'),
+        )
+      else
+        OutlinedButton(
+          onPressed: () => _offer(context),
+          child: const Text('Teklif ver'),
+        ),
       FilledButton(
         onPressed: () =>
             context.push(AppRoutes.newAppointmentPath(property.id)),
@@ -222,11 +253,19 @@ class _ManageBar extends StatelessWidget {
   Future<void> _close(BuildContext context) async {
     final detail = context.read<PropertyDetailProvider>();
     final status = property.content.transactionType.closedStatus;
+    final messenger = ScaffoldMessenger.of(context);
+    final String message;
+    try {
+      message = closingText(property, await detail.openDealsOf(property));
+    } on AppException catch (error) {
+      messenger.showSnackBar(SnackBar(content: Text(error.message)));
+      return;
+    }
+    if (!context.mounted) return;
     final isConfirmed = await ConfirmDialog.show(
       context,
       title: '${status.label} yap',
-      message:
-          'İlan ${status.label.toLowerCase()} olacak ve yayından kalkacak.',
+      message: message,
       confirmLabel: '${status.label} yap',
     );
     if (!isConfirmed || !context.mounted) return;

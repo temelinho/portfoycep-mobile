@@ -227,8 +227,7 @@ Ofis sahibi ve mal sahibi yalnızca görüntüler. Müşterinin adı ve telefonu
 │ ○ Danışman karşı teklif verdi│
 │   4.050.000 TL · 20 Ara 16.32│
 ├──────────────────────────────┤
-│ [Onayla]  [Yeni tutar öner]  │
-│         Teklifi geri çek     │
+│ [Yeni tutar öner]  [Onayla]  │
 └──────────────────────────────┘
 ```
 
@@ -238,6 +237,7 @@ Ofis sahibi ve mal sahibi yalnızca görüntüler. Müşterinin adı ve telefonu
 | Karşı teklif | Onayla, Yeni tutar öner, Geri çek | Reddet |
 | Reddedildi, Geri çekildi, Kabul edildi | – (ilan yayındaysa SCR-07'de Teklif ver, K59) | – |
 
+- "Teklifi geri çek" ve "Teklifi reddet" üst çubuktaki menüdedir; altta en fazla iki düğme kalır.
 - Müşteri karşı teklifi onayladığında "Danışmanın son onayı bekleniyor" yazar. Böylece kesin kabul sanılmaz.
 - İlan pasifse "Kabul et" devre dışıdır ve "İlan yayında değil" yazar (BR-14).
 - Kabul penceresi sonuçları açıkça söyler: "İlan satıldı olacak, diğer 3 teklif reddedilecek ve 2 randevu iptal edilecek."

@@ -19,6 +19,8 @@ const _pages = {
   AppRoutes.appointments: {...UserRole.values},
   '/appointments/r1': {...UserRole.values},
   '/properties/10000001/appointment': {UserRole.customer},
+  AppRoutes.offers: {...UserRole.values},
+  '/offers/10000001_u1': {...UserRole.values},
   AppRoutes.notifications: {...UserRole.values},
   AppRoutes.favorites: {UserRole.customer},
   AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},

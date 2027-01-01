@@ -21,6 +21,7 @@ import 'invitation_band.dart';
 import 'latest_properties_section.dart';
 import 'next_appointments_section.dart';
 import 'office_actions_section.dart';
+import 'open_offers_section.dart';
 import 'office_card.dart';
 import 'office_summary_section.dart';
 import 'portfolio_links_section.dart';
@@ -85,23 +86,27 @@ class _HomeScreenState extends State<HomeScreen> {
         else if (user.accountType == AccountType.agent)
           const WaitingForInvitationCard(),
         const NextAppointmentsSection(),
+        const OpenOffersSection(),
         const LatestPropertiesSection(),
       ],
       UserRole.propertyOwner => [
         if (invitations > 0) InvitationBand(count: invitations),
         const NextAppointmentsSection(),
+        const OpenOffersSection(),
         const LatestPropertiesSection(),
       ],
       UserRole.agent => const [
         OfficeCard(),
         PropertySummarySection(),
         NextAppointmentsSection(),
+        OpenOffersSection(),
         PortfolioLinksSection(),
       ],
       UserRole.officeOwner => const [
         OfficeCard(),
         PropertySummarySection(),
         NextAppointmentsSection(),
+        OpenOffersSection(),
         OfficeSummarySection(),
         PortfolioLinksSection(),
         OfficeActionsSection(),

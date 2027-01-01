@@ -2,6 +2,7 @@ import 'package:portfoycep/models/appointment.dart';
 import 'package:portfoycep/models/agent.dart';
 import 'package:portfoycep/models/city.dart';
 import 'package:portfoycep/models/invitation.dart';
+import 'package:portfoycep/models/offer.dart';
 import 'package:portfoycep/models/office.dart';
 import 'package:portfoycep/models/owner.dart';
 import 'package:portfoycep/models/property.dart';
@@ -168,3 +169,27 @@ Appointment appointmentOf(
     closeReason: closeReason,
   );
 }
+
+/// Offer of the customer `m1` for 3.900.000 TL.
+Offer offerOf({
+  OfferStatus status = OfferStatus.pending,
+  String agentId = 'u1',
+  String customerId = 'm1',
+  int amount = 3900000,
+  int eventCount = 1,
+  String? closeReason,
+}) => Offer(
+  id: Offer.idOf('10000001', customerId),
+  propertyId: '10000001',
+  propertyTitle: 'Merkezde 3+1 daire',
+  listPrice: 4250000,
+  officeId: 'o1',
+  agentId: agentId,
+  ownerId: 'w1',
+  customerId: customerId,
+  status: status,
+  amount: amount,
+  eventCount: eventCount,
+  closeReason: closeReason,
+  updatedAt: DateTime.utc(2026, 12, 22, 11),
+);

@@ -14,6 +14,7 @@ import 'package:portfoycep/models/permission.dart';
 import 'package:portfoycep/models/portfolio_scope.dart';
 import 'package:portfoycep/models/app_notification.dart';
 import 'package:portfoycep/models/appointment.dart';
+import 'package:portfoycep/models/offer.dart';
 import 'package:portfoycep/models/property.dart';
 import 'package:portfoycep/models/property_filter.dart';
 import 'package:portfoycep/models/property_photo.dart';
@@ -28,6 +29,7 @@ import 'package:portfoycep/repositories/invitation_repository.dart';
 import 'package:portfoycep/repositories/local_cache_repository.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
 import 'package:portfoycep/repositories/notification_repository.dart';
+import 'package:portfoycep/repositories/offer_repository.dart';
 import 'package:portfoycep/repositories/office_repository.dart';
 import 'package:portfoycep/repositories/owner_repository.dart';
 import 'package:portfoycep/repositories/property_repository.dart';
@@ -72,6 +74,8 @@ class MockFeatureRepository extends Mock implements FeatureRepository {}
 class MockFavoriteRepository extends Mock implements FavoriteRepository {}
 
 class MockAppointmentRepository extends Mock implements AppointmentRepository {}
+
+class MockOfferRepository extends Mock implements OfferRepository {}
 
 class MockNotificationRepository extends Mock
     implements NotificationRepository {}
@@ -245,6 +249,25 @@ class SessionHarness {
     when(() => appointments.readNote(any())).thenAnswer((_) async => null);
     when(() => appointments.takenTimes(any(), any()))
         .thenAnswer((_) async => {});
+    registerFallbackValue(offerOf());
+    registerFallbackValue(OfferAction.offer);
+    when(
+      () => offers.list(
+        any(),
+        isOpen: any(named: 'isOpen'),
+        after: any(named: 'after'),
+      ),
+    ).thenAnswer((_) async => const ResultPage([]));
+    when(() => offers.find(any(), any())).thenAnswer((_) async => null);
+    when(() => offers.openOf(any(), any())).thenAnswer((_) async => []);
+    when(() => offers.read(any())).thenAnswer((_) async => offerOf());
+    when(() => offers.history(any())).thenAnswer((_) async => []);
+    when(() => offers.readContact(any())).thenAnswer(
+      (_) async => const CustomerContact(name: 'Can Er', phone: '05351234567'),
+    );
+    when(() => properties.readIfVisible(any())).thenAnswer(
+      (call) async => propertyOf('${call.positionalArguments.single}'),
+    );
     when(() => notifications.send(any())).thenAnswer((_) async {});
     when(() => notifications.unreadCount(any()))
         .thenAnswer((_) => unread.stream);
@@ -341,6 +364,7 @@ class SessionHarness {
   final features = MockFeatureRepository();
   final favorites = MockFavoriteRepository();
   final appointments = MockAppointmentRepository();
+  final offers = MockOfferRepository();
   final notifications = MockNotificationRepository();
 
   /// Number of unread notifications.
@@ -369,6 +393,7 @@ class SessionHarness {
     features: features,
     favorites: favorites,
     appointments: appointments,
+    offers: offers,
     notifications: notifications,
     cache: cache,
   );

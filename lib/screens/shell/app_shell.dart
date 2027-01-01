@@ -16,6 +16,7 @@ enum AppTab {
   favorites('Favoriler', Icons.favorite_border),
   portfolio('Portföy', Icons.home_work_outlined),
   appointments('Randevu', Icons.event_outlined),
+  offers('Teklifler', Icons.handshake_outlined),
   agents('Danışmanlar', Icons.people_outline),
   profile('Profil', Icons.person_outline);
 
@@ -42,12 +43,14 @@ const _tabsOf = {
     AppTab.home,
     AppTab.portfolio,
     AppTab.appointments,
+    AppTab.offers,
     AppTab.profile,
   ],
   UserRole.propertyOwner: [
     AppTab.home,
     AppTab.portfolio,
     AppTab.appointments,
+    AppTab.offers,
     AppTab.profile,
   ],
   UserRole.officeOwner: [

@@ -92,9 +92,13 @@ class _AppointmentView extends StatelessWidget {
         LinkRow(
           icon: Icons.home_work_outlined,
           label: appointment.propertyTitle,
-          description: 'İlan no ${appointment.propertyId}',
-          onTap: () =>
-              context.push(AppRoutes.propertyPath(appointment.propertyId)),
+          description: page.isPropertyVisible
+              ? 'İlan no ${appointment.propertyId}'
+              : 'İlan yayında değil',
+          onTap: page.isPropertyVisible
+              ? () =>
+                    context.push(AppRoutes.propertyPath(appointment.propertyId))
+              : null,
         ),
         gap,
         const SectionHeading('Danışman'),

@@ -141,6 +141,19 @@ class PropertyRepository {
     return Property.fromMap(id, data);
   });
 
+  /// Null when the user may not see it, for example after it was sold.
+  Future<Property?> readIfVisible(String id) async {
+    try {
+      return await read(id);
+    } on AppException catch (error) {
+      if (error.kind == AppErrorKind.permissionDenied ||
+          error.kind == AppErrorKind.notFound) {
+        return null;
+      }
+      rethrow;
+    }
+  }
+
   /// Only for those who manage the property.
   Future<PropertyDetails> readDetails(String id) => guard(() async {
     final data = (await _detailsOf(id).get()).data();

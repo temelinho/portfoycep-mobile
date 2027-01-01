@@ -5,6 +5,7 @@ enum RecordKind {
   property,
   favorite,
   appointment,
+  offer,
 
   /// The home page was opened again: others may have changed anything.
   home,

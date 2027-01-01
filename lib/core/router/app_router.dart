@@ -16,6 +16,8 @@ import '../../providers/appointments_provider.dart';
 import '../../providers/favorites_provider.dart';
 import '../../providers/location_provider.dart';
 import '../../providers/notifications_provider.dart';
+import '../../providers/offer_detail_provider.dart';
+import '../../providers/offers_provider.dart';
 import '../../providers/owners_provider.dart';
 import '../../providers/portfolio_provider.dart';
 import '../../providers/property_detail_provider.dart';
@@ -35,6 +37,8 @@ import '../../screens/auth/register_screen.dart';
 import '../../screens/home/home_screen.dart';
 import '../../screens/invitation/my_invitations_screen.dart';
 import '../../screens/notification/notifications_screen.dart';
+import '../../screens/offer/offer_detail_screen.dart';
+import '../../screens/offer/offers_screen.dart';
 import '../../screens/office/office_form_screen.dart';
 import '../../screens/owner/owner_list_screen.dart';
 import '../../screens/profile/profile_screen.dart';
@@ -68,6 +72,8 @@ final _allowedRoles = {
   AppRoutes.appointments: _everyRole,
   AppRoutes.appointment: _everyRole,
   AppRoutes.newAppointment: {UserRole.customer},
+  AppRoutes.offers: _everyRole,
+  AppRoutes.offer: _everyRole,
   AppRoutes.notifications: _everyRole,
   AppRoutes.favorites: {UserRole.customer},
   AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
@@ -159,6 +165,22 @@ List<GoRoute> _tabRoutes(AppTab tab) => switch (tab) {
             scope: RecordScope.of(user),
           ),
           child: const AppointmentsScreen(),
+        ),
+      ),
+    ),
+  ],
+  AppTab.offers => [
+    GoRoute(
+      path: AppRoutes.offers,
+      builder: (context, state) => _withUser(
+        context,
+        (user) => ChangeNotifierProvider(
+          create: (context) => OffersProvider(
+            offers: context.read(),
+            changes: context.read(),
+            scope: RecordScope.of(user),
+          ),
+          child: OffersScreen(viewer: user.role),
         ),
       ),
     ),
@@ -328,6 +350,7 @@ GoRouter createRouter(
               photos: context.read(),
               features: context.read(),
               agents: context.read(),
+              offers: context.read(),
               deals: context.read(),
               notifications: context.read(),
               connectivity: context.read(),
@@ -347,6 +370,7 @@ GoRouter createRouter(
             key: ValueKey(state.pathParameters['id']),
             create: (context) => AppointmentDetailProvider(
               appointments: context.read(),
+              properties: context.read(),
               agents: context.read(),
               notifications: context.read(),
               connectivity: context.read(),
@@ -373,6 +397,27 @@ GoRouter createRouter(
               propertyId: state.pathParameters['id']!,
             ),
             child: const AppointmentFormScreen(),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.offer,
+        builder: (context, state) => _withUser(
+          context,
+          (user) => ChangeNotifierProvider(
+            key: ValueKey(state.pathParameters['id']),
+            create: (context) => OfferDetailProvider(
+              offers: context.read(),
+              properties: context.read(),
+              agents: context.read(),
+              notifications: context.read(),
+              deals: context.read(),
+              connectivity: context.read(),
+              changes: context.read(),
+              user: user,
+              id: state.pathParameters['id']!,
+            ),
+            child: const OfferDetailScreen(),
           ),
         ),
       ),
