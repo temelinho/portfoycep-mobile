@@ -6,7 +6,7 @@ import 'package:portfoycep/models/user_role.dart';
 import '../../support/app_tester.dart';
 import '../../support/session_harness.dart';
 
-/// TS-35: pages of the office module and the roles that may open them.
+/// TS-35: pages and the roles that may open them.
 const _pages = {
   AppRoutes.newOffice: {UserRole.customer},
   AppRoutes.office: {UserRole.officeOwner},
@@ -14,6 +14,7 @@ const _pages = {
   AppRoutes.myInvitations: {UserRole.customer, UserRole.propertyOwner},
   AppRoutes.agents: {UserRole.officeOwner},
   '/agents/a1': {UserRole.officeOwner},
+  AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
 };
 
 void main() {

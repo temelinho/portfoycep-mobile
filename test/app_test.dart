@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portfoycep/app.dart';
+import 'package:portfoycep/app_providers.dart';
 
 import 'support/session_harness.dart';
 
@@ -24,21 +25,7 @@ void main() {
       const Locale('tr', 'TR'),
     );
 
-    started.complete(
-      AppDependencies(
-        auth: harness.auth,
-        connectivity: harness.connectivity,
-        images: harness.images,
-        mail: harness.mail,
-        users: harness.users,
-        roles: harness.roles,
-        locations: harness.locations,
-        offices: harness.offices,
-        invitations: harness.invitations,
-        agents: harness.agents,
-        cache: harness.cache,
-      ),
-    );
+    started.complete(harness.dependencies);
     await tester.pumpAndSettle();
     expect(title, findsOneWidget);
 

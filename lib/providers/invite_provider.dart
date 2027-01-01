@@ -59,6 +59,16 @@ class InviteProvider extends ChangeNotifier with SingleOperation {
     );
   });
 
+  /// The record of [owner] stays the same.
+  Future<void> inviteSavedOwner(Owner owner, {required String email}) =>
+      _send(() {
+        return _invitations.inviteSavedOwner(
+          id: _id,
+          email: email.toLowerCase(),
+          owner: owner,
+        );
+      });
+
   Future<void> _send(Future<void> Function() action) => runOnce(() async {
     await _connectivity.ensureOnline();
     await action();

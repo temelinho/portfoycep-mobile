@@ -20,6 +20,7 @@ import 'invitation_band.dart';
 import 'office_actions_section.dart';
 import 'office_card.dart';
 import 'office_summary_section.dart';
+import 'portfolio_links_section.dart';
 import 'waiting_for_invitation_card.dart';
 
 /// SCR-05.
@@ -83,10 +84,11 @@ class _HomeScreenState extends State<HomeScreen> {
       UserRole.propertyOwner => [
         if (invitations > 0) InvitationBand(count: invitations),
       ],
-      UserRole.agent => const [OfficeCard()],
+      UserRole.agent => const [OfficeCard(), PortfolioLinksSection()],
       UserRole.officeOwner => const [
         OfficeCard(),
         OfficeSummarySection(),
+        PortfolioLinksSection(),
         OfficeActionsSection(),
       ],
     };

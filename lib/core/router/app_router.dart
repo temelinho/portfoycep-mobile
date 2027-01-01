@@ -7,6 +7,7 @@ import '../../providers/profile_provider.dart';
 import '../../providers/agent_detail_provider.dart';
 import '../../providers/agents_provider.dart';
 import '../../providers/location_provider.dart';
+import '../../providers/owners_provider.dart';
 import '../../providers/sent_invitations_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../providers/session_state.dart';
@@ -18,6 +19,7 @@ import '../../screens/auth/register_screen.dart';
 import '../../screens/home/home_screen.dart';
 import '../../screens/invitation/my_invitations_screen.dart';
 import '../../screens/office/office_form_screen.dart';
+import '../../screens/owner/owner_list_screen.dart';
 import '../../screens/profile/profile_screen.dart';
 import '../../screens/settings/settings_screen.dart';
 import '../../screens/shell/app_shell.dart';
@@ -39,6 +41,7 @@ final _allowedRoles = {
   AppRoutes.myInvitations: {UserRole.customer, UserRole.propertyOwner},
   AppRoutes.agents: {UserRole.officeOwner},
   AppRoutes.agentDetail: {UserRole.officeOwner},
+  AppRoutes.owners: {UserRole.officeOwner, UserRole.agent},
 };
 
 /// The pages of each tab. Pages opened from them cover the menu.
@@ -175,6 +178,16 @@ GoRouter createRouter(
             child: OfficeFormScreen(isNew: isNew),
           ),
         ),
+      GoRoute(
+        path: AppRoutes.owners,
+        builder: (context, state) => ChangeNotifierProvider(
+          create: (context) => OwnersProvider(
+            owners: context.read(),
+            scope: context.read<SessionProvider>().scope,
+          ),
+          child: const OwnerListScreen(),
+        ),
+      ),
       GoRoute(
         path: AppRoutes.myInvitations,
         builder: (context, state) => const MyInvitationsScreen(),

@@ -6,6 +6,7 @@ import '../../core/utils/formatters.dart';
 import '../../core/utils/validators.dart';
 import '../../models/app_user.dart';
 import '../../models/mail_result.dart';
+import '../../models/owner.dart';
 import '../../models/user_role.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../providers/invite_provider.dart';
@@ -24,12 +25,15 @@ const _tellThem = '$_howItArrives Kendisine haber verin.';
 
 /// Invites an agent or a property owner (FR-OFF-03).
 class InviteSheet extends StatefulWidget {
-  const InviteSheet._({required this.sender});
+  const InviteSheet._({required this.sender, this.owner});
 
   final AppUser sender;
 
+  /// Only asks for the address of this record.
+  final Owner? owner;
+
   /// Returns true when an invitation was sent.
-  static Future<bool> show(BuildContext context) async {
+  static Future<bool> show(BuildContext context, {Owner? owner}) async {
     final sender = context.read<SessionProvider>().user;
     if (sender == null) return false;
     final messenger = ScaffoldMessenger.of(context);
@@ -44,7 +48,7 @@ class InviteSheet extends StatefulWidget {
           invitations: context.read(),
           mail: context.read(),
         ),
-        child: InviteSheet._(sender: sender),
+        child: InviteSheet._(sender: sender, owner: owner),
       ),
     );
     if (result == null) return false;
@@ -62,7 +66,9 @@ class _InviteSheetState extends State<InviteSheet> with FormSubmitter {
   final _email = TextEditingController();
   final _fullName = TextEditingController();
   final _phone = TextEditingController();
-  UserRole _role = UserRole.agent;
+  late UserRole _role = widget.owner == null
+      ? UserRole.agent
+      : UserRole.propertyOwner;
 
   @override
   void dispose() {
@@ -82,8 +88,11 @@ class _InviteSheetState extends State<InviteSheet> with FormSubmitter {
     final invite = context.read<InviteProvider>();
     final navigator = Navigator.of(context);
     final email = _email.text.trim();
+    final owner = widget.owner;
     final isSent = await submit(
-      () => _role == UserRole.agent
+      () => owner != null
+          ? invite.inviteSavedOwner(owner, email: email)
+          : _role == UserRole.agent
           ? invite.inviteAgent(widget.sender, email: email)
           : invite.inviteOwner(
               widget.sender,
@@ -102,6 +111,8 @@ class _InviteSheetState extends State<InviteSheet> with FormSubmitter {
     final invite = context.watch<InviteProvider>();
     final isBusy = invite.isBusy;
     final error = this.error;
+    final owner = widget.owner;
+    final asksForPerson = _role == UserRole.propertyOwner && owner == null;
     const gap = SizedBox(height: AppSpacing.lg);
 
     return SingleChildScrollView(
@@ -120,30 +131,33 @@ class _InviteSheetState extends State<InviteSheet> with FormSubmitter {
           children: [
             Text('Davet gönder', style: theme.textTheme.titleLarge),
             gap,
-            SegmentedButton<UserRole>(
-              showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: UserRole.agent, label: Text('Danışman')),
-                ButtonSegment(
-                  value: UserRole.propertyOwner,
-                  label: Text('Mal sahibi'),
-                ),
-              ],
-              selected: {_role},
-              onSelectionChanged: isBusy
-                  ? null
-                  : (roles) => setState(() => _role = roles.single),
-            ),
+            if (owner != null)
+              Text('${owner.fullName} · ${Formatters.phone(owner.phone)}')
+            else
+              SegmentedButton<UserRole>(
+                showSelectedIcon: false,
+                segments: const [
+                  ButtonSegment(value: UserRole.agent, label: Text('Danışman')),
+                  ButtonSegment(
+                    value: UserRole.propertyOwner,
+                    label: Text('Mal sahibi'),
+                  ),
+                ],
+                selected: {_role},
+                onSelectionChanged: isBusy
+                    ? null
+                    : (roles) => setState(() => _role = roles.single),
+              ),
             gap,
             EmailField(
               controller: _email,
               validator: _validateEmail,
               isOwnAddress: false,
-              textInputAction: _role == UserRole.agent
-                  ? TextInputAction.done
-                  : TextInputAction.next,
+              textInputAction: asksForPerson
+                  ? TextInputAction.next
+                  : TextInputAction.done,
             ),
-            if (_role == UserRole.propertyOwner) ...[
+            if (asksForPerson) ...[
               gap,
               FullNameField(controller: _fullName),
               gap,

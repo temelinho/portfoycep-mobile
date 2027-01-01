@@ -11,7 +11,7 @@ import '../../widgets/page_bar.dart';
 import '../../widgets/paged_list_view.dart';
 import '../../widgets/state_view.dart';
 
-/// Page with a list that is read page by page, below its tabs. Refreshed by
+/// Page with a list that is read page by page. Refreshed by
 /// pulling down, or with the button on devices that use a mouse.
 class ListPage<T> extends StatelessWidget {
   const ListPage({
@@ -23,7 +23,7 @@ class ListPage<T> extends StatelessWidget {
     this.emptyIcon = Icons.inbox_outlined,
     this.emptyActionLabel,
     this.onEmptyAction,
-    required this.tabs,
+    this.tabs,
     this.action,
     this.filter,
     this.onRefreshed,
@@ -36,7 +36,9 @@ class ListPage<T> extends StatelessWidget {
   final IconData emptyIcon;
   final String? emptyActionLabel;
   final VoidCallback? onEmptyAction;
-  final Widget tabs;
+
+  /// Beside the refresh button, which is in the app bar without them.
+  final Widget? tabs;
 
   /// Button beside the title.
   final Widget? action;
@@ -63,12 +65,19 @@ class ListPage<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isOnline = context.watch<ConnectivityProvider>().isOnline;
+    final tabs = this.tabs;
+    final refreshButton = IconButton(
+      tooltip: 'Yenile',
+      icon: const Icon(Icons.refresh),
+      onPressed: () => _refresh(context),
+    );
 
     return Scaffold(
       appBar: PageBar(
         // Stays complete beside the button when the text is enlarged.
         title: FittedBox(fit: BoxFit.scaleDown, child: Text(title)),
         actions: [
+          if (tabs == null) refreshButton,
           if (action case final action?)
             Padding(
               padding: const EdgeInsets.only(right: AppSpacing.lg),
@@ -89,17 +98,15 @@ class ListPage<T> extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      children: [
-                        Expanded(child: tabs),
-                        IconButton(
-                          tooltip: 'Yenile',
-                          icon: const Icon(Icons.refresh),
-                          onPressed: () => _refresh(context),
-                        ),
-                      ],
-                    ),
-                    const Divider(),
+                    if (tabs != null) ...[
+                      Row(
+                        children: [
+                          Expanded(child: tabs),
+                          refreshButton,
+                        ],
+                      ),
+                      const Divider(),
+                    ],
                     if (filter case final filter?)
                       Padding(
                         padding: const EdgeInsets.only(top: AppSpacing.sm),

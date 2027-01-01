@@ -9,7 +9,7 @@ class UserAvatar extends StatelessWidget {
   const UserAvatar({
     super.key,
     required this.fullName,
-    required this.image,
+    this.image,
     this.radius = 20,
   });
 

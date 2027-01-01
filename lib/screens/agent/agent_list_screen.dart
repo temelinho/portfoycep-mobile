@@ -12,7 +12,7 @@ import '../../providers/office_summary_provider.dart';
 import '../../providers/permission_provider.dart';
 import '../../widgets/user_avatar.dart';
 import '../invitation/invite_sheet.dart';
-import '../shared/invite_button.dart';
+import '../shared/add_button.dart';
 import '../shared/list_page.dart';
 import '../shared/team_tabs.dart';
 
@@ -40,7 +40,9 @@ class AgentListScreen extends StatelessWidget {
       emptyActionLabel: canInvite ? 'Danışman davet et' : null,
       onEmptyAction: canInvite ? invite : null,
       tabs: const TeamTabs(showsInvitations: false),
-      action: canInvite ? InviteButton(onPressed: invite) : null,
+      action: canInvite
+          ? AddButton(label: 'Davet et', onPressed: invite)
+          : null,
       onRefreshed: summary.reload,
       itemBuilder: (context, agent) => _AgentRow(
         agent: agent,

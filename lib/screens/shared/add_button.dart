@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_dimens.dart';
 
 /// Small button beside the page title.
-class InviteButton extends StatelessWidget {
-  const InviteButton({super.key, required this.onPressed});
+class AddButton extends StatelessWidget {
+  const AddButton({super.key, required this.label, required this.onPressed});
 
+  final String label;
   final VoidCallback onPressed;
 
   @override
@@ -18,7 +19,7 @@ class InviteButton extends StatelessWidget {
       ),
       onPressed: onPressed,
       icon: const Icon(Icons.add, size: 18),
-      label: const Text('Davet et'),
+      label: Text(label),
     );
   }
 }

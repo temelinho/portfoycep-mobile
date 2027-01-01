@@ -15,16 +15,20 @@ class FeatureRepository {
   /// In the order of the form.
   Future<List<PropertyFeature>> all() async {
     if (_features case final known?) return known;
-    return _features = await guard(() async {
-      final found = await _firestore
-          .collection(Collections.propertyFeatures)
-          .get();
-      // Without a connection Firestore answers with an empty local cache.
-      if (found.docs.isEmpty) throw AppException(AppErrorKind.network);
-      return [
-        for (final document in found.docs)
-          PropertyFeature.fromMap(document.id, document.data()),
-      ]..sort((a, b) => a.order.compareTo(b.order));
-    });
+    final features = await guard(_read);
+    _features = features;
+    return features;
+  }
+
+  Future<List<PropertyFeature>> _read() async {
+    final found = await _firestore
+        .collection(Collections.propertyFeatures)
+        .get();
+    // Without a connection Firestore answers with an empty local cache.
+    if (found.docs.isEmpty) throw AppException(AppErrorKind.network);
+    return [
+      for (final document in found.docs)
+        PropertyFeature.fromMap(document.id, document.data()),
+    ]..sort((a, b) => a.order.compareTo(b.order));
   }
 }

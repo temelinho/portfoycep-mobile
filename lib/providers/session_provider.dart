@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../core/errors/app_exception.dart';
 import '../models/account_type.dart';
 import '../models/app_user.dart';
+import '../models/portfolio_scope.dart';
 import '../models/auth_account.dart';
 import '../repositories/local_cache_repository.dart';
 import '../repositories/user_repository.dart';
@@ -62,6 +63,13 @@ class SessionProvider extends ChangeNotifier {
   AppUser? get user => switch (_state) {
     SessionSignedIn(:final user) => user,
     _ => null,
+  };
+
+  /// Whose records the pages of an agent or an office owner list.
+  PortfolioScope get scope => switch (user) {
+    final user? => PortfolioScope.of(user),
+    // For a moment while the session ends, before the router reacts.
+    null => const PortfolioScope(officeId: ''),
   };
 
   /// True while an operation runs. Buttons are disabled meanwhile (AR-09).

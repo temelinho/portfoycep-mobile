@@ -15,6 +15,8 @@ abstract final class AppRoutes {
   static const agents = '/agents';
   static const agentDetail = '/agents/:id';
 
+  static const owners = '/owners';
+
   static String agentPath(String id) => '/agents/$id';
 
   /// Added to [home] when somebody opens a page that their role may not see.

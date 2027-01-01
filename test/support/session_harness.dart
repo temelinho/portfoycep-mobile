@@ -4,11 +4,13 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:portfoycep/app_providers.dart';
 import 'package:portfoycep/models/account_type.dart';
 import 'package:portfoycep/models/app_user.dart';
 import 'package:portfoycep/models/auth_account.dart';
 import 'package:portfoycep/models/mail_result.dart';
 import 'package:portfoycep/models/permission.dart';
+import 'package:portfoycep/models/portfolio_scope.dart';
 import 'package:portfoycep/models/user_role.dart';
 import 'package:portfoycep/providers/session_provider.dart';
 import 'package:portfoycep/providers/theme_provider.dart';
@@ -18,6 +20,10 @@ import 'package:portfoycep/repositories/invitation_repository.dart';
 import 'package:portfoycep/repositories/local_cache_repository.dart';
 import 'package:portfoycep/repositories/location_repository.dart';
 import 'package:portfoycep/repositories/office_repository.dart';
+import 'package:portfoycep/repositories/owner_repository.dart';
+import 'package:portfoycep/repositories/property_repository.dart';
+import 'package:portfoycep/repositories/photo_repository.dart';
+import 'package:portfoycep/repositories/feature_repository.dart';
 import 'package:portfoycep/repositories/role_repository.dart';
 import 'package:portfoycep/repositories/user_repository.dart';
 import 'package:portfoycep/services/auth_service.dart';
@@ -43,6 +49,14 @@ class MockOfficeRepository extends Mock implements OfficeRepository {}
 class MockInvitationRepository extends Mock implements InvitationRepository {}
 
 class MockAgentRepository extends Mock implements AgentRepository {}
+
+class MockOwnerRepository extends Mock implements OwnerRepository {}
+
+class MockPropertyRepository extends Mock implements PropertyRepository {}
+
+class MockPhotoRepository extends Mock implements PhotoRepository {}
+
+class MockFeatureRepository extends Mock implements FeatureRepository {}
 
 class MockImageService extends Mock implements ImageService {}
 
@@ -167,6 +181,14 @@ class SessionHarness {
     when(() => auth.sendPasswordReset(any())).thenAnswer((_) async {});
     when(auth.sendVerificationEmail).thenAnswer((_) async {});
     when(auth.signOut).thenAnswer((_) async => accounts.add(null));
+    registerFallbackValue(const PortfolioScope(officeId: 'o1'));
+    registerFallbackValue(ownerOf('w1'));
+    when(owners.newId).thenReturn('w9');
+    when(() => owners.add(any())).thenAnswer((_) async {});
+    when(() => owners.update(any(), scope: any(named: 'scope')))
+        .thenAnswer((_) async {});
+    when(() => owners.list(any(), after: any(named: 'after')))
+        .thenAnswer((_) async => const ResultPage([]));
     when(connectivity.ensureOnline).thenAnswer((_) async {});
     when(connectivity.isOnline).thenAnswer((_) async => true);
     when(() => connectivity.onlineChanges).thenAnswer((_) => online.stream);
@@ -186,12 +208,34 @@ class SessionHarness {
   final offices = MockOfficeRepository();
   final invitations = MockInvitationRepository();
   final agents = MockAgentRepository();
+  final owners = MockOwnerRepository();
+  final properties = MockPropertyRepository();
+  final photos = MockPhotoRepository();
+  final features = MockFeatureRepository();
   final cache = MockLocalCacheRepository();
   final images = MockImageService();
   final mail = MockMailService();
   final settings = MockSettingsService();
 
   late final themes = ThemeProvider(settings);
+
+  late final dependencies = AppDependencies(
+    auth: auth,
+    connectivity: connectivity,
+    images: images,
+    mail: mail,
+    users: users,
+    roles: roles,
+    locations: locations,
+    offices: offices,
+    invitations: invitations,
+    agents: agents,
+    owners: owners,
+    properties: properties,
+    photos: photos,
+    features: features,
+    cache: cache,
+  );
 
   /// Like a build without a mail server, unless [result] says otherwise.
   void whenMailed(MailResult result) {

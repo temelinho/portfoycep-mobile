@@ -13,7 +13,7 @@ import '../../providers/permission_provider.dart';
 import '../../providers/sent_invitations_provider.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/status_chip.dart';
-import '../shared/invite_button.dart';
+import '../shared/add_button.dart';
 import '../shared/list_page.dart';
 import '../shared/team_tabs.dart';
 import 'invite_sheet.dart';
@@ -48,7 +48,9 @@ class SentInvitationsScreen extends StatelessWidget {
       emptyActionLabel: sent.isPending && canInvite ? 'Davet oluştur' : null,
       onEmptyAction: sent.isPending && canInvite ? invite : null,
       tabs: const TeamTabs(showsInvitations: true),
-      action: canInvite ? InviteButton(onPressed: invite) : null,
+      action: canInvite
+          ? AddButton(label: 'Davet et', onPressed: invite)
+          : null,
       onRefreshed: summary.reload,
       filter: Wrap(
         spacing: AppSpacing.sm,

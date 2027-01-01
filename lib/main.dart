@@ -9,13 +9,18 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'app_providers.dart';
 import 'firebase_options.dart';
 import 'providers/theme_provider.dart';
 import 'repositories/agent_repository.dart';
+import 'repositories/feature_repository.dart';
 import 'repositories/invitation_repository.dart';
 import 'repositories/local_cache_repository.dart';
 import 'repositories/location_repository.dart';
 import 'repositories/office_repository.dart';
+import 'repositories/owner_repository.dart';
+import 'repositories/photo_repository.dart';
+import 'repositories/property_repository.dart';
 import 'repositories/role_repository.dart';
 import 'repositories/user_repository.dart';
 import 'services/auth_service.dart';
@@ -68,6 +73,10 @@ Future<AppDependencies> _initialize() async {
     offices: OfficeRepository(firestore),
     invitations: InvitationRepository(firestore),
     agents: AgentRepository(firestore),
+    owners: OwnerRepository(firestore),
+    properties: PropertyRepository(firestore),
+    photos: PhotoRepository(firestore),
+    features: FeatureRepository(firestore),
     cache: LocalCacheRepository(firestore),
   );
 }

@@ -121,16 +121,34 @@ class InvitationRepository {
     invitation.email,
     invitation.role,
     invitation.ownerId,
-    (transaction) async {
-      final ownerId = invitation.ownerId;
-      if (ownerId == null) return null;
-      final owner = await transaction.get(_owners.doc(ownerId));
-      if (owner.data()?['userId'] != null) {
-        throw AppException.rule('Bu mal sahibi zaten hesabına bağlı.');
-      }
-      return null;
-    },
+    (transaction) => _ensureNotLinked(transaction, invitation.ownerId),
   );
+
+  /// Invites somebody who is already in the records of the office.
+  Future<void> inviteSavedOwner({
+    required String id,
+    required String email,
+    required Owner owner,
+  }) => _send(
+    id,
+    owner.officeId,
+    email,
+    UserRole.propertyOwner,
+    owner.id,
+    (transaction) => _ensureNotLinked(transaction, owner.id),
+  );
+
+  Future<Null> _ensureNotLinked(
+    Transaction transaction,
+    String? ownerId,
+  ) async {
+    if (ownerId == null) return null;
+    final owner = await transaction.get(_owners.doc(ownerId));
+    if (owner.data()?['userId'] != null) {
+      throw AppException.rule('Bu mal sahibi zaten hesabına bağlı.');
+    }
+    return null;
+  }
 
   /// [prepare] reads what it needs and returns its write, if there is one: a
   /// transaction reads before it writes.
