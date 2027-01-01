@@ -5,7 +5,7 @@
 | **Tarih** | 2026-12-31 |
 | **Aşama** | Doküman ve kod |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Prompt onaylandı, kod sürüyor |
+| **Durum** | Kod bitti, kurallar yayında; gerçek kayıtla deneme bekliyor |
 | **Çıktı** | `docs/`, `lib/`, `firestore.rules`, `rules_test/`, `test/`, `tool/seed/demo.js` |
 
 ## Öğrenci isteği
