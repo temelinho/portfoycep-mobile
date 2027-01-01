@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Onay bekleniyor |
+| **Durum** | Onaylandı |
 | **Çıktı** | `docs/07-implementation-plan.md` |
 
 ## Öğrenci isteği
@@ -13,6 +13,10 @@
 > kalan işleri yaz bi ne kaldı
 
 > kalan işleri bugun bitirmek için bir implementasyon planı yap
+
+Planın onayı:
+
+> planı başlat ve bitene kadar devam et her bir adım bittiğinde commit atacaksın
 
 ## Referans dokümanlar
 
