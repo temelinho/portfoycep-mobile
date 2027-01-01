@@ -22,8 +22,8 @@ Kalan aşamaların günlük planı: [`07`](07-implementation-plan.md)
 | 6. [Arama ve favoriler](modules/04-search-favorites.md) | Filtreleme, sayfalama, favoriler | Müşteri aradığı ilanı buluyor | Denenecek |
 | 7. [Randevular ve bildirimler](modules/05-appointments-notifications.md) | Talep, onay, iptal, çakışma kontrolü, bildirim ekranı | Randevu iki tarafta da görünüyor, karşı taraf bildirim alıyor | Denenecek |
 | 8. [Teklifler](modules/06-offers.md) | Teklif, karşı teklif, kabul, ret | Kabul edilince ilanın durumu değişiyor | Denenecek |
-| 9. [Müşteriler ve talepler](modules/07-customers-requests.md) | Müşteri defteri, müşteri talebi, eşleştirme | Uygun ilan çıkınca müşteri haber alıyor | Sürüyor |
-| 10. Raporlar | Ofis ve danışman istatistikleri | Ofis sahibi gerçek verileri görüyor | Bekliyor |
+| 9. [Müşteriler ve talepler](modules/07-customers-requests.md) | Müşteri defteri, müşteri talebi, eşleştirme | Uygun ilan çıkınca müşteri haber alıyor | Denenecek |
+| 10. [Raporlar](modules/08-reports.md) | Ofis ve danışman istatistikleri | Ofis sahibi gerçek verileri görüyor | Sürüyor |
 | 11. Teslim | Genel test, demo verisi, APK, README | Temiz kurulumda sorunsuz çalışıyor | Bekliyor |
 
 Güvenlik kuralları ve testler sona bırakılmaz, 4. aşamadan itibaren her modülle birlikte yazılır.

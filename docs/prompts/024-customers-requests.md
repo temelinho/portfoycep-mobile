@@ -5,7 +5,7 @@
 | **Tarih** | 2027-01-01 |
 | **Aşama** | Doküman, Kod, Test |
 | **Araç** | Claude Code (Claude Opus 5.6) |
-| **Durum** | Uygulanıyor |
+| **Durum** | Tamamlandı |
 | **Çıktı** | `docs/modules/07-customers-requests.md`, müşteri ve talep kodu, kuralları ve testleri |
 
 ## Öğrenci isteği
@@ -64,7 +64,7 @@ TS-80 – TS-87.
 
 ## Sonuç ve inceleme
 
-- **Üretilen:**
-- **İncelemede bulunan:**
-- **Elle yapılan değişiklik:**
-- **Test:**
+- **Üretilen:** Müşteri defteri ve notları, randevu ve tekliften müşteri ekleme, talepler, iki yönlü eşleştirme, uyan ilan bildirimi, kuralları ve dizinleri; BR-18 denetimine açık talepler eklendi.
+- **İncelemede bulunan:** Birden çok talebi aynı ilana uyan müşteriye birden çok bildirim gidecekti; müşteri başına teke indirildi (K65).
+- **Elle yapılan değişiklik:** Yok.
+- **Test:** TS-80 – TS-82 GitHub Actions'ta, TS-83 – TS-87 yerelde geçti. Ekranlar örnek verili görüntülerle açık ve koyu temada incelendi; gerçek hesapla denenmedi.
