@@ -96,3 +96,9 @@ Davet alan kişi bu Gmail adresini gönderen olarak görür.
 **Adım 1: Dokümanlar (2027-01-01)**
 
 - **Üretilen:** K36 ve K37; `01`, `03`, `06` ve modül dokümanındaki karşılıkları, TS-44 ve TS-45.
+
+**Adım 2: E-posta sunucusu (2027-01-01)**
+
+- **Üretilen:** `tool/mailer/`: `server.js` (ayarlar ve Gmail), `app.js` (istek denetimi), `invitations.js` (Firestore'dan okuma), `message.js` (e-posta metni); GitHub Actions'ta `mailer` işi.
+- **Sınırı:** "Bir kez gönderilir" bilgisi bellektedir, sunucu yeniden başlayınca silinir.
+- **Test:** 13 sunucu testinin hepsi geçti. Testlerde Gmail ve Firestore'un yerine sahteleri kullanıldı, gerçek gönderim henüz denenmedi.

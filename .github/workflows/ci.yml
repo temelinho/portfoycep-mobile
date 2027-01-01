@@ -46,3 +46,17 @@ jobs:
           npx --yes firebase-tools@16.0.1 emulators:exec
           --only firestore --project demo-portfoycep
           "npm run seed --prefix tool/seed && npm test --prefix rules_test"
+
+  # Sends nothing: the tests replace Gmail and Firestore.
+  mailer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tool/mailer/package-lock.json
+      - run: npm ci --prefix tool/mailer
+      - run: npm test --prefix tool/mailer
