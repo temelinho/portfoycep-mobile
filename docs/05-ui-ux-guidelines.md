@@ -72,6 +72,7 @@ Uygulamada 31 ekran vardır. Alt panel ve pencereler bu sayıya dahil değildir.
 | Rol | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | MÜ | Ana sayfa | Ara | Favoriler | Randevu | Profil |
+| MÜ, ofise katılmamış emlakçı veya ofisini kurmamış yönetici (BR-20) | Ana sayfa | Ara | Profil | – | – |
 | ED | Ana sayfa | Portföy | Randevu | Teklifler | Profil |
 | OS | Ana sayfa | Portföy | Emlakçılar | Profil | – |
 | MS | Ana sayfa | Mülklerim | Randevu | Teklifler | Profil |

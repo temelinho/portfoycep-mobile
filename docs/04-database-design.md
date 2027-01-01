@@ -96,7 +96,7 @@ erDiagram
 |---|---|---|
 | `fullName`, `email`, `phone` | string | `email` küçük harfle |
 | `role` | string | `roles` belge kimliği; kayıtta `customer` |
-| `accountType` | string | `office_owner`, `agent` veya `customer`; kayıtta seçilir, değişmez. Yalnızca geçilebilecek rolü sınırlar (K32 – K34). Alanı olmayan eski belgede tür, roldür (K35) |
+| `accountType` | string | `office_owner`, `agent` veya `customer`; kayıtta seçilir, değişmez. Geçilebilecek rolü (K32 – K34) ve müşteri işlemlerini (BR-20) sınırlar; tek başına yetki vermez. Alanı olmayan eski belgede tür, roldür (K35) |
 | `officeId` | string? | Ofis sahibi ve emlakçıda dolu |
 | `ownerIds` | string[] | Bağlı mal sahibi kayıtları; birden fazla ofiste olabilir (BR-02) |
 | `invitationId` | string? | Son kabul edilen davet; kurallar rol değişimini bununla doğrular |
@@ -359,6 +359,7 @@ Her kapatma ayrı bir yazma olduğu için 20 çağrı sınırı, ilanın kaç te
 | BR-16 En fazla 5 talep | `{uid}_{1-5}` kimliği | Evet |
 | BR-17 Değişmez kayıt | Güncelleme ve silme kapalı | Evet |
 | BR-19 Kapanan kayıtlar yeniden açılmaz | Durum geçişi kontrolü; reddedilen teklifi yalnızca müşteri, yeni teklif vererek açar | Evet |
+| BR-20 Müşteri işlemleri hesap türüne bağlıdır | Oluşturma kuralı `users.accountType` alanına da bakar | Evet |
 | BR-18 Açık işlemi olan müşteri rol değiştiremez | Uygulama sorguyla kontrol eder | Hayır; kurallar sorgu çalıştıramaz |
 
 ## 9. Sorgular ve dizinler

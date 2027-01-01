@@ -207,6 +207,7 @@ Kesin kabulü her zaman emlakçı verir. Müşteri karşı teklifi onayladığı
 | BR-17 | İşlem kayıtları değiştirilemez ve silinemez. |
 | BR-18 | Açık teklifi, saati gelmemiş randevusu veya kapatılmamış talebi olan müşteri ofis kuramaz ve davet kabul edemez; önce bunları sonlandırır. |
 | BR-19 | Satıldı veya kiralandı durumundan yayına dönen ilanda, kapatılmış teklif ve randevular yeniden açılmaz. |
+| BR-20 | Favori, randevu, teklif ve talep yalnızca "müşteri veya mal sahibi" türündeki hesapla oluşturulur. Ofise katılmamış emlakçı ve ofisini kurmamış yönetici, rolleri müşteri olsa da yalnızca ilanlara bakar (K73). |
 
 ## 11. Alan doğrulama
 

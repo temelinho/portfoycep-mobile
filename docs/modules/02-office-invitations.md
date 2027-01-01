@@ -124,7 +124,7 @@ Yalnızca bitmiş modüllerin bölümleri görünür (K25).
 | Rol | Bu modülde görünen |
 |---|---|
 | MÜ, ofis yöneticisi hesabı | "Ofis kur" kartı |
-| MÜ, emlakçı hesabı | Doğrulama bandı, davet bandı, davet yoksa "Ofisinizden davet bekleniyor" kartı |
+| MÜ, emlakçı hesabı | Doğrulama bandı, davet bandı, davet yoksa "Ofisinizden davet bekleniyor" kartı; randevu, teklif ve talep bölümü yoktur (K73) |
 | MÜ, müşteri hesabı | Doğrulama bandı, davet bandı |
 | MS | Davet bandı |
 | ED | Ofis adı |
@@ -241,6 +241,7 @@ Numaralar 01. modülden devam eder; aynı numara iki modülde kullanılmaz.
 | TS-26 | Emlakçı çıkarma | Başka ofisin sahibi, açık ilanı olan emlakçı, kartı değiştirmeden, emlakçının kendini veya başkasını çıkarması |
 | TS-27 | Çıkarılan emlakçının yeni davetle dönmesi | Çıkarılan emlakçının eski ofisi okuması (AU-02) |
 | TS-28 | Emlakçının profilini kartıyla birlikte güncellemesi | Yalnızca kartı veya yalnızca profili değiştirme, kendi sayacını veya durumunu değiştirme |
+| TS-91 | Müşteri hesabının ve türü yazılmamış eski hesabın favori, randevu, teklif ve talep oluşturması; emlakçı hesabının eski teklifini geri çekmesi | Ofise katılmamış emlakçı ve yönetici hesabının aynı kayıtları oluşturması (BR-20) |
 
 ### Uygulama
 
@@ -257,6 +258,8 @@ Numaralar 01. modülden devam eder; aynı numara iki modülde kullanılmaz.
 | TS-37 | 360 dp genişlik, 1,3 kat yazı | Taşma olmaz |
 | TS-44 | Davet e-postası: gitti, gitmedi, sunucu adresi yok | Üç durumda da davet oluşur, doğru mesaj çıkar |
 | TS-45 | E-posta sunucusu: yetkisiz, yabancı site, yanıtlanmış davet, ikinci istek, `example.com` | E-posta gönderilmez |
+| TS-92 | Ofise katılmamış emlakçının izinleri ve adresleri | Müşteri izinleri yok; favori, randevu formu ve talep adresleri ana sayfaya döner |
+| TS-93 | Ofise katılmamış emlakçının menüsü, ana sayfası, ilan ayrıntısı | Ana sayfa, Ara, Profil; randevu, teklif ve favori düğmesi yok |
 | TS-38 | Başlangıç verisi | Dört rol `06` ile aynı, 81 il, tekrar eden kimlik yok |
 
 ## 10. Kod adımları
@@ -298,3 +301,4 @@ Gerçek Firebase projesine kural, dizin veya başlangıç verisi gönderen her i
 | K35 | `accountType` alanı olmayan eski hesapta tür, rolden anlaşılır | Var olan belgeleri değiştirmek gerekmez |
 | K36 | Davet e-postasını yerelde çalışan `tool/mailer` sunucusu Gmail ile gönderir; K30'un yerini alır | Kişi davetten kendiliğinden haberdar olur; Gmail ücretsizdir, K4 bozulmaz |
 | K37 | E-posta sunucusu yardımcıdır: kapalıyken davet yine oluşur | Davetin geçerliliği Firestore kurallarına bağlı kalır |
+| K73 | Favori, randevu, teklif ve talep yalnızca müşteri hesabıyla oluşturulur (2027-01-01) | Her hesap müşteri rolüyle başladığı için ofise katılmamış emlakçı müşteri gibi teklif verebiliyordu |

@@ -84,6 +84,7 @@ Kullanıcı rol alanını tek başına değiştiremez. Her geçiş başka bir be
 Mal sahibinin izin listesi boştur: yalnızca kendi kayıtlarını okur, bu da izinle değil sahiplikle verilir. Yayındaki ilanları okumak, kendi profilini ve bildirimlerini yönetmek bütün kullanıcılara açıktır.
 
 - **AU-04** Yazma işleminde **izin** (rol bunu yapabilir mi) ve **sahiplik** (bu kayıt üzerinde yapabilir mi) birlikte aranır. Biri eksikse istek reddedilir.
+- **AU-14** `favorite.manage`, `offer.create`, `request.manage` ve müşterinin `appointment.create` iznini kullanarak kayıt oluşturması için hesap türü de "müşteri" olmalıdır (BR-20). Önceden açılmış kaydı iptal etmek veya geri çekmek için tür aranmaz.
 - **AU-05** `roles` belgeleri yalnızca kurulum betiğiyle değişir, istemciden yazılamaz.
 
 ## 4. Sahiplik
